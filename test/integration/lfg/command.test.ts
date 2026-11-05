@@ -1,5 +1,5 @@
 import { channelMention, ChannelType, MessageFlags, roleMention, userMention } from "discord.js";
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, test, vi, type Mock } from "vitest";
 import { EAdminResultKind } from "../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../src/application/admin/useCases.types.ts";
 import type { TLfgUseCases } from "../../../src/application/lfg/useCases.types.ts";
@@ -38,11 +38,7 @@ type ReplyArg = {
     readonly embeds?: readonly { readonly description?: string }[];
     readonly flags?: unknown;
 };
-type SetLfgRoleLastPingedAtMock = ReturnType<typeof getSetLfgRoleLastPingedAtMock>;
-
-function getSetLfgRoleLastPingedAtMock() {
-    return vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>();
-}
+type SetLfgRoleLastPingedAtMock = Mock<TAdminUseCases["setLfgRoleLastPingedAt"]>;
 
 function getRoomCodeOption(name: string) {
     expect(name).toBe(LFG_CODE_OPTION_NAME);
@@ -114,7 +110,7 @@ function getPingUseCaseFixture({
     lfgRole = null,
     lfgRoleLastPingedAt = null,
     lfgRolePingCooldownMinutes = undefined,
-    setLfgRoleLastPingedAt = getSetLfgRoleLastPingedAtMock(),
+    setLfgRoleLastPingedAt = vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>(),
 }: {
     readonly channel: string | null;
     readonly lfgRole?: string | null;
@@ -422,7 +418,7 @@ describe("lfg command", () => {
     });
 
     test("lfg ping replies ephemerally when the requested role is everyone", async () => {
-        const setLfgRoleLastPingedAt = getSetLfgRoleLastPingedAtMock();
+        const setLfgRoleLastPingedAt = vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>();
         const useCases = getPingUseCaseFixture({
             channel: PUBLIC_CHANNEL_ID,
             lfgRole: GUILD_ID,
@@ -447,7 +443,7 @@ describe("lfg command", () => {
     });
 
     test("lfg ping replies ephemerally when the configured role no longer exists", async () => {
-        const setLfgRoleLastPingedAt = getSetLfgRoleLastPingedAtMock();
+        const setLfgRoleLastPingedAt = vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>();
         const useCases = getPingUseCaseFixture({
             channel: PUBLIC_CHANNEL_ID,
             lfgRole: ROLE_ID,
@@ -472,7 +468,7 @@ describe("lfg command", () => {
     });
 
     test("lfg ping respects the per-guild cooldown", async () => {
-        const setLfgRoleLastPingedAt = getSetLfgRoleLastPingedAtMock();
+        const setLfgRoleLastPingedAt = vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>();
         const useCases = getPingUseCaseFixture({
             channel: PUBLIC_CHANNEL_ID,
             lfgRole: ROLE_ID,
@@ -494,7 +490,7 @@ describe("lfg command", () => {
     });
 
     test("lfg ping uses configured cooldown minutes", async () => {
-        const setLfgRoleLastPingedAt = getSetLfgRoleLastPingedAtMock();
+        const setLfgRoleLastPingedAt = vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>();
         const useCases = getPingUseCaseFixture({
             channel: PUBLIC_CHANNEL_ID,
             lfgRole: ROLE_ID,
@@ -515,7 +511,7 @@ describe("lfg command", () => {
     });
 
     test("lfg ping treats zero cooldown minutes as no cooldown", async () => {
-        const setLfgRoleLastPingedAt = getSetLfgRoleLastPingedAtMock().mockResolvedValue(undefined);
+        const setLfgRoleLastPingedAt = vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>().mockResolvedValue(undefined);
         const send = vi.fn().mockResolvedValue({});
         const useCases = getPingUseCaseFixture({
             channel: PUBLIC_CHANNEL_ID,
@@ -540,7 +536,7 @@ describe("lfg command", () => {
     });
 
     test("lfg ping sends to the LFG channel, replies ephemerally, and records the timestamp", async () => {
-        const setLfgRoleLastPingedAt = getSetLfgRoleLastPingedAtMock().mockResolvedValue(undefined);
+        const setLfgRoleLastPingedAt = vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>().mockResolvedValue(undefined);
         const send = vi.fn().mockResolvedValue({});
         const useCases = getPingUseCaseFixture({
             channel: PUBLIC_CHANNEL_ID,
@@ -574,7 +570,7 @@ describe("lfg command", () => {
     });
 
     test("lfg ping replies publicly in the LFG channel and records the timestamp", async () => {
-        const setLfgRoleLastPingedAt = getSetLfgRoleLastPingedAtMock().mockResolvedValue(undefined);
+        const setLfgRoleLastPingedAt = vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>().mockResolvedValue(undefined);
         const useCases = getPingUseCaseFixture({
             channel: PUBLIC_CHANNEL_ID,
             lfgRole: ROLE_ID,
