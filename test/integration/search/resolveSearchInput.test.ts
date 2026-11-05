@@ -1,15 +1,13 @@
 import type { EntityManager } from "@mikro-orm/sqlite";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import { SEARCH_MAX_INPUT_LENGTH } from "../../../src/application/search/constants.ts";
-import type { TSearchQueries } from "../../../src/application/search/queries.types.ts";
-import type { TSearchUseCaseDependencies } from "../../../src/application/search/types.ts";
 import { ESearchResultKind } from "../../../src/application/search/types.ts";
 import { resolveSearchInput } from "../../../src/application/search/useCases/resolveSearchInput.ts";
-import { composeQueries } from "../../../src/composition/infrastructure/queries.ts";
 import { createSearchEngine } from "../../../src/composition/infrastructure/search.ts";
 import type { TSearchIndexEntry } from "../../../src/domain/search/types.ts";
 import { getGameDataEntityForSearchResult } from "../../../src/infrastructure/persistence/mikroOrm/queries/getGameDataEntityForSearchResult.ts";
 import type { ISearchEngine } from "../../../src/infrastructure/search/types.ts";
+import { getBestSearchIndexEntry } from "../../../src/infrastructure/search/queries/getBestSearchIndexEntry.ts";
 import { initTestGameOrm } from "../../utils/orm.ts";
 import { NO_SEARCH_RESULT_INPUT } from "./constants.ts";
 
@@ -17,26 +15,18 @@ let orm: Awaited<ReturnType<typeof initTestGameOrm>>;
 let em: EntityManager;
 let searchEngine: ISearchEngine<TSearchIndexEntry>;
 
-function getSearchQueries(arg: {
-    readonly getBestSearchIndexEntry?: TSearchQueries["getBestSearchIndexEntry"];
-    readonly getEntityByKindAndId?: TSearchQueries["getEntityByKindAndId"];
-}): TSearchUseCaseDependencies {
-    const applicationQueries = composeQueries({ em, searchEngine });
-    const searchQueries: TSearchQueries = {
-        getBestSearchIndexEntry: arg.getBestSearchIndexEntry ?? applicationQueries.search.getBestSearchIndexEntry,
-        getEntityByKindAndId: arg.getEntityByKindAndId ?? applicationQueries.search.getEntityByKindAndId,
-        getSearchIndexEntries: applicationQueries.search.getSearchIndexEntries,
-    };
-
-    return {
-        queries: { ...applicationQueries, search: searchQueries },
-    };
-}
+let queries: Parameters<typeof resolveSearchInput>[0]["queries"];
 
 beforeAll(async () => {
     orm = await initTestGameOrm();
     em = orm.em.fork();
     searchEngine = await createSearchEngine({ em });
+    queries = {
+        search: {
+            getBestSearchIndexEntry: (input) => getBestSearchIndexEntry({ searchEngine }, input),
+            getEntityByKindAndId: (arg) => getGameDataEntityForSearchResult({ em }, arg),
+        },
+    };
 });
 
 afterAll(async () => {
@@ -45,7 +35,7 @@ afterAll(async () => {
 
 describe(resolveSearchInput.name, () => {
     test("no result", async () => {
-        const result = await resolveSearchInput(getSearchQueries({}), NO_SEARCH_RESULT_INPUT);
+        const result = await resolveSearchInput({ queries }, NO_SEARCH_RESULT_INPUT);
 
         expect(result).toEqual({
             kind: ESearchResultKind.NO_RESULT,
@@ -59,20 +49,15 @@ describe(resolveSearchInput.name, () => {
             name: "Missing Weapon",
             aliases: ["Missing Weapon"],
         };
-        const mockedSearchEngine: ISearchEngine<TSearchIndexEntry> = {
-            search: vi.fn(),
-            searchOne: vi.fn().mockReturnValue(missingSearchItem),
-        };
-        const findOne = vi.fn().mockResolvedValue(null);
-        const mockedEntityManager = {
-            findOne,
-        } as unknown as EntityManager;
-
         const result = await resolveSearchInput(
-            getSearchQueries({
-                getBestSearchIndexEntry: (input) => mockedSearchEngine.searchOne(input),
-                getEntityByKindAndId: (arg) => getGameDataEntityForSearchResult({ em: mockedEntityManager }, arg),
-            }),
+            {
+                queries: {
+                    search: {
+                        ...queries.search,
+                        getBestSearchIndexEntry: () => missingSearchItem,
+                    },
+                },
+            },
             "Missing Weapon",
         );
 
@@ -86,11 +71,21 @@ describe(resolveSearchInput.name, () => {
     });
 
     test("input too long", async () => {
-        const result = await resolveSearchInput(getSearchQueries({}), "x".repeat(SEARCH_MAX_INPUT_LENGTH + 1));
+        const dependencies = {
+            queries: {
+                search: {
+                    getBestSearchIndexEntry: vi.fn(),
+                    getEntityByKindAndId: vi.fn(),
+                },
+            },
+        };
+        const result = await resolveSearchInput(dependencies, "x".repeat(SEARCH_MAX_INPUT_LENGTH + 1));
 
         expect(result).toEqual({
             kind: ESearchResultKind.INPUT_TOO_LONG,
         });
+        expect(dependencies.queries.search.getBestSearchIndexEntry).not.toHaveBeenCalled();
+        expect(dependencies.queries.search.getEntityByKindAndId).not.toHaveBeenCalled();
     });
 
     test("success", async () => {
@@ -98,7 +93,7 @@ describe(resolveSearchInput.name, () => {
         const searchItem = searchEngine.searchOne(input);
         expect(searchItem).toBeDefined();
 
-        const result = await resolveSearchInput(getSearchQueries({}), input);
+        const result = await resolveSearchInput({ queries }, input);
 
         expect(result).toMatchObject({
             kind: ESearchResultKind.SUCCESS,
