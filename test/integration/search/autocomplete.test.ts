@@ -1,32 +1,22 @@
 import type { EntityManager } from "@mikro-orm/sqlite";
-import type { AutocompleteInteraction, CacheType } from "discord.js";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { generateSearchIndexEntries } from "../../../src/application/search/searchAliases.ts";
 import type { TSearchUseCases } from "../../../src/application/search/useCases.types.ts";
 import { AUTOCOMPLETE } from "../../../src/composition/presentation/autocomplete.ts";
-import { buildDependentFunctionsRecord } from "../../../src/composition/utils/buildDependentFunctionsRecord.ts";
 import type { TSearchIndexEntry } from "../../../src/domain/search/types.ts";
 import { getEntitiesForGeneratingSearchAliases } from "../../../src/infrastructure/persistence/mikroOrm/queries/getEntitiesForGeneratingSearchAliases.ts";
 import { FuseSearchEngine } from "../../../src/infrastructure/search/fuse/engine.ts";
 import type { ISearchEngine } from "../../../src/infrastructure/search/types.ts";
-import { SEARCH_TERMS_OPTION_NAME } from "../../../src/presentation/discord/commands/search/constants.ts";
-import type { TBuiltCommandAutocompleteHandler } from "../../../src/presentation/discord/commands/types.ts";
 import { initTestGameOrm } from "../../utils/orm.ts";
 import { NO_SEARCH_RESULT_INPUT, SEARCH_RANKING_CASES, SEARCH_RANKING_KNOWN_FAILURE_CASES } from "./constants.ts";
 
 let orm: Awaited<ReturnType<typeof initTestGameOrm>>;
 let em: EntityManager;
 let searchEngine: ISearchEngine<TSearchIndexEntry>;
-let searchAutocomplete: { readonly terms: TBuiltCommandAutocompleteHandler };
+let searchAutocomplete: (
+    interaction: Parameters<typeof AUTOCOMPLETE.search.terms>[1],
+) => ReturnType<typeof AUTOCOMPLETE.search.terms>;
 const SEARCH_AUTOCOMPLETE_RESULTS_LIMIT = 5;
-
-function getMockAutocompleteInteraction(input: string, optionName: string) {
-    return {
-        options: {
-            getFocused: (full: boolean) => (full ? { name: optionName, value: input } : input),
-        },
-    } as unknown as AutocompleteInteraction<CacheType>;
-}
 
 beforeAll(async () => {
     orm = await initTestGameOrm();
@@ -36,10 +26,8 @@ beforeAll(async () => {
     });
     const suggestSearchResults: TSearchUseCases["suggestSearchResults"] = (arg) =>
         searchEngine.search(arg.input, arg.limit);
-    searchAutocomplete = buildDependentFunctionsRecord(
-        { useCases: { search: { suggestSearchResults } } },
-        AUTOCOMPLETE.search,
-    );
+    searchAutocomplete = (interaction) =>
+        AUTOCOMPLETE.search.terms({ useCases: { search: { suggestSearchResults } } }, interaction);
 });
 
 afterAll(async () => {
@@ -49,13 +37,7 @@ afterAll(async () => {
 describe("search autocomplete", () => {
     for (const { expectedName, inputs } of SEARCH_RANKING_CASES) {
         test.each(inputs)(`%s returns ${expectedName} as first choice`, async (input) => {
-            expect(
-                (
-                    await searchAutocomplete[SEARCH_TERMS_OPTION_NAME](
-                        getMockAutocompleteInteraction(input, SEARCH_TERMS_OPTION_NAME),
-                    )
-                )[0],
-            ).toEqual({
+            expect((await searchAutocomplete({ options: { getFocused: () => input } }))[0]).toEqual({
                 name: expectedName,
                 value: expectedName,
             });
@@ -64,13 +46,7 @@ describe("search autocomplete", () => {
 
     for (const { expectedName, inputs } of SEARCH_RANKING_KNOWN_FAILURE_CASES) {
         test.fails.each(inputs)(`%s returns ${expectedName} as first choice`, async (input) => {
-            expect(
-                (
-                    await searchAutocomplete[SEARCH_TERMS_OPTION_NAME](
-                        getMockAutocompleteInteraction(input, SEARCH_TERMS_OPTION_NAME),
-                    )
-                )[0],
-            ).toEqual({
+            expect((await searchAutocomplete({ options: { getFocused: () => input } }))[0]).toEqual({
                 name: expectedName,
                 value: expectedName,
             });
@@ -78,25 +54,15 @@ describe("search autocomplete", () => {
     }
 
     test("returns an empty array on empty input", async () => {
-        expect(
-            await searchAutocomplete[SEARCH_TERMS_OPTION_NAME](
-                getMockAutocompleteInteraction("", SEARCH_TERMS_OPTION_NAME),
-            ),
-        ).toEqual([]);
+        expect(await searchAutocomplete({ options: { getFocused: () => "" } })).toEqual([]);
     });
 
     test("returns an empty array when there is no result", async () => {
-        expect(
-            await searchAutocomplete[SEARCH_TERMS_OPTION_NAME](
-                getMockAutocompleteInteraction(NO_SEARCH_RESULT_INPUT, SEARCH_TERMS_OPTION_NAME),
-            ),
-        ).toEqual([]);
+        expect(await searchAutocomplete({ options: { getFocused: () => NO_SEARCH_RESULT_INPUT } })).toEqual([]);
     });
 
     test(`returns at most ${SEARCH_AUTOCOMPLETE_RESULTS_LIMIT} choices mapped from item names`, async () => {
-        const choices = await searchAutocomplete[SEARCH_TERMS_OPTION_NAME](
-            getMockAutocompleteInteraction("Sword", SEARCH_TERMS_OPTION_NAME),
-        );
+        const choices = await searchAutocomplete({ options: { getFocused: () => "Sword" } });
 
         expect(choices).toHaveLength(SEARCH_AUTOCOMPLETE_RESULTS_LIMIT);
     });

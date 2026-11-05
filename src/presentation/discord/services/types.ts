@@ -9,14 +9,14 @@ type TServiceDependencies = {
     readonly useCases: TApplicationUseCases;
 };
 
-type TService = (
+type TService<Interaction = AutocompleteInteraction<CacheType>> = (
     dependencies: TServiceDependencies,
-    interaction: AutocompleteInteraction<CacheType>,
+    interaction: Interaction,
 ) => MaybePromise<ApplicationCommandOptionChoiceData[]>;
 
 export type TServices = {
     readonly autocompleteRoomCode: TService;
-    readonly autocompleteSearchTerms: TService;
+    readonly autocompleteSearchTerms: TService<{ readonly options: { getFocused(): string } }>;
 };
 
 export type TServiceBase<Name extends keyof TServices, DependencyPaths extends Paths<TServiceDependencies>> = (
