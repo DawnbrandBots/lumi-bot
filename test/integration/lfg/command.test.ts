@@ -1,9 +1,9 @@
 import { channelMention, ChannelType, MessageFlags, roleMention, userMention } from "discord.js";
-import { describe, expect, test, vi, type Mock } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../src/application/admin/useCases.types.ts";
-import type { TLfgUseCases } from "../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../src/application/lfg/types.ts";
+import type { TLfgUseCases } from "../../../src/application/lfg/useCases.types.ts";
 import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
 import {
     LFG_CANNOT_PING_EVERYONE_DESCRIPTION,
@@ -38,7 +38,6 @@ type ReplyArg = {
     readonly embeds?: readonly { readonly description?: string }[];
     readonly flags?: unknown;
 };
-type SetLfgRoleLastPingedAtMock = Mock<TAdminUseCases["setLfgRoleLastPingedAt"]>;
 
 function getRoomCodeOption(name: string) {
     expect(name).toBe(LFG_CODE_OPTION_NAME);
@@ -109,25 +108,21 @@ function getPingUseCaseFixture({
     channel,
     lfgRole = null,
     lfgRoleLastPingedAt = null,
-    lfgRolePingCooldownMinutes = undefined,
-    setLfgRoleLastPingedAt = vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>(),
+    lfgRolePingCooldownMinutes = null,
 }: {
     readonly channel: string | null;
     readonly lfgRole?: string | null;
     readonly lfgRoleLastPingedAt?: Date | null;
-    readonly lfgRolePingCooldownMinutes?: number;
-    readonly setLfgRoleLastPingedAt?: SetLfgRoleLastPingedAtMock;
+    readonly lfgRolePingCooldownMinutes?: number | null;
 }) {
-    const { admin } = getGuildConfigFixture(channel, lfgRolePingCooldownMinutes);
-    const getLfgRoleConfig = vi.fn<TAdminUseCases["getLfgRoleConfig"]>().mockResolvedValue({
-        kind: EAdminResultKind.LFG_GET_ROLE_CONFIG,
-        value: lfgRole ? { role: lfgRole, lastPingedAt: lfgRoleLastPingedAt?.toISOString() ?? null } : null,
-    });
     return {
         admin: {
-            ...admin,
-            getLfgRoleConfig,
-            setLfgRoleLastPingedAt,
+            ...getGuildConfigFixture(channel, lfgRolePingCooldownMinutes).admin,
+            getLfgRoleConfig: vi.fn<TAdminUseCases["getLfgRoleConfig"]>().mockResolvedValue({
+                kind: EAdminResultKind.LFG_GET_ROLE_CONFIG,
+                value: lfgRole ? { role: lfgRole, lastPingedAt: lfgRoleLastPingedAt?.toISOString() ?? null } : null,
+            }),
+            setLfgRoleLastPingedAt: vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>().mockResolvedValue(undefined),
         },
     };
 }
@@ -370,6 +365,8 @@ describe("lfg command", () => {
 
         await COMMANDS.lfg.ping({ useCases }, interaction);
 
+        expect(useCases.admin.getLfgRoleConfig).not.toHaveBeenCalled();
+
         expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
@@ -381,13 +378,15 @@ describe("lfg command", () => {
     });
 
     test("lfg ping replies ephemerally when the configured LFG channel no longer exists", async () => {
-        const useCases = getPingUseCaseFixture({ channel: PUBLIC_CHANNEL_ID, lfgRole: ROLE_ID });
+        const useCases = getPingUseCaseFixture({ channel: PUBLIC_CHANNEL_ID });
         const { channelFetch, interaction, roleFetch } = getRolePingFixture({
             channelId: OTHER_CHANNEL_ID,
             channelExists: false,
         });
 
         await COMMANDS.lfg.ping({ useCases }, interaction);
+
+        expect(useCases.admin.getLfgRoleConfig).not.toHaveBeenCalled();
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
         expect(interaction.reply).toHaveBeenCalledWith(
@@ -407,6 +406,8 @@ describe("lfg command", () => {
 
         await COMMANDS.lfg.ping({ useCases }, interaction);
 
+        expect(useCases.admin.getLfgRoleConfig).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
+
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
         expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
@@ -418,18 +419,15 @@ describe("lfg command", () => {
     });
 
     test("lfg ping replies ephemerally when the requested role is everyone", async () => {
-        const setLfgRoleLastPingedAt = vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>();
-        const useCases = getPingUseCaseFixture({
-            channel: PUBLIC_CHANNEL_ID,
-            lfgRole: GUILD_ID,
-            setLfgRoleLastPingedAt,
-        });
+        const useCases = getPingUseCaseFixture({ channel: PUBLIC_CHANNEL_ID });
         const { channelFetch, interaction, roleFetch } = getRolePingFixture({
             channelId: OTHER_CHANNEL_ID,
             roleId: GUILD_ID,
         });
 
         await COMMANDS.lfg.ping({ useCases }, interaction);
+
+        expect(useCases.admin.getLfgRoleConfig).not.toHaveBeenCalled();
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
         expect(interaction.reply).toHaveBeenCalledWith(
@@ -439,22 +437,19 @@ describe("lfg command", () => {
             }),
         );
         expect(roleFetch).not.toHaveBeenCalled();
-        expect(setLfgRoleLastPingedAt).not.toHaveBeenCalled();
+        expect(useCases.admin.setLfgRoleLastPingedAt).not.toHaveBeenCalled();
     });
 
     test("lfg ping replies ephemerally when the configured role no longer exists", async () => {
-        const setLfgRoleLastPingedAt = vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>();
-        const useCases = getPingUseCaseFixture({
-            channel: PUBLIC_CHANNEL_ID,
-            lfgRole: ROLE_ID,
-            setLfgRoleLastPingedAt,
-        });
+        const useCases = getPingUseCaseFixture({ channel: PUBLIC_CHANNEL_ID, lfgRole: ROLE_ID });
         const { channelFetch, interaction, roleFetch } = getRolePingFixture({
             channelId: OTHER_CHANNEL_ID,
             roleExists: false,
         });
 
         await COMMANDS.lfg.ping({ useCases }, interaction);
+
+        expect(useCases.admin.getLfgRoleConfig).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
         expect(roleFetch).toHaveBeenCalledWith(ROLE_ID);
@@ -464,39 +459,37 @@ describe("lfg command", () => {
                 embeds: [expect.objectContaining({ description: LFG_ROLE_TO_PING_DELETED_DESCRIPTION })],
             }),
         );
-        expect(setLfgRoleLastPingedAt).not.toHaveBeenCalled();
+        expect(useCases.admin.setLfgRoleLastPingedAt).not.toHaveBeenCalled();
     });
 
     test("lfg ping respects the per-guild cooldown", async () => {
-        const setLfgRoleLastPingedAt = vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>();
         const useCases = getPingUseCaseFixture({
             channel: PUBLIC_CHANNEL_ID,
+            lfgRolePingCooldownMinutes: 30,
             lfgRole: ROLE_ID,
             lfgRoleLastPingedAt: new Date(),
-            lfgRolePingCooldownMinutes: 30,
-            setLfgRoleLastPingedAt,
         });
         const { interaction } = getRolePingFixture({
             channelId: OTHER_CHANNEL_ID,
         });
 
         await COMMANDS.lfg.ping({ useCases }, interaction);
+
+        expect(useCases.admin.getLfgRoleConfig).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
 
         const response = interaction.reply.mock.calls[0]?.[0] as ReplyArg | undefined;
         expect(response?.flags).toEqual([MessageFlags.Ephemeral]);
         expect(response?.embeds?.[0]?.description).toContain(roleMention(ROLE_ID));
         expect(response?.embeds?.[0]?.description).toContain("again on");
-        expect(setLfgRoleLastPingedAt).not.toHaveBeenCalled();
+        expect(useCases.admin.setLfgRoleLastPingedAt).not.toHaveBeenCalled();
     });
 
     test("lfg ping uses configured cooldown minutes", async () => {
-        const setLfgRoleLastPingedAt = vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>();
         const useCases = getPingUseCaseFixture({
             channel: PUBLIC_CHANNEL_ID,
+            lfgRolePingCooldownMinutes: 45,
             lfgRole: ROLE_ID,
             lfgRoleLastPingedAt: new Date(Date.now() - 31 * 60 * 1000),
-            lfgRolePingCooldownMinutes: 45,
-            setLfgRoleLastPingedAt,
         });
         const { interaction } = getRolePingFixture({
             channelId: OTHER_CHANNEL_ID,
@@ -504,21 +497,21 @@ describe("lfg command", () => {
 
         await COMMANDS.lfg.ping({ useCases }, interaction);
 
+        expect(useCases.admin.getLfgRoleConfig).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
+
         const response = interaction.reply.mock.calls[0]?.[0] as ReplyArg | undefined;
         expect(response?.flags).toEqual([MessageFlags.Ephemeral]);
         expect(response?.embeds?.[0]?.description).toContain("again on");
-        expect(setLfgRoleLastPingedAt).not.toHaveBeenCalled();
+        expect(useCases.admin.setLfgRoleLastPingedAt).not.toHaveBeenCalled();
     });
 
     test("lfg ping treats zero cooldown minutes as no cooldown", async () => {
-        const setLfgRoleLastPingedAt = vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>().mockResolvedValue(undefined);
         const send = vi.fn().mockResolvedValue({});
         const useCases = getPingUseCaseFixture({
             channel: PUBLIC_CHANNEL_ID,
+            lfgRolePingCooldownMinutes: 0,
             lfgRole: ROLE_ID,
             lfgRoleLastPingedAt: new Date(Date.now() - 31 * 60 * 1000),
-            lfgRolePingCooldownMinutes: 0,
-            setLfgRoleLastPingedAt,
         });
         const { interaction } = getRolePingFixture({
             channelId: OTHER_CHANNEL_ID,
@@ -527,8 +520,10 @@ describe("lfg command", () => {
 
         await COMMANDS.lfg.ping({ useCases }, interaction);
 
+        expect(useCases.admin.getLfgRoleConfig).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
+
         expect(send).toHaveBeenCalled();
-        expect(setLfgRoleLastPingedAt).toHaveBeenCalledWith({
+        expect(useCases.admin.setLfgRoleLastPingedAt).toHaveBeenCalledWith({
             guildId: GUILD_ID,
             roleId: ROLE_ID,
             date: ANY_DATE,
@@ -536,13 +531,11 @@ describe("lfg command", () => {
     });
 
     test("lfg ping sends to the LFG channel, replies ephemerally, and records the timestamp", async () => {
-        const setLfgRoleLastPingedAt = vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>().mockResolvedValue(undefined);
         const send = vi.fn().mockResolvedValue({});
         const useCases = getPingUseCaseFixture({
             channel: PUBLIC_CHANNEL_ID,
             lfgRole: ROLE_ID,
             lfgRoleLastPingedAt: new Date(Date.now() - 31 * 60 * 1000),
-            setLfgRoleLastPingedAt,
         });
         const { channelFetch, interaction } = getRolePingFixture({
             channelId: OTHER_CHANNEL_ID,
@@ -550,6 +543,8 @@ describe("lfg command", () => {
         });
 
         await COMMANDS.lfg.ping({ useCases }, interaction);
+
+        expect(useCases.admin.getLfgRoleConfig).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
         const publicMessage = send.mock.calls[0]?.[0] as ReplyArg | undefined;
@@ -562,7 +557,7 @@ describe("lfg command", () => {
         expect(response?.embeds?.[0]?.description).toBe(
             `${roleMention(ROLE_ID)} pinged in ${channelMention(PUBLIC_CHANNEL_ID)}.`,
         );
-        expect(setLfgRoleLastPingedAt).toHaveBeenCalledWith({
+        expect(useCases.admin.setLfgRoleLastPingedAt).toHaveBeenCalledWith({
             guildId: GUILD_ID,
             roleId: ROLE_ID,
             date: ANY_DATE,
@@ -570,18 +565,18 @@ describe("lfg command", () => {
     });
 
     test("lfg ping replies publicly in the LFG channel and records the timestamp", async () => {
-        const setLfgRoleLastPingedAt = vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>().mockResolvedValue(undefined);
         const useCases = getPingUseCaseFixture({
             channel: PUBLIC_CHANNEL_ID,
             lfgRole: ROLE_ID,
             lfgRoleLastPingedAt: new Date(Date.now() - 31 * 60 * 1000),
-            setLfgRoleLastPingedAt,
         });
         const { channelFetch, interaction, send } = getRolePingFixture({
             channelId: PUBLIC_CHANNEL_ID,
         });
 
         await COMMANDS.lfg.ping({ useCases }, interaction);
+
+        expect(useCases.admin.getLfgRoleConfig).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
         expect(send).not.toHaveBeenCalled();
@@ -591,7 +586,7 @@ describe("lfg command", () => {
         );
         expect(response?.allowedMentions).toEqual({ roles: [ROLE_ID], users: [USER_ID] });
         expect(response).not.toHaveProperty("flags");
-        expect(setLfgRoleLastPingedAt).toHaveBeenCalledWith({
+        expect(useCases.admin.setLfgRoleLastPingedAt).toHaveBeenCalledWith({
             guildId: GUILD_ID,
             roleId: ROLE_ID,
             date: ANY_DATE,
