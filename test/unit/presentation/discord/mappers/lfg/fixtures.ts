@@ -1,4 +1,4 @@
-import { heading, HeadingLevel, inlineCode, italic, unorderedList, userMention } from "discord.js";
+import { inlineCode, italic } from "discord.js";
 import * as constants from "../../../../../../src/domain/game/constants.ts";
 import type { IRoom } from "../../../../../../src/domain/lfg/models/room.types.ts";
 
@@ -35,35 +35,3 @@ export const LfgConstants = {
     LFG_CANNOT_KICK_YOURSELF_DESCRIPTION: `Use ${inlineCode("lfg leave")} to leave your room.`,
     LFG_NOT_IN_A_ROOM_DESCRIPTION: "Join or create a room first.",
 } as const;
-
-export function statusDescription({
-    roomsDescription,
-    lfgChannel,
-    lfgRoles = LfgConstants.LFG_NOT_CONFIGURED_DESCRIPTION,
-    lfgRolePingCooldownMinutes = null,
-}: {
-    readonly roomsDescription: string;
-    readonly lfgChannel: string;
-    readonly lfgRoles?: string | readonly string[];
-    readonly lfgRolePingCooldownMinutes?: number | null;
-}) {
-    const lfgRolesDescription = typeof lfgRoles === "string" ? [`LFG roles: ${lfgRoles}`] : ["LFG roles:", lfgRoles];
-    return [
-        heading("Rooms", HeadingLevel.Three),
-        roomsDescription,
-        heading("Server config", HeadingLevel.Three),
-        unorderedList([
-            `LFG channel: ${lfgChannel}`,
-            ...lfgRolesDescription,
-            `LFG roles ping cooldown: ${
-                lfgRolePingCooldownMinutes != null
-                    ? `${lfgRolePingCooldownMinutes} minutes`
-                    : LfgConstants.LFG_NOT_CONFIGURED_DESCRIPTION
-            }`,
-        ]),
-    ].join("\n");
-}
-
-export function roomDescription(room: IRoom) {
-    return `${inlineCode(room.code)}: ${userMention(room.ownerId)} (owner), ${userMention("player-1")}, ${userMention("player-2")}`;
-}
