@@ -30,8 +30,13 @@ describe("getGuildConfig", () => {
 
         const result = await admin.useCases.getGuildConfig(GUILD_ARG);
 
-        expect(result.kind).toBe(EAdminResultKind.LFG_GET_CONFIG);
-        expect(result.value?.lfgChannel).toBe(CHANNEL_ID);
-        expect(result.value?.lfgRoles).toEqual([{ role: ROLE_ID, lastPingedAt: "2026-06-16T10:00:00.000Z" }]);
+        expect(result).toEqual({
+            kind: EAdminResultKind.LFG_GET_CONFIG,
+            value: {
+                lfgChannel: CHANNEL_ID,
+                lfgRolePingCooldownMinutes: null,
+                lfgRoles: [{ role: ROLE_ID, lastPingedAt: "2026-06-16T10:00:00.000Z" }],
+            },
+        });
     });
 });

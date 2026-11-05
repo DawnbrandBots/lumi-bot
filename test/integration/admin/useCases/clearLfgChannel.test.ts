@@ -11,6 +11,6 @@ describe("clearLfgChannel", () => {
         const result = await admin.useCases.clearLfgChannel(GUILD_ARG);
 
         expect(result).toEqual({ kind: EAdminResultKind.LFG_CHANNEL_CLEARED });
-        expect((await admin.getStoredConfig())?.lfgChannel).toBeNull();
+        expect(await admin.getStoredConfig()).toMatchObject({ lfgChannel: null });
     });
 });

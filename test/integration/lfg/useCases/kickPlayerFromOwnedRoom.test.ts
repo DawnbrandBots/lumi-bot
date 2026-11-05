@@ -26,7 +26,7 @@ describe(kickPlayerFromOwnedRoom.name, () => {
                 removalResult: { kind: ELfgPlayerRemovalKind.LEFT_ROOM_NORMALLY },
             },
         });
-        expect((await lfg.getRooms(GUILD_ID))[0]?.playerIds).toEqual([OWNER.id]);
+        expect(await lfg.getRooms(GUILD_ID)).toEqual([{ code: "room", ownerId: OWNER.id, playerIds: [OWNER.id] }]);
     });
 
     test("rejects targets outside the room", async () => {

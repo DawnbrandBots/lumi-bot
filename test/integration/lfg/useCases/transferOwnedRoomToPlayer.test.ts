@@ -3,6 +3,8 @@ import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { transferOwnedRoomToPlayer } from "../../../../src/application/lfg/useCases/transferOwnedRoomToPlayer.ts";
 import { GUILD_ID, OWNER, PLAYER_1, useLfgUseCases } from "./shared.ts";
 
+const ANY_ROOM_ID: unknown = expect.any(String);
+
 describe(transferOwnedRoomToPlayer.name, () => {
     const lfg = useLfgUseCases();
 
@@ -16,8 +18,17 @@ describe(transferOwnedRoomToPlayer.name, () => {
             target: PLAYER_1,
         });
 
-        expect(response.kind).toBe(ELfgResultKind.OWNERSHIP_TRANSFERRED);
-        expect((await lfg.getRooms(GUILD_ID))[0]?.ownerId).toBe(PLAYER_1.id);
+        expect(response).toEqual({
+            kind: ELfgResultKind.OWNERSHIP_TRANSFERRED,
+            value: {
+                userId: OWNER.id,
+                targetId: PLAYER_1.id,
+                room: { id: ANY_ROOM_ID, code: "room", ownerId: PLAYER_1.id, playerIds: [OWNER.id, PLAYER_1.id] },
+            },
+        });
+        expect(await lfg.getRooms(GUILD_ID)).toEqual([
+            { code: "room", ownerId: PLAYER_1.id, playerIds: [OWNER.id, PLAYER_1.id] },
+        ]);
     });
 
     test("rejects targets outside the room", async () => {

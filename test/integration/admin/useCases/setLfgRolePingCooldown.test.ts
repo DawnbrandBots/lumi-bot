@@ -12,7 +12,7 @@ describe("setLfgRolePingCooldown", () => {
             kind: EAdminResultKind.LFG_ROLE_PING_COOLDOWN_SET,
             value: { minutes: 45 },
         });
-        expect((await admin.getStoredConfig())?.lfgRolePingCooldownMinutes).toBe(45);
+        expect(await admin.getStoredConfig()).toMatchObject({ lfgRolePingCooldownMinutes: 45 });
     });
 
     test("accepts zero role ping cooldown minutes as no cooldown", async () => {
@@ -22,6 +22,6 @@ describe("setLfgRolePingCooldown", () => {
             kind: EAdminResultKind.LFG_ROLE_PING_COOLDOWN_SET,
             value: { minutes: 0 },
         });
-        expect((await admin.getStoredConfig())?.lfgRolePingCooldownMinutes).toBe(0);
+        expect(await admin.getStoredConfig()).toMatchObject({ lfgRolePingCooldownMinutes: 0 });
     });
 });

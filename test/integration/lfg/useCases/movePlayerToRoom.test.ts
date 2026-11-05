@@ -21,7 +21,9 @@ describe(movePlayerToRoomByCode.name, () => {
                 room: { code: "room", ownerId: OWNER.id, playerIds: [OWNER.id, PLAYER_1.id] },
             },
         });
-        expect((await lfg.getRooms(GUILD_ID))[0]?.playerIds).toEqual([OWNER.id, PLAYER_1.id]);
+        expect(await lfg.getRooms(GUILD_ID)).toEqual([
+            { code: "room", ownerId: OWNER.id, playerIds: [OWNER.id, PLAYER_1.id] },
+        ]);
     });
 
     test("rejects missing rooms", async () => {

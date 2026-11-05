@@ -1,4 +1,4 @@
-import { channelMention, ChannelType, MessageFlags, roleMention, userMention } from "discord.js";
+import { channelMention, ChannelType, MessageFlags, roleMention, time, userMention } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../src/application/admin/useCases.types.ts";
@@ -13,6 +13,11 @@ import {
     LFG_ROLE_OPTION_NAME,
     LFG_ROLE_TO_PING_DELETED_DESCRIPTION,
 } from "../../../src/presentation/discord/commands/lfg/constants.ts";
+import {
+    DISCORD_MESSAGE_NEGATIVE_COLOR,
+    DISCORD_MESSAGE_POSITIVE_COLOR,
+} from "../../../src/presentation/discord/constants.ts";
+import { EMessageKind } from "../../../src/presentation/discord/message.types.ts";
 import type { TLfgPresentationResult } from "../../../src/presentation/discord/commands/types/lfg.types.ts";
 import { getInteractionFixture } from "../../utils/interaction.ts";
 
@@ -31,13 +36,6 @@ const POSITIVE_RESULT = {
         room: { id: ROOM_ID, code: ROOM_CODE, ownerId: USER_ID, playerIds: [USER_ID] },
     },
 } satisfies TLfgPresentationResult;
-
-type ReplyArg = {
-    readonly allowedMentions?: unknown;
-    readonly content?: unknown;
-    readonly embeds?: readonly { readonly description?: string }[];
-    readonly flags?: unknown;
-};
 
 function getRoomCodeOption(name: string) {
     expect(name).toBe(LFG_CODE_OPTION_NAME);
@@ -210,8 +208,7 @@ describe("lfg command", () => {
         // TODO: we could just test the whole reply shape
         expect(interaction.reply).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.Ephemeral] }));
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
-        const publicMessage = send.mock.calls[0]?.[0] as { readonly flags?: unknown } | undefined;
-        expect(publicMessage?.flags).toEqual([MessageFlags.IsComponentsV2]);
+        expect(send).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.IsComponentsV2] }));
     });
 
     test("replies publicly in the configured channel", async () => {
@@ -231,8 +228,9 @@ describe("lfg command", () => {
         );
 
         // TODO: we could just test the whole reply shape
-        const publicReply = interaction.reply.mock.calls[0]?.[0] as { readonly flags?: unknown } | undefined;
-        expect(publicReply?.flags).toEqual([MessageFlags.IsComponentsV2]);
+        expect(interaction.reply).toHaveBeenCalledWith(
+            expect.objectContaining({ flags: [MessageFlags.IsComponentsV2] }),
+        );
         expect(channelFetch).not.toHaveBeenCalled();
     });
 
@@ -463,11 +461,12 @@ describe("lfg command", () => {
     });
 
     test("lfg ping respects the per-guild cooldown", async () => {
+        const lastPingedAt = new Date();
         const useCases = getPingUseCaseFixture({
             channel: PUBLIC_CHANNEL_ID,
             lfgRolePingCooldownMinutes: 30,
             lfgRole: ROLE_ID,
-            lfgRoleLastPingedAt: new Date(),
+            lfgRoleLastPingedAt: lastPingedAt,
         });
         const { interaction } = getRolePingFixture({
             channelId: OTHER_CHANNEL_ID,
@@ -477,19 +476,26 @@ describe("lfg command", () => {
 
         expect(useCases.admin.getLfgRoleConfig).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
 
-        const response = interaction.reply.mock.calls[0]?.[0] as ReplyArg | undefined;
-        expect(response?.flags).toEqual([MessageFlags.Ephemeral]);
-        expect(response?.embeds?.[0]?.description).toContain(roleMention(ROLE_ID));
-        expect(response?.embeds?.[0]?.description).toContain("again on");
+        expect(interaction.reply).toHaveBeenCalledWith({
+            kind: EMessageKind.NEGATIVE,
+            flags: [MessageFlags.Ephemeral],
+            embeds: [
+                {
+                    color: DISCORD_MESSAGE_NEGATIVE_COLOR,
+                    description: `${roleMention(ROLE_ID)} can be pinged again on ${time(new Date(lastPingedAt.getTime() + 30 * 60 * 1000))}.`,
+                },
+            ],
+        });
         expect(useCases.admin.setLfgRoleLastPingedAt).not.toHaveBeenCalled();
     });
 
     test("lfg ping uses configured cooldown minutes", async () => {
+        const lastPingedAt = new Date(Date.now() - 31 * 60 * 1000);
         const useCases = getPingUseCaseFixture({
             channel: PUBLIC_CHANNEL_ID,
             lfgRolePingCooldownMinutes: 45,
             lfgRole: ROLE_ID,
-            lfgRoleLastPingedAt: new Date(Date.now() - 31 * 60 * 1000),
+            lfgRoleLastPingedAt: lastPingedAt,
         });
         const { interaction } = getRolePingFixture({
             channelId: OTHER_CHANNEL_ID,
@@ -499,9 +505,16 @@ describe("lfg command", () => {
 
         expect(useCases.admin.getLfgRoleConfig).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
 
-        const response = interaction.reply.mock.calls[0]?.[0] as ReplyArg | undefined;
-        expect(response?.flags).toEqual([MessageFlags.Ephemeral]);
-        expect(response?.embeds?.[0]?.description).toContain("again on");
+        expect(interaction.reply).toHaveBeenCalledWith({
+            kind: EMessageKind.NEGATIVE,
+            flags: [MessageFlags.Ephemeral],
+            embeds: [
+                {
+                    color: DISCORD_MESSAGE_NEGATIVE_COLOR,
+                    description: `${roleMention(ROLE_ID)} can be pinged again on ${time(new Date(lastPingedAt.getTime() + 45 * 60 * 1000))}.`,
+                },
+            ],
+        });
         expect(useCases.admin.setLfgRoleLastPingedAt).not.toHaveBeenCalled();
     });
 
@@ -547,16 +560,21 @@ describe("lfg command", () => {
         expect(useCases.admin.getLfgRoleConfig).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
-        const publicMessage = send.mock.calls[0]?.[0] as ReplyArg | undefined;
-        expect(publicMessage?.content).toBe(
-            `${roleMention(ROLE_ID)} people, ${userMention(USER_ID)} is looking for a room!`,
-        );
-        expect(publicMessage?.allowedMentions).toEqual({ roles: [ROLE_ID], users: [USER_ID] });
-        const response = interaction.reply.mock.calls[0]?.[0] as ReplyArg | undefined;
-        expect(response?.flags).toEqual([MessageFlags.Ephemeral]);
-        expect(response?.embeds?.[0]?.description).toBe(
-            `${roleMention(ROLE_ID)} pinged in ${channelMention(PUBLIC_CHANNEL_ID)}.`,
-        );
+        expect(send).toHaveBeenCalledWith({
+            kind: EMessageKind.POSITIVE,
+            content: `${roleMention(ROLE_ID)} people, ${userMention(USER_ID)} is looking for a room!`,
+            allowedMentions: { roles: [ROLE_ID], users: [USER_ID] },
+        });
+        expect(interaction.reply).toHaveBeenCalledWith({
+            kind: EMessageKind.POSITIVE,
+            flags: [MessageFlags.Ephemeral],
+            embeds: [
+                {
+                    color: DISCORD_MESSAGE_POSITIVE_COLOR,
+                    description: `${roleMention(ROLE_ID)} pinged in ${channelMention(PUBLIC_CHANNEL_ID)}.`,
+                },
+            ],
+        });
         expect(useCases.admin.setLfgRoleLastPingedAt).toHaveBeenCalledWith({
             guildId: GUILD_ID,
             roleId: ROLE_ID,
@@ -580,12 +598,11 @@ describe("lfg command", () => {
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
         expect(send).not.toHaveBeenCalled();
-        const response = interaction.reply.mock.calls[0]?.[0] as ReplyArg | undefined;
-        expect(response?.content).toBe(
-            `${roleMention(ROLE_ID)} people, ${userMention(USER_ID)} is looking for a room!`,
-        );
-        expect(response?.allowedMentions).toEqual({ roles: [ROLE_ID], users: [USER_ID] });
-        expect(response).not.toHaveProperty("flags");
+        expect(interaction.reply).toHaveBeenCalledWith({
+            kind: EMessageKind.POSITIVE,
+            content: `${roleMention(ROLE_ID)} people, ${userMention(USER_ID)} is looking for a room!`,
+            allowedMentions: { roles: [ROLE_ID], users: [USER_ID] },
+        });
         expect(useCases.admin.setLfgRoleLastPingedAt).toHaveBeenCalledWith({
             guildId: GUILD_ID,
             roleId: ROLE_ID,

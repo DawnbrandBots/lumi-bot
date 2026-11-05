@@ -11,6 +11,6 @@ describe("clearLfgRolePingCooldown", () => {
         const result = await admin.useCases.clearLfgRolePingCooldown(GUILD_ARG);
 
         expect(result).toEqual({ kind: EAdminResultKind.LFG_ROLE_PING_COOLDOWN_CLEARED });
-        expect((await admin.getStoredConfig())?.lfgRolePingCooldownMinutes).toBeNull();
+        expect(await admin.getStoredConfig()).toMatchObject({ lfgRolePingCooldownMinutes: null });
     });
 });

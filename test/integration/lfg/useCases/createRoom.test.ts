@@ -4,17 +4,19 @@ import { createRoom } from "../../../../src/application/lfg/useCases/createRoom.
 import { FRIEND_BATTLE_CODE_MAXIMUM_LENGTH } from "../../../../src/domain/game/constants.ts";
 import { GUILD_ID, OTHER_GUILD_ID, OWNER, PLAYER_1, useLfgUseCases } from "./shared.ts";
 
+const ANY_ROOM_ID: unknown = expect.any(String);
+
 describe(createRoom.name, () => {
     const lfg = useLfgUseCases();
 
     test("creates a room with the creator as owner", async () => {
         const response = await lfg.useCases.createRoom({ guildId: GUILD_ID, owner: OWNER, code: "AbC" });
 
-        expect(response).toMatchObject({
+        expect(response).toEqual({
             kind: ELfgResultKind.ROOM_CREATED,
             value: {
                 userId: OWNER.id,
-                room: { code: "AbC", ownerId: OWNER.id, playerIds: [OWNER.id] },
+                room: { id: ANY_ROOM_ID, code: "AbC", ownerId: OWNER.id, playerIds: [OWNER.id] },
             },
         });
         expect(await lfg.getRooms(GUILD_ID)).toEqual([{ code: "AbC", ownerId: OWNER.id, playerIds: [OWNER.id] }]);
@@ -36,9 +38,17 @@ describe(createRoom.name, () => {
 
         const response = await lfg.useCases.createRoom({ guildId: OTHER_GUILD_ID, owner: OWNER, code: "room" });
 
-        expect(response.kind).toBe(ELfgResultKind.ROOM_CREATED);
-        expect(await lfg.getRooms(GUILD_ID)).toHaveLength(1);
-        expect(await lfg.getRooms(OTHER_GUILD_ID)).toHaveLength(1);
+        expect(response).toEqual({
+            kind: ELfgResultKind.ROOM_CREATED,
+            value: {
+                userId: OWNER.id,
+                room: { id: ANY_ROOM_ID, code: "room", ownerId: OWNER.id, playerIds: [OWNER.id] },
+            },
+        });
+        expect(await lfg.getRooms(GUILD_ID)).toEqual([{ code: "room", ownerId: OWNER.id, playerIds: [OWNER.id] }]);
+        expect(await lfg.getRooms(OTHER_GUILD_ID)).toEqual([
+            { code: "room", ownerId: OWNER.id, playerIds: [OWNER.id] },
+        ]);
     });
 
     test("rejects invalid room code length", async () => {

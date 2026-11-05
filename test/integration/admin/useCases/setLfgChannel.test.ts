@@ -12,6 +12,6 @@ describe("setLfgChannel", () => {
             kind: EAdminResultKind.LFG_CHANNEL_SET,
             value: { channel: CHANNEL_ID },
         });
-        expect((await admin.getStoredConfig())?.lfgChannel).toBe(CHANNEL_ID);
+        expect(await admin.getStoredConfig()).toMatchObject({ lfgChannel: CHANNEL_ID });
     });
 });
