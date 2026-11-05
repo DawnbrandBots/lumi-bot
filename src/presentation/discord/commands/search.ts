@@ -1,5 +1,5 @@
 import type { InteractionReplyOptions } from "discord.js";
-import { MessageFlags, type CacheType, type ChatInputCommandInteraction } from "discord.js";
+import { MessageFlags } from "discord.js";
 import mapSearchResultToMessages from "../mappers/search.ts";
 import { SHOW_RESPONSE_OPTION_NAME } from "./constants.ts";
 import { SEARCH_TERMS_OPTION_NAME } from "./search/constants.ts";
@@ -7,7 +7,7 @@ import type { TSearchCommandBase } from "./search/types.ts";
 
 export const search: TSearchCommandBase<"useCases.search.resolveSearchInput"> = async function (
     arg,
-    interaction: ChatInputCommandInteraction<CacheType>,
+    interaction,
 ): Promise<void> {
     const input = interaction.options.getString(SEARCH_TERMS_OPTION_NAME, true);
     const showResponse = interaction.options.getBoolean(SHOW_RESPONSE_OPTION_NAME, false);

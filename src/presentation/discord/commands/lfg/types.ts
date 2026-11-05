@@ -5,12 +5,16 @@ import type { TLfgPresentationResult } from "../types/lfg.types.ts";
 
 export type TLfgCommandArgs = TCommandArgs;
 
-export type TLfgCommandBase<ArgPaths extends Paths<TLfgCommandArgs>, Return = MaybePromise<TLfgPresentationResult>> = (
+export type TLfgCommandBase<
+    ArgPaths extends Paths<TLfgCommandArgs>,
+    InteractionPaths extends Paths<TGuildCommandInteraction>,
+    Return = MaybePromise<TLfgPresentationResult>,
+> = (
     arg: PickDeep<TLfgCommandArgs, ArgPaths>,
-    interaction: TGuildCommandInteraction,
+    interaction: [InteractionPaths] extends [never] ? object : PickDeep<TGuildCommandInteraction, InteractionPaths>,
 ) => Return;
 
-export type TLfgFeatureCommand<Dependencies = TLfgCommandArgs> = (
+export type TLfgFeatureCommand<Dependencies = TLfgCommandArgs, Interaction = TGuildCommandInteraction> = (
     arg: Dependencies,
-    interaction: TGuildCommandInteraction,
+    interaction: Interaction,
 ) => MaybePromise<TLfgPresentationResult>;

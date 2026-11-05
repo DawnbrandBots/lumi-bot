@@ -1,11 +1,10 @@
-import type { TGuildCommandInteraction } from "../types.ts";
 import { LFG_PLAYER_OPTION_NAME } from "./constants.ts";
 import type { TLfgCommandBase } from "./types.ts";
 
-export const transfer: TLfgCommandBase<"useCases.lfg.transferOwnedRoomToPlayer"> = function (
-    arg,
-    interaction: TGuildCommandInteraction,
-) {
+export const transfer: TLfgCommandBase<
+    "useCases.lfg.transferOwnedRoomToPlayer",
+    "guildId" | "user" | "options.getUser"
+> = function (arg, interaction) {
     return arg.useCases.lfg.transferOwnedRoomToPlayer({
         guildId: interaction.guildId,
         owner: interaction.user,

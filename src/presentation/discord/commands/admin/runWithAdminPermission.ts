@@ -1,11 +1,15 @@
 import type { InteractionReplyOptions } from "discord.js";
-import { MessageFlags, PermissionFlagsBits, type CacheType, type ChatInputCommandInteraction } from "discord.js";
-import type { TGuildCommandInteraction } from "../types.ts";
+import { MessageFlags, PermissionFlagsBits } from "discord.js";
+import type { TCommandInteraction, TUncheckedGuildInteraction } from "../interaction.types.ts";
+
 import { createErrorMessage } from "../../message.ts";
 
-export async function runWithAdminPermission(
-    interaction: ChatInputCommandInteraction<CacheType>,
-    run: (interaction: TGuildCommandInteraction) => Promise<InteractionReplyOptions>,
+export type TAdminPermissionInteraction<Interaction> = TUncheckedGuildInteraction<Interaction> &
+    Pick<TCommandInteraction, "memberPermissions" | "reply">;
+
+export async function runWithAdminPermission<Interaction>(
+    interaction: TAdminPermissionInteraction<Interaction>,
+    run: (interaction: Interaction) => Promise<InteractionReplyOptions>,
 ): Promise<void> {
     if (!interaction.inGuild()) {
         await interaction.reply(

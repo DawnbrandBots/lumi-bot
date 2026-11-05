@@ -1,10 +1,4 @@
-import {
-    ChannelType,
-    MessageFlags,
-    userMention,
-    type ChatInputCommandInteraction,
-    type InteractionResponse,
-} from "discord.js";
+import { ChannelType, MessageFlags, userMention } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../src/application/admin/useCases.types.ts";
@@ -18,6 +12,7 @@ import {
     LFG_NEW_CODE_OPTION_NAME,
     LFG_PLAYER_OPTION_NAME,
 } from "../../../src/presentation/discord/commands/lfg/constants.ts";
+import { getInteractionFixture } from "../../utils/interaction.ts";
 
 const GUILD_ID = "guild-1";
 const ADMIN_ID = "admin";
@@ -27,9 +22,8 @@ const ROOM_ID = "room-id";
 const NEW_ROOM_CODE = "new-room";
 const PUBLIC_CHANNEL_ID = "public-channel";
 const OTHER_CHANNEL_ID = "other-channel";
-const REPLY = {} as InteractionResponse<boolean>;
 
-function getInteractionFixture({
+function getResponseFixture({
     channelId = OTHER_CHANNEL_ID,
     guildId = GUILD_ID,
     send = vi.fn().mockResolvedValue({}),
@@ -39,10 +33,9 @@ function getInteractionFixture({
     readonly send?: ReturnType<typeof vi.fn>;
 } = {}) {
     const channelFetch = vi.fn().mockResolvedValue({ type: ChannelType.GuildText, send });
-    const reply = vi.fn().mockResolvedValue(REPLY);
+
     const interaction = {
-        guildId,
-        inGuild: vi.fn().mockReturnValue(guildId !== null),
+        ...getInteractionFixture(guildId),
         channelId,
         user: { id: ADMIN_ID },
         guild: {
@@ -52,15 +45,21 @@ function getInteractionFixture({
         },
         options: {
             getBoolean: vi.fn().mockReturnValue(false),
-            getString: vi.fn((name: string) =>
-                name === LFG_CODE_OPTION_NAME ? ROOM_CODE : name === LFG_NEW_CODE_OPTION_NAME ? NEW_ROOM_CODE : null,
-            ),
-            getUser: vi.fn((name: string) => (name === LFG_PLAYER_OPTION_NAME ? { id: PLAYER_ID } : null)),
         },
-        reply,
-    } as unknown as ChatInputCommandInteraction;
+    };
 
-    return { channelFetch, interaction, reply, send };
+    return { channelFetch, interaction, send };
+}
+
+function getStringOption(name: string) {
+    if (name === LFG_CODE_OPTION_NAME) return ROOM_CODE;
+    if (name === LFG_NEW_CODE_OPTION_NAME) return NEW_ROOM_CODE;
+    throw new Error(`Unexpected string option: ${name}`);
+}
+
+function getPlayerOption(name: string) {
+    expect(name).toBe(LFG_PLAYER_OPTION_NAME);
+    return { id: PLAYER_ID };
 }
 
 function getGuildConfigMock(channel: string | null = null) {
@@ -77,12 +76,12 @@ describe("lfg-manage command", () => {
             kind: ELfgResultKind.ROOM_PINGED,
             value: { room: { id: ROOM_ID, code: ROOM_CODE, ownerId: "owner", playerIds: ["owner"] } },
         });
-        const { interaction, reply, send } = getInteractionFixture();
+        const { interaction, send } = getResponseFixture();
         await COMMANDS["lfg-manage"]["ping-room"](
             { useCases: { admin: { getGuildConfig }, lfg: { pingRoom } } },
-            interaction,
+            { ...interaction, options: { ...interaction.options, getString: vi.fn().mockReturnValue(ROOM_CODE) } },
         );
-        expect(reply).toHaveBeenCalledWith(
+        expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 embeds: [expect.objectContaining({ description: "LFG channel does not exist." })],
@@ -99,12 +98,12 @@ describe("lfg-manage command", () => {
                 room: { id: ROOM_ID, code: ROOM_CODE, ownerId: ADMIN_ID, playerIds: [ADMIN_ID, "other-player"] },
             },
         });
-        const { interaction, reply, send } = getInteractionFixture({ channelId });
+        const { interaction, send } = getResponseFixture({ channelId });
         await COMMANDS["lfg-manage"]["ping-room"](
             { useCases: { admin: { getGuildConfig }, lfg: { pingRoom } } },
-            interaction,
+            { ...interaction, options: { ...interaction.options, getString: vi.fn().mockReturnValue(ROOM_CODE) } },
         );
-        const destination = channelId === PUBLIC_CHANNEL_ID ? reply : send;
+        const destination = channelId === PUBLIC_CHANNEL_ID ? interaction.reply : send;
         expect(destination).toHaveBeenCalledWith(
             expect.objectContaining({
                 // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
@@ -123,14 +122,21 @@ describe("lfg-manage command", () => {
         const createRoom = vi
             .fn<TLfgUseCases["createRoom"]>()
             .mockResolvedValue({ kind: ELfgResultKind.INVALID_ROOM_CODE });
-        const { interaction, reply } = getInteractionFixture({ guildId: null });
+        const { interaction } = getResponseFixture({ guildId: null });
 
         await COMMANDS["lfg-manage"]["create"](
             { useCases: { admin: { getGuildConfig }, lfg: { createRoom } } },
-            interaction,
+            {
+                ...interaction,
+                options: {
+                    ...interaction.options,
+                    getString: getStringOption,
+                    getUser: getPlayerOption,
+                },
+            },
         );
 
-        expect(reply).toHaveBeenCalledWith(
+        expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: MessageFlags.Ephemeral,
                 embeds: [expect.objectContaining({ description: "LFG management is only available in servers." })],
@@ -153,7 +159,14 @@ describe("lfg-manage command", () => {
                 });
                 await COMMANDS["lfg-manage"]["create"](
                     { useCases: { admin: { getGuildConfig }, lfg: { createRoom } } },
-                    interaction,
+                    {
+                        ...interaction,
+                        options: {
+                            ...interaction.options,
+                            getString: getStringOption,
+                            getUser: getPlayerOption,
+                        },
+                    },
                 );
                 expect(createRoom).toHaveBeenCalledWith({
                     guildId: GUILD_ID,
@@ -174,7 +187,14 @@ describe("lfg-manage command", () => {
                 });
                 await COMMANDS["lfg-manage"]["move"](
                     { useCases: { admin: { getGuildConfig }, lfg: { movePlayerToRoomByCode } } },
-                    interaction,
+                    {
+                        ...interaction,
+                        options: {
+                            ...interaction.options,
+                            getString: getStringOption,
+                            getUser: getPlayerOption,
+                        },
+                    },
                 );
                 expect(movePlayerToRoomByCode).toHaveBeenCalledWith({
                     guildId: GUILD_ID,
@@ -195,7 +215,13 @@ describe("lfg-manage command", () => {
                 });
                 await COMMANDS["lfg-manage"]["change-code"](
                     { useCases: { admin: { getGuildConfig }, lfg: { changeRoomCode } } },
-                    interaction,
+                    {
+                        ...interaction,
+                        options: {
+                            ...interaction.options,
+                            getString: getStringOption,
+                        },
+                    },
                 );
                 expect(changeRoomCode).toHaveBeenCalledWith({
                     guildId: GUILD_ID,
@@ -218,7 +244,14 @@ describe("lfg-manage command", () => {
                 });
                 await COMMANDS["lfg-manage"]["kick"](
                     { useCases: { admin: { getGuildConfig }, lfg: { kickPlayerFromRoom } } },
-                    interaction,
+                    {
+                        ...interaction,
+                        options: {
+                            ...interaction.options,
+                            getString: getStringOption,
+                            getUser: getPlayerOption,
+                        },
+                    },
                 );
                 expect(kickPlayerFromRoom).toHaveBeenCalledWith({
                     guildId: GUILD_ID,
@@ -240,7 +273,14 @@ describe("lfg-manage command", () => {
                 });
                 await COMMANDS["lfg-manage"]["transfer"](
                     { useCases: { admin: { getGuildConfig }, lfg: { transferRoomToPlayer } } },
-                    interaction,
+                    {
+                        ...interaction,
+                        options: {
+                            ...interaction.options,
+                            getString: getStringOption,
+                            getUser: getPlayerOption,
+                        },
+                    },
                 );
                 expect(transferRoomToPlayer).toHaveBeenCalledWith({
                     guildId: GUILD_ID,
@@ -258,7 +298,13 @@ describe("lfg-manage command", () => {
                 });
                 await COMMANDS["lfg-manage"]["disband"](
                     { useCases: { admin: { getGuildConfig }, lfg: { disbandRoom } } },
-                    interaction,
+                    {
+                        ...interaction,
+                        options: {
+                            ...interaction.options,
+                            getString: getStringOption,
+                        },
+                    },
                 );
                 expect(disbandRoom).toHaveBeenCalledWith({ guildId: GUILD_ID, code: ROOM_CODE });
             },
@@ -266,13 +312,13 @@ describe("lfg-manage command", () => {
     ] satisfies {
         name: string;
         run: (
-            interaction: ChatInputCommandInteraction,
+            interaction: ReturnType<typeof getResponseFixture>["interaction"],
             getGuildConfig: TAdminUseCases["getGuildConfig"],
         ) => Promise<void>;
     }[])("handles $name", async ({ run }) => {
-        const { interaction, reply } = getInteractionFixture();
+        const { interaction } = getResponseFixture();
         await run(interaction, getGuildConfigMock());
-        expect(reply).toHaveBeenCalledWith(
+        expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 embeds: [
@@ -295,14 +341,21 @@ describe("lfg-manage command", () => {
             },
         });
         const send = vi.fn().mockResolvedValue({});
-        const { channelFetch, interaction, reply } = getInteractionFixture({ send });
+        const { channelFetch, interaction } = getResponseFixture({ send });
 
         await COMMANDS["lfg-manage"]["create"](
             { useCases: { admin: { getGuildConfig }, lfg: { createRoom } } },
-            interaction,
+            {
+                ...interaction,
+                options: {
+                    ...interaction.options,
+                    getString: getStringOption,
+                    getUser: getPlayerOption,
+                },
+            },
         );
 
-        expect(reply).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.Ephemeral] }));
+        expect(interaction.reply).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.Ephemeral] }));
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
         expect(send.mock.calls[0]?.[0]).toMatchObject({
             flags: [MessageFlags.IsComponentsV2],
@@ -319,14 +372,20 @@ describe("lfg-manage command", () => {
         const disbandRoom = vi
             .fn<TLfgUseCases["disbandRoom"]>()
             .mockResolvedValue({ kind: ELfgResultKind.ROOM_NOT_FOUND, value: { code: ROOM_CODE } });
-        const { channelFetch, interaction, reply } = getInteractionFixture();
+        const { channelFetch, interaction } = getResponseFixture();
 
         await COMMANDS["lfg-manage"]["disband"](
             { useCases: { admin: { getGuildConfig }, lfg: { disbandRoom } } },
-            interaction,
+            {
+                ...interaction,
+                options: {
+                    ...interaction.options,
+                    getString: getStringOption,
+                },
+            },
         );
 
-        expect(reply).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.Ephemeral] }));
+        expect(interaction.reply).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.Ephemeral] }));
         expect(channelFetch).not.toHaveBeenCalled();
     });
 });

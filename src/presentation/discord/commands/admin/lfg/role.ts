@@ -15,7 +15,8 @@ import {
 import type { TAdminCommandBase } from "../types.ts";
 
 export const lfgRole: TAdminCommandBase<
-    "useCases.admin.addLfgRole" | "useCases.admin.getGuildConfig" | "useCases.admin.removeLfgRole"
+    "useCases.admin.addLfgRole" | "useCases.admin.getGuildConfig" | "useCases.admin.removeLfgRole",
+    "guildId" | "options.getString" | "options.getRole"
 > = async function (arg, interaction): Promise<InteractionReplyOptions> {
     const action = interaction.options.getString(ADMIN_ACTION_OPTION_NAME, false);
     const role = interaction.options.getRole(ADMIN_ROLE_OPTION_NAME, false);

@@ -1,18 +1,26 @@
 import debug from "debug";
-import type { TextChannel } from "discord.js";
+import type { InteractionReplyOptions, TextChannel } from "discord.js";
 import { ChannelType, MessageFlags } from "discord.js";
 import type { PickDeep } from "type-fest";
 import type { TAdminGuildConfig } from "../../../application/admin/types.ts";
 import { SHOW_RESPONSE_OPTION_NAME } from "../commands/constants.ts";
-import type { TGuildCommandInteraction, TGuildComponentInteraction } from "../commands/types.ts";
+import type { TCommandGuild, TCommandOptions } from "../commands/interaction.types.ts";
 import type { TLfgPresentationResult } from "../commands/types/lfg.types.ts";
 import { mapLfgResultToMessageBase } from "../mappers/lfg.ts";
 import { EMessageKind } from "../message.types.ts";
 
+export type TLfgResponseInteraction = {
+    readonly channelId: string;
+    readonly user: { readonly id: string };
+    readonly guild: Pick<TCommandGuild, "channels"> | null;
+    readonly options?: Pick<TCommandOptions, "getBoolean">;
+    reply(message: InteractionReplyOptions): Promise<unknown>;
+};
+
 const log = debug("bot:lfg");
 
 async function sendPublicCopy(
-    interaction: TGuildCommandInteraction | TGuildComponentInteraction,
+    interaction: TLfgResponseInteraction,
     channelId: string,
     message: Parameters<TextChannel["send"]>[0],
 ): Promise<void> {
@@ -40,7 +48,7 @@ export async function lfgResponder({
     result,
 }: {
     readonly guildConfig: PickDeep<TAdminGuildConfig, "lfgChannel"> | null;
-    readonly interaction: TGuildCommandInteraction | TGuildComponentInteraction;
+    readonly interaction: TLfgResponseInteraction;
     readonly result: TLfgPresentationResult;
 }): Promise<void> {
     const lfgChannelExists = !!guildConfig?.lfgChannel;
@@ -53,7 +61,7 @@ export async function lfgResponder({
     });
 
     const displayToEveryone =
-        "options" in interaction && interaction.options.getBoolean(SHOW_RESPONSE_OPTION_NAME, false) === true;
+        "options" in interaction && interaction.options?.getBoolean(SHOW_RESPONSE_OPTION_NAME, false) === true;
     const shouldReplyEphemerally =
         !displayToEveryone && (maybePublicMessageBase.kind !== EMessageKind.POSITIVE || !interactionSentFromLfgChannel);
     const maybePublicMessage = shouldReplyEphemerally

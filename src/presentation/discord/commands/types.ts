@@ -18,7 +18,11 @@ import type {
 import type { TApplicationUseCases } from "../../../application/useCases.types.ts";
 import type { MaybePromise, ThisGuardType } from "../../../utils/types.ts";
 
-export type TGuildCommandInteraction = ThisGuardType<ChatInputCommandInteraction["inGuild"]>;
+import type { TCommandInteraction } from "./interaction.types.ts";
+
+export type { TCommandInteraction } from "./interaction.types.ts";
+
+export type TGuildCommandInteraction = TCommandInteraction;
 export type TGuildComponentInteraction = ThisGuardType<MessageComponentInteraction["inGuild"]>;
 
 export type TCommandArgs = {
@@ -27,10 +31,10 @@ export type TCommandArgs = {
 
 export type TCommandDependencies = TCommandArgs;
 
-export type TCommandRunHandler<Dependencies = TCommandDependencies> = (
-    dependencies: Dependencies,
-    interaction: ChatInputCommandInteraction<CacheType>,
-) => MaybePromise<void>;
+export type TCommandRunHandler<
+    Dependencies = TCommandDependencies,
+    Interaction = ChatInputCommandInteraction<CacheType>,
+> = (dependencies: Dependencies, interaction: Interaction) => MaybePromise<void>;
 
 export type TBuiltCommandRunHandler = (interaction: ChatInputCommandInteraction<CacheType>) => MaybePromise<void>;
 export type TCommandRunHandlerGetter = (

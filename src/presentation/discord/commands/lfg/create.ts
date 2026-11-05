@@ -1,10 +1,9 @@
-import type { TGuildCommandInteraction } from "../types.ts";
 import { LFG_CODE_OPTION_NAME } from "./constants.ts";
 import type { TLfgCommandBase } from "./types.ts";
 
-export const create: TLfgCommandBase<"useCases.lfg.createRoom"> = function (
+export const create: TLfgCommandBase<"useCases.lfg.createRoom", "guildId" | "user" | "options.getString"> = function (
     arg,
-    interaction: TGuildCommandInteraction,
+    interaction,
 ) {
     return arg.useCases.lfg.createRoom({
         guildId: interaction.guildId,

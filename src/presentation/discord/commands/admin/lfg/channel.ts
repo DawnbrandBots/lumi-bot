@@ -15,7 +15,8 @@ import {
 import type { TAdminCommandBase } from "../types.ts";
 
 export const lfgChannel: TAdminCommandBase<
-    "useCases.admin.clearLfgChannel" | "useCases.admin.getGuildConfig" | "useCases.admin.setLfgChannel"
+    "useCases.admin.clearLfgChannel" | "useCases.admin.getGuildConfig" | "useCases.admin.setLfgChannel",
+    "guildId" | "options.getString" | "options.getChannel"
 > = async function (arg, interaction): Promise<InteractionReplyOptions> {
     const action = interaction.options.getString(ADMIN_ACTION_OPTION_NAME, false);
     const channel = interaction.options.getChannel(ADMIN_CHANNEL_OPTION_NAME, false);

@@ -11,16 +11,15 @@ const ROOM_ID = "room-id";
 const USER_ID = "user-id";
 
 function createFixture(customId: string = formatJoinButtonId(ROOM_ID)) {
-    const reply = vi.fn();
     const interaction = {
         channelId: "channel-id",
         customId,
         guildId: GUILD_ID,
         inGuild: vi.fn().mockReturnValue(true),
         isButton: vi.fn().mockReturnValue(true),
-        reply,
+        reply: vi.fn(),
         user: { id: USER_ID },
-    } as unknown as MessageComponentInteraction;
+    };
     const movePlayerToRoomById = vi.fn().mockResolvedValue({
         kind: ELfgResultKind.ROOM_NOT_FOUND,
         value: {},
@@ -34,8 +33,10 @@ function createFixture(customId: string = formatJoinButtonId(ROOM_ID)) {
         getGuildConfig,
         interaction,
         movePlayerToRoomById,
-        reply,
-        useCases: { admin: { getGuildConfig }, lfg: { movePlayerToRoomById } },
+        args: {
+            interaction: interaction as unknown as MessageComponentInteraction,
+            useCases: { admin: { getGuildConfig }, lfg: { movePlayerToRoomById } },
+        },
     };
 }
 
@@ -43,7 +44,7 @@ describe(handleComponentInteraction.name, () => {
     test("moves the player using the room id from a join button", async () => {
         const fixture = createFixture();
 
-        await handleComponentInteraction({ interaction: fixture.interaction, useCases: fixture.useCases });
+        await handleComponentInteraction(fixture.args);
 
         expect(fixture.movePlayerToRoomById).toHaveBeenCalledWith({
             guildId: GUILD_ID,
@@ -52,7 +53,7 @@ describe(handleComponentInteraction.name, () => {
         });
         // TODO: I am not sure testing implementation is such a good idea
         expect(fixture.getGuildConfig).toHaveBeenCalledWith({ guildId: GUILD_ID });
-        expect(fixture.reply).toHaveBeenCalledWith(
+        expect(fixture.interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 embeds: [expect.objectContaining({ description: "This room no longer exists." })],
                 flags: [MessageFlags.Ephemeral],
@@ -63,9 +64,9 @@ describe(handleComponentInteraction.name, () => {
     test("ignores unrelated component ids", async () => {
         const fixture = createFixture("unrelated");
 
-        await handleComponentInteraction({ interaction: fixture.interaction, useCases: fixture.useCases });
+        await handleComponentInteraction(fixture.args);
 
         expect(fixture.movePlayerToRoomById).not.toHaveBeenCalled();
-        expect(fixture.reply).not.toHaveBeenCalled();
+        expect(fixture.interaction.reply).not.toHaveBeenCalled();
     });
 });

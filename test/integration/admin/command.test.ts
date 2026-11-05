@@ -1,4 +1,4 @@
-import { ChannelType, MessageFlags, PermissionFlagsBits, type ChatInputCommandInteraction } from "discord.js";
+import { ChannelType, MessageFlags, PermissionFlagsBits } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../src/application/admin/useCases.types.ts";
@@ -9,43 +9,23 @@ import {
     ADMIN_MINUTES_OPTION_NAME,
     ADMIN_ROLE_OPTION_NAME,
 } from "../../../src/presentation/discord/commands/admin/constants.ts";
+import { getInteractionFixture } from "../../utils/interaction.ts";
 
 const GUILD_ID = "guild-1";
 const CHANNEL_ID = "channel-1";
 const ROLE_ID = "role-1";
-const REPLY = {};
 
-function getInteractionFixture({
+function getAdminInteractionFixture({
+    guildId = GUILD_ID,
     canManageGuild = true,
-    inGuild = true,
-    action = null,
-    channel = null,
-    minutes = null,
-    role = null,
 }: {
+    readonly guildId?: string | null;
     readonly canManageGuild?: boolean;
-    readonly inGuild?: boolean;
-    readonly action?: string | null;
-    readonly channel?: { id: string; type: ChannelType } | null;
-    readonly minutes?: number | null;
-    readonly role?: { id: string } | null;
 } = {}) {
-    const reply = vi.fn().mockResolvedValue(REPLY);
-    const interaction = {
-        guildId: GUILD_ID,
-        inGuild: vi.fn().mockReturnValue(inGuild),
-        memberPermissions: {
-            has: vi.fn((permission) => permission === PermissionFlagsBits.ManageGuild && canManageGuild),
-        },
-        options: {
-            getString: vi.fn((name: string) => (name === ADMIN_ACTION_OPTION_NAME ? action : null)),
-            getChannel: vi.fn((name: string) => (name === ADMIN_CHANNEL_OPTION_NAME ? channel : null)),
-            getInteger: vi.fn((name: string) => (name === ADMIN_MINUTES_OPTION_NAME ? minutes : null)),
-            getRole: vi.fn((name: string) => (name === ADMIN_ROLE_OPTION_NAME ? role : null)),
-        },
-        reply,
-    } as unknown as ChatInputCommandInteraction;
-    return { interaction, reply };
+    return {
+        ...getInteractionFixture(guildId),
+        memberPermissions: { has: vi.fn().mockReturnValue(canManageGuild) },
+    };
 }
 
 describe("admin command", () => {
@@ -53,12 +33,12 @@ describe("admin command", () => {
         { inGuild: false, canManageGuild: true, title: "Admin unavailable" },
         { inGuild: true, canManageGuild: false, title: "Missing permission" },
     ])("rejects interactions with $title", async ({ inGuild, canManageGuild, title }) => {
-        const { interaction, reply } = getInteractionFixture({ inGuild, canManageGuild });
+        const interaction = getAdminInteractionFixture({ guildId: inGuild ? GUILD_ID : null, canManageGuild });
         const getGuildConfig = vi.fn<TAdminUseCases["getGuildConfig"]>();
 
         await COMMANDS.admin.lfg.show({ useCases: { admin: { getGuildConfig } } }, interaction);
 
-        expect(reply).toHaveBeenCalledWith(
+        expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: MessageFlags.Ephemeral,
                 embeds: [expect.objectContaining({ title })],
@@ -72,10 +52,14 @@ describe("admin command", () => {
             kind: EAdminResultKind.LFG_CHANNEL_SET,
             value: { channel: CHANNEL_ID },
         });
-        const { interaction, reply } = getInteractionFixture({
-            action: "set",
-            channel: { id: CHANNEL_ID, type: ChannelType.GuildText },
-        });
+
+        const interaction = {
+            ...getAdminInteractionFixture(),
+            options: {
+                getString: vi.fn().mockReturnValue("set"),
+                getChannel: vi.fn().mockReturnValue({ id: CHANNEL_ID, type: ChannelType.GuildText }),
+            },
+        };
 
         await COMMANDS.admin.lfg.channel(
             { useCases: { admin: { clearLfgChannel: vi.fn(), getGuildConfig: vi.fn(), setLfgChannel } } },
@@ -83,7 +67,10 @@ describe("admin command", () => {
         );
 
         expect(setLfgChannel).toHaveBeenCalledWith({ guildId: GUILD_ID, channelId: CHANNEL_ID });
-        expect(reply).toHaveBeenCalledWith(
+        expect(interaction.options.getString).toHaveBeenCalledWith(ADMIN_ACTION_OPTION_NAME, false);
+        expect(interaction.options.getChannel).toHaveBeenCalledWith(ADMIN_CHANNEL_OPTION_NAME, false);
+        expect(interaction.memberPermissions.has).toHaveBeenCalledWith(PermissionFlagsBits.ManageGuild);
+        expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 embeds: [
@@ -101,10 +88,14 @@ describe("admin command", () => {
             kind: EAdminResultKind.LFG_ROLE_ADDED,
             value: { role: ROLE_ID },
         });
-        const { interaction, reply } = getInteractionFixture({
-            action: "add",
-            role: { id: ROLE_ID },
-        });
+
+        const interaction = {
+            ...getAdminInteractionFixture(),
+            options: {
+                getString: vi.fn().mockReturnValue("add"),
+                getRole: vi.fn().mockReturnValue({ id: ROLE_ID }),
+            },
+        };
 
         await COMMANDS.admin.lfg.role(
             { useCases: { admin: { addLfgRole, getGuildConfig: vi.fn(), removeLfgRole: vi.fn() } } },
@@ -112,7 +103,10 @@ describe("admin command", () => {
         );
 
         expect(addLfgRole).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
-        expect(reply).toHaveBeenCalledWith(
+        expect(interaction.options.getString).toHaveBeenCalledWith(ADMIN_ACTION_OPTION_NAME, false);
+        expect(interaction.options.getRole).toHaveBeenCalledWith(ADMIN_ROLE_OPTION_NAME, false);
+        expect(interaction.memberPermissions.has).toHaveBeenCalledWith(PermissionFlagsBits.ManageGuild);
+        expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 embeds: [
@@ -130,10 +124,14 @@ describe("admin command", () => {
             kind: EAdminResultKind.LFG_ROLE_PING_COOLDOWN_SET,
             value: { minutes: 45 },
         });
-        const { interaction, reply } = getInteractionFixture({
-            action: "set",
-            minutes: 45,
-        });
+
+        const interaction = {
+            ...getAdminInteractionFixture(),
+            options: {
+                getString: vi.fn().mockReturnValue("set"),
+                getInteger: vi.fn().mockReturnValue(45),
+            },
+        };
 
         await COMMANDS.admin.lfg["role-ping-cooldown"](
             {
@@ -145,7 +143,10 @@ describe("admin command", () => {
         );
 
         expect(setLfgRolePingCooldown).toHaveBeenCalledWith({ guildId: GUILD_ID, minutes: 45 });
-        expect(reply).toHaveBeenCalledWith(
+        expect(interaction.options.getString).toHaveBeenCalledWith(ADMIN_ACTION_OPTION_NAME, false);
+        expect(interaction.options.getInteger).toHaveBeenCalledWith(ADMIN_MINUTES_OPTION_NAME, false);
+        expect(interaction.memberPermissions.has).toHaveBeenCalledWith(PermissionFlagsBits.ManageGuild);
+        expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 embeds: [
@@ -163,12 +164,14 @@ describe("admin command", () => {
             kind: EAdminResultKind.LFG_GET_CONFIG,
             value: null,
         });
-        const { interaction, reply } = getInteractionFixture();
+
+        const interaction = getAdminInteractionFixture();
 
         await COMMANDS.admin.lfg.show({ useCases: { admin: { getGuildConfig } } }, interaction);
 
         expect(getGuildConfig).toHaveBeenCalledWith({ guildId: GUILD_ID });
-        expect(reply).toHaveBeenCalledWith(
+        expect(interaction.memberPermissions.has).toHaveBeenCalledWith(PermissionFlagsBits.ManageGuild);
+        expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment

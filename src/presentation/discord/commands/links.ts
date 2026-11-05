@@ -1,5 +1,5 @@
 import { heading, hyperlink, unorderedList } from "discord.js";
-import type { TCommandRunHandler } from "../commands/types.ts";
+import type { TCommandInteraction, TCommandRunHandler } from "../commands/types.ts";
 import { createNeutralMessage } from "../message.ts";
 
 const response = createNeutralMessage({
@@ -50,6 +50,9 @@ const response = createNeutralMessage({
     },
 });
 
-export const links: TCommandRunHandler = async function (_dependencies, interaction) {
+export const links: TCommandRunHandler<object, Pick<TCommandInteraction, "reply">> = async function (
+    _dependencies,
+    interaction,
+) {
     await interaction.reply(response);
 };

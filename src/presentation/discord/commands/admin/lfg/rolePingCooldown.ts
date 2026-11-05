@@ -17,7 +17,8 @@ import type { TAdminCommandBase } from "../types.ts";
 export const lfgRolePingCooldown: TAdminCommandBase<
     | "useCases.admin.clearLfgRolePingCooldown"
     | "useCases.admin.getGuildConfig"
-    | "useCases.admin.setLfgRolePingCooldown"
+    | "useCases.admin.setLfgRolePingCooldown",
+    "guildId" | "options.getString" | "options.getInteger"
 > = async function (arg, interaction): Promise<InteractionReplyOptions> {
     const action = interaction.options.getString(ADMIN_ACTION_OPTION_NAME, false);
     const minutes = interaction.options.getInteger(ADMIN_MINUTES_OPTION_NAME, false);

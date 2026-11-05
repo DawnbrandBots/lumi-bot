@@ -4,12 +4,15 @@ import type { TCommandArgs, TGuildCommandInteraction } from "../types.ts";
 
 export type TAdminCommandArgs = TCommandArgs;
 
-export type TAdminCommandBase<ArgPaths extends Paths<TAdminCommandArgs>> = (
+export type TAdminCommandBase<
+    ArgPaths extends Paths<TAdminCommandArgs>,
+    InteractionPaths extends Paths<TGuildCommandInteraction>,
+> = (
     arg: PickDeep<TAdminCommandArgs, ArgPaths>,
-    interaction: TGuildCommandInteraction,
+    interaction: PickDeep<TGuildCommandInteraction, InteractionPaths>,
 ) => Promise<InteractionReplyOptions>;
 
-export type TAdminCommand<Dependencies = TAdminCommandArgs> = (
+export type TAdminCommand<Dependencies = TAdminCommandArgs, Interaction = TGuildCommandInteraction> = (
     arg: Dependencies,
-    interaction: TGuildCommandInteraction,
+    interaction: Interaction,
 ) => Promise<InteractionReplyOptions>;

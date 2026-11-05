@@ -1,12 +1,12 @@
 import { ChannelType } from "discord.js";
 import { ELfgResultKind } from "../../../../application/lfg/types.ts";
-import type { TGuildCommandInteraction } from "../types.ts";
 import { LFG_ROLE_OPTION_NAME } from "./constants.ts";
 import type { TLfgCommandBase } from "./types.ts";
 
 export const ping: TLfgCommandBase<
-    "useCases.admin.getGuildConfig" | "useCases.admin.getLfgRoleConfig" | "useCases.admin.setLfgRoleLastPingedAt"
-> = async function (arg, interaction: TGuildCommandInteraction) {
+    "useCases.admin.getGuildConfig" | "useCases.admin.getLfgRoleConfig" | "useCases.admin.setLfgRoleLastPingedAt",
+    "guildId" | "user" | "options.getRole" | "guild"
+> = async function (arg, interaction) {
     const guildId = interaction.guildId;
 
     const configResult = await arg.useCases.admin.getGuildConfig({ guildId });

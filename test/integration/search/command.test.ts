@@ -1,5 +1,4 @@
 import type { EntityManager } from "@mikro-orm/sqlite";
-import type { CacheType, ChatInputCommandInteraction } from "discord.js";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import { composeApplication } from "../../../src/composition/application.ts";
 import { composeInfrastructure } from "../../../src/composition/infrastructure.ts";
@@ -8,13 +7,12 @@ import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
 import type { TSearchIndexEntry } from "../../../src/domain/search/types.ts";
 import type { ISearchEngine } from "../../../src/infrastructure/search/types.ts";
 import { SEARCH_TERMS_OPTION_NAME } from "../../../src/presentation/discord/commands/search/constants.ts";
-import type { TBuiltCommandRunHandler } from "../../../src/presentation/discord/commands/types.ts";
 import { initTestGameOrm } from "../../utils/orm.ts";
 
 let orm: Awaited<ReturnType<typeof initTestGameOrm>>;
 let em: EntityManager;
 let searchEngine: ISearchEngine<TSearchIndexEntry>;
-let searchCommand: TBuiltCommandRunHandler;
+let searchCommand: (interaction: Parameters<typeof COMMANDS.search>[1]) => ReturnType<typeof COMMANDS.search>;
 
 beforeAll(async () => {
     orm = await initTestGameOrm();
@@ -52,21 +50,23 @@ describe("search command messages", () => {
         ["Black Luna EX", "form dependent spell effects"],
         ["Shark Fang EX", "form dependent spell effects AND only status effects"],
     ])("returns the complete %s message (%s)", async (name) => {
-        const reply = vi.fn();
         const followUp = vi.fn();
         const interaction = {
             options: {
-                getString: (optionName: string) => (optionName === SEARCH_TERMS_OPTION_NAME ? name : null),
+                getString: (optionName: string) => {
+                    expect(optionName).toBe(SEARCH_TERMS_OPTION_NAME);
+                    return name;
+                },
                 getBoolean: () => true,
             },
-            reply,
+            reply: vi.fn(),
             followUp,
-        } as unknown as ChatInputCommandInteraction<CacheType>;
+        };
 
         await searchCommand(interaction);
 
-        expect(reply).toHaveBeenCalledOnce();
+        expect(interaction.reply).toHaveBeenCalledOnce();
         expect(followUp).not.toHaveBeenCalled();
-        expect(reply.mock.calls[0]?.[0]).toMatchSnapshot();
+        expect(interaction.reply.mock.calls[0]?.[0]).toMatchSnapshot();
     });
 });
