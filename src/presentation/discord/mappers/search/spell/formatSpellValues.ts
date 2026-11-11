@@ -3,7 +3,7 @@ import { ESpellEffectsKind, type ISpell } from "../../../../../domain/game/model
 import range from "../../../../../utils/range.ts";
 import { toAsciiTable } from "../../../../../utils/table.ts";
 import formatInnerTableRows from "./formatInnerTableRows.ts";
-import type { spellEffectsValues } from "../spellEffectValues.ts";
+import type spellEffectsValues from "../spellEffectValues/spellEffectsValues.ts";
 
 export default function formatSpellValues(arg: {
     spell: ISpell;

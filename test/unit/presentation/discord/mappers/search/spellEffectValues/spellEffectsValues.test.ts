@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
-import { ESpellEffectsKind, ESpellRole } from "../../../../../../src/domain/game/models/spell.types.ts";
-import { ESpellEffectKind } from "../../../../../../src/domain/game/models/spellEffect.types.ts";
+import { ESpellEffectsKind, ESpellRole } from "../../../../../../../src/domain/game/models/spell.types.ts";
+import { ESpellEffectKind } from "../../../../../../../src/domain/game/models/spellEffect.types.ts";
 import {
     ESpellEffectScalingStrategy,
     ESpellEffectValueUnitKind,
-} from "../../../../../../src/domain/game/models/spellEffectValue.types.ts";
-import { spellEffectsValues } from "../../../../../../src/presentation/discord/mappers/search/spellEffectValues.ts";
+} from "../../../../../../../src/domain/game/models/spellEffectValue.types.ts";
+import spellEffectsValues from "../../../../../../../src/presentation/discord/mappers/search/spellEffectValues/spellEffectsValues.ts";
 
 function fixedValue(base: number, scalingStrategyOverride?: keyof typeof ESpellEffectScalingStrategy) {
     return {

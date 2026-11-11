@@ -4,7 +4,7 @@ import formatDiscipleSpellUnlock from "./spell/formatDiscipleSpellUnlock.ts";
 import formatSpellDraggingMode from "./spell/formatSpellDraggingMode.ts";
 import formatSpellValues from "./spell/formatSpellValues.ts";
 import { describeSpellEffects } from "./spellEffectDescriptions.ts";
-import { spellEffectsValues } from "./spellEffectValues.ts";
+import spellEffectsValues from "./spellEffectValues/spellEffectsValues.ts";
 
 export default function mapSpellToMessage(spell: ISpell) {
     const propertiesStr = [

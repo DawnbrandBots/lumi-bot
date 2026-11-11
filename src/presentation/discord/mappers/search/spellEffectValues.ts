@@ -1,18 +1,14 @@
 import type { PickDeep } from "type-fest";
 import { SPELL_MAXIMUM_LEVEL } from "../../../../domain/game/constants.ts";
-import type { ISpell } from "../../../../domain/game/models/spell.types.ts";
-import { ESpellEffectsKind } from "../../../../domain/game/models/spell.types.ts";
+import type { ESpellEffectsKind } from "../../../../domain/game/models/spell.types.ts";
 import type { TSpellEffectKindToEffectMap } from "../../../../domain/game/models/spellEffect.types.ts";
 import type {
     ISpellEffectValue,
     ISpellEffectValueEffectivenessItem,
 } from "../../../../domain/game/models/spellEffectValue.types.ts";
-import {
-    ESpellEffectScalingStrategy,
-    ESpellEffectValueUnitKind,
-} from "../../../../domain/game/models/spellEffectValue.types.ts";
+import type { ESpellEffectScalingStrategy } from "../../../../domain/game/models/spellEffectValue.types.ts";
 
-type TEffectWithAmountInput = {
+export type TEffectWithAmountInput = {
     // Can't just straight up use PickDeep over IDamageEffect and IHealEffect because
     // `amount.effectiveness.${number}.base` removes `null` from `effectiveness`.
     // Not necessarily a bug: https://github.com/sindresorhus/type-fest/issues/880
@@ -43,7 +39,7 @@ type TSpellEffectValueGetterInputMap = {
     [K in keyof TSpellEffectValueGetterInputMapWithoutKind]: TSpellEffectValueGetterInputMapWithoutKind[K] &
         Pick<TSpellEffectKindToEffectMap[K], "kind">;
 };
-type TSpellEffectValueGetterInput = TSpellEffectValueGetterInputMap[keyof TSpellEffectValueGetterInputMap];
+export type TSpellEffectValueGetterInput = TSpellEffectValueGetterInputMap[keyof TSpellEffectValueGetterInputMap];
 
 // TODO: admittedly, this name sucks. I think I should include something like "DBModel" in db-related models name so I could use "ISpellEffectValue" here for example.
 // Maybe in another PR that refactors data access for this repository.
@@ -135,7 +131,7 @@ export class FixedScaleValue extends ValueWithScale implements ISpellEffectValue
     }
 }
 
-const SPELL_EFFECT_VALUE_SCALING_STRATEGIES = {
+export const SPELL_EFFECT_VALUE_SCALING_STRATEGIES = {
     NONE: (arg) => new NonScalingValue(arg),
     ADDITIVE_BASE_PERCENT_10: (arg) => new Percent10ScaleValue(arg),
     ADDITIVE_BASE_PERCENT_5: (arg) => new Percent5ScaleValue(arg),
@@ -147,73 +143,7 @@ const SPELL_EFFECT_VALUE_SCALING_STRATEGIES = {
     (arg: Pick<ISpellEffectValue, "base">) => ISpellEffectValueWithToLevel
 >;
 
-const noValues = () => [];
-const withEffectiveness = (effect: TEffectWithAmountInput) => {
-    const strategy =
-        SPELL_EFFECT_VALUE_SCALING_STRATEGIES[
-            effect.amount.scalingStrategyOverride ??
-                (effect.amount.unit.kind === ESpellEffectValueUnitKind.FIXED
-                    ? ESpellEffectScalingStrategy.ADDITIVE_BASE_PERCENT_10
-                    : ESpellEffectScalingStrategy.ADDITIVE_BASE_PERCENT_5)
-        ];
-    return [strategy(effect.amount)].concat(
-        effect.amount.effectiveness?.map((effectiveness) =>
-            (effectiveness.scalingStrategyOverride
-                ? SPELL_EFFECT_VALUE_SCALING_STRATEGIES[effectiveness.scalingStrategyOverride]
-                : strategy)({
-                base: effectiveness.base,
-            }),
-        ) ?? [],
-    );
-};
-
-const SPELL_EFFECT_VALUE_GETTERS: {
-    [K in TSpellEffectValueGetterInput["kind"]]: (
-        effect: Extract<TSpellEffectValueGetterInput, { kind: K }>,
-    ) => ISpellEffectValueWithToLevel[];
-} = {
-    DAMAGE: withEffectiveness,
-    HEAL: withEffectiveness,
-    MOVEMENT: noValues,
-    STAT: withEffectiveness,
-    STATUS(effect) {
-        return valuesForEffect(effect.effect);
-    },
-    REPEAT(effect) {
-        return valuesForEffect(effect.effect);
-    },
-    WARP: noValues,
-    OBSTACLE(effect) {
-        return [
-            SPELL_EFFECT_VALUE_SCALING_STRATEGIES.ADDITIVE_BASE_PERCENT_10({
-                base: effect.hp.base,
-            }),
-        ];
-    },
-    TILE(effect) {
-        return valuesForEffect(effect.repeat);
-    },
-    SUMMON(effect) {
-        return [
-            SPELL_EFFECT_VALUE_SCALING_STRATEGIES[
-                effect.hp.scalingStrategyOverride ?? ESpellEffectScalingStrategy.ADDITIVE_BASE_PERCENT_10
-            ]({
-                base: effect.hp.base,
-            }),
-            SPELL_EFFECT_VALUE_SCALING_STRATEGIES[
-                effect.atk.scalingStrategyOverride ?? ESpellEffectScalingStrategy.MINION_ATK
-            ](effect.atk),
-        ];
-    },
-};
-
-function valuesForEffect<K extends TSpellEffectValueGetterInput["kind"]>(
-    effect: Extract<TSpellEffectValueGetterInput, { kind: K }>,
-): ISpellEffectValueWithToLevel[] {
-    return SPELL_EFFECT_VALUE_GETTERS[effect.kind](effect);
-}
-
-type TSpellEffects<EffectsArrayType> =
+export type TSpellEffects<EffectsArrayType> =
     | {
           readonly kind: typeof ESpellEffectsKind.NORMAL;
           readonly effects: EffectsArrayType;
@@ -223,35 +153,3 @@ type TSpellEffects<EffectsArrayType> =
           readonly light: EffectsArrayType;
           readonly shadow: EffectsArrayType;
       };
-
-/**
- * Returns an object with an "effects" array of arrays of ${@link ISpellEffectValueWithToLevel} for each spell effect (or "light" and "shadow" arrays of arrays if the given spell has different effects based on form).
- * Subarrays have 0 or more entries depending on how many numeric values the effect has.
- *
- * Some examples with actual spells from the game:
- *
- * - "Aether EX" as argument returns an array with two subarrays, each with one entry: the first subarray's entry represents damage while the second subarray's entry represents healing.
- * - "Crossedge Boost EX" as argument returns an array with two subarrays:
- *   1. Subarray with one entry for the Atk stat boost.
- *   2. Subarray with two entries: one for the movement boost applied to Infantry units, the other for non-Infantry units (0).
- * - "Distant Thunder" as argument returns an array with one subarray with two entries: one for the regular damage and the other for damage dealt to ranged units.
- * - Any minion spell as argument returns an array with one subarray with two entries: one for the minion's HP and the other for Atk.
- * - "Heal Pull" as argument returns an array with one subarray with one entry for the Heal effect and another subarray with no entry for the Movement effect.
- * - "Minor Pull" as argument returns an array with one empty subarray since it only has one effect with no numeric value.
- */
-export function spellEffectsValues(
-    spell: Pick<ISpell, "role"> & { readonly effects: TSpellEffects<TSpellEffectValueGetterInput[]> },
-): TSpellEffects<ISpellEffectValueWithToLevel[][]> {
-    if (spell.effects.kind === ESpellEffectsKind.NORMAL) {
-        return {
-            kind: ESpellEffectsKind.NORMAL,
-            effects: spell.effects.effects.map(valuesForEffect),
-        };
-    }
-
-    return {
-        kind: ESpellEffectsKind.FORM_BASED,
-        light: spell.effects.light.map(valuesForEffect),
-        shadow: spell.effects.shadow.map(valuesForEffect),
-    };
-}

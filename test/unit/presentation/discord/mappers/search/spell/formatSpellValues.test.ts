@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import formatSpellValues from "../../../../../../../src/presentation/discord/mappers/search/spell/formatSpellValues.ts";
-import { spellEffectsValues } from "../../../../../../../src/presentation/discord/mappers/search/spellEffectValues.ts";
+import spellEffectsValues from "../../../../../../../src/presentation/discord/mappers/search/spellEffectValues/spellEffectsValues.ts";
 import { SPELL } from "../spell.fixtures.ts";
 
 test("creates one values field for a spell without a disciple", () => {
