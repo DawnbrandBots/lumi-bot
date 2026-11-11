@@ -1,10 +1,8 @@
 import { describe, expect, test } from "vitest";
 import { EUnitKind, EUnitRole } from "../../../../../../../../../../../src/domain/game/models/unit.types.ts";
 import { EUnitSelectorProperty } from "../../../../../../../../../../../src/domain/game/models/unitSelector.types.ts";
-import {
-    describeUnitSelector,
-    type TUnitSelectorDescriptionInput,
-} from "../../../../../../../../../../../src/presentation/discord/mappers/search/mapSearchResultToMessages/success/mapSearchSuccessValueToMessages/utils/spellEffectDescriptions/unitSelectorDescriptions.ts";
+import describeUnitSelector from "../../../../../../../../../../../src/presentation/discord/mappers/search/mapSearchResultToMessages/success/mapSearchSuccessValueToMessages/utils/spellEffectDescriptions/describeUnitSelector.ts";
+import type { TUnitSelectorDescriptionInput } from "../../../../../../../../../../../src/presentation/discord/mappers/search/mapSearchResultToMessages/success/mapSearchSuccessValueToMessages/utils/spellEffectDescriptions/unitSelectorDescriptions.types.ts";
 
 describe(describeUnitSelector.name, () => {
     test.each<{

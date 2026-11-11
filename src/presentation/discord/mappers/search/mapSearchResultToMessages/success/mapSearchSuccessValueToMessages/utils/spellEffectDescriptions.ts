@@ -20,16 +20,15 @@ import type {
     ISpellEffectValueEffectivenessItem,
     ISpellEffectValueFixedUnit,
     ISpellEffectValuePercentUnit,
-    ISpellEffectValueUnit,
 } from "../../../../../../../../domain/game/models/spellEffectValue.types.ts";
-import { ESpellEffectValueUnitKind } from "../../../../../../../../domain/game/models/spellEffectValue.types.ts";
 import type { EStat } from "../../../../../../../../domain/game/models/stat.types.ts";
 import type { EStatChange } from "../../../../../../../../domain/game/models/statChange.types.ts";
 import type { IWeaponType } from "../../../../../../../../domain/game/models/weaponType.types.ts";
-import {
-    describeUnitSelector,
-    type TUnitSelectorDescriptionInput,
-} from "./spellEffectDescriptions/unitSelectorDescriptions.ts";
+import describeUnitSelector from "./spellEffectDescriptions/describeUnitSelector.ts";
+import formatEffectiveness from "./spellEffectDescriptions/formatEffectiveness.ts";
+import formatSpellEffectValue from "./spellEffectDescriptions/formatSpellEffectValue.ts";
+import lowercaseFirstLetter from "./spellEffectDescriptions/lowercaseFirstLetter.ts";
+import type { TUnitSelectorDescriptionInput } from "./spellEffectDescriptions/unitSelectorDescriptions.types.ts";
 
 export const STAT_DESCRIPTION_STRINGS = {
     HP: "HP",
@@ -155,39 +154,6 @@ type TSpellEffectDescriptionFunctions = {
     ) => string;
 };
 
-function lowercaseFirstLetter(description: string): string {
-    return description.charAt(0).toLowerCase() + description.slice(1);
-}
-
-function isPercentUnit(
-    unit: ISpellEffectValueUnit | TSpellEffectValue["unit"],
-): unit is PickDeep<ISpellEffectValuePercentUnit, "kind" | "stat"> {
-    return unit.kind === ESpellEffectValueUnitKind.PERCENT;
-}
-
-function formatSpellEffectValue(amount: ISpellEffectValue | TSpellEffectValue, stat?: keyof typeof EStat): string {
-    if (!isPercentUnit(amount.unit)) {
-        return amount.base.toString();
-    }
-
-    const unit = amount.unit;
-    if (stat === unit.stat) {
-        return `${amount.base}%`;
-    }
-
-    return `(${amount.base}% of ${STAT_DESCRIPTION_STRINGS[unit.stat]})`;
-}
-
-function formatEffectiveness(amount: ISpellEffectValue | TSpellEffectValue, preposition: "against" | "for"): string {
-    if (!amount.effectiveness?.length) {
-        return "";
-    }
-
-    return `${amount.effectiveness
-        .map((arg) => `${arg.base} ${preposition} ${describeUnitSelector(arg.appliesTo)}`)
-        .join(", ")}`;
-}
-
 function isStatusEffect(
     effect: TRootSpellEffectInput,
 ): effect is IStatusEffect | TSpellEffectDescriptionInputMap["STATUS"] {
@@ -272,8 +238,8 @@ function describeValueEffect(
 ): string {
     const target = describeTarget(effect, spell, inline);
     const targetStr = target ? ` to ${target}` : "";
-    const amountStr = formatSpellEffectValue(effect.amount);
-    const effectivenessStr = formatEffectiveness(effect.amount, effectivenessPreposition);
+    const amountStr = formatSpellEffectValue({ amount: effect.amount });
+    const effectivenessStr = formatEffectiveness({ amount: effect.amount, preposition: effectivenessPreposition });
 
     return `${verb} ${amountStr} ${object}${targetStr}${effectivenessStr && ` (${effectivenessStr})`}`;
 }
@@ -301,8 +267,8 @@ export const SPELL_EFFECT_DESCRIPTION_FORMATTERS: TSpellEffectDescriptionFunctio
         return `Moves ${describeTarget(effect, spell, inline)} ${effect.count} tile${plural} ${DIRECTION_DESCRIPTION_STRINGS[effect.direction]}`;
     },
     STAT(effect) {
-        const valueStr = formatSpellEffectValue(effect.amount, effect.stat);
-        const effectivenessStr = formatEffectiveness(effect.amount, "for");
+        const valueStr = formatSpellEffectValue({ amount: effect.amount, stat: effect.stat });
+        const effectivenessStr = formatEffectiveness({ amount: effect.amount, preposition: "for" });
         const statChange = STAT_CHANGE_DESCRIPTION_STRINGS[effect.statChange];
         const onlyForStr = effect.onlyFor ? `${describeUnitSelector(effect.onlyFor)} only` : "";
 
