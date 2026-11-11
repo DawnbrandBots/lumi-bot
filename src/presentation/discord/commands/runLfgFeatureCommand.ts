@@ -1,5 +1,5 @@
 import type { PickDeep } from "type-fest";
-import { lfgResponder, type TLfgResponseInteraction } from "../responders/lfg.ts";
+import lfgResponder, { type TLfgResponseInteraction } from "../responders/lfgResponder.ts";
 import type { TUncheckedGuildInteraction } from "./interaction.types.ts";
 import type { TLfgFeatureCommand } from "./lfg/types.ts";
 import { runLfgWithGuild } from "./runLfgWithGuild.ts";

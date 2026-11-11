@@ -2,7 +2,7 @@ import type { MessageComponentInteraction } from "discord.js";
 import type { PickDeep } from "type-fest";
 import type { TApplicationUseCases } from "../../../../application/useCases.types.ts";
 import { LFG_JOIN_BUTTON_ID_PREFIX } from "../../commands/lfg/constants.ts";
-import { lfgResponder } from "../../responders/lfg.ts";
+import lfgResponder from "../../responders/lfgResponder.ts";
 
 export type THandleComponentInteraction = (interaction: MessageComponentInteraction) => Promise<void>;
 

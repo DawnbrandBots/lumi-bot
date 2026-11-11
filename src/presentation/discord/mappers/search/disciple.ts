@@ -1,6 +1,6 @@
 import { bold, codeBlock, italic, quote, unorderedList } from "discord.js";
 import type { IDisciple } from "../../../../domain/game/models/disciple.types.ts";
-import { toAsciiTable } from "../../../../utils/table.ts";
+import toAsciiTable from "../../../../utils/toAsciiTable.ts";
 import formatShadowMusicStrValue from "./disciple/formatShadowMusicStrValue.ts";
 import getDiscipleBaseStatsTable from "./disciple/getDiscipleBaseStatsTable.ts";
 import { describeSpellEffects } from "./spellEffectDescriptions.ts";

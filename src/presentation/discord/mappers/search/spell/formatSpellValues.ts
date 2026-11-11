@@ -1,7 +1,7 @@
 import { codeBlock, type APIEmbedField } from "discord.js";
 import { ESpellEffectsKind, type ISpell } from "../../../../../domain/game/models/spell.types.ts";
 import range from "../../../../../utils/range.ts";
-import { toAsciiTable } from "../../../../../utils/table.ts";
+import toAsciiTable from "../../../../../utils/toAsciiTable.ts";
 import formatInnerTableRows from "./formatInnerTableRows.ts";
 import type spellEffectsValues from "../spellEffectValues/spellEffectsValues.ts";
 
