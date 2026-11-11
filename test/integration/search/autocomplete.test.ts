@@ -1,6 +1,6 @@
 import type { EntityManager } from "@mikro-orm/sqlite";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import { generateSearchIndexEntries } from "../../../src/application/search/searchAliases.ts";
+import generateSearchIndexEntries from "../../../src/application/search/generateSearchIndexEntries.ts";
 import type { TSearchUseCases } from "../../../src/application/search/useCases.types.ts";
 import { AUTOCOMPLETE } from "../../../src/composition/presentation/autocomplete.ts";
 import type { TSearchIndexEntry } from "../../../src/domain/search/types.ts";

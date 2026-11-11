@@ -1,22 +1,6 @@
-import { ELfgPlayerRemovalKind } from "../../../domain/lfg/models/playerRemoval.types.ts";
-import type { IRoom } from "../../../domain/lfg/models/room.types.ts";
-import type { TLfgServiceBase, TLfgServices } from "../types.ts";
+import type { TLfgServiceBase } from "../types.ts";
 import { ELfgResultKind } from "../types.ts";
-
-function applyPlayerRemoval(
-    room: IRoom,
-    userId: string,
-    removalResult: Awaited<ReturnType<TLfgServices["removePlayerFromRoom"]>>,
-): IRoom {
-    return {
-        ...room,
-        ownerId:
-            removalResult.kind === ELfgPlayerRemovalKind.OWNERSHIP_TRANSFERRED
-                ? removalResult.newOwnerId
-                : room.ownerId,
-        playerIds: room.playerIds.filter((playerId) => playerId !== userId),
-    };
-}
+import applyPlayerRemoval from "./kickFromRoom/applyPlayerRemoval.ts";
 
 export const kickFromRoom: TLfgServiceBase<
     "kickFromRoom",
@@ -36,7 +20,7 @@ export const kickFromRoom: TLfgServiceBase<
         value: {
             userId: room.ownerId,
             targetId: target.id,
-            room: applyPlayerRemoval(room, target.id, removalResult),
+            room: applyPlayerRemoval({ room, userId: target.id, removalResult }),
             removalResult,
         },
     } as const;

@@ -1,5 +1,5 @@
 import type { EntityManager } from "@mikro-orm/sqlite";
-import { generateSearchIndexEntries } from "../../application/search/searchAliases.ts";
+import generateSearchIndexEntries from "../../application/search/generateSearchIndexEntries.ts";
 import type { TSearchIndexEntry } from "../../domain/search/types.ts";
 import { getEntitiesForGeneratingSearchAliases } from "../../infrastructure/persistence/mikroOrm/queries/getEntitiesForGeneratingSearchAliases.ts";
 import { FuseSearchEngine } from "../../infrastructure/search/fuse/engine.ts";

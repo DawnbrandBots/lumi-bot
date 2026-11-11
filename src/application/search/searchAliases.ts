@@ -6,17 +6,13 @@ import type { ISpell } from "../../domain/game/models/spell.types.ts";
 import { ESpellRole } from "../../domain/game/models/spell.types.ts";
 import type { IWeapon } from "../../domain/game/models/weapon.types.ts";
 import type { IWeaponSkill } from "../../domain/game/models/weaponSkill.types.ts";
-import type { ISearchIndexEntry, TSearchIndexEntry } from "../../domain/search/types.ts";
+import yieldName from "./searchAliases/yieldName.ts";
 
 // Standalone aliases are aliases created from an entity's own properties. eg. `Ennea Fire EX` and `EFEX` are based on the spell's name only.
 // Relative aliases are aliases created from an entity relationship's properties. eg. `Ennea Fire EX disciple` points to `Kurt`,
 // and so do `EFEX Disciple`, `Royal Sword + disciple` and `Royal Sword Plus disciple`.
 
 const SPELL_NAME_PREFIX_SPLIT_REGEX = new RegExp(`\\s|(?=${SPELL_NAME_SUFFIXES.join("|")})`, "i");
-
-function* yieldName(arg: { name: string }) {
-    yield arg.name;
-}
 
 export const SEARCH_ALIAS_GENERATORS = {
     disciple: {
@@ -132,50 +128,3 @@ export type TSearchAliasEntities = {
     readonly weaponSkill: readonly (Parameters<(typeof SEARCH_ALIAS_GENERATORS)["weaponSkill"]["relative"]>[0] &
         Pick<IWeaponSkill, "id" | "kind">)[];
 };
-
-function toSearchIndexEntry<Kind extends string>(
-    entity: { readonly id: string; readonly kind: Kind; readonly name: string },
-    aliases: Iterable<string>,
-): ISearchIndexEntry & { kind: Kind } {
-    return {
-        id: entity.id,
-        name: entity.name,
-        kind: entity.kind,
-        aliases: [...aliases],
-    };
-}
-
-export function generateSearchIndexEntries(entities: TSearchAliasEntities): TSearchIndexEntry[] {
-    return [
-        ...entities.weapon.map((weapon) =>
-            toSearchIndexEntry(weapon, [
-                ...SEARCH_ALIAS_GENERATORS.weapon.standalone(weapon),
-                ...SEARCH_ALIAS_GENERATORS.weapon.relative(weapon),
-            ]),
-        ),
-        ...entities.disciple.map((disciple) =>
-            toSearchIndexEntry(disciple, [
-                ...SEARCH_ALIAS_GENERATORS.disciple.standalone(disciple),
-                ...SEARCH_ALIAS_GENERATORS.disciple.relative(disciple),
-            ]),
-        ),
-        ...entities.weaponSkill.map((weaponSkill) =>
-            toSearchIndexEntry(weaponSkill, [
-                ...SEARCH_ALIAS_GENERATORS.weaponSkill.standalone(weaponSkill),
-                ...SEARCH_ALIAS_GENERATORS.weaponSkill.relative(weaponSkill),
-            ]),
-        ),
-        ...entities.spell.map((spell) =>
-            toSearchIndexEntry(spell, [
-                ...SEARCH_ALIAS_GENERATORS.spell.standalone(spell),
-                ...SEARCH_ALIAS_GENERATORS.spell.relative(spell),
-            ]),
-        ),
-        ...entities.music.map((music) =>
-            toSearchIndexEntry(music, [
-                ...SEARCH_ALIAS_GENERATORS.music.standalone(music),
-                ...SEARCH_ALIAS_GENERATORS.music.relative(music),
-            ]),
-        ),
-    ];
-}
