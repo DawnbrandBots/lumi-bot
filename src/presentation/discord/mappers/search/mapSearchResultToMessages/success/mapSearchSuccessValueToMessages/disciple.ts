@@ -3,7 +3,7 @@ import type { IDisciple } from "../../../../../../../domain/game/models/disciple
 import toAsciiTable from "../../../../../../../utils/toAsciiTable.ts";
 import formatShadowMusicStrValue from "./disciple/formatShadowMusicStrValue.ts";
 import getDiscipleBaseStatsTable from "./disciple/getDiscipleBaseStatsTable.ts";
-import { describeSpellEffects } from "./utils/spellEffectDescriptions.ts";
+import describeSpellEffects from "./utils/describeSpellEffects.ts";
 
 export default function disciple(disciple: IDisciple) {
     const typesStr = `${disciple.weaponType.name} ${disciple.movementType.name} disciple`;
@@ -18,7 +18,7 @@ export default function disciple(disciple: IDisciple) {
     const prfStr = `${bold("PRF")}: ${disciple.prfWeapon.name}`;
 
     const spellsStr = unorderedList(
-        [...disciple.spells].map((spell) => `${bold(spell.name)}: ${describeSpellEffects(spell, true)}`),
+        [...disciple.spells].map((spell) => `${bold(spell.name)}: ${describeSpellEffects({ spell, inline: true })}`),
     );
 
     const baseStatsTable = getDiscipleBaseStatsTable(disciple);

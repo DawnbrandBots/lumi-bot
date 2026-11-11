@@ -3,7 +3,7 @@ import { ESpellEffectsKind, type ISpell } from "../../../../../../../domain/game
 import formatDiscipleSpellUnlock from "./spell/formatDiscipleSpellUnlock.ts";
 import formatSpellDraggingMode from "./spell/formatSpellDraggingMode.ts";
 import formatSpellValues from "./spell/formatSpellValues.ts";
-import { describeSpellEffects } from "./utils/spellEffectDescriptions.ts";
+import describeSpellEffects from "./utils/describeSpellEffects.ts";
 import spellEffectsValues from "./spell/utils/spellEffectsValues.ts";
 
 export default function spell(spell: ISpell) {
@@ -25,7 +25,7 @@ export default function spell(spell: ISpell) {
             ? values.light.some((valuesSubArray) => valuesSubArray.length) ||
               values.shadow.some((valuesSubArray) => valuesSubArray.length)
             : values.effects.some((valuesSubArray) => valuesSubArray.length)) && formatSpellValues({ spell, values });
-    const effectsStr = describeSpellEffects(spell);
+    const effectsStr = describeSpellEffects({ spell });
 
     const fields: APIEmbed["fields"] = [
         {
