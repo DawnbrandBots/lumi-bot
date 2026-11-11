@@ -1,4 +1,5 @@
 import { ESpellEffectScalingStrategy } from "../../../../../domain/game/models/spellEffectValue.types.ts";
+import functify from "../../../../../utils/functify.ts";
 import {
     SPELL_EFFECT_VALUE_SCALING_STRATEGIES,
     type ISpellEffectValueWithToLevel,
@@ -45,9 +46,10 @@ const SPELL_EFFECT_VALUE_GETTERS: {
         ];
     },
 };
+const getSpellEffectValueGetter = functify(SPELL_EFFECT_VALUE_GETTERS);
 
 export default function valuesForEffect<K extends TSpellEffectValueGetterInput["kind"]>(
     effect: Extract<TSpellEffectValueGetterInput, { kind: K }>,
 ): ISpellEffectValueWithToLevel[] {
-    return SPELL_EFFECT_VALUE_GETTERS[effect.kind](effect);
+    return getSpellEffectValueGetter(effect.kind)(effect);
 }

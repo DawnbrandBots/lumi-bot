@@ -1,4 +1,5 @@
 import type { PickDeep } from "type-fest";
+import functify from "../../../../utils/functify.ts";
 import { SPELL_DEFAULT_COOLDOWN, SPELL_DEFAULT_USE_COUNT } from "../../../../domain/game/constants.ts";
 import type { EDirection } from "../../../../domain/game/models/direction.types.ts";
 import type { IMovementType } from "../../../../domain/game/models/movement.types.ts";
@@ -340,13 +341,14 @@ export const SPELL_EFFECT_DESCRIPTION_FORMATTERS: TSpellEffectDescriptionFunctio
         return `Summons ${minion} with ${effect.hp.base} HP and ${effect.atk.base} Atk`;
     },
 } satisfies TSpellEffectDescriptionFunctions;
+const getSpellEffectDescriptionFormatter = functify(SPELL_EFFECT_DESCRIPTION_FORMATTERS);
 
 function describeSpellEffect<K extends TDescribedSpellEffect["kind"]>(
     effect: Extract<TDescribedSpellEffect, { kind: K }>,
     spell: TSpellEffectDescriptionContext,
     inline = false,
 ): string {
-    return SPELL_EFFECT_DESCRIPTION_FORMATTERS[effect.kind](effect, spell, inline);
+    return getSpellEffectDescriptionFormatter(effect.kind)(effect, spell, inline);
 }
 
 const REGULAR_DESCRIPTION_SEPARATOR = "\n";

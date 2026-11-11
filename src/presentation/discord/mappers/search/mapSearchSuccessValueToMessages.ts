@@ -1,6 +1,7 @@
 import type { APIEmbed, BaseMessageOptions } from "discord.js";
 import type { TSearchSuccessValue } from "../../../../application/search/types.ts";
 import type { TSearchEntity, TSearchKind } from "../../../../domain/search/types.ts";
+import functify from "../../../../utils/functify.ts";
 import type { ISingleEmbedMessageOptions } from "../../message.types.ts";
 import mapDiscipleToMessage from "./disciple.ts";
 import mapMusicToMessage from "./music.ts";
@@ -19,6 +20,7 @@ const SEARCH_MAPPERS: ISearchMappers = {
     spell: mapSpellToMessage,
     music: mapMusicToMessage,
 };
+const getSearchMapper = functify(SEARCH_MAPPERS);
 
 export default function mapSearchSuccessValueToMessages<Kind extends TSearchKind>(value: TSearchSuccessValue<Kind>) {
     const footer: APIEmbed["footer"] =
@@ -29,6 +31,6 @@ export default function mapSearchSuccessValueToMessages<Kind extends TSearchKind
     const {
         reply: { embed, ...otherReplyProps },
         followUps,
-    } = SEARCH_MAPPERS[value.kind](value.entity);
+    } = getSearchMapper(value.kind)(value.entity);
     return { reply: { embed: { ...embed, footer }, ...otherReplyProps }, followUps };
 }
