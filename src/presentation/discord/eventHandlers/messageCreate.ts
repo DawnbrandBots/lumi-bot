@@ -2,7 +2,7 @@ import debug from "debug";
 import { userMention, type ClientEvents, type Events } from "discord.js";
 import type { TSearchUseCases } from "../../../application/search/useCases.types.ts";
 import { helpMessage } from "../commands/help.ts";
-import mapSearchResultToMessages from "../mappers/search.ts";
+import mapSearchResultToMessages from "../mappers/search/mapSearchResultToMessages.ts";
 
 export type TMessageCreateEventInteraction = ClientEvents[Events.MessageCreate][0];
 export type THandleMessageCreate = (interaction: TMessageCreateEventInteraction) => Promise<void>;

@@ -1,6 +1,6 @@
 import type { InteractionReplyOptions } from "discord.js";
 import { MessageFlags } from "discord.js";
-import mapSearchResultToMessages from "../mappers/search.ts";
+import mapSearchResultToMessages from "../mappers/search/mapSearchResultToMessages.ts";
 import { SHOW_RESPONSE_OPTION_NAME } from "./constants.ts";
 import { SEARCH_TERMS_OPTION_NAME } from "./search/constants.ts";
 import type { TSearchCommandBase } from "./search/types.ts";

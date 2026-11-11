@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { ESearchResultKind } from "../../../../../../src/application/search/types.ts";
-import mapSearchResultToMessages from "../../../../../../src/presentation/discord/mappers/search.ts";
+import mapSearchResultToMessages from "../../../../../../src/presentation/discord/mappers/search/mapSearchResultToMessages.ts";
 import { MUSIC_SEARCH_SUCCESS_VALUE } from "./root.fixtures.ts";
 
 describe(mapSearchResultToMessages.name, () => {
