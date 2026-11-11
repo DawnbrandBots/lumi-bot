@@ -1,25 +1,9 @@
-import { bold, codeBlock, hyperlink, italic, quote, unorderedList } from "discord.js";
-import { DISCIPLE_MAXIXUM_LEVEL, DISCIPLE_MINIMUM_RELEVANT_LEVEL } from "../../../../domain/game/constants.ts";
+import { bold, codeBlock, italic, quote, unorderedList } from "discord.js";
 import type { IDisciple } from "../../../../domain/game/models/disciple.types.ts";
-import type { IMusic } from "../../../../domain/game/models/music.types.ts";
-import range from "../../../../utils/range.ts";
 import { toAsciiTable } from "../../../../utils/table.ts";
+import formatShadowMusicStrValue from "./disciple/formatShadowMusicStrValue.ts";
+import getDiscipleBaseStatsTable from "./disciple/getDiscipleBaseStatsTable.ts";
 import { describeSpellEffects } from "./spellEffectDescriptions.ts";
-
-export function getDiscipleBaseStatsTable(disciple: Pick<IDisciple, "getHp" | "getAtk">): (string | number)[][] {
-    const relevantLevels = Array.from(
-        range({ start: DISCIPLE_MINIMUM_RELEVANT_LEVEL, end: DISCIPLE_MAXIXUM_LEVEL + 1 }),
-    );
-    return [
-        ["Level", 1, ...relevantLevels],
-        ["HP", disciple.getHp({ level: 1 }), ...relevantLevels.map((level) => disciple.getHp({ level }))],
-        ["Atk", disciple.getAtk({ level: 1 }), ...relevantLevels.map((level) => disciple.getAtk({ level }))],
-    ];
-}
-
-function formatShadowMusicStrValue(music: Pick<IMusic, "name" | "url">) {
-    return music.url ? hyperlink(music.name, music.url) : music.name;
-}
 
 export default function mapDiscipleToMessage(disciple: IDisciple) {
     const typesStr = `${disciple.weaponType.name} ${disciple.movementType.name} disciple`;
