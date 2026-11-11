@@ -5,6 +5,7 @@ import { Music } from "../models/game/music.ts";
 import { Spell } from "../models/game/spell.ts";
 import { Weapon } from "../models/game/weapon.ts";
 import { WeaponSkill } from "../models/game/weaponSkill.ts";
+import getFromEntityManager from "./getGameDataEntityForSearchResult/getFromEntityManager.ts";
 import type { TSearchOrmEntity } from "./types.ts";
 
 /** Defines what ORM entity should be searched for. */
@@ -48,16 +49,6 @@ const SEARCH_CONFIGS = {
     }))(),
     weaponSkill: { class: WeaponSkill } as const satisfies ISearchConfig<WeaponSkill>,
 } as const satisfies ISearchConfigs;
-
-function getFromEntityManager<Kind extends TSearchKind>(arg: {
-    em: EntityManager;
-    config: ISearchConfigs[Kind];
-    query: FilterQuery<TSearchOrmEntity<Kind>>;
-}): Promise<TSearchOrmEntity<Kind> | null> {
-    return arg.em.findOne(arg.config.class, arg.query, {
-        populate: (arg.config.populate ?? ["*"]) as never,
-    });
-}
 
 export async function getGameDataEntityForSearchResult<Kind extends TSearchKind>(
     arg: { em: EntityManager },

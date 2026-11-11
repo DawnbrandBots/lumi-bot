@@ -1,33 +1,8 @@
-import { distance } from "fastest-levenshtein";
 import Fuse, { type FuseSortFunctionArg } from "fuse.js";
 import type { ISearchIndexEntry } from "../../../domain/search/types.ts";
-import removeDiacritics from "../../../utils/removeDiacritics.ts";
 import type { ISearchEngine } from "../types.ts";
-
-/** Alias match type provided by Fuse to custom sort functions. */
-type TAliasMatch = NonNullable<FuseSortFunctionArg["matches"]>[number];
-
-/**
- * Returns the alias with the best score in the given ${@link FuseSortFunctionArg}.
- *
- * As an example, the fuse item for the "Ennea Fire EX" spell can have the "Ennea Fire EX", "EFEX" and "Kurt's EX" aliases.
- * Given "Kurt" as input, "Kurt's EX" is the alias that's the closest, and therefore its score is the best.
- * The fuse match for "Kurt's EX" in the "Ennea Fire EX" fuse item will be returned.
- */
-function getBestAlias(result: FuseSortFunctionArg): TAliasMatch | null {
-    return (
-        result.matches?.reduce<TAliasMatch | null>(
-            (bestAlias, alias) => (bestAlias && bestAlias.score <= alias.score ? bestAlias : alias),
-            null,
-        ) ?? null
-    );
-}
-
-function getAliasDistanceToInput(arg: { alias: TAliasMatch | null; input: string }): number {
-    return arg.alias
-        ? distance(removeDiacritics(arg.alias.value), removeDiacritics(arg.input))
-        : Number.POSITIVE_INFINITY;
-}
+import getAliasDistanceToInput from "./engine/getAliasDistanceToInput.ts";
+import getBestAlias from "./engine/getBestAlias.ts";
 
 export class FuseSearchEngine<Items extends ISearchIndexEntry> implements ISearchEngine<Items> {
     private readonly fuse: Fuse<Items>;
