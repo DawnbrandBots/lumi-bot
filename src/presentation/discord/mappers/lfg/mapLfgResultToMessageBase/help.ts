@@ -60,7 +60,7 @@ ${unorderedList([
 
 Have fun!!`;
 
-export default function mapHelp() {
+export default function help() {
     return createNeutralMessage({
         embed: { description: LFG_HELP_DESCRIPTION },
     });

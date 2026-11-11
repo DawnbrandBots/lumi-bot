@@ -4,7 +4,7 @@ import { inlineCode, userMention } from "discord.js";
 import { createPositiveMessage } from "../../../../../presentation/discord/message.ts";
 import { EMessageKind } from "../../../../../presentation/discord/message.types.ts";
 
-export default function mapRoomPinged(arg: TLfgCaseArg<ELfgResultKind.ROOM_PINGED>) {
+export default function roomPinged(arg: TLfgCaseArg<ELfgResultKind.ROOM_PINGED>) {
     if (arg.isPublic) {
         return {
             kind: EMessageKind.POSITIVE,

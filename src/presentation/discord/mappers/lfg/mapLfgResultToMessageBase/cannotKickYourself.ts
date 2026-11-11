@@ -5,7 +5,7 @@ import {
 } from "../../../../../presentation/discord/commands/lfg/constants.ts";
 import { createNegativeMessage } from "../../../../../presentation/discord/message.ts";
 
-export default function mapCannotKickYourself() {
+export default function cannotKickYourself() {
     return createNegativeMessage({
         embed: {
             description: `Use ${inlineCode(`${LFG_COMMAND_NAME} ${LFG_LEAVE_SUBCOMMAND_NAME}`)} to leave your room.`,

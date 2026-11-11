@@ -4,7 +4,7 @@ import { AMOUNT_OF_PLAYERS_IN_A_BATTLE } from "../../../../../domain/game/consta
 import { createNegativeMessage } from "../../../../../presentation/discord/message.ts";
 import formatRoomCode from "../formatRoomCode.ts";
 
-export default function mapRoomIsFull(arg: TLfgCaseArg<ELfgResultKind.ROOM_IS_FULL>) {
+export default function roomIsFull(arg: TLfgCaseArg<ELfgResultKind.ROOM_IS_FULL>) {
     return createNegativeMessage({
         embed: {
             description: `Room ${formatRoomCode(arg.result.value.code)} already has ${AMOUNT_OF_PLAYERS_IN_A_BATTLE} players.`,

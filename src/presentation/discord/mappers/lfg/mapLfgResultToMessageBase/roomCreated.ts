@@ -7,7 +7,7 @@ import { createPositiveMessage } from "../../../../../presentation/discord/messa
 import { EMessageKind } from "../../../../../presentation/discord/message.types.ts";
 import formatRoomCode from "../formatRoomCode.ts";
 
-export default function mapRoomCreated(arg: TLfgCaseArg<ELfgResultKind.ROOM_CREATED>) {
+export default function roomCreated(arg: TLfgCaseArg<ELfgResultKind.ROOM_CREATED>) {
     const description =
         arg.callerId === arg.result.value.userId
             ? `${userMention(arg.result.value.userId)} created room ${formatRoomCode(arg.result.value.room.code)}.`

@@ -4,13 +4,13 @@ import { createNegativeMessage } from "../../../../../presentation/discord/messa
 import { userMention } from "discord.js";
 import formatRoomCode from "../formatRoomCode.ts";
 
-export default function mapPlayerNotInRoom(arg: TLfgCaseArg<ELfgResultKind.PLAYER_NOT_IN_ROOM>) {
+export default function cannotTransferToYourself(arg: TLfgCaseArg<ELfgResultKind.CANNOT_TRANSFER_TO_YOURSELF>) {
     return createNegativeMessage({
         embed: {
             description:
-                arg.callerId === arg.result.value.ownerId
-                    ? `${userMention(arg.result.value.targetId)} is not in your room.`
-                    : `${userMention(arg.result.value.targetId)} is not in room ${formatRoomCode(arg.result.value.code)}.`,
+                arg.callerId === arg.result.value.userId
+                    ? "Choose another player in your room."
+                    : `${userMention(arg.result.value.userId)} already owns room ${formatRoomCode(arg.result.value.code)}.`,
         },
     });
 }

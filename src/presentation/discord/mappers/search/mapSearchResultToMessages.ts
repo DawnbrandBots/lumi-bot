@@ -1,14 +1,14 @@
 import type { BaseMessageOptions } from "discord.js";
 import { ESearchResultKind } from "../../../../application/search/types.ts";
 import functify from "../../../../utils/functify.ts";
-import mapFoundByEngineButNotByDb from "./mapSearchResultToMessages/mapFoundByEngineButNotByDb.ts";
-import mapInputTooLong from "./mapSearchResultToMessages/mapInputTooLong.ts";
-import mapNoResult from "./mapSearchResultToMessages/mapNoResult.ts";
-import mapSuccess from "./mapSearchResultToMessages/mapSuccess.ts";
+import foundByEngineButNotByDb from "./mapSearchResultToMessages/foundByEngineButNotByDb.ts";
+import inputTooLong from "./mapSearchResultToMessages/inputTooLong.ts";
+import noResult from "./mapSearchResultToMessages/noResult.ts";
+import success from "./mapSearchResultToMessages/success.ts";
 import type { TSearchMapperResultOfKind } from "./mapSearchResultToMessages.types.ts";
 
 type TSearchMappedMessage = {
-    reply: ReturnType<typeof mapSuccess>["reply"];
+    reply: ReturnType<typeof success>["reply"];
     followUps?: BaseMessageOptions[];
 };
 
@@ -17,10 +17,10 @@ type TSearchResultHandlers = {
 };
 
 const SEARCH_RESULT_HANDLERS: TSearchResultHandlers = {
-    [ESearchResultKind.SUCCESS]: mapSuccess,
-    [ESearchResultKind.INPUT_TOO_LONG]: mapInputTooLong,
-    [ESearchResultKind.NO_RESULT]: mapNoResult,
-    [ESearchResultKind.FOUND_BY_ENGINE_BUT_NOT_BY_DB]: mapFoundByEngineButNotByDb,
+    [ESearchResultKind.SUCCESS]: success,
+    [ESearchResultKind.INPUT_TOO_LONG]: inputTooLong,
+    [ESearchResultKind.NO_RESULT]: noResult,
+    [ESearchResultKind.FOUND_BY_ENGINE_BUT_NOT_BY_DB]: foundByEngineButNotByDb,
 };
 
 const getSearchResultHandler = functify(SEARCH_RESULT_HANDLERS);

@@ -5,7 +5,7 @@ import { userMention } from "discord.js";
 import { ELfgPlayerRemovalKind } from "../../../../../domain/lfg/models/playerRemoval.types.ts";
 import formatRoomCode from "../formatRoomCode.ts";
 
-export default function mapRoomLeft(arg: TLfgCaseArg<ELfgResultKind.ROOM_LEFT>) {
+export default function roomLeft(arg: TLfgCaseArg<ELfgResultKind.ROOM_LEFT>) {
     const value = arg.result.value;
     const removalDescription =
         value.kind === ELfgPlayerRemovalKind.OWNERSHIP_TRANSFERRED

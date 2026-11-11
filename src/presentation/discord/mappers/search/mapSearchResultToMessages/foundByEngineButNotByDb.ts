@@ -2,7 +2,7 @@ import type { ESearchResultKind } from "../../../../../application/search/types.
 import { createErrorMessage } from "../../../message.ts";
 import type { TSearchMapperResultOfKind } from "../mapSearchResultToMessages.types.ts";
 
-export default function mapFoundByEngineButNotByDb(
+export default function foundByEngineButNotByDb(
     result: TSearchMapperResultOfKind<ESearchResultKind.FOUND_BY_ENGINE_BUT_NOT_BY_DB>,
 ) {
     return {

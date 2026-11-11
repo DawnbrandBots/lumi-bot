@@ -4,13 +4,13 @@ import { createNegativeMessage } from "../../../../../presentation/discord/messa
 import { userMention } from "discord.js";
 import formatRoomCode from "../formatRoomCode.ts";
 
-export default function mapAlreadyInTargetRoom(arg: TLfgCaseArg<ELfgResultKind.ALREADY_IN_TARGET_ROOM>) {
+export default function playerNotInRoom(arg: TLfgCaseArg<ELfgResultKind.PLAYER_NOT_IN_ROOM>) {
     return createNegativeMessage({
         embed: {
             description:
-                arg.callerId === arg.result.value.userId
-                    ? `You are already in room ${formatRoomCode(arg.result.value.room.code)}.`
-                    : `${userMention(arg.result.value.userId)} is already in room ${formatRoomCode(arg.result.value.room.code)}.`,
+                arg.callerId === arg.result.value.ownerId
+                    ? `${userMention(arg.result.value.targetId)} is not in your room.`
+                    : `${userMention(arg.result.value.targetId)} is not in room ${formatRoomCode(arg.result.value.code)}.`,
         },
     });
 }
