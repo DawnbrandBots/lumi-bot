@@ -13,16 +13,16 @@ describe(SPELL_EFFECT_DESCRIPTION_FORMATTERS.MOVEMENT.name, () => {
         [2, "tiles"],
     ])("pluralizes a movement of %i %s", (count, unit) => {
         expect(
-            SPELL_EFFECT_DESCRIPTION_FORMATTERS.MOVEMENT(
-                {
+            SPELL_EFFECT_DESCRIPTION_FORMATTERS.MOVEMENT({
+                effect: {
                     kind: ESpellEffectKind.MOVEMENT,
                     direction: EDirection.UP,
                     count,
                     target: ESpellEffectTarget.ANY,
                 },
-                { shape: CROSS_SHAPE },
-                true,
-            ),
+                spell: { shape: CROSS_SHAPE },
+                inline: true,
+            }),
         ).toBe(`Moves targets on a 3x3 cross ${count} ${unit} up`);
     });
 });

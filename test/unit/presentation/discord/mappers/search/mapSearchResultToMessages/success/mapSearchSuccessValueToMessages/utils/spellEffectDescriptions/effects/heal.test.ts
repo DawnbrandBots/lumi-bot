@@ -10,8 +10,8 @@ import { FIXED_VALUE_UNIT, SINGLE_TILE_SHAPE } from "../utils.ts";
 describe(SPELL_EFFECT_DESCRIPTION_FORMATTERS.HEAL.name, () => {
     test("describes healing effectiveness", () => {
         expect(
-            SPELL_EFFECT_DESCRIPTION_FORMATTERS.HEAL(
-                {
+            SPELL_EFFECT_DESCRIPTION_FORMATTERS.HEAL({
+                effect: {
                     kind: ESpellEffectKind.HEAL,
                     amount: {
                         base: 40,
@@ -28,9 +28,9 @@ describe(SPELL_EFFECT_DESCRIPTION_FORMATTERS.HEAL.name, () => {
                     },
                     target: ESpellEffectTarget.SELF,
                 },
-                { shape: SINGLE_TILE_SHAPE },
-                false,
-            ),
+                spell: { shape: SINGLE_TILE_SHAPE },
+                inline: false,
+            }),
         ).toBe("Restores 40 HP to user (70 for Armored units)");
     });
 });

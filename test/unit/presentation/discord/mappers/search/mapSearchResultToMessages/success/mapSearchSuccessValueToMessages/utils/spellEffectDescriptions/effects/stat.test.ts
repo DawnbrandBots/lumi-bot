@@ -10,8 +10,8 @@ import { ATK_PERCENT_VALUE_UNIT, FIXED_VALUE_UNIT, SINGLE_TILE_SHAPE } from "../
 describe(SPELL_EFFECT_DESCRIPTION_FORMATTERS.STAT.name, () => {
     test("describes a percentage of the affected stat and a duration", () => {
         expect(
-            SPELL_EFFECT_DESCRIPTION_FORMATTERS.STAT(
-                {
+            SPELL_EFFECT_DESCRIPTION_FORMATTERS.STAT({
+                effect: {
                     kind: ESpellEffectKind.STAT,
                     stat: EStat.ATK,
                     statChange: EStatChange.INCREASE,
@@ -21,32 +21,32 @@ describe(SPELL_EFFECT_DESCRIPTION_FORMATTERS.STAT.name, () => {
                     },
                     duration: 3,
                 },
-                { shape: SINGLE_TILE_SHAPE },
-                false,
-            ),
+                spell: { shape: SINGLE_TILE_SHAPE },
+                inline: false,
+            }),
         ).toBe("Increases Atk by 30% (3 turns)");
     });
 
     test("describes a permanent fixed stat change", () => {
         expect(
-            SPELL_EFFECT_DESCRIPTION_FORMATTERS.STAT(
-                {
+            SPELL_EFFECT_DESCRIPTION_FORMATTERS.STAT({
+                effect: {
                     kind: ESpellEffectKind.STAT,
                     stat: EStat.HP,
                     statChange: EStatChange.LIMIT,
                     amount: { base: 10, unit: FIXED_VALUE_UNIT },
                     duration: null,
                 },
-                { shape: SINGLE_TILE_SHAPE },
-                false,
-            ),
+                spell: { shape: SINGLE_TILE_SHAPE },
+                inline: false,
+            }),
         ).toBe("Limits HP to 10 (permanent)");
     });
 
     test("describes which units a stat change is restricted to", () => {
         expect(
-            SPELL_EFFECT_DESCRIPTION_FORMATTERS.STAT(
-                {
+            SPELL_EFFECT_DESCRIPTION_FORMATTERS.STAT({
+                effect: {
                     kind: ESpellEffectKind.STAT,
                     stat: EStat.MOVEMENT,
                     statChange: EStatChange.INCREASE,
@@ -57,9 +57,9 @@ describe(SPELL_EFFECT_DESCRIPTION_FORMATTERS.STAT.name, () => {
                         value: INFANTRY_MOVEMENT_TYPE,
                     },
                 },
-                { shape: SINGLE_TILE_SHAPE },
-                false,
-            ),
+                spell: { shape: SINGLE_TILE_SHAPE },
+                inline: false,
+            }),
         ).toBe("Increases Movement by 1 (Infantry units only, permanent)");
     });
 });

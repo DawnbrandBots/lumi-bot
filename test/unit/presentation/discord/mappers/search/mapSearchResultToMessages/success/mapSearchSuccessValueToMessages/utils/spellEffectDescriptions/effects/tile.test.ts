@@ -9,8 +9,8 @@ import { COLORLESS_COLOR, CROSS_SHAPE, FIXED_VALUE_UNIT } from "../utils.ts";
 describe(SPELL_EFFECT_DESCRIPTION_FORMATTERS.TILE.name, () => {
     test("describes a repeated effect on shaped tiles", () => {
         expect(
-            SPELL_EFFECT_DESCRIPTION_FORMATTERS.TILE(
-                {
+            SPELL_EFFECT_DESCRIPTION_FORMATTERS.TILE({
+                effect: {
                     kind: ESpellEffectKind.TILE,
                     target: ESpellEffectTarget.ANY,
                     repeat: {
@@ -24,9 +24,9 @@ describe(SPELL_EFFECT_DESCRIPTION_FORMATTERS.TILE.name, () => {
                         times: 4,
                     },
                 },
-                { shape: CROSS_SHAPE },
-                true,
-            ),
+                spell: { shape: CROSS_SHAPE },
+                inline: true,
+            }),
         ).toBe("Grants effect to target tiles on a 3x3 cross: Deals 15 Colorless damage every 2 seconds (4 times)");
     });
 });

@@ -10,7 +10,7 @@ import { CROSS_SHAPE, RECEIVED_WEAPON_DAMAGE_PERCENT_VALUE_UNIT } from "../utils
 
 describe(SPELL_EFFECT_DESCRIPTION_FORMATTERS.STATUS.name, () => {
     test("describes a self-targeted status over an area", () => {
-        const effect: Parameters<typeof SPELL_EFFECT_DESCRIPTION_FORMATTERS.STATUS>[0] = {
+        const effect: Parameters<typeof SPELL_EFFECT_DESCRIPTION_FORMATTERS.STATUS>[0]["effect"] = {
             kind: ESpellEffectKind.STATUS,
             target: ESpellEffectTarget.SELF,
             effect: {
@@ -24,14 +24,14 @@ describe(SPELL_EFFECT_DESCRIPTION_FORMATTERS.STATUS.name, () => {
                 duration: 3,
             },
         };
-        const spell: Parameters<typeof SPELL_EFFECT_DESCRIPTION_FORMATTERS.STATUS>[1] = {
+        const spell: Parameters<typeof SPELL_EFFECT_DESCRIPTION_FORMATTERS.STATUS>[0]["spell"] = {
             shape: CROSS_SHAPE,
         };
 
-        expect(SPELL_EFFECT_DESCRIPTION_FORMATTERS.STATUS(effect, spell, false)).toBe(
+        expect(SPELL_EFFECT_DESCRIPTION_FORMATTERS.STATUS({ effect: effect, spell: spell, inline: false })).toBe(
             `Grants "decreases Received Weapon Damage by 30% (3 turns)" to targets in shape centered around user`,
         );
-        expect(SPELL_EFFECT_DESCRIPTION_FORMATTERS.STATUS(effect, spell, true)).toBe(
+        expect(SPELL_EFFECT_DESCRIPTION_FORMATTERS.STATUS({ effect: effect, spell: spell, inline: true })).toBe(
             `Grants "decreases Received Weapon Damage by 30% (3 turns)" to targets on a 3x3 cross centered around user`,
         );
     });

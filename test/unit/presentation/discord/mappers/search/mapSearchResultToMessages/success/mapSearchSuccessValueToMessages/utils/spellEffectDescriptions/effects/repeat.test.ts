@@ -6,8 +6,8 @@ import { FIXED_VALUE_UNIT, RED_COLOR, SINGLE_TILE_SHAPE } from "../utils.ts";
 describe(SPELL_EFFECT_DESCRIPTION_FORMATTERS.REPEAT.name, () => {
     test("describes its nested effect and schedule", () => {
         expect(
-            SPELL_EFFECT_DESCRIPTION_FORMATTERS.REPEAT(
-                {
+            SPELL_EFFECT_DESCRIPTION_FORMATTERS.REPEAT({
+                effect: {
                     kind: ESpellEffectKind.REPEAT,
                     effect: {
                         kind: ESpellEffectKind.DAMAGE,
@@ -17,16 +17,16 @@ describe(SPELL_EFFECT_DESCRIPTION_FORMATTERS.REPEAT.name, () => {
                     interval: 4,
                     times: 3,
                 },
-                { shape: SINGLE_TILE_SHAPE },
-                true,
-            ),
+                spell: { shape: SINGLE_TILE_SHAPE },
+                inline: true,
+            }),
         ).toBe("Deals 20 Red damage every 4 seconds (3 times)");
     });
 
     test(`omits "every X seconds" when interval = 0`, () => {
         expect(
-            SPELL_EFFECT_DESCRIPTION_FORMATTERS.REPEAT(
-                {
+            SPELL_EFFECT_DESCRIPTION_FORMATTERS.REPEAT({
+                effect: {
                     kind: ESpellEffectKind.REPEAT,
                     effect: {
                         kind: ESpellEffectKind.DAMAGE,
@@ -36,9 +36,9 @@ describe(SPELL_EFFECT_DESCRIPTION_FORMATTERS.REPEAT.name, () => {
                     interval: 0,
                     times: 1,
                 },
-                { shape: SINGLE_TILE_SHAPE },
-                true,
-            ),
+                spell: { shape: SINGLE_TILE_SHAPE },
+                inline: true,
+            }),
         ).toBe("Deals 20 Red damage (1 time)");
     });
 });

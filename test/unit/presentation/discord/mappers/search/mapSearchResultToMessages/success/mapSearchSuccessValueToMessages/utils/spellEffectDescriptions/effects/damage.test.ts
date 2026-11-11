@@ -9,7 +9,7 @@ import { ATK_PERCENT_VALUE_UNIT, BLUE_COLOR, FIXED_VALUE_UNIT, RED_COLOR, SINGLE
 
 describe(SPELL_EFFECT_DESCRIPTION_FORMATTERS.DAMAGE.name, () => {
     test("describes fixed damage, effectiveness and its target", () => {
-        const effect: Parameters<typeof SPELL_EFFECT_DESCRIPTION_FORMATTERS.DAMAGE>[0] = {
+        const effect: Parameters<typeof SPELL_EFFECT_DESCRIPTION_FORMATTERS.DAMAGE>[0]["effect"] = {
             kind: ESpellEffectKind.DAMAGE,
             amount: {
                 base: 60,
@@ -27,22 +27,22 @@ describe(SPELL_EFFECT_DESCRIPTION_FORMATTERS.DAMAGE.name, () => {
             color: RED_COLOR,
             target: ESpellEffectTarget.ANY,
         };
-        const spell: Parameters<typeof SPELL_EFFECT_DESCRIPTION_FORMATTERS.DAMAGE>[1] = {
+        const spell: Parameters<typeof SPELL_EFFECT_DESCRIPTION_FORMATTERS.DAMAGE>[0]["spell"] = {
             shape: SINGLE_TILE_SHAPE,
         };
 
-        expect(SPELL_EFFECT_DESCRIPTION_FORMATTERS.DAMAGE(effect, spell, false)).toBe(
+        expect(SPELL_EFFECT_DESCRIPTION_FORMATTERS.DAMAGE({ effect: effect, spell: spell, inline: false })).toBe(
             "Deals 60 Red damage to targets (90 against Flying units)",
         );
-        expect(SPELL_EFFECT_DESCRIPTION_FORMATTERS.DAMAGE(effect, spell, true)).toBe(
+        expect(SPELL_EFFECT_DESCRIPTION_FORMATTERS.DAMAGE({ effect: effect, spell: spell, inline: true })).toBe(
             "Deals 60 Red damage to targets on a single space (90 against Flying units)",
         );
     });
 
     test("describes damage based on another stat", () => {
         expect(
-            SPELL_EFFECT_DESCRIPTION_FORMATTERS.DAMAGE(
-                {
+            SPELL_EFFECT_DESCRIPTION_FORMATTERS.DAMAGE({
+                effect: {
                     kind: ESpellEffectKind.DAMAGE,
                     amount: {
                         base: 25,
@@ -50,9 +50,9 @@ describe(SPELL_EFFECT_DESCRIPTION_FORMATTERS.DAMAGE.name, () => {
                     },
                     color: BLUE_COLOR,
                 },
-                { shape: SINGLE_TILE_SHAPE },
-                false,
-            ),
+                spell: { shape: SINGLE_TILE_SHAPE },
+                inline: false,
+            }),
         ).toBe("Deals (25% of Atk) Blue damage");
     });
 });

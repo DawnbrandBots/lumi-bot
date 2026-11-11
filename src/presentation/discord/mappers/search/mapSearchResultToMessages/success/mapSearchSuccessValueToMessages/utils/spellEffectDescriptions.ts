@@ -1,3 +1,13 @@
+import damage from "./spellEffectDescriptions/effects/damage.ts";
+import heal from "./spellEffectDescriptions/effects/heal.ts";
+import movement from "./spellEffectDescriptions/effects/movement.ts";
+import stat from "./spellEffectDescriptions/effects/stat.ts";
+import status from "./spellEffectDescriptions/effects/status.ts";
+import repeat from "./spellEffectDescriptions/effects/repeat.ts";
+import warp from "./spellEffectDescriptions/effects/warp.ts";
+import obstacle from "./spellEffectDescriptions/effects/obstacle.ts";
+import tile from "./spellEffectDescriptions/effects/tile.ts";
+import summon from "./spellEffectDescriptions/effects/summon.ts";
 import type { PickDeep } from "type-fest";
 import functify from "../../../../../../../../utils/functify.ts";
 import { SPELL_DEFAULT_COOLDOWN, SPELL_DEFAULT_USE_COUNT } from "../../../../../../../../domain/game/constants.ts";
@@ -24,7 +34,6 @@ import type {
 import type { EStat } from "../../../../../../../../domain/game/models/stat.types.ts";
 import type { EStatChange } from "../../../../../../../../domain/game/models/statChange.types.ts";
 import type { IWeaponType } from "../../../../../../../../domain/game/models/weaponType.types.ts";
-import describeUnitSelector from "./spellEffectDescriptions/describeUnitSelector.ts";
 import formatEffectiveness from "./spellEffectDescriptions/formatEffectiveness.ts";
 import formatSpellEffectValue from "./spellEffectDescriptions/formatSpellEffectValue.ts";
 import lowercaseFirstLetter from "./spellEffectDescriptions/lowercaseFirstLetter.ts";
@@ -146,12 +155,12 @@ export type TSpellEffectDescriptionsInput = TSpellEffectDescriptionContext &
 
 type TSpellEffectDescriptionsArgument = ISpell | TSpellEffectDescriptionsInput;
 
-type TSpellEffectDescriptionFunctions = {
-    [K in TDescribedSpellEffect["kind"]]: (
-        effect: Extract<TDescribedSpellEffect, { kind: K }>,
-        spell: TSpellEffectDescriptionContext,
-        inline: boolean,
-    ) => string;
+export type TSpellEffectDescriptionFunctions = {
+    [K in TDescribedSpellEffect["kind"]]: (arg: {
+        effect: Extract<TDescribedSpellEffect, { kind: K }>;
+        spell: TSpellEffectDescriptionContext;
+        inline: boolean;
+    }) => string;
 };
 
 function isStatusEffect(
@@ -160,7 +169,7 @@ function isStatusEffect(
     return effect.kind === ESpellEffectKind.STATUS;
 }
 
-function effectShape(
+export function effectShape(
     effect: TEffectWithShapeOverrideInput,
     spell: TSpellEffectDescriptionContext,
 ): TSpellEffectShapeInput {
@@ -171,7 +180,7 @@ function shouldDescribeShape(effect: TEffectWithShapeOverrideInput, inline: bool
     return inline || !!effect.shapeOverride;
 }
 
-function describeTargetTiles(
+export function describeTargetTiles(
     effect: TEffectWithShapeOverrideInput & { readonly onlyOn?: keyof typeof ESpellEffectTileType | null },
     spell: TSpellEffectDescriptionContext,
     inline: boolean,
@@ -182,7 +191,7 @@ function describeTargetTiles(
     return `target${tileType} tiles${shapeStr}`;
 }
 
-function describeTileCondition(effect: { readonly onlyOn?: keyof typeof ESpellEffectTileType | null }): string {
+export function describeTileCondition(effect: { readonly onlyOn?: keyof typeof ESpellEffectTileType | null }): string {
     if (!effect.onlyOn) {
         return "";
     }
@@ -196,7 +205,7 @@ function haveSameShapeOverride(a: TEffectWithShapeOverrideInput, b: TEffectWithS
     return a.shapeOverride?.id == b.shapeOverride?.id;
 }
 
-function describeTarget(
+export function describeTarget(
     effect: PickDeep<ISpellEffect, "kind"> & TEffectWithShapeOverrideInput & { target?: TSpellEffectTargetInput },
     spell: TSpellEffectDescriptionContext,
     inline = false,
@@ -223,7 +232,7 @@ function describeTarget(
     return SPELL_EFFECT_TARGET_DESCRIPTION_STRINGS[effect.target];
 }
 
-function describeValueEffect(
+export function describeValueEffect(
     effect: PickDeep<ISpellEffect, "kind"> & {
         amount: ISpellEffectValue | TSpellEffectValue;
         target?: TSpellEffectTargetInput;
@@ -245,76 +254,25 @@ function describeValueEffect(
 }
 
 export const SPELL_EFFECT_DESCRIPTION_FORMATTERS: TSpellEffectDescriptionFunctions = {
-    DAMAGE(effect, spell, inline) {
-        return describeValueEffect(effect, spell, {
-            verb: "Deals",
-            object: `${effect.color.name} damage`,
-            effectivenessPreposition: "against",
-            inline: inline,
-        });
-    },
-    HEAL(effect, spell, inline) {
-        return describeValueEffect(effect, spell, {
-            verb: "Restores",
-            object: "HP",
-            effectivenessPreposition: "for",
-            inline: inline,
-        });
-    },
-    MOVEMENT(effect, spell, inline) {
-        const plural = effect.count > 1 ? "s" : "";
-
-        return `Moves ${describeTarget(effect, spell, inline)} ${effect.count} tile${plural} ${DIRECTION_DESCRIPTION_STRINGS[effect.direction]}`;
-    },
-    STAT(effect) {
-        const valueStr = formatSpellEffectValue({ amount: effect.amount, stat: effect.stat });
-        const effectivenessStr = formatEffectiveness({ amount: effect.amount, preposition: "for" });
-        const statChange = STAT_CHANGE_DESCRIPTION_STRINGS[effect.statChange];
-        const onlyForStr = effect.onlyFor ? `${describeUnitSelector(effect.onlyFor)} only` : "";
-
-        return `${statChange.verb} ${STAT_DESCRIPTION_STRINGS[effect.stat]} ${statChange.preposition} ${valueStr} (${[effectivenessStr, onlyForStr, effect.duration == null ? "permanent" : effect.duration + " turns"].filter((s) => !!s).join(", ")})`;
-    },
-    STATUS(effect, spell, inline) {
-        const description = lowercaseFirstLetter(describeSpellEffect(effect.effect, spell, inline));
-        return `Grants "${description}" to ${describeTarget(effect, spell, inline)}`;
-    },
-    REPEAT(effect, spell, inline) {
-        const intervalStr = effect.interval > 0 ? ` every ${effect.interval} seconds` : "";
-        const timesStr = effect.times === 1 ? "time" : "times";
-        return `${describeSpellEffect(effect.effect, spell, inline)}${intervalStr} (${effect.times} ${timesStr})`;
-    },
-    WARP() {
-        return "Moves user to target tile";
-    },
-    OBSTACLE(effect, spell, inline) {
-        const shape = effectShape(effect, spell);
-        const obstaclesStr = shape.isAoe ? "obstacles" : "an obstacle";
-        const placementStr = !shape.isAoe
-            ? ` on a ${shape.name}`
-            : effect.onlyOn || effect.shapeOverride || inline
-              ? ` on ${describeTargetTiles(effect, spell, inline)}`
-              : "";
-        const tileConditionStr = !shape.isAoe ? describeTileCondition(effect) : "";
-
-        return `Summons ${obstaclesStr} with ${effect.hp.base} HP${placementStr}${tileConditionStr}`;
-    },
-    TILE(effect, spell, inline) {
-        return `Grants effect to ${describeTarget(effect, spell, inline)}: ${describeSpellEffect(effect.repeat, spell, inline)}`;
-    },
-    SUMMON(effect) {
-        const minion = `${effect.weaponType.name} ${effect.movementType.name} minion`;
-
-        return `Summons ${minion} with ${effect.hp.base} HP and ${effect.atk.base} Atk`;
-    },
-} satisfies TSpellEffectDescriptionFunctions;
+    DAMAGE: damage,
+    HEAL: heal,
+    MOVEMENT: movement,
+    STAT: stat,
+    STATUS: status,
+    REPEAT: repeat,
+    WARP: warp,
+    OBSTACLE: obstacle,
+    TILE: tile,
+    SUMMON: summon,
+};
 const getSpellEffectDescriptionFormatter = functify(SPELL_EFFECT_DESCRIPTION_FORMATTERS);
 
-function describeSpellEffect<K extends TDescribedSpellEffect["kind"]>(
+export function describeSpellEffect<K extends TDescribedSpellEffect["kind"]>(
     effect: Extract<TDescribedSpellEffect, { kind: K }>,
     spell: TSpellEffectDescriptionContext,
     inline = false,
 ): string {
-    return getSpellEffectDescriptionFormatter(effect.kind)(effect, spell, inline);
+    return getSpellEffectDescriptionFormatter(effect.kind)({ effect, spell, inline });
 }
 
 const REGULAR_DESCRIPTION_SEPARATOR = "\n";
