@@ -11,3 +11,4 @@ export type { default as TLfgUseCaseDependencies } from "./types/TLfgUseCaseDepe
 export type { default as TLfgUseCase } from "./types/TLfgUseCase.ts";
 export type { default as TLfgUseCaseBase } from "./types/TLfgUseCaseBase.ts";
 export type { default as TLfgServiceBase } from "./types/TLfgServiceBase.ts";
+export type { default as TLfgResultKinds } from "./types/TLfgResultKinds.ts";

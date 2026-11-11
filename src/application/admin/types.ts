@@ -7,3 +7,4 @@ export type { default as TAdminResultTypes } from "./types/TAdminResultTypes.ts"
 export type { default as TAdminResultValueByKind } from "./types/TAdminResultValueByKind.ts";
 export type { default as TAdminUseCaseBase } from "./types/TAdminUseCaseBase.ts";
 export type { default as TAdminUseCaseDependencies } from "./types/TAdminUseCaseDependencies.ts";
+export type { default as TAdminResultKinds } from "./types/TAdminResultKinds.ts";

@@ -1,38 +1,15 @@
-type TAdminUseCaseArgs = {
-    readonly addLfgRole: {
-        readonly guildId: string;
-        readonly roleId: string;
-    };
-    readonly clearLfgChannel: {
-        readonly guildId: string;
-    };
-    readonly clearLfgRolePingCooldown: {
-        readonly guildId: string;
-    };
-    readonly getGuildConfig: {
-        readonly guildId: string;
-    };
-    readonly getLfgRoleConfig: {
-        readonly guildId: string;
-        readonly roleId: string;
-    };
-    readonly removeLfgRole: {
-        readonly guildId: string;
-        readonly roleId: string;
-    };
-    readonly setLfgChannel: {
-        readonly guildId: string;
-        readonly channelId: string;
-    };
-    readonly setLfgRoleLastPingedAt: {
-        readonly guildId: string;
-        readonly roleId: string;
-        readonly date: Date;
-    };
-    readonly setLfgRolePingCooldown: {
-        readonly guildId: string;
-        readonly minutes: number;
-    };
-};
+import type TReadonlyArgs from "../../utils/TReadonlyArgs.ts";
+
+type TAdminUseCaseArgs = TReadonlyArgs<{
+    addLfgRole: { guildId: string; roleId: string };
+    clearLfgChannel: { guildId: string };
+    clearLfgRolePingCooldown: { guildId: string };
+    getGuildConfig: { guildId: string };
+    getLfgRoleConfig: { guildId: string; roleId: string };
+    removeLfgRole: { guildId: string; roleId: string };
+    setLfgChannel: { guildId: string; channelId: string };
+    setLfgRoleLastPingedAt: { guildId: string; roleId: string; date: Date };
+    setLfgRolePingCooldown: { guildId: string; minutes: number };
+}>;
 
 export default TAdminUseCaseArgs;

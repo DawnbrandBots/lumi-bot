@@ -1,72 +1,73 @@
+import type TReadonlyArgs from "../../utils/TReadonlyArgs.ts";
 import type { IUser } from "../../../domain/lfg/models/user.types.ts";
 
-type TLfgUseCaseArgs = {
-    readonly pingCurrentRoom: { readonly guildId: string; readonly user: IUser };
-    readonly pingRoom: { readonly guildId: string; readonly code: string };
-    readonly changeRoomCode: {
-        readonly guildId: string;
-        readonly code: string;
-        readonly newCode: string;
+type TLfgUseCaseArgs = TReadonlyArgs<{
+    pingCurrentRoom: { guildId: string; user: IUser };
+    pingRoom: { guildId: string; code: string };
+    changeRoomCode: {
+        guildId: string;
+        code: string;
+        newCode: string;
     };
-    readonly changeOwnedRoomCode: {
-        readonly guildId: string;
-        readonly owner: IUser;
-        readonly newCode: string;
+    changeOwnedRoomCode: {
+        guildId: string;
+        owner: IUser;
+        newCode: string;
     };
-    readonly createRoom: {
-        readonly guildId: string;
-        readonly owner: IUser;
-        readonly code: string;
+    createRoom: {
+        guildId: string;
+        owner: IUser;
+        code: string;
     };
-    readonly disbandRoom: {
-        readonly guildId: string;
-        readonly code: string;
+    disbandRoom: {
+        guildId: string;
+        code: string;
     };
-    readonly disbandOwnedRoom: {
-        readonly guildId: string;
-        readonly owner: IUser;
+    disbandOwnedRoom: {
+        guildId: string;
+        owner: IUser;
     };
-    readonly getLfgStatus: {
-        readonly guildId: string;
+    getLfgStatus: {
+        guildId: string;
     };
-    readonly getRoomList: {
-        readonly guildId: string;
-        readonly omitFullRooms?: boolean;
+    getRoomList: {
+        guildId: string;
+        omitFullRooms?: boolean;
     };
-    readonly kickPlayerFromRoom: {
-        readonly guildId: string;
-        readonly code: string;
-        readonly target: IUser;
+    kickPlayerFromRoom: {
+        guildId: string;
+        code: string;
+        target: IUser;
     };
-    readonly kickPlayerFromOwnedRoom: {
-        readonly guildId: string;
-        readonly owner: IUser;
-        readonly target: IUser;
+    kickPlayerFromOwnedRoom: {
+        guildId: string;
+        owner: IUser;
+        target: IUser;
     };
-    readonly leaveRoom: {
-        readonly guildId: string;
-        readonly user: IUser;
+    leaveRoom: {
+        guildId: string;
+        user: IUser;
     };
-    readonly movePlayerToRoomByCode: {
-        readonly guildId: string;
-        readonly user: IUser;
-        readonly code: string;
+    movePlayerToRoomByCode: {
+        guildId: string;
+        user: IUser;
+        code: string;
     };
-    readonly movePlayerToRoomById: {
-        readonly guildId: string;
-        readonly user: IUser;
-        readonly roomId: string;
+    movePlayerToRoomById: {
+        guildId: string;
+        user: IUser;
+        roomId: string;
     };
-    readonly transferRoomToPlayer: {
-        readonly guildId: string;
-        readonly code: string;
-        readonly target: IUser;
+    transferRoomToPlayer: {
+        guildId: string;
+        code: string;
+        target: IUser;
     };
-    readonly transferOwnedRoomToPlayer: {
-        readonly guildId: string;
-        readonly owner: IUser;
-        readonly target: IUser;
+    transferOwnedRoomToPlayer: {
+        guildId: string;
+        owner: IUser;
+        target: IUser;
     };
-};
+}>;
 
 export default TLfgUseCaseArgs;
