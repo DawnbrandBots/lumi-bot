@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { EAdminResultKind } from "../../../../../../src/application/admin/types.ts";
-import mapAdminResultToMessage from "../../../../../../src/presentation/discord/mappers/admin.ts";
+import mapAdminResultToMessage from "../../../../../../src/presentation/discord/mappers/admin/mapAdminResultToMessage.ts";
 import { CHANNEL_ID, ROLE_ID } from "./fixtures.ts";
 
 describe(mapAdminResultToMessage.name, () => {

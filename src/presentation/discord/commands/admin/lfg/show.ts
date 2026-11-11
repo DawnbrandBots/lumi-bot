@@ -1,4 +1,4 @@
-import mapAdminResultToMessage from "../../../mappers/admin.ts";
+import mapAdminResultToMessage from "../../../mappers/admin/mapAdminResultToMessage.ts";
 import type { TAdminCommandBase } from "../types.ts";
 
 export const lfgShow: TAdminCommandBase<"useCases.admin.getGuildConfig", "guildId"> = async function (

@@ -1,10 +1,9 @@
 import type { InteractionReplyOptions } from "discord.js";
 import { MessageFlags } from "discord.js";
-import mapAdminResultToMessage, {
-    mapAdminInvalidOptionsToMessage,
-    mapAdminLfgRolePingCooldownHelpToMessage,
-    mapAdminMissingValueToMessage,
-} from "../../../mappers/admin.ts";
+import mapAdminResultToMessage from "../../../mappers/admin/mapAdminResultToMessage.ts";
+import mapAdminInvalidOptionsToMessage from "../../../mappers/admin/mapAdminInvalidOptionsToMessage.ts";
+import mapAdminLfgRolePingCooldownHelpToMessage from "../../../mappers/admin/mapAdminLfgRolePingCooldownHelpToMessage.ts";
+import mapAdminMissingValueToMessage from "../../../mappers/admin/mapAdminMissingValueToMessage.ts";
 import { createErrorMessage } from "../../../message.ts";
 import {
     ADMIN_ACTION_CLEAR,
