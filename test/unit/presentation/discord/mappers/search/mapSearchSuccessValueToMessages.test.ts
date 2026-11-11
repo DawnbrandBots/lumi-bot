@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { mapSearchSuccessValueToMessages } from "../../../../../../src/presentation/discord/mappers/search.ts";
+import mapSearchSuccessValueToMessages from "../../../../../../src/presentation/discord/mappers/search/mapSearchSuccessValueToMessages.ts";
 import { MUSIC_SEARCH_SUCCESS_VALUE } from "./root.fixtures.ts";
 
 const SEARCH_ALIASES_FOOTER_PREFIX = "Search aliases:";
