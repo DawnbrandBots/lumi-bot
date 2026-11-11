@@ -1,7 +1,7 @@
 import type { TSpellEffectValueUnit } from "../../../../src/domain/game/models/spellEffectValue.types.ts";
 import { ESpellEffectValueUnitKind } from "../../../../src/domain/game/models/spellEffectValue.types.ts";
 import { EStat } from "../../../../src/domain/game/models/stat.types.ts";
-import type { TSpellEffectDescriptionsInput } from "../../../../src/presentation/discord/mappers/search/spellEffectDescriptions.ts";
+import type { TSpellEffectDescriptionsInput } from "../../../../src/presentation/discord/mappers/search/mapSearchResultToMessages/success/mapSearchSuccessValueToMessages/utils/spellEffectDescriptions.ts";
 
 export const SINGLE_TILE_SHAPE = {
     id: "1_TILE",
