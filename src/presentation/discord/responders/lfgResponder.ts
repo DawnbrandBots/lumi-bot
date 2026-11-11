@@ -5,7 +5,7 @@ import type { TAdminGuildConfig } from "../../../application/admin/types.ts";
 import { SHOW_RESPONSE_OPTION_NAME } from "../commands/constants.ts";
 import type { TCommandGuild, TCommandOptions } from "../commands/interaction.types.ts";
 import type { TLfgPresentationResult } from "../commands/types/lfg.types.ts";
-import { mapLfgResultToMessageBase } from "../mappers/lfg.ts";
+import mapLfgResultToMessageBase from "../mappers/lfg/mapLfgResultToMessageBase.ts";
 import { EMessageKind } from "../message.types.ts";
 import sendPublicCopy from "./lfgResponder/sendPublicCopy.ts";
 

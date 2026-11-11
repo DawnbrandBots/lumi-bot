@@ -1,6 +1,6 @@
 import debug from "debug";
-import type { TextChannel } from "discord.js";
-import { ChannelType } from "discord.js";
+import type { InteractionReplyOptions } from "discord.js";
+import { ChannelType, MessageFlags } from "discord.js";
 import type { TLfgResponseInteraction } from "../lfgResponder.ts";
 
 const log = debug("bot:lfg");
@@ -8,7 +8,7 @@ const log = debug("bot:lfg");
 export default async function sendPublicCopy(arg: {
     interaction: TLfgResponseInteraction;
     channelId: string;
-    message: Parameters<TextChannel["send"]>[0];
+    message: InteractionReplyOptions;
 }): Promise<void> {
     try {
         const channel = await arg.interaction.guild?.channels.fetch(arg.channelId);
@@ -16,7 +16,10 @@ export default async function sendPublicCopy(arg: {
             log(`Configured LFG channel ${arg.channelId} is unavailable or not a guild text channel.`);
             return;
         }
-        await channel.send(arg.message);
+        const flags: readonly [MessageFlags.IsComponentsV2] | undefined = arg.message.flags
+            ? [MessageFlags.IsComponentsV2]
+            : undefined;
+        await channel.send({ ...arg.message, flags });
     } catch (error) {
         log("Failed to publish LFG response", error);
     }
