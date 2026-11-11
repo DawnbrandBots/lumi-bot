@@ -2,6 +2,6 @@ import type { TSearchQueries } from "../../../application/search/queries.types.t
 import type { TSearchEngineQueryFunction } from "./types.ts";
 
 export const getBestSearchIndexEntry: TSearchEngineQueryFunction<TSearchQueries["getBestSearchIndexEntry"]> = (
-    { searchEngine },
+    arg,
     input,
-) => searchEngine.searchOne(input);
+) => arg.searchEngine.searchOne(input);

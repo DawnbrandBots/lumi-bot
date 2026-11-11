@@ -4,10 +4,10 @@ import { getRoomEntityById } from "./getRoomEntityById.ts";
 import type { TLfgRepositoryFunction } from "./types.ts";
 
 export const setRoomOwner: TLfgRepositoryFunction<TLfgRepository["setRoomOwner"]> = async (
-    { em },
+    arg,
     { roomId, ownerId },
 ) => {
-    const room = await getRoomEntityById({ em }, { roomId });
+    const room = await getRoomEntityById(arg, { roomId });
     room.ownerId = ownerId;
     return toLfgRoom(room);
 };

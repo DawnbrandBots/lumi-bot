@@ -44,30 +44,27 @@ function formatInnerTableRows(arg: {
     });
 }
 
-function formatSpellValues({
-    spell,
-    values,
-}: {
+function formatSpellValues(arg: {
     spell: ISpell;
     values: ReturnType<typeof spellEffectsValues>;
 }): [APIEmbedField, APIEmbedField] | [APIEmbedField] {
     const innerTable = (rangeArg: { start: number; end: number }) => {
         const levelsRow = Array.from(range(rangeArg));
         const rows =
-            values.kind === ESpellEffectsKind.NORMAL
+            arg.values.kind === ESpellEffectsKind.NORMAL
                 ? formatInnerTableRows({
-                      values: values.effects,
+                      values: arg.values.effects,
                       levelsRow,
                       indexFormat: (index) => `${index}.`,
                   })
                 : [
                       ...formatInnerTableRows({
-                          values: values.light,
+                          values: arg.values.light,
                           levelsRow,
                           indexFormat: (index) => `L${index}`,
                       }),
                       ...formatInnerTableRows({
-                          values: values.shadow,
+                          values: arg.values.shadow,
                           levelsRow,
                           indexFormat: (index) => `S${index}`,
                       }),
@@ -76,7 +73,7 @@ function formatSpellValues({
         return toAsciiTable({ data, cellPadding: 3, omitVerticalSeparator: true });
     };
 
-    if (spell.disciple) {
+    if (arg.spell.disciple) {
         const innerTable1 = innerTable({
             start: 1,
             end: 7,

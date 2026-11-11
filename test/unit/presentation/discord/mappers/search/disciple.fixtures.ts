@@ -39,10 +39,10 @@ export const DISCIPLE = {
     supports: [],
     baseAtk: 42,
     baseHp: 80,
-    getAtk({ level }) {
-        return Math.floor(this.baseAtk * (1 + 0.1 * (level - 1)));
+    getAtk(arg) {
+        return Math.floor(this.baseAtk * (1 + 0.1 * (arg.level - 1)));
     },
-    getHp({ level }) {
-        return Math.floor(this.baseHp * (1 + 0.1 * (level - 1)));
+    getHp(arg) {
+        return Math.floor(this.baseHp * (1 + 0.1 * (arg.level - 1)));
     },
 } satisfies IDisciple;

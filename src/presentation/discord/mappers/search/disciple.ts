@@ -29,7 +29,7 @@ export default function mapDiscipleToMessage(disciple: IDisciple) {
     const supports = [...disciple.supports];
     const supportsStr =
         supports.length > 0
-            ? `${bold("Supports")}: ${supports.map(({ name }) => name).join(", ")}`
+            ? `${bold("Supports")}: ${supports.map((arg) => arg.name).join(", ")}`
             : italic("This disciple has no supports");
     const prfStr = `${bold("PRF")}: ${disciple.prfWeapon.name}`;
 

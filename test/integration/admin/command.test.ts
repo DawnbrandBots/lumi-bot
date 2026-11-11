@@ -32,8 +32,11 @@ describe("admin command", () => {
     test.each([
         { inGuild: false, canManageGuild: true, title: "Admin unavailable" },
         { inGuild: true, canManageGuild: false, title: "Missing permission" },
-    ])("rejects interactions with $title", async ({ inGuild, canManageGuild, title }) => {
-        const interaction = getAdminInteractionFixture({ guildId: inGuild ? GUILD_ID : null, canManageGuild });
+    ])("rejects interactions with $title", async (arg) => {
+        const interaction = getAdminInteractionFixture({
+            guildId: arg.inGuild ? GUILD_ID : null,
+            canManageGuild: arg.canManageGuild,
+        });
         const getGuildConfig = vi.fn<TAdminUseCases["getGuildConfig"]>();
 
         await COMMANDS.admin.lfg.show({ useCases: { admin: { getGuildConfig } } }, interaction);
@@ -41,7 +44,7 @@ describe("admin command", () => {
         expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: MessageFlags.Ephemeral,
-                embeds: [expect.objectContaining({ title })],
+                embeds: [expect.objectContaining({ title: arg.title })],
             }),
         );
         expect(getGuildConfig).not.toHaveBeenCalled();

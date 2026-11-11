@@ -27,11 +27,11 @@ import { buildDependentFunction } from "./utils/buildDependentFunctionsRecord.ts
 export type TInteractionCreateEventInteraction = ClientEvents[Events.InteractionCreate][0];
 export type THandleInteractionCreate = (interaction: TInteractionCreateEventInteraction) => Promise<void>;
 
-export function composePresentation({ useCases }: { readonly useCases: TApplicationUseCases }) {
-    const presentationDependencies = { useCases };
+export function composePresentation(arg: { readonly useCases: TApplicationUseCases }) {
+    const presentationDependencies = arg;
 
     const messageCreateHandler: THandleMessageCreate = (interaction) =>
-        handleMessageCreate({ interaction, resolveSearchInput: useCases.search.resolveSearchInput });
+        handleMessageCreate({ interaction, resolveSearchInput: arg.useCases.search.resolveSearchInput });
 
     const getRawCommandRunHandler = getRawCommandRunHandlerFromCommands(COMMANDS);
     const getCommandRunHandler: TBuiltCommandRunHandlerGetter = (interaction) => {

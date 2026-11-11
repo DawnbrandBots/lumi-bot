@@ -315,9 +315,9 @@ describe("lfg-manage command", () => {
             interaction: ReturnType<typeof getResponseFixture>["interaction"],
             getGuildConfig: TAdminUseCases["getGuildConfig"],
         ) => Promise<void>;
-    }[])("handles $name", async ({ run }) => {
+    }[])("handles $name", async (arg) => {
         const { interaction } = getResponseFixture();
-        await run(interaction, getGuildConfigMock());
+        await arg.run(interaction, getGuildConfigMock());
         expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],

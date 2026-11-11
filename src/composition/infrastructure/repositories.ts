@@ -58,9 +58,9 @@ const REPOSITORIES = {
     lfg: LFG_REPOSITORY,
 } as const;
 
-export function composeRepositories({ em }: { readonly em: EntityManager }): TApplicationRepositories {
+export function composeRepositories(arg: { readonly em: EntityManager }): TApplicationRepositories {
     return {
-        admin: buildDependentFunctionsRecord({ em }, REPOSITORIES.admin),
-        lfg: buildDependentFunctionsRecord({ em }, REPOSITORIES.lfg),
+        admin: buildDependentFunctionsRecord(arg, REPOSITORIES.admin),
+        lfg: buildDependentFunctionsRecord(arg, REPOSITORIES.lfg),
     };
 }

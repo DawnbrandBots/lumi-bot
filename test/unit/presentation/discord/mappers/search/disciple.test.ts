@@ -8,8 +8,8 @@ import { DISCIPLE } from "./disciple.fixtures.ts";
 describe(getDiscipleBaseStatsTable.name, () => {
     test("returns stats for level 1 and the relevant levels", () => {
         const discipleStats = {
-            getHp: ({ level }) => level * 10,
-            getAtk: ({ level }) => level * 5,
+            getHp: (arg) => arg.level * 10,
+            getAtk: (arg) => arg.level * 5,
         } satisfies Parameters<typeof getDiscipleBaseStatsTable>[0];
 
         expect(getDiscipleBaseStatsTable(discipleStats)).toEqual([

@@ -5,7 +5,6 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 const checkedFiles = ["eslint.config.ts", "{scripts,src,test}/**/*.{js,mjs,cjs,ts,mts,cts}"];
-
 export default defineConfig(
     {
         ignores: ["**/*", "!eslint.config.ts", "!scripts", "!scripts/**/*", "!src", "!src/**/*", "!test", "!test/**/*"],
@@ -20,6 +19,14 @@ export default defineConfig(
             },
         },
         rules: {
+            "no-restricted-syntax": [
+                "error",
+                {
+                    selector:
+                        ":matches(FunctionDeclaration, FunctionExpression, ArrowFunctionExpression)[params.0.type='ObjectPattern']",
+                    message: "Do not destructure object parameters. Refer to their properties by path.",
+                },
+            ],
             "@typescript-eslint/no-misused-promises": [
                 "error",
                 {

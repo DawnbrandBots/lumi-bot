@@ -5,17 +5,14 @@ import { LfgRoom } from "../../models/lfg/room.ts";
 import { LfgRoomPlayer } from "../../models/lfg/roomPlayer.ts";
 import type { TLfgRepositoryFunction } from "./types.ts";
 
-export const createRoom: TLfgRepositoryFunction<TLfgRepository["createRoom"]> = (
-    { em },
-    { guildId, ownerId, code },
-) => {
-    const room = em.create(LfgRoom, {
+export const createRoom: TLfgRepositoryFunction<TLfgRepository["createRoom"]> = (arg, { guildId, ownerId, code }) => {
+    const room = arg.em.create(LfgRoom, {
         id: randomUUID(),
         guildId,
         code,
         ownerId,
     });
-    const player = em.create(LfgRoomPlayer, {
+    const player = arg.em.create(LfgRoomPlayer, {
         id: randomUUID(),
         userId: ownerId,
         room,

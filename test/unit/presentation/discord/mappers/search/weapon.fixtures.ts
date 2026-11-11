@@ -40,12 +40,12 @@ export const WEAPON = {
     uniqueSkill: UNIQUE_WEAPON_SKILL,
     freeSkillSlots: 2,
     prfDisciple: null,
-    getWeaponVariantStat({ stat, variant }) {
+    getWeaponVariantStat(arg) {
         const bonuses = {
             HP: { hp: 22, atk: 34 },
             NEUTRAL: { hp: 17, atk: 44 },
             ATK: { hp: 12, atk: 54 },
         };
-        return bonuses[variant][stat];
+        return bonuses[arg.variant][arg.stat];
     },
 } satisfies IWeapon;

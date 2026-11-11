@@ -5,10 +5,10 @@ import { LfgRoom } from "../../models/lfg/room.ts";
 import type { TLfgRepositoryFunction } from "./types.ts";
 
 export const listRooms: TLfgRepositoryFunction<TLfgRepository["listRooms"]> = async (
-    { em },
+    arg,
     { guildId, omitFullRooms },
 ) => {
-    const rooms = await em.find(
+    const rooms = await arg.em.find(
         LfgRoom,
         {
             $and: [{ guildId }, omitFullRooms && { players: { $size: { $lt: AMOUNT_OF_PLAYERS_IN_A_BATTLE } } }].filter(

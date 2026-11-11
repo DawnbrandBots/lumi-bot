@@ -39,7 +39,7 @@ describe(describeUnitSelector.name, () => {
             selector: { property: EUnitSelectorProperty.WEAPON_RANGE, value: 2 },
             expected: "units with a range of 2",
         },
-    ])("describes $selector", ({ selector, expected }) => {
-        expect(describeUnitSelector(selector)).toBe(expected);
+    ])("describes $selector", (arg) => {
+        expect(describeUnitSelector(arg.selector)).toBe(arg.expected);
     });
 });

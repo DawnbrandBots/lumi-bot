@@ -45,15 +45,15 @@ describe(movePlayerToRoomById.name, () => {
     test.each([
         { name: "deleted", guildId: GUILD_ID, deleteRoom: true },
         { name: "from another guild", guildId: OTHER_GUILD_ID, deleteRoom: false },
-    ])("rejects a $name room", async ({ deleteRoom, guildId }) => {
+    ])("rejects a $name room", async (arg) => {
         const creation = await lfg.useCases.createRoom({ guildId: GUILD_ID, owner: OWNER, code: "room" });
         expectRoomCreated(creation);
-        if (deleteRoom) {
+        if (arg.deleteRoom) {
             await lfg.useCases.disbandRoom({ guildId: GUILD_ID, code: "room" });
         }
 
         const response = await lfg.useCases.movePlayerToRoomById({
-            guildId,
+            guildId: arg.guildId,
             user: PLAYER_1,
             roomId: creation.value.room.id,
         });

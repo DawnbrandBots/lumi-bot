@@ -23,8 +23,10 @@ function getBestAlias(result: FuseSortFunctionArg): TAliasMatch | null {
     );
 }
 
-function getAliasDistanceToInput({ alias, input }: { alias: TAliasMatch | null; input: string }): number {
-    return alias ? distance(removeDiacritics(alias.value), removeDiacritics(input)) : Number.POSITIVE_INFINITY;
+function getAliasDistanceToInput(arg: { alias: TAliasMatch | null; input: string }): number {
+    return arg.alias
+        ? distance(removeDiacritics(arg.alias.value), removeDiacritics(arg.input))
+        : Number.POSITIVE_INFINITY;
 }
 
 export class FuseSearchEngine<Items extends ISearchIndexEntry> implements ISearchEngine<Items> {
@@ -32,9 +34,9 @@ export class FuseSearchEngine<Items extends ISearchIndexEntry> implements ISearc
     /** Used in the custom fuse sorting function. `sortFn` does not receive the search input as argument. */
     private lastInput: string = "";
 
-    public constructor({ items }: { items: Items[] }) {
+    public constructor(arg: { items: Items[] }) {
         const keys: (keyof Items & string)[] = ["aliases"];
-        this.fuse = new Fuse(items, {
+        this.fuse = new Fuse(arg.items, {
             keys,
             ignoreDiacritics: true,
             isCaseSensitive: false,

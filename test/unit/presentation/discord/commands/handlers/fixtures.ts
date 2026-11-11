@@ -59,41 +59,32 @@ export const autocompleteHandlers = {
     plain: {},
 } satisfies TCommandAutocompleteRegistry<TAllCommandCommandRegistrationData>;
 
-export function getMockChatInputInteraction({
-    commandName,
-    subcommand = null,
-    subcommandGroup = null,
-}: {
+export function getMockChatInputInteraction(arg: {
     commandName: string;
     subcommand?: string | null;
     subcommandGroup?: string | null;
 }) {
     return {
-        commandName,
+        commandName: arg.commandName,
         options: {
-            getSubcommand: () => subcommand,
-            getSubcommandGroup: () => subcommandGroup,
+            getSubcommand: () => arg.subcommand ?? null,
+            getSubcommandGroup: () => arg.subcommandGroup ?? null,
         },
     } as unknown as ChatInputCommandInteraction<CacheType>;
 }
 
-export function getMockAutocompleteInteraction({
-    commandName,
-    focusedOption,
-    subcommand = null,
-    subcommandGroup = null,
-}: {
+export function getMockAutocompleteInteraction(arg: {
     commandName: string;
     focusedOption: string;
     subcommand?: string | null;
     subcommandGroup?: string | null;
 }) {
     return {
-        commandName,
+        commandName: arg.commandName,
         options: {
-            getFocused: () => ({ name: focusedOption, value: "" }),
-            getSubcommand: () => subcommand,
-            getSubcommandGroup: () => subcommandGroup,
+            getFocused: () => ({ name: arg.focusedOption, value: "" }),
+            getSubcommand: () => arg.subcommand ?? null,
+            getSubcommandGroup: () => arg.subcommandGroup ?? null,
         },
     } as unknown as AutocompleteInteraction<CacheType>;
 }

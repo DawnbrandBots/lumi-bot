@@ -9,20 +9,16 @@ export type TRunWithGuildArg<Interaction, Extras = object> = {
     readonly run: (interaction: Interaction & Extras & { readonly guildId: string }) => Promise<void>;
 };
 
-export async function runWithGuild<Interaction, Extras>({
-    notInGuildMessageEmbeddescription: description,
-    interaction,
-    run,
-}: TRunWithGuildArg<Interaction, Extras>): Promise<void> {
-    if (!interaction.inGuild()) {
-        await interaction.reply(
+export async function runWithGuild<Interaction, Extras>(arg: TRunWithGuildArg<Interaction, Extras>): Promise<void> {
+    if (!arg.interaction.inGuild()) {
+        await arg.interaction.reply(
             createNegativeMessage<InteractionReplyOptions>({
-                embed: { description },
+                embed: { description: arg.notInGuildMessageEmbeddescription },
                 flags: MessageFlags.Ephemeral,
             }),
         );
         return;
     }
 
-    await run(interaction);
+    await arg.run(arg.interaction);
 }

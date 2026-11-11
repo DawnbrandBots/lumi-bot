@@ -285,23 +285,20 @@ function formatPlayerNotInRoom(callerId: string, ownerId: string, targetId: stri
     return `${userMention(targetId)} is not in your room.`;
 }
 
-export function mapLfgResultToMessageBase({
-    result,
-    callerId,
-    isPublic,
-}: {
+export function mapLfgResultToMessageBase(arg: {
     result: TLfgPresentationResult;
     callerId: string;
     isPublic?: boolean;
 }) {
-    switch (result.kind) {
+    switch (arg.result.kind) {
         case ELfgResultKind.STATUS: {
             return createNeutralMessage({
-                embed: { description: formatStatus(result.value.rooms, result.value.guildConfig) },
+                embed: { description: formatStatus(arg.result.value.rooms, arg.result.value.guildConfig) },
             });
         }
         case ELfgResultKind.ROOM_CREATED:
-            if (isPublic) {
+            if (arg.isPublic) {
+                const result = arg.result;
                 return {
                     kind: EMessageKind.POSITIVE,
                     components: [
@@ -311,7 +308,7 @@ export function mapLfgResultToMessageBase({
                                 section
                                     .addTextDisplayComponents((textDisplay) =>
                                         textDisplay.setContent(
-                                            formatRoomCreated(callerId, result.value.userId, result.value.room),
+                                            formatRoomCreated(arg.callerId, result.value.userId, result.value.room),
                                         ),
                                     )
                                     .setButtonAccessory((button) =>
@@ -328,24 +325,28 @@ export function mapLfgResultToMessageBase({
             }
             return createPositiveMessage({
                 embed: {
-                    description: formatRoomCreated(callerId, result.value.userId, result.value.room),
+                    description: formatRoomCreated(arg.callerId, arg.result.value.userId, arg.result.value.room),
                 },
             });
         case ELfgResultKind.ROOM_CODE_CHANGED:
             return createPositiveMessage({
                 embed: {
-                    description: formatRoomCodeChanged(callerId, result.value.oldCode, result.value.newCode),
+                    description: formatRoomCodeChanged(
+                        arg.callerId,
+                        arg.result.value.oldCode,
+                        arg.result.value.newCode,
+                    ),
                 },
             });
         case ELfgResultKind.ROOM_JOINED:
             return createPositiveMessage({
                 embed: {
                     description: formatRoomJoined(
-                        callerId,
-                        result.value.userId,
-                        result.value.room,
-                        result.value.leftRoomCode,
-                        result.value.removalResult,
+                        arg.callerId,
+                        arg.result.value.userId,
+                        arg.result.value.room,
+                        arg.result.value.leftRoomCode,
+                        arg.result.value.removalResult,
                     ),
                 },
             });
@@ -353,10 +354,10 @@ export function mapLfgResultToMessageBase({
             return createPositiveMessage({
                 embed: {
                     description: formatOwnershipTransferred(
-                        callerId,
-                        result.value.userId,
-                        result.value.targetId,
-                        result.value.room,
+                        arg.callerId,
+                        arg.result.value.userId,
+                        arg.result.value.targetId,
+                        arg.result.value.room,
                     ),
                 },
             });
@@ -364,51 +365,51 @@ export function mapLfgResultToMessageBase({
             return createPositiveMessage({
                 embed: {
                     description: formatPlayerKicked(
-                        callerId,
-                        result.value.userId,
-                        result.value.targetId,
-                        result.value.room,
-                        result.value.removalResult,
+                        arg.callerId,
+                        arg.result.value.userId,
+                        arg.result.value.targetId,
+                        arg.result.value.room,
+                        arg.result.value.removalResult,
                     ),
                 },
             });
         case ELfgResultKind.ROOM_LEFT:
             return createPositiveMessage({
                 embed: {
-                    description: formatRoomLeft(result),
+                    description: formatRoomLeft(arg.result),
                 },
             });
         case ELfgResultKind.ROOM_DISBANDED:
             return createPositiveMessage({
                 embed: {
-                    description: `${userMention(callerId)} disbanded ${formatRoomCode(result.value.code)}.`,
+                    description: `${userMention(arg.callerId)} disbanded ${formatRoomCode(arg.result.value.code)}.`,
                 },
             });
         case ELfgResultKind.HELP:
             return createLfgHelpMessageBase();
         case ELfgResultKind.ROOM_PINGED:
-            if (isPublic) {
+            if (arg.isPublic) {
                 return {
                     kind: EMessageKind.POSITIVE,
-                    content: `${userMention(callerId)} pinged room ${inlineCode(result.value.room.code)}: ${result.value.room.playerIds.map(userMention).join(" ")}.`,
-                    allowedMentions: { parse: [], users: [...result.value.room.playerIds] },
+                    content: `${userMention(arg.callerId)} pinged room ${inlineCode(arg.result.value.room.code)}: ${arg.result.value.room.playerIds.map(userMention).join(" ")}.`,
+                    allowedMentions: { parse: [], users: [...arg.result.value.room.playerIds] },
                 };
             }
             return createPositiveMessage({
-                embed: { description: `Pinged ${inlineCode(result.value.room.code)} players.` },
+                embed: { description: `Pinged ${inlineCode(arg.result.value.room.code)} players.` },
             });
         case ELfgResultKind.LFG_ROLE_PINGED:
-            if (isPublic) {
+            if (arg.isPublic) {
                 return {
                     // TODO: may have to move the "kind" property elsewhere
                     kind: EMessageKind.POSITIVE,
-                    content: `${roleMention(result.value.roleId)} people, ${userMention(result.value.userId)} is looking for a room!`,
-                    allowedMentions: { roles: [result.value.roleId], users: [result.value.userId] },
+                    content: `${roleMention(arg.result.value.roleId)} people, ${userMention(arg.result.value.userId)} is looking for a room!`,
+                    allowedMentions: { roles: [arg.result.value.roleId], users: [arg.result.value.userId] },
                 };
             } else {
                 return createPositiveMessage<InteractionReplyOptions>({
                     embed: {
-                        description: `${roleMention(result.value.roleId)} pinged in ${channelMention(result.value.channelId)}.`,
+                        description: `${roleMention(arg.result.value.roleId)} pinged in ${channelMention(arg.result.value.channelId)}.`,
                     },
                 });
             }
@@ -421,49 +422,57 @@ export function mapLfgResultToMessageBase({
         case ELfgResultKind.ALREADY_IN_A_ROOM:
             return createNegativeMessage({
                 embed: {
-                    description: formatAlreadyInRoom(callerId, result.value.userId),
+                    description: formatAlreadyInRoom(arg.callerId, arg.result.value.userId),
                 },
             });
         case ELfgResultKind.ROOM_ALREADY_EXISTS:
             return createNegativeMessage({
                 embed: {
-                    description: `Room ${formatRoomCode(result.value.code)} already exists.`,
+                    description: `Room ${formatRoomCode(arg.result.value.code)} already exists.`,
                 },
             });
         case ELfgResultKind.ROOM_NOT_FOUND:
             return createNegativeMessage({
                 embed: {
-                    description: !result.value.code
+                    description: !arg.result.value.code
                         ? "This room no longer exists."
-                        : `Room ${formatRoomCode(result.value.code)} does not exist.`,
+                        : `Room ${formatRoomCode(arg.result.value.code)} does not exist.`,
                 },
             });
         case ELfgResultKind.ALREADY_IN_TARGET_ROOM:
             return createNegativeMessage({
                 embed: {
-                    description: formatAlreadyInTargetRoom(callerId, result.value.userId, result.value.room),
+                    description: formatAlreadyInTargetRoom(
+                        arg.callerId,
+                        arg.result.value.userId,
+                        arg.result.value.room,
+                    ),
                 },
             });
         case ELfgResultKind.ROOM_IS_FULL:
             return createNegativeMessage({
                 embed: {
-                    description: `Room ${formatRoomCode(result.value.code)} already has ${AMOUNT_OF_PLAYERS_IN_A_BATTLE} players.`,
+                    description: `Room ${formatRoomCode(arg.result.value.code)} already has ${AMOUNT_OF_PLAYERS_IN_A_BATTLE} players.`,
                 },
             });
         case ELfgResultKind.CANNOT_TRANSFER_TO_YOURSELF:
             return createNegativeMessage({
                 embed: {
-                    description: formatCannotTransferToCurrentOwner(callerId, result.value.userId, result.value.code),
+                    description: formatCannotTransferToCurrentOwner(
+                        arg.callerId,
+                        arg.result.value.userId,
+                        arg.result.value.code,
+                    ),
                 },
             });
         case ELfgResultKind.PLAYER_NOT_IN_ROOM:
             return createNegativeMessage({
                 embed: {
                     description: formatPlayerNotInRoom(
-                        callerId,
-                        result.value.ownerId,
-                        result.value.targetId,
-                        result.value.code,
+                        arg.callerId,
+                        arg.result.value.ownerId,
+                        arg.result.value.targetId,
+                        arg.result.value.code,
                     ),
                 },
             });
@@ -502,7 +511,7 @@ export function mapLfgResultToMessageBase({
         case ELfgResultKind.LFG_ROLE_ON_COOLDOWN:
             return createNegativeMessage({
                 embed: {
-                    description: `${roleMention(result.value.roleId)} can be pinged again on ${time(result.value.nextPingAt)}.`,
+                    description: `${roleMention(arg.result.value.roleId)} can be pinged again on ${time(arg.result.value.nextPingAt)}.`,
                 },
             });
     }

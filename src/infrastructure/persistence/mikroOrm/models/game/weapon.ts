@@ -27,12 +27,12 @@ export class Weapon extends WeaponSchema.class implements IWeapon {
         return "weapon" as const;
     }
 
-    public getWeaponVariantStat({ stat, variant }: Parameters<IWeapon["getWeaponVariantStat"]>[0]): number {
+    public getWeaponVariantStat(arg: Parameters<IWeapon["getWeaponVariantStat"]>[0]): number {
         return WeaponVariantRules.stat({
             weaponData: this,
-            weaponVariantData: WEAPON_VARIANTS[variant],
-            stat,
-            variant,
+            weaponVariantData: WEAPON_VARIANTS[arg.variant],
+            stat: arg.stat,
+            variant: arg.variant,
         });
     }
 

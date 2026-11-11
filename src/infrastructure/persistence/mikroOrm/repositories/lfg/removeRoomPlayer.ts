@@ -3,12 +3,12 @@ import { LfgRoomPlayer } from "../../models/lfg/roomPlayer.ts";
 import type { TLfgRepositoryFunction } from "./types.ts";
 
 export const removeRoomPlayer: TLfgRepositoryFunction<TLfgRepository["removeRoomPlayer"]> = async (
-    { em },
+    arg,
     { roomId, userId },
 ) => {
-    const player = await em.findOne(LfgRoomPlayer, { userId, room: { id: roomId } });
+    const player = await arg.em.findOne(LfgRoomPlayer, { userId, room: { id: roomId } });
     if (!player) {
         throw new Error(`LFG room player not found: ${userId}`);
     }
-    em.remove(player);
+    arg.em.remove(player);
 };

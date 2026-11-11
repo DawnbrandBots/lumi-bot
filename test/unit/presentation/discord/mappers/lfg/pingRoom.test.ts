@@ -38,6 +38,6 @@ test.each([
             ],
         },
     },
-] as const)("room ping visibility: public=%s", ({ input, expected }) => {
-    expect(mapLfgResultToMessageBase(input)).toMatchObject(expected);
+] as const)("room ping visibility: public=%s", (arg) => {
+    expect(mapLfgResultToMessageBase(arg.input)).toMatchObject(arg.expected);
 });

@@ -23,13 +23,9 @@ export type TApplicationServices = {
     readonly lfg: TLfgServices;
 };
 
-export function composeServices({
-    repositories,
-}: {
-    readonly repositories: TApplicationRepositories;
-}): TApplicationServices {
+export function composeServices(arg: { readonly repositories: TApplicationRepositories }): TApplicationServices {
     const dependencies = {
-        repositories,
+        ...arg,
         get services() {
             return lfgServices;
         },

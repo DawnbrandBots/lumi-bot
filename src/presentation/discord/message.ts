@@ -10,11 +10,10 @@ import type { IBaseMessageArg, IChildMessageArg } from "./message.types.ts";
 import { EMessageKind } from "./message.types.ts";
 
 /** Formats a single message sent to Discord. All content should reside within a single embed. */
-function createMessage<MessageOptions extends BaseMessageOptions = BaseMessageOptions>({
-    kind,
-    embed,
-    ...messageOptions
-}: IBaseMessageArg<MessageOptions>) {
+function createMessage<MessageOptions extends BaseMessageOptions = BaseMessageOptions>(
+    arg: IBaseMessageArg<MessageOptions>,
+) {
+    const { kind, embed, ...messageOptions } = arg;
     return { kind, embeds: [embed], ...messageOptions };
 }
 

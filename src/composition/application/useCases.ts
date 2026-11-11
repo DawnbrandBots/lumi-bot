@@ -76,20 +76,19 @@ const USE_CASES = {
     search: SEARCH_USE_CASES,
 } as const;
 
-export function composeUseCases({
-    queries,
-    repositories,
-    services,
-    middleware,
-}: {
+export function composeUseCases(arg: {
     readonly queries: TApplicationQueries;
     readonly repositories: TApplicationRepositories;
     readonly services: TApplicationServices;
     readonly middleware: TBuildableFunctionMiddleware;
 }): TApplicationUseCases {
     return {
-        admin: buildDependentFunctionsRecord({ repositories }, USE_CASES.admin, middleware),
-        lfg: buildDependentFunctionsRecord({ repositories, services: services.lfg }, USE_CASES.lfg, middleware),
-        search: buildDependentFunctionsRecord({ queries }, USE_CASES.search, middleware),
+        admin: buildDependentFunctionsRecord(arg, USE_CASES.admin, arg.middleware),
+        lfg: buildDependentFunctionsRecord(
+            { repositories: arg.repositories, services: arg.services.lfg },
+            USE_CASES.lfg,
+            arg.middleware,
+        ),
+        search: buildDependentFunctionsRecord(arg, USE_CASES.search, arg.middleware),
     };
 }

@@ -6,10 +6,7 @@ import { composeQueries } from "./infrastructure/queries.ts";
 import { composeRepositories } from "./infrastructure/repositories.ts";
 import type { TBuildableFunctionMiddleware } from "./utils/buildDependentFunctionsRecord.ts";
 
-export function composeInfrastructure({
-    em,
-    searchEngine,
-}: {
+export function composeInfrastructure(arg: {
     readonly em: EntityManager;
     readonly searchEngine: ISearchEngine<TSearchIndexEntry>;
 }): {
@@ -18,8 +15,8 @@ export function composeInfrastructure({
     readonly withinTransaction: TBuildableFunctionMiddleware;
 } {
     return {
-        queries: composeQueries({ em, searchEngine }),
-        repositories: composeRepositories({ em }),
-        withinTransaction: getWithinTransaction(em),
+        queries: composeQueries(arg),
+        repositories: composeRepositories(arg),
+        withinTransaction: getWithinTransaction(arg.em),
     };
 }

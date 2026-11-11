@@ -183,7 +183,7 @@ function formatEffectiveness(amount: ISpellEffectValue | TSpellEffectValue, prep
     }
 
     return `${amount.effectiveness
-        .map(({ base, appliesTo }) => `${base} ${preposition} ${describeUnitSelector(appliesTo)}`)
+        .map((arg) => `${arg.base} ${preposition} ${describeUnitSelector(arg.appliesTo)}`)
         .join(", ")}`;
 }
 

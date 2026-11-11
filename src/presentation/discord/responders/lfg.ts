@@ -42,39 +42,35 @@ async function sendPublicCopy(
  * If the interaction was sent from the LFG channel, the reply is public.
  * Else, the reply is ephemeral and a public message is sent to the LFG channel if it exists.
  */
-export async function lfgResponder({
-    guildConfig,
-    interaction,
-    result,
-}: {
+export async function lfgResponder(arg: {
     readonly guildConfig: PickDeep<TAdminGuildConfig, "lfgChannel"> | null;
     readonly interaction: TLfgResponseInteraction;
     readonly result: TLfgPresentationResult;
 }): Promise<void> {
-    const lfgChannelExists = !!guildConfig?.lfgChannel;
-    const interactionSentFromLfgChannel = lfgChannelExists && interaction.channelId === guildConfig.lfgChannel;
+    const lfgChannelExists = !!arg.guildConfig?.lfgChannel;
+    const interactionSentFromLfgChannel = lfgChannelExists && arg.interaction.channelId === arg.guildConfig.lfgChannel;
 
     const maybePublicMessageBase = mapLfgResultToMessageBase({
-        result,
-        callerId: interaction.user.id,
+        result: arg.result,
+        callerId: arg.interaction.user.id,
         isPublic: interactionSentFromLfgChannel,
     });
 
     const displayToEveryone =
-        "options" in interaction && interaction.options?.getBoolean(SHOW_RESPONSE_OPTION_NAME, false) === true;
+        "options" in arg.interaction && arg.interaction.options?.getBoolean(SHOW_RESPONSE_OPTION_NAME, false) === true;
     const shouldReplyEphemerally =
         !displayToEveryone && (maybePublicMessageBase.kind !== EMessageKind.POSITIVE || !interactionSentFromLfgChannel);
     const maybePublicMessage = shouldReplyEphemerally
         ? { ...maybePublicMessageBase, flags: [MessageFlags.Ephemeral] as const }
         : maybePublicMessageBase;
 
-    await interaction.reply(maybePublicMessage);
+    await arg.interaction.reply(maybePublicMessage);
     if (maybePublicMessageBase.kind === EMessageKind.POSITIVE && lfgChannelExists && !interactionSentFromLfgChannel) {
         const publicMessageBase = mapLfgResultToMessageBase({
-            result,
-            callerId: interaction.user.id,
+            result: arg.result,
+            callerId: arg.interaction.user.id,
             isPublic: true,
         });
-        await sendPublicCopy(interaction, guildConfig.lfgChannel, publicMessageBase);
+        await sendPublicCopy(arg.interaction, arg.guildConfig.lfgChannel, publicMessageBase);
     }
 }

@@ -42,39 +42,36 @@ function getRoomCodeOption(name: string) {
     return ROOM_CODE;
 }
 
-function getResponseFixture({
-    channelId,
-    send = vi.fn().mockResolvedValue({}),
-    channelExists = true,
-    showResponse = false,
-}: {
+function getResponseFixture(arg: {
     readonly channelId: string;
     readonly send?: ReturnType<typeof vi.fn>;
     readonly channelExists?: boolean;
     readonly showResponse?: boolean;
 }) {
-    const channelFetch = vi.fn().mockResolvedValue(channelExists ? { type: ChannelType.GuildText, send } : null);
+    const send = arg.send ?? vi.fn().mockResolvedValue({});
+    const channelFetch = vi
+        .fn()
+        .mockResolvedValue((arg.channelExists ?? true) ? { type: ChannelType.GuildText, send } : null);
 
     const interaction = {
         ...getInteractionFixture(GUILD_ID),
-        channelId,
+        channelId: arg.channelId,
         user: { id: USER_ID },
         guild: { channels: { fetch: channelFetch } },
-        options: { getBoolean: vi.fn().mockReturnValue(showResponse) },
+        options: { getBoolean: vi.fn().mockReturnValue(arg.showResponse ?? false) },
     };
     return { channelFetch, interaction, send };
 }
 
-function getRolePingFixture({
-    roleId = ROLE_ID,
-    roleExists = true,
-    ...responseOptions
-}: Parameters<typeof getResponseFixture>[0] & {
-    readonly roleId?: string;
-    readonly roleExists?: boolean;
-}) {
-    const fixture = getResponseFixture(responseOptions);
-    const roleFetch = vi.fn().mockResolvedValue(roleExists ? { id: roleId } : null);
+function getRolePingFixture(
+    arg: Parameters<typeof getResponseFixture>[0] & {
+        readonly roleId?: string;
+        readonly roleExists?: boolean;
+    },
+) {
+    const fixture = getResponseFixture(arg);
+    const roleId = arg.roleId ?? ROLE_ID;
+    const roleFetch = vi.fn().mockResolvedValue((arg.roleExists ?? true) ? { id: roleId } : null);
     return {
         ...fixture,
         roleFetch,
@@ -102,12 +99,7 @@ function getGuildConfigFixture(channel: string | null, lfgRolePingCooldownMinute
     };
 }
 
-function getPingUseCaseFixture({
-    channel,
-    lfgRole = null,
-    lfgRoleLastPingedAt = null,
-    lfgRolePingCooldownMinutes = null,
-}: {
+function getPingUseCaseFixture(arg: {
     readonly channel: string | null;
     readonly lfgRole?: string | null;
     readonly lfgRoleLastPingedAt?: Date | null;
@@ -115,10 +107,12 @@ function getPingUseCaseFixture({
 }) {
     return {
         admin: {
-            ...getGuildConfigFixture(channel, lfgRolePingCooldownMinutes).admin,
+            ...getGuildConfigFixture(arg.channel, arg.lfgRolePingCooldownMinutes ?? null).admin,
             getLfgRoleConfig: vi.fn<TAdminUseCases["getLfgRoleConfig"]>().mockResolvedValue({
                 kind: EAdminResultKind.LFG_GET_ROLE_CONFIG,
-                value: lfgRole ? { role: lfgRole, lastPingedAt: lfgRoleLastPingedAt?.toISOString() ?? null } : null,
+                value: arg.lfgRole
+                    ? { role: arg.lfgRole, lastPingedAt: arg.lfgRoleLastPingedAt?.toISOString() ?? null }
+                    : null,
             }),
             setLfgRoleLastPingedAt: vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>().mockResolvedValue(undefined),
         },

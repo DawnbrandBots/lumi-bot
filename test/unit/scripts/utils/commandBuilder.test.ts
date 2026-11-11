@@ -174,8 +174,8 @@ const tooManyChoices: ICommandRegistrationData = {
 };
 
 describe(getSlashCommandBuilder.name, () => {
-    test.each(allCommandRuntimeInfo)("rebuilds /$commandRegistrationData.name", ({ commandRegistrationData }) => {
-        expect(getSlashCommandBuilder(commandRegistrationData).toJSON()).toMatchObject(commandRegistrationData);
+    test.each(allCommandRuntimeInfo)("rebuilds /$commandRegistrationData.name", (arg) => {
+        expect(getSlashCommandBuilder(arg.commandRegistrationData).toJSON()).toMatchObject(arg.commandRegistrationData);
     });
 
     test.each([

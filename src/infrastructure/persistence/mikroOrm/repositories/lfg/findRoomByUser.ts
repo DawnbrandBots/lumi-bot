@@ -4,9 +4,9 @@ import { LfgRoomPlayer } from "../../models/lfg/roomPlayer.ts";
 import type { TLfgRepositoryFunction } from "./types.ts";
 
 export const findRoomByUser: TLfgRepositoryFunction<TLfgRepository["findRoomByUser"]> = async (
-    { em },
+    arg,
     { guildId, userId },
 ) => {
-    const player = await em.findOne(LfgRoomPlayer, { userId, room: { guildId } }, { populate: ["room.players"] });
+    const player = await arg.em.findOne(LfgRoomPlayer, { userId, room: { guildId } }, { populate: ["room.players"] });
     return player ? toLfgRoom(player.room) : null;
 };

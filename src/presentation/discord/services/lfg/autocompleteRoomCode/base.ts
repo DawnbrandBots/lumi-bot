@@ -6,13 +6,13 @@ export type AutocompleteRoomCode = TServiceBase<"autocompleteRoomCode", "useCase
 export const autocompleteRoomCodeBase: (
     dependencies: Parameters<AutocompleteRoomCode>[0],
     input: { omitFullRooms: boolean; interaction: Parameters<AutocompleteRoomCode>[1] },
-) => ReturnType<AutocompleteRoomCode> = async function ({ useCases }, { interaction, omitFullRooms }) {
+) => ReturnType<AutocompleteRoomCode> = async function (arg, { interaction, omitFullRooms }) {
     if (!interaction.guildId) {
         return [];
     }
 
     const focusedOption = interaction.options.getFocused(true);
-    const { value: rooms } = await useCases.lfg.getRoomList({ guildId: interaction.guildId, omitFullRooms });
+    const { value: rooms } = await arg.useCases.lfg.getRoomList({ guildId: interaction.guildId, omitFullRooms });
     return (
         rooms
             .filter((room) => room.code.includes(focusedOption.value))

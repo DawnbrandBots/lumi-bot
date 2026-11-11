@@ -15,14 +15,11 @@ const APPLICATION_QUERIES = {
     },
 } as const;
 
-export function composeQueries({
-    em,
-    searchEngine,
-}: {
+export function composeQueries(arg: {
     readonly em: EntityManager;
     readonly searchEngine: ISearchEngine<TSearchIndexEntry>;
 }): TApplicationQueries {
     return {
-        search: buildDependentFunctionsRecord({ em, searchEngine }, APPLICATION_QUERIES.search),
+        search: buildDependentFunctionsRecord(arg, APPLICATION_QUERIES.search),
     };
 }

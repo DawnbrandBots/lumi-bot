@@ -6,13 +6,11 @@ import { Spell } from "../models/game/spell.ts";
 import { Weapon } from "../models/game/weapon.ts";
 import { WeaponSkill } from "../models/game/weaponSkill.ts";
 
-export async function getEntitiesForGeneratingSearchAliases({
-    em,
-}: {
+export async function getEntitiesForGeneratingSearchAliases(arg: {
     readonly em: SqlEntityManager;
 }): Promise<TSearchAliasEntities> {
     // Fork EM to not preserve (even partially) loaded entities in memory.
-    const localEm = em.fork();
+    const localEm = arg.em.fork();
 
     const weapons = await localEm.findAll(Weapon, { populate: ["prfDisciple"] });
     const disciples = await localEm.findAll(Disciple, { populate: ["prfWeapon", "spells"] });

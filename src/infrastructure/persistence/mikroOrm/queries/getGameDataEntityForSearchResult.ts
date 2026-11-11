@@ -60,11 +60,11 @@ function getFromEntityManager<Kind extends TSearchKind>(arg: {
 }
 
 export async function getGameDataEntityForSearchResult<Kind extends TSearchKind>(
-    { em }: { em: EntityManager },
+    arg: { em: EntityManager },
     searchItem: { kind: Kind; id: string },
 ) {
     // TODO: figure out the correct types here
     const config = SEARCH_CONFIGS[searchItem.kind];
     const query = { id: searchItem.id } as FilterQuery<TSearchOrmEntity<Kind>>;
-    return getFromEntityManager({ em, config, query });
+    return getFromEntityManager({ em: arg.em, config, query });
 }

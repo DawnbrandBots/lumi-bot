@@ -37,8 +37,8 @@ export class Disciple extends DiscipleSchema.class implements IDisciple {
 
     public get supports(): Iterable<IDisciple> {
         return [
-            ...this.supportsAsDiscipleOne.getItems().map(({ discipleTwo }) => discipleTwo),
-            ...this.supportsAsDiscipleTwo.getItems().map(({ discipleOne }) => discipleOne),
+            ...this.supportsAsDiscipleOne.getItems().map((arg) => arg.discipleTwo),
+            ...this.supportsAsDiscipleTwo.getItems().map((arg) => arg.discipleOne),
         ];
     }
 
@@ -50,12 +50,12 @@ export class Disciple extends DiscipleSchema.class implements IDisciple {
         return DiscipleRules.baseAtk(this);
     }
 
-    public getHp({ level }: { level: number }): number {
-        return DiscipleRules.hp({ discipleData: this, level });
+    public getHp(arg: { level: number }): number {
+        return DiscipleRules.hp({ discipleData: this, level: arg.level });
     }
 
-    public getAtk({ level }: { level: number }): number {
-        return DiscipleRules.atk({ discipleData: this, level });
+    public getAtk(arg: { level: number }): number {
+        return DiscipleRules.atk({ discipleData: this, level: arg.level });
     }
 }
 DiscipleSchema.setClass(Disciple);

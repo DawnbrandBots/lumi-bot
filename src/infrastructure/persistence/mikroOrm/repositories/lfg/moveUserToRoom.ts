@@ -6,11 +6,11 @@ import { getRoomEntityById } from "./getRoomEntityById.ts";
 import type { TLfgRepositoryFunction } from "./types.ts";
 
 export const moveUserToRoom: TLfgRepositoryFunction<TLfgRepository["moveUserToRoom"]> = async (
-    { em },
+    arg,
     { roomId, userId },
 ) => {
-    const room = await getRoomEntityById({ em }, { roomId });
-    const player = em.create(LfgRoomPlayer, {
+    const room = await getRoomEntityById(arg, { roomId });
+    const player = arg.em.create(LfgRoomPlayer, {
         id: randomUUID(),
         userId,
         room,

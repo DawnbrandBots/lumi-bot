@@ -5,12 +5,10 @@ import { getEntitiesForGeneratingSearchAliases } from "../../infrastructure/pers
 import { FuseSearchEngine } from "../../infrastructure/search/fuse/engine.ts";
 import type { ISearchEngine } from "../../infrastructure/search/types.ts";
 
-export async function createSearchEngine({
-    em,
-}: {
+export async function createSearchEngine(arg: {
     readonly em: EntityManager;
 }): Promise<ISearchEngine<TSearchIndexEntry>> {
-    const entitiesForGeneratingSearchAliases = await getEntitiesForGeneratingSearchAliases({ em });
+    const entitiesForGeneratingSearchAliases = await getEntitiesForGeneratingSearchAliases(arg);
     const searchItems = generateSearchIndexEntries(entitiesForGeneratingSearchAliases);
     return new FuseSearchEngine({ items: searchItems });
 }
