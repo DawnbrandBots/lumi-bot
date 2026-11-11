@@ -6,7 +6,7 @@ import formatSpellValues from "./spell/formatSpellValues.ts";
 import { describeSpellEffects } from "./spellEffectDescriptions.ts";
 import spellEffectsValues from "./spellEffectValues/spellEffectsValues.ts";
 
-export default function mapSpellToMessage(spell: ISpell) {
+export default function spell(spell: ISpell) {
     const propertiesStr = [
         `${spell.uses ? (spell.uses === 1 ? "Single use" : `${spell.uses} uses`) : "Infinite uses"}`,
         `${spell.cooldown}s cooldown`,

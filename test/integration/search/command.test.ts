@@ -1,7 +1,7 @@
 import type { EntityManager } from "@mikro-orm/sqlite";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
-import { composeApplication } from "../../../src/composition/application.ts";
-import { composeInfrastructure } from "../../../src/composition/infrastructure.ts";
+import application from "../../../src/composition/application.ts";
+import infrastructure from "../../../src/composition/infrastructure.ts";
 import { createSearchEngine } from "../../../src/composition/infrastructure/search.ts";
 import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
 import type { TSearchIndexEntry } from "../../../src/domain/search/types.ts";
@@ -18,8 +18,8 @@ beforeAll(async () => {
     orm = await initTestGameOrm();
     em = orm.em.fork({ useContext: true });
     searchEngine = await createSearchEngine({ em });
-    const { queries, repositories, withinTransaction } = composeInfrastructure({ em, searchEngine });
-    const { useCases } = composeApplication({ queries, repositories, useCaseMiddleware: withinTransaction });
+    const { queries, repositories, withinTransaction } = infrastructure({ em, searchEngine });
+    const { useCases } = application({ queries, repositories, useCaseMiddleware: withinTransaction });
     searchCommand = (interaction) => COMMANDS.search({ useCases }, interaction);
 });
 

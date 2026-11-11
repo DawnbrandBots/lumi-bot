@@ -27,7 +27,7 @@ import buildDependentFunction from "./utils/buildDependentFunction.ts";
 export type TInteractionCreateEventInteraction = ClientEvents[Events.InteractionCreate][0];
 export type THandleInteractionCreate = (interaction: TInteractionCreateEventInteraction) => Promise<void>;
 
-export function composePresentation(arg: { readonly useCases: TApplicationUseCases }) {
+export default function presentation(arg: { readonly useCases: TApplicationUseCases }) {
     const presentationDependencies = arg;
 
     const messageCreateHandler: THandleMessageCreate = (interaction) =>

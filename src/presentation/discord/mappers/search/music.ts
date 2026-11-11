@@ -2,7 +2,7 @@ import { subtext } from "discord.js";
 import type { IMusic } from "../../../../domain/game/models/music.types.ts";
 import formatShadowMusicFor from "./music/formatShadowMusicFor.ts";
 
-export default function mapMusicToMessage(music: IMusic) {
+export default function music(music: IMusic) {
     const shadowMusicFor = formatShadowMusicFor({
         shadowMusicFor: music.shadowMusicFor,
         intro: "Music that plays in Moon Room for Shadow",

@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
-import mapWeaponSkillToMessage from "../../../../../../src/presentation/discord/mappers/search/weaponSkill.ts";
+import weaponSkillToMessage from "../../../../../../src/presentation/discord/mappers/search/weaponSkill.ts";
 import { WEAPON_SKILL } from "./weaponSkill.fixtures.ts";
 
-describe(mapWeaponSkillToMessage.name, () => {
+describe(weaponSkillToMessage.name, () => {
     test.each([
         ["with weapon type and unique usages", WEAPON_SKILL],
         [
@@ -14,6 +14,6 @@ describe(mapWeaponSkillToMessage.name, () => {
             },
         ],
     ])("%s", (_, weaponSkill) => {
-        expect(mapWeaponSkillToMessage(weaponSkill)).toMatchSnapshot();
+        expect(weaponSkillToMessage(weaponSkill)).toMatchSnapshot();
     });
 });

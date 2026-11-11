@@ -5,7 +5,7 @@ import formatShadowMusicStrValue from "./disciple/formatShadowMusicStrValue.ts";
 import getDiscipleBaseStatsTable from "./disciple/getDiscipleBaseStatsTable.ts";
 import { describeSpellEffects } from "./spellEffectDescriptions.ts";
 
-export default function mapDiscipleToMessage(disciple: IDisciple) {
+export default function disciple(disciple: IDisciple) {
     const typesStr = `${disciple.weaponType.name} ${disciple.movementType.name} disciple`;
 
     const shadowMusicStr = `${bold("Theme")}: ${formatShadowMusicStrValue(disciple.shadowMusic)}${disciple.shadowResultsScreenMusic.url ? ` (${formatShadowMusicStrValue({ name: "results screen", url: disciple.shadowResultsScreenMusic.url })})` : ""}`;

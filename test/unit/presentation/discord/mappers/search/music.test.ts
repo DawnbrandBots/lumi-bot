@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
-import mapMusicToMessage from "../../../../../../src/presentation/discord/mappers/search/music.ts";
+import musicToMessage from "../../../../../../src/presentation/discord/mappers/search/music.ts";
 import { MUSIC } from "./music.fixtures.ts";
 
-describe(mapMusicToMessage.name, () => {
+describe(musicToMessage.name, () => {
     test.each([
         ["with a URL and linked disciple", MUSIC],
         [
@@ -20,6 +20,6 @@ describe(mapMusicToMessage.name, () => {
             },
         ],
     ])("%s", (_, music) => {
-        expect(mapMusicToMessage(music)).toMatchSnapshot();
+        expect(musicToMessage(music)).toMatchSnapshot();
     });
 });

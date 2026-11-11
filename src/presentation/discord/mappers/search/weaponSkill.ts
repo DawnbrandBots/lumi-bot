@@ -2,7 +2,7 @@ import { bold } from "discord.js";
 import type { IWeaponSkill } from "../../../../domain/game/models/weaponSkill.types.ts";
 import getWeaponTypeSkillRankString from "./weaponSkill/getWeaponTypeSkillRankString.ts";
 
-export default function mapWeaponSkillToMessage(weaponSkill: IWeaponSkill) {
+export default function weaponSkill(weaponSkill: IWeaponSkill) {
     const description = [
         `${bold("Effect")}: ${weaponSkill.description}`,
         `${bold("Weapons")}: ${[

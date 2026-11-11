@@ -5,7 +5,7 @@ import { composeServices } from "./application/services.ts";
 import { composeUseCases } from "./application/useCases.ts";
 import type { TBuildableFunctionMiddleware } from "./utils/buildDependentFunctionsRecord.ts";
 
-export function composeApplication(arg: {
+export default function application(arg: {
     readonly queries: TApplicationQueries;
     readonly repositories: TApplicationRepositories;
     readonly useCaseMiddleware: TBuildableFunctionMiddleware;

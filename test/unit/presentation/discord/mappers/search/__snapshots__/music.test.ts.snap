@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`mapMusicToMessage > with a URL and linked disciple 1`] = `
+exports[`music > with a URL and linked disciple 1`] = `
 {
   "followUps": [
     {
@@ -16,7 +16,7 @@ exports[`mapMusicToMessage > with a URL and linked disciple 1`] = `
 }
 `;
 
-exports[`mapMusicToMessage > without a URL 1`] = `
+exports[`music > without a URL 1`] = `
 {
   "followUps": [],
   "reply": {
@@ -29,7 +29,7 @@ Music that plays in Moon Room for Shadow Kurt.",
 }
 `;
 
-exports[`mapMusicToMessage > without linked disciples 1`] = `
+exports[`music > without linked disciples 1`] = `
 {
   "followUps": [
     {

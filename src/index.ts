@@ -1,9 +1,9 @@
 import debug from "debug";
 import { Client, Events, GatewayIntentBits } from "discord.js";
-import { composeApplication } from "./composition/application.ts";
-import { composeInfrastructure } from "./composition/infrastructure.ts";
+import application from "./composition/application.ts";
+import infrastructure from "./composition/infrastructure.ts";
 import { createSearchEngine } from "./composition/infrastructure/search.ts";
-import { composePresentation } from "./composition/presentation.ts";
+import presentation from "./composition/presentation.ts";
 import { appMikroOrmConfig } from "./infrastructure/persistence/mikroOrm/config.ts";
 import { initOrm } from "./infrastructure/persistence/mikroOrm/orm.ts";
 
@@ -14,15 +14,15 @@ const orm = await initOrm(appMikroOrmConfig);
 const em = orm.em.fork({ useContext: true });
 const searchEngine = await createSearchEngine({ em });
 
-const { queries, repositories, withinTransaction } = composeInfrastructure({ em, searchEngine });
+const { queries, repositories, withinTransaction } = infrastructure({ em, searchEngine });
 
-const { useCases: builtUseCases } = composeApplication({
+const { useCases: builtUseCases } = application({
     queries,
     repositories,
     useCaseMiddleware: withinTransaction,
 });
 
-const eventHandlers = composePresentation({ useCases: builtUseCases });
+const eventHandlers = presentation({ useCases: builtUseCases });
 
 const intents = [GatewayIntentBits.Guilds, GatewayIntentBits.MessageContent, GatewayIntentBits.GuildMessages];
 const bot = new Client({ intents });

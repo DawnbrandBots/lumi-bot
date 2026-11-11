@@ -3,6 +3,7 @@ import eslintConfigPrettier from "eslint-config-prettier/flat";
 import { defineConfig } from "eslint/config";
 import globals from "globals";
 import tseslint from "typescript-eslint";
+import defaultFunctionMatchesFilename from "./scripts/eslint/defaultFunctionMatchesFilename.ts";
 
 const checkedFiles = ["eslint.config.ts", "{scripts,src,test}/**/*.{js,mjs,cjs,ts,mts,cts}"];
 export default defineConfig(
@@ -18,7 +19,13 @@ export default defineConfig(
                 projectService: true,
             },
         },
+        plugins: {
+            local: {
+                rules: { "default-function-matches-filename": defaultFunctionMatchesFilename },
+            },
+        },
         rules: {
+            "local/default-function-matches-filename": "error",
             "no-restricted-syntax": [
                 "error",
                 {

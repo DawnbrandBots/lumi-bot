@@ -2,7 +2,7 @@ import { bold, italic, unorderedList, type APIEmbed } from "discord.js";
 import type { IWeapon } from "../../../../domain/game/models/weapon.types.ts";
 import toAsciiTable from "../../../../utils/toAsciiTable.ts";
 
-export default function mapWeaponToMessage(weapon: IWeapon) {
+export default function weapon(weapon: IWeapon) {
     const introStr = `Level ${weapon.level} ${weapon.weaponType.name}${weapon.prfDisciple ? `, exclusive to ${weapon.prfDisciple.name}` : ""}`;
 
     const statsTable = [

@@ -1,8 +1,8 @@
 import { MikroORM } from "@mikro-orm/sqlite";
 import { afterEach, beforeEach } from "vitest";
 import type { TAdminUseCases } from "../../../../src/application/admin/useCases.types.ts";
-import { composeApplication } from "../../../../src/composition/application.ts";
-import { composeInfrastructure } from "../../../../src/composition/infrastructure.ts";
+import application from "../../../../src/composition/application.ts";
+import infrastructure from "../../../../src/composition/infrastructure.ts";
 import { GuildConfig } from "../../../../src/infrastructure/persistence/mikroOrm/models/admin/config.ts";
 import { GuildConfigLfgRole } from "../../../../src/infrastructure/persistence/mikroOrm/models/admin/configLfgRole.ts";
 import { migrationMikroOrmConfig } from "../../../mikro-orm.test.config.ts";
@@ -30,11 +30,11 @@ export function useAdminUseCases() {
         orm = await MikroORM.init(config);
         await orm.schema.create();
         const em = orm.em.fork({ useContext: true });
-        const { queries, repositories, withinTransaction } = composeInfrastructure({
+        const { queries, repositories, withinTransaction } = infrastructure({
             em,
             searchEngine: EMPTY_SEARCH_ENGINE,
         });
-        useCases = composeApplication({ queries, repositories, useCaseMiddleware: withinTransaction }).useCases.admin;
+        useCases = application({ queries, repositories, useCaseMiddleware: withinTransaction }).useCases.admin;
     });
 
     afterEach(async () => {
