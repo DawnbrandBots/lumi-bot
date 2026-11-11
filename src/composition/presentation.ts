@@ -22,7 +22,7 @@ import { AUTOCOMPLETE } from "./presentation/autocomplete.ts";
 import { COMMANDS } from "./presentation/commands.ts";
 import getRawAutocompleteHandlerFromHandlers from "./presentation/getAutocompleteHandler.ts";
 import getRawCommandRunHandlerFromCommands from "./presentation/getCommandRunHandler.ts";
-import { buildDependentFunction } from "./utils/buildDependentFunctionsRecord.ts";
+import buildDependentFunction from "./utils/buildDependentFunction.ts";
 
 export type TInteractionCreateEventInteraction = ClientEvents[Events.InteractionCreate][0];
 export type THandleInteractionCreate = (interaction: TInteractionCreateEventInteraction) => Promise<void>;

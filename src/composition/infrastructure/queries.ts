@@ -5,7 +5,7 @@ import { getGameDataEntityForSearchResult } from "../../infrastructure/persisten
 import { getBestSearchIndexEntry } from "../../infrastructure/search/queries/getBestSearchIndexEntry.ts";
 import { getSearchIndexEntries } from "../../infrastructure/search/queries/getSearchIndexEntries.ts";
 import type { ISearchEngine } from "../../infrastructure/search/types.ts";
-import { buildDependentFunctionsRecord } from "../utils/buildDependentFunctionsRecord.ts";
+import buildDependentFunctionsRecord from "../utils/buildDependentFunctionsRecord.ts";
 
 const APPLICATION_QUERIES = {
     search: {

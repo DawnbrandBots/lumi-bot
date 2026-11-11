@@ -6,7 +6,7 @@ import { removePlayerFromRoom } from "../../application/lfg/services/removePlaye
 import { transferRoom } from "../../application/lfg/services/transferRoom.ts";
 import type { TLfgServices } from "../../application/lfg/types.ts";
 import type { TApplicationRepositories } from "../../application/repositories.types.ts";
-import { buildDependentFunctionsRecord } from "../utils/buildDependentFunctionsRecord.ts";
+import buildDependentFunctionsRecord from "../utils/buildDependentFunctionsRecord.ts";
 
 const SERVICES = {
     lfg: {

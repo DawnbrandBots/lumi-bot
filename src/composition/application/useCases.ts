@@ -28,8 +28,7 @@ import type { TApplicationRepositories } from "../../application/repositories.ty
 import { resolveSearchInput } from "../../application/search/useCases/resolveSearchInput.ts";
 import { suggestSearchResults } from "../../application/search/useCases/suggestSearchResults.ts";
 import type { TApplicationUseCases } from "../../application/useCases.types.ts";
-import {
-    buildDependentFunctionsRecord,
+import buildDependentFunctionsRecord, {
     type TBuildableFunctionMiddleware,
 } from "../utils/buildDependentFunctionsRecord.ts";
 import type { TApplicationServices } from "./services.ts";

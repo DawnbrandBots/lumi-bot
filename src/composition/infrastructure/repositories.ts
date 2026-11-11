@@ -24,7 +24,7 @@ import { removeRoom } from "../../infrastructure/persistence/mikroOrm/repositori
 import { removeRoomPlayer } from "../../infrastructure/persistence/mikroOrm/repositories/lfg/removeRoomPlayer.ts";
 import { setRoomOwner } from "../../infrastructure/persistence/mikroOrm/repositories/lfg/setRoomOwner.ts";
 import type { TLfgRepositoryFunction } from "../../infrastructure/persistence/mikroOrm/repositories/lfg/types.ts";
-import { buildDependentFunctionsRecord } from "../utils/buildDependentFunctionsRecord.ts";
+import buildDependentFunctionsRecord from "../utils/buildDependentFunctionsRecord.ts";
 
 const ADMIN_REPOSITORY: { [K in keyof TAdminRepository]: TAdminRepositoryFunction<TAdminRepository[K]> } = {
     addLfgRole,
