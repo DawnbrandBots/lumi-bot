@@ -1,6 +1,7 @@
 import debug from "debug";
 import { ChannelType, type InteractionReplyOptions } from "discord.js";
 import type { TResponsePlan } from "./responsePlan.ts";
+import type { TCommandGuild } from "../commands/interaction.types.ts";
 import withVisibility from "./executeResponsePlan/withVisibility.ts";
 
 const log = debug("bot:response");
@@ -9,20 +10,14 @@ const log = debug("bot:response");
 export default async function executeResponsePlan(arg: {
     readonly interaction: {
         reply(message: InteractionReplyOptions): Promise<unknown>;
-        followUp(message: InteractionReplyOptions): Promise<unknown>;
-        readonly guild?: {
-            readonly channels: {
-                fetch(id: string): Promise<{
-                    readonly type: ChannelType;
-                    send(message: InteractionReplyOptions): Promise<unknown>;
-                } | null>;
-            };
-        } | null;
+        followUp?(message: InteractionReplyOptions): Promise<unknown>;
+        readonly guild?: Pick<TCommandGuild, "channels"> | null;
     };
     readonly plan: TResponsePlan;
 }): Promise<void> {
     await arg.interaction.reply(withVisibility(arg.plan.reply));
     for (const followUp of arg.plan.followUps ?? []) {
+        if (!arg.interaction.followUp) throw new Error("Interaction does not support follow-up messages.");
         await arg.interaction.followUp(withVisibility(followUp));
     }
     for (const post of arg.plan.channelPosts ?? []) {

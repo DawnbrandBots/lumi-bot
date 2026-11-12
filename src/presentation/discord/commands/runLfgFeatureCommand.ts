@@ -1,26 +1,34 @@
 import type { PickDeep } from "type-fest";
-import lfgResponder, { type TLfgResponseInteraction } from "../responders/lfgResponder.ts";
+import executeResponsePlan from "../responders/executeResponsePlan.ts";
+import planLfgResponse from "../responders/planLfgResponse.ts";
+import type { TLfgResponseInteraction } from "../responders/planLfgResponse.ts";
 import type { TUncheckedGuildInteraction } from "./interaction.types.ts";
 import type { TLfgFeatureCommand } from "./lfg/types.ts";
 import { runLfgWithGuild } from "./runLfgWithGuild.ts";
 import type { TCommandArgs, TCommandRunHandler } from "./types.ts";
 
-export function runLfgFeatureCommand<Dependencies, Interaction>(
-    command: TLfgFeatureCommand<Dependencies, Interaction>,
-): TCommandRunHandler<
+export function runLfgFeatureCommand<Dependencies, Interaction>(arg: {
+    readonly command: TLfgFeatureCommand<Dependencies, Interaction>;
+    readonly showResponse?: (interaction: TLfgResponseInteraction) => boolean;
+}): TCommandRunHandler<
     Dependencies & PickDeep<TCommandArgs, "useCases.admin.getGuildConfig">,
     TUncheckedGuildInteraction<Interaction> & TLfgResponseInteraction
 > {
-    return (arg, interaction) =>
-        runLfgWithGuild<Interaction, TLfgResponseInteraction>({
+    return async (dependencies, interaction) => {
+        const plan = await runLfgWithGuild<Interaction, TLfgResponseInteraction>({
             interaction,
             run: async (guildInteraction) => {
-                const configResult = await arg.useCases.admin.getGuildConfig({ guildId: guildInteraction.guildId });
-                await lfgResponder({
+                const configResult = await dependencies.useCases.admin.getGuildConfig({
+                    guildId: guildInteraction.guildId,
+                });
+                return planLfgResponse({
                     guildConfig: configResult.value,
                     interaction: guildInteraction,
-                    result: await command(arg, guildInteraction),
+                    result: await arg.command(dependencies, guildInteraction),
+                    showResponse: arg.showResponse?.(guildInteraction),
                 });
             },
         });
+        await executeResponsePlan({ interaction, plan });
+    };
 }

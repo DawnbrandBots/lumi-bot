@@ -1,4 +1,4 @@
-import type { InteractionReplyOptions } from "discord.js";
+import type { InteractionReplyOptions, MessageCreateOptions } from "discord.js";
 
 export type TResponseMessage = {
     readonly message: InteractionReplyOptions;
@@ -8,5 +8,5 @@ export type TResponseMessage = {
 export type TResponsePlan = {
     readonly reply: TResponseMessage;
     readonly followUps?: readonly TResponseMessage[];
-    readonly channelPosts?: readonly { readonly channelId: string; readonly message: InteractionReplyOptions }[];
+    readonly channelPosts?: readonly { readonly channelId: string; readonly message: MessageCreateOptions }[];
 };

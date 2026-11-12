@@ -5,6 +5,7 @@ import type { TAdminUseCases } from "../../../src/application/admin/useCases.typ
 import { ELfgResultKind } from "../../../src/application/lfg/types.ts";
 import type { TLfgUseCases } from "../../../src/application/lfg/useCases.types.ts";
 import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
+import { SHOW_RESPONSE_OPTION_NAME } from "../../../src/presentation/discord/commands/constants.ts";
 import {
     LFG_CANNOT_PING_EVERYONE_DESCRIPTION,
     LFG_CODE_OPTION_NAME,
@@ -226,30 +227,26 @@ describe("lfg command", () => {
             expect.objectContaining({ flags: [MessageFlags.IsComponentsV2] }),
         );
         expect(channelFetch).not.toHaveBeenCalled();
+        expect(interaction.options.getBoolean).not.toHaveBeenCalled();
     });
 
-    test("replies publicly when requested", async () => {
+    test("status replies publicly when requested", async () => {
         const useCases = getGuildConfigFixture(null);
         const { interaction } = getResponseFixture({
             channelId: OTHER_CHANNEL_ID,
             showResponse: true,
         });
+        const getLfgStatus = vi.fn<TLfgUseCases["getLfgStatus"]>().mockResolvedValue({
+            kind: ELfgResultKind.STATUS,
+            value: { guildConfig: null, rooms: [] },
+        });
 
-        const createRoom = vi.fn<TLfgUseCases["createRoom"]>().mockResolvedValue(POSITIVE_RESULT);
-        await COMMANDS.lfg.create(
-            { useCases: { ...useCases, lfg: { createRoom } } },
-            {
-                ...interaction,
-                options: {
-                    ...interaction.options,
-                    getString: getRoomCodeOption,
-                },
-            },
-        );
+        await COMMANDS.lfg.status({ useCases: { ...useCases, lfg: { getLfgStatus } } }, interaction);
 
         expect(interaction.reply).toHaveBeenCalledWith(
             expect.not.objectContaining({ flags: [MessageFlags.Ephemeral] }),
         );
+        expect(interaction.options.getBoolean).toHaveBeenCalledWith(SHOW_RESPONSE_OPTION_NAME, false);
     });
 
     test("replies ephemerally to a non-positive result in the configured channel", async () => {

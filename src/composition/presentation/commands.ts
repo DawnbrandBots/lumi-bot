@@ -26,6 +26,7 @@ import { transfer as transferManagedLfgRoom } from "../../presentation/discord/c
 import { pingRoom as pingOwnedLfgRoom } from "../../presentation/discord/commands/lfg/pingRoom.ts";
 import { pingRoom as pingManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/pingRoom.ts";
 import { links } from "../../presentation/discord/commands/links.ts";
+import { SHOW_RESPONSE_OPTION_NAME } from "../../presentation/discord/commands/constants.ts";
 import { runLfgFeatureCommand } from "../../presentation/discord/commands/runLfgFeatureCommand.ts";
 import { runLfgManageFeatureCommand } from "../../presentation/discord/commands/runLfgManageFeatureCommand.ts";
 import { search } from "../../presentation/discord/commands/search.ts";
@@ -47,17 +48,20 @@ export const ADMIN_COMMANDS = {
 } satisfies TCommandRunHandlers<typeof adminCommandCommandRegistrationData>;
 
 export const LFG_COMMANDS = {
-    "ping-room": runLfgFeatureCommand(pingOwnedLfgRoom),
-    create: runLfgFeatureCommand(createOwnedLfgRoom),
-    "change-code": runLfgFeatureCommand(changeOwnedRoomCode),
-    join: runLfgFeatureCommand(joinLfgRoom),
-    transfer: runLfgFeatureCommand(transferOwnedRoom),
-    kick: runLfgFeatureCommand(kickFromOwnedRoom),
-    leave: runLfgFeatureCommand(leave),
-    disband: runLfgFeatureCommand(disbandOwnedRoom),
-    status: runLfgFeatureCommand(status),
-    help: runLfgFeatureCommand(lfgHelp),
-    ping: runLfgFeatureCommand(pingLfgRole),
+    "ping-room": runLfgFeatureCommand({ command: pingOwnedLfgRoom }),
+    create: runLfgFeatureCommand({ command: createOwnedLfgRoom }),
+    "change-code": runLfgFeatureCommand({ command: changeOwnedRoomCode }),
+    join: runLfgFeatureCommand({ command: joinLfgRoom }),
+    transfer: runLfgFeatureCommand({ command: transferOwnedRoom }),
+    kick: runLfgFeatureCommand({ command: kickFromOwnedRoom }),
+    leave: runLfgFeatureCommand({ command: leave }),
+    disband: runLfgFeatureCommand({ command: disbandOwnedRoom }),
+    status: runLfgFeatureCommand({
+        command: status,
+        showResponse: (interaction) => interaction.options?.getBoolean(SHOW_RESPONSE_OPTION_NAME, false) === true,
+    }),
+    help: runLfgFeatureCommand({ command: lfgHelp }),
+    ping: runLfgFeatureCommand({ command: pingLfgRole }),
 } satisfies TCommandRunHandlers<typeof lfgCommandCommandRegistrationData>;
 
 export const LFG_MANAGE_COMMANDS = {

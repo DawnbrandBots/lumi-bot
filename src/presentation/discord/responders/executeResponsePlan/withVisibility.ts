@@ -14,6 +14,6 @@ export default function withVisibility(arg: TResponseMessage): InteractionReplyO
     }
     return {
         ...arg.message,
-        flags: [arg.message.flags ?? [], MessageFlags.Ephemeral],
+        flags: arg.message.flags === undefined ? [MessageFlags.Ephemeral] : [arg.message.flags, MessageFlags.Ephemeral],
     };
 }
