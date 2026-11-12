@@ -29,6 +29,7 @@ import { links } from "../../presentation/discord/commands/links.ts";
 import { runLfgFeatureCommand } from "../../presentation/discord/commands/runLfgFeatureCommand.ts";
 import { runLfgManageFeatureCommand } from "../../presentation/discord/commands/runLfgManageFeatureCommand.ts";
 import { search } from "../../presentation/discord/commands/search.ts";
+import runResponsePlanCommand from "../../presentation/discord/commands/runResponsePlanCommand.ts";
 import type { TCommandRunHandlers, TCommandRunRegistry } from "../../presentation/discord/commands/types.ts";
 import withAdminPermission from "../../presentation/discord/commands/withAdminPermission.ts";
 
@@ -73,9 +74,9 @@ export const COMMANDS = {
     admin: ADMIN_COMMANDS,
     lfg: LFG_COMMANDS,
     "lfg-manage": LFG_MANAGE_COMMANDS,
-    search,
-    help,
-    links,
+    search: runResponsePlanCommand(search),
+    help: runResponsePlanCommand(help),
+    links: runResponsePlanCommand(links),
 } satisfies TCommandRunRegistry<TAllCommandRegistrationData>;
 
 export default COMMANDS;

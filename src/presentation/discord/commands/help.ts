@@ -1,5 +1,5 @@
 import { heading, inlineCode, unorderedList } from "discord.js";
-import type { TCommandInteraction, TCommandRunHandler } from "../commands/types.ts";
+import type { TResponsePlan } from "../responders/responsePlan.ts";
 import {
     DISCORD_BOT_DEVELOPMENT_FULL_MARKDOWN_SUPPORT,
     DISCORD_BOT_INTRODUCTION,
@@ -30,9 +30,6 @@ export const helpMessage = createNeutralMessage({
     },
 });
 
-export const help: TCommandRunHandler<object, Pick<TCommandInteraction, "reply">> = async function (
-    _dependencies,
-    interaction,
-) {
-    await interaction.reply(helpMessage);
+export const help = function (): TResponsePlan {
+    return { reply: { message: helpMessage, visibility: "public" } };
 };
