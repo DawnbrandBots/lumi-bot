@@ -1,10 +1,10 @@
-export { default as EAdminResultKind } from "./types/EAdminResultKind.ts";
+export { default as EAdminResultKind } from "./types/resultKinds.ts";
 export type { default as TAdminGuildConfig } from "./types/TAdminGuildConfig.ts";
 export type { default as TAdminLfgRoleConfig } from "./types/TAdminLfgRoleConfig.ts";
-export type { default as TAdminResult } from "./types/TAdminResult.ts";
-export type { default as TAdminResultOfKind } from "./types/TAdminResultOfKind.ts";
-export type { default as TAdminResultTypes } from "./types/TAdminResultTypes.ts";
-export type { default as TAdminResultValueByKind } from "./types/TAdminResultValueByKind.ts";
-export type { default as TAdminUseCaseBase } from "./types/TAdminUseCaseBase.ts";
-export type { default as TAdminUseCaseDependencies } from "./types/TAdminUseCaseDependencies.ts";
-export type { default as TAdminResultKinds } from "./types/TAdminResultKinds.ts";
+export type { default as TAdminResult } from "./types/result.ts";
+export type { default as TAdminResultOfKind } from "./types/resultOfKind.ts";
+export type { default as TAdminResultTypes } from "./types/useCases/results.ts";
+export type { default as TAdminResultValueByKind } from "./types/resultValueByKind.ts";
+export type { default as TAdminUseCaseBase } from "./types/useCases/base.ts";
+export type { default as TAdminUseCaseDependencies } from "./types/useCases/dependencies.ts";
+export type { default as TAdminResultKinds } from "./types/resultKindByUseCase.ts";

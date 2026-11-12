@@ -1,5 +1,5 @@
 import type { MaybePromise } from "../../../utils/types.ts";
-import type TLfgUseCaseDependencies from "./TLfgUseCaseDependencies.ts";
+import type TLfgUseCaseDependencies from "./useCases/dependencies.ts";
 
 type TLfgUseCase<Arg, Return> = (dependencies: TLfgUseCaseDependencies, arg: Arg) => MaybePromise<Return>;
 

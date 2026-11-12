@@ -1,6 +1,6 @@
 import { MikroORM } from "@mikro-orm/sqlite";
 import { afterEach, beforeEach } from "vitest";
-import type TLfgUseCases from "../../../../src/application/lfg/types/TLfgUseCases.ts";
+import type TLfgUseCases from "../../../../src/application/lfg/types/useCases.ts";
 import application from "../../../../src/composition/application.ts";
 import infrastructure from "../../../../src/composition/infrastructure.ts";
 import type { IUser } from "../../../../src/domain/lfg/models/user.types.ts";
