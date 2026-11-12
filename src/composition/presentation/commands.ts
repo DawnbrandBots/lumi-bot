@@ -39,10 +39,10 @@ import withAdminPermission from "../../presentation/discord/commands/withAdminPe
 
 export const ADMIN_COMMANDS = {
     lfg: {
-        channel: withAdminPermission(lfgChannel),
-        role: withAdminPermission(lfgRole),
-        "role-ping-cooldown": withAdminPermission(lfgRolePingCooldown),
-        show: withAdminPermission(lfgShow),
+        channel: runResponsePlanCommand(withAdminPermission(lfgChannel)),
+        role: runResponsePlanCommand(withAdminPermission(lfgRole)),
+        "role-ping-cooldown": runResponsePlanCommand(withAdminPermission(lfgRolePingCooldown)),
+        show: runResponsePlanCommand(withAdminPermission(lfgShow)),
     },
 } satisfies TCommandRunHandlers<typeof adminCommandCommandRegistrationData>;
 

@@ -25,6 +25,7 @@ function getAdminInteractionFixture({
     return {
         ...getInteractionFixture(guildId),
         memberPermissions: { has: vi.fn().mockReturnValue(canManageGuild) },
+        followUp: vi.fn(),
     };
 }
 

@@ -58,6 +58,18 @@ describe(executeResponsePlan.name, () => {
         expect(send).not.toHaveBeenCalled();
     });
 
+    test("keeps an existing ephemeral flag", async () => {
+        const reply = vi.fn().mockResolvedValue(undefined);
+        const message = { content: "private", flags: [MessageFlags.Ephemeral] as const };
+
+        await executeResponsePlan({
+            interaction: { reply, followUp: vi.fn() },
+            plan: { reply: { message, visibility: "private" } },
+        });
+
+        expect(reply).toHaveBeenCalledWith(message);
+    });
+
     test("keeps a successful reply when publishing a channel post fails", async () => {
         const reply = vi.fn().mockResolvedValue(undefined);
         const fetch = vi.fn().mockRejectedValue(new Error("unavailable"));
