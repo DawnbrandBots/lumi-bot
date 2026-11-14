@@ -1,4 +1,4 @@
-import type { InteractionReplyOptions } from "discord.js";
+import type { TAdminCommandOutcome } from "./outcome.types.ts";
 import type { Paths, PickDeep } from "type-fest";
 import type { TCommandArgs, TGuildCommandInteraction } from "../types.ts";
 
@@ -10,9 +10,9 @@ export type TAdminCommandBase<
 > = (
     arg: PickDeep<TAdminCommandArgs, ArgPaths>,
     interaction: PickDeep<TGuildCommandInteraction, InteractionPaths>,
-) => Promise<InteractionReplyOptions>;
+) => Promise<TAdminCommandOutcome>;
 
 export type TAdminCommand<Dependencies = TAdminCommandArgs, Interaction = TGuildCommandInteraction> = (
     arg: Dependencies,
     interaction: Interaction,
-) => Promise<InteractionReplyOptions>;
+) => Promise<TAdminCommandOutcome>;

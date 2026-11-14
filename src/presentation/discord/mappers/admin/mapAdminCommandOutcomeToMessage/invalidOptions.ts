@@ -1,9 +1,9 @@
 import { MessageFlags, type InteractionReplyOptions } from "discord.js";
-import { createErrorMessage } from "../../message.ts";
+import { createErrorMessage } from "../../../message.ts";
 
-export default function mapAdminMissingValueToMessage(description: string) {
+export default function invalidOptions() {
     return createErrorMessage<InteractionReplyOptions>({
-        embed: { description },
+        embed: { description: "Invalid options" },
         flags: [MessageFlags.Ephemeral],
     });
 }

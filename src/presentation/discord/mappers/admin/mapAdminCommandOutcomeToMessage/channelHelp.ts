@@ -5,11 +5,11 @@ import {
     ADMIN_ACTION_CLEAR,
     ADMIN_CHANNEL_OPTION_NAME,
     ADMIN_LFG_CHANNEL_SUBCOMMAND_NAME,
-} from "../../commands/admin/constants.ts";
-import { createNeutralMessage } from "../../message.ts";
-import formatChannel from "./formatChannel.ts";
+} from "../../../commands/admin/constants.ts";
+import { createNeutralMessage } from "../../../message.ts";
+import formatChannel from "../formatChannel.ts";
 
-export default function mapAdminLfgChannelHelpToMessage(arg: { readonly channel: string | null | undefined }) {
+export default function channelHelp(arg: { readonly channel: string | null | undefined }) {
     return createNeutralMessage<InteractionReplyOptions>({
         embed: {
             description: [

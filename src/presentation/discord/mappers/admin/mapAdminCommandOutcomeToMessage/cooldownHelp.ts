@@ -6,12 +6,12 @@ import {
     ADMIN_ACTION_SET,
     ADMIN_ACTION_CLEAR,
     ADMIN_MINUTES_OPTION_NAME,
-} from "../../commands/admin/constants.ts";
-import { LFG_COMMAND_NAME } from "../../commands/lfg/constants.ts";
-import { createNeutralMessage } from "../../message.ts";
-import formatRolePingCooldown from "./formatRolePingCooldown.ts";
+} from "../../../commands/admin/constants.ts";
+import { LFG_COMMAND_NAME } from "../../../commands/lfg/constants.ts";
+import { createNeutralMessage } from "../../../message.ts";
+import formatRolePingCooldown from "../formatRolePingCooldown.ts";
 
-export default function mapAdminLfgRolePingCooldownHelpToMessage(arg: { readonly minutes: number | null | undefined }) {
+export default function cooldownHelp(arg: { readonly minutes: number | null | undefined }) {
     return createNeutralMessage<InteractionReplyOptions>({
         embed: {
             description: [

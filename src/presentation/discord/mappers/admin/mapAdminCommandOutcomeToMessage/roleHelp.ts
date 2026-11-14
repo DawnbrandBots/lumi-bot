@@ -6,12 +6,12 @@ import {
     ADMIN_ACTION_ADD,
     ADMIN_ACTION_REMOVE,
     ADMIN_ROLE_OPTION_NAME,
-} from "../../commands/admin/constants.ts";
-import { LFG_COMMAND_NAME } from "../../commands/lfg/constants.ts";
-import { createNeutralMessage } from "../../message.ts";
-import formatRoles from "./formatRoles.ts";
+} from "../../../commands/admin/constants.ts";
+import { LFG_COMMAND_NAME } from "../../../commands/lfg/constants.ts";
+import { createNeutralMessage } from "../../../message.ts";
+import formatRoles from "../formatRoles.ts";
 
-export default function mapAdminLfgRoleHelpToMessage(arg: { readonly roles: readonly string[] }) {
+export default function roleHelp(arg: { readonly roles: readonly string[] }) {
     return createNeutralMessage<InteractionReplyOptions>({
         embed: {
             description: [

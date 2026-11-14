@@ -31,6 +31,7 @@ import { runLfgFeatureCommand } from "../../presentation/discord/commands/runLfg
 import { runLfgManageFeatureCommand } from "../../presentation/discord/commands/runLfgManageFeatureCommand.ts";
 import { search } from "../../presentation/discord/commands/search.ts";
 import runResponsePlanCommand from "../../presentation/discord/commands/runResponsePlanCommand.ts";
+import runAdminCommand from "../../presentation/discord/commands/runAdminCommand.ts";
 import type { TCommandRunHandlers, TCommandRunRegistry } from "../../presentation/discord/commands/types.ts";
 import withAdminPermission from "../../presentation/discord/commands/withAdminPermission.ts";
 
@@ -40,10 +41,10 @@ import withAdminPermission from "../../presentation/discord/commands/withAdminPe
 
 export const ADMIN_COMMANDS = {
     lfg: {
-        channel: runResponsePlanCommand(withAdminPermission(lfgChannel)),
-        role: runResponsePlanCommand(withAdminPermission(lfgRole)),
-        "role-ping-cooldown": runResponsePlanCommand(withAdminPermission(lfgRolePingCooldown)),
-        show: runResponsePlanCommand(withAdminPermission(lfgShow)),
+        channel: runAdminCommand(withAdminPermission(lfgChannel)),
+        role: runAdminCommand(withAdminPermission(lfgRole)),
+        "role-ping-cooldown": runAdminCommand(withAdminPermission(lfgRolePingCooldown)),
+        show: runAdminCommand(withAdminPermission(lfgShow)),
     },
 } satisfies TCommandRunHandlers<typeof adminCommandCommandRegistrationData>;
 
