@@ -1,14 +1,12 @@
 import { ChannelType, type ChatInputCommandInteraction } from "discord.js";
 import { vi } from "vitest";
-import type { TAdminUseCases } from "../../../../../src/application/admin/useCases.types.ts";
 import type { TLfgUseCases } from "../../../../../src/application/lfg/useCases.types.ts";
 import { COMMANDS } from "../../../../../src/composition/presentation/commands.ts";
 import type { TCommandChannel } from "../../../../../src/presentation/discord/commands/interaction.types.ts";
 import { inGuild } from "../../../../utils/inGuild.ts";
 
-declare const getGuildConfig: TAdminUseCases["getGuildConfig"];
 declare const createRoom: TLfgUseCases["createRoom"];
-declare const sdkInteraction: ChatInputCommandInteraction;
+declare const sdkInteraction: ChatInputCommandInteraction & { readonly guildId: string };
 const interaction = {
     guildId: "guild",
     inGuild,
@@ -18,23 +16,21 @@ const interaction = {
     options: { getString: vi.fn().mockReturnValue("room"), getBoolean: vi.fn().mockReturnValue(false) },
     reply: vi.fn(),
 };
-void COMMANDS.lfg.create({ useCases: { admin: { getGuildConfig }, lfg: { createRoom } } }, interaction);
-void COMMANDS.lfg.create({ useCases: { admin: { getGuildConfig }, lfg: { createRoom } } }, sdkInteraction);
+void COMMANDS.lfg.create({ useCases: { lfg: { createRoom } } }, interaction);
+void COMMANDS.lfg.create({ useCases: { lfg: { createRoom } } }, sdkInteraction);
 
-// A caller cannot omit fields used by the command or its wrapper.
+// A caller cannot omit fields used by the command.
 const { user, ...withoutUser } = interaction;
 void user;
 // @ts-expect-error -- createRoom needs the caller, even with all wrapper fields present.
-void COMMANDS.lfg.create({ useCases: { admin: { getGuildConfig }, lfg: { createRoom } } }, withoutUser);
+void COMMANDS.lfg.create({ useCases: { lfg: { createRoom } } }, withoutUser);
 
 const { reply, ...withoutReply } = interaction;
 void reply;
-// @ts-expect-error -- The wrapper needs to reply even though createRoom itself does not.
-void COMMANDS.lfg.create({ useCases: { admin: { getGuildConfig }, lfg: { createRoom } } }, withoutReply);
+void COMMANDS.lfg.create({ useCases: { lfg: { createRoom } } }, withoutReply);
 
 // Required option getters retain their non-null return guarantee.
 const invalidOptions: Parameters<typeof COMMANDS.lfg.create>[1]["options"] = {
-    getBoolean: () => false,
     // @ts-expect-error -- A required string option cannot return null.
     getString: () => null,
 };
@@ -52,7 +48,7 @@ void COMMANDS.lfg.ping(pingDependencies, {
         channels: { fetch: () => Promise.resolve(textChannel) },
         roles: { fetch: () => Promise.resolve({ id: "role" }) },
     },
-    options: { getBoolean: () => false, getRole: () => ({ id: "role" }) },
+    options: { getRole: () => ({ id: "role" }) },
 });
 
 const voiceChannel: TCommandChannel = { type: ChannelType.GuildVoice };

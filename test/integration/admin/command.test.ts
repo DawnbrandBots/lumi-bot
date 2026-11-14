@@ -2,7 +2,9 @@ import { ChannelType, MessageFlags } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../src/application/admin/useCases.types.ts";
-import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
+import getRegisteredTestCommands from "../../utils/getRegisteredTestCommands.ts";
+
+const COMMANDS = getRegisteredTestCommands();
 import {
     ADMIN_ACTION_OPTION_NAME,
     ADMIN_CHANNEL_OPTION_NAME,

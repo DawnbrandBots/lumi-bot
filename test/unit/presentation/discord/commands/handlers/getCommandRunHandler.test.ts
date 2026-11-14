@@ -22,6 +22,21 @@ describe("raw command routing", () => {
 });
 
 describe("registered command routing", () => {
+    test.each(["help", "links"] as const)("applies the %s response wrapper", async (commandName) => {
+        const routeInteraction = getMockChatInputInteraction({ commandName });
+        const reply = vi.fn();
+        const interaction = { ...routeInteraction, reply } as unknown as ChatInputCommandInteraction;
+        const handler = getCommandRunHandler({
+            commands: COMMANDS,
+            registrationData: allCommandRegistrationData,
+        })(interaction);
+
+        if (!handler) throw new Error(`${commandName} handler was not found.`);
+        await Reflect.apply(handler, undefined, [{}, interaction]);
+
+        expect(reply).toHaveBeenCalledOnce();
+    });
+
     test("handles a missing required option before invoking the selected handler", async () => {
         const command = vi.fn();
         const reply = vi.fn();

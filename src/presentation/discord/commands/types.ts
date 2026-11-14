@@ -19,7 +19,6 @@ import type { TApplicationUseCases } from "../../../application/useCases.types.t
 import type { MaybePromise, ThisGuardType } from "../../../utils/types.ts";
 
 import type { TCommandInteraction } from "./interaction.types.ts";
-import type { TParsedCommandOptions } from "./parseCommandOptions.ts";
 
 export type { TCommandInteraction } from "./interaction.types.ts";
 
@@ -106,21 +105,17 @@ type TRunHandlersForOptions<Options extends readonly APIApplicationCommandOption
               : TCommandRunHandler;
       };
 
-type TParsedRunHandler<Options extends readonly APIApplicationCommandOption[]> = TCommandRunHandler<
-    TCommandDependencies,
-    ChatInputCommandInteraction<CacheType> & { readonly options: TParsedCommandOptions<Options> }
->;
-
-type TParsedRunHandlersForOptions<Options extends readonly APIApplicationCommandOption[]> = [
+type TCommandFunction = (...args: never[]) => unknown;
+type TCommandFunctionsForOptions<Options extends readonly APIApplicationCommandOption[]> = [
     TSubcommandRoute<Options>,
 ] extends [never]
-    ? TParsedRunHandler<Options>
+    ? TCommandFunction
     : {
           readonly [Option in TSubcommandRoute<Options> as Option["name"]]: Option extends {
               readonly type: ApplicationCommandOptionType.SubcommandGroup;
           }
-              ? TParsedRunHandlersForOptions<TOptionsOf<Option>>
-              : TParsedRunHandler<TOptionsOf<Option>>;
+              ? TCommandFunctionsForOptions<TOptionsOf<Option>>
+              : TCommandFunction;
       };
 
 /** Maps each directly declared autocomplete option name to its handler. */
@@ -204,10 +199,11 @@ export type TCommandRunRegistry<CommandCommandRegistrationData extends ICommandR
     ]: TCommandRunHandlers<CommandRegistrationData>;
 };
 
-export type TParsedCommandRunRegistry<CommandCommandRegistrationData extends ICommandRegistrationData> = {
+/** Derives the shape of raw command functions from registration routes. */
+export type TCommandFunctionRegistry<CommandCommandRegistrationData extends ICommandRegistrationData> = {
     readonly [
         CommandRegistrationData in CommandCommandRegistrationData as CommandRegistrationData["name"]
-    ]: TParsedRunHandlersForOptions<TOptionsOf<CommandRegistrationData>>;
+    ]: TCommandFunctionsForOptions<TOptionsOf<CommandRegistrationData>>;
 };
 
 /** Autocomplete handlers required by the options declaring `autocomplete: true`. */

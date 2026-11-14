@@ -1,9 +1,11 @@
 import type { EntityManager } from "@mikro-orm/sqlite";
-import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import application from "../../../src/composition/application.ts";
 import infrastructure from "../../../src/composition/infrastructure.ts";
 import { createSearchEngine } from "../../../src/composition/infrastructure/search.ts";
 import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
+import planSearchResponse from "../../../src/composition/presentation/commands/runSearchCommand/planSearchResponse.ts";
+import withVisibility from "../../../src/presentation/discord/responders/executeResponsePlan/withVisibility.ts";
 import type { TSearchIndexEntry } from "../../../src/domain/search/types.ts";
 import type { ISearchEngine } from "../../../src/infrastructure/search/types.ts";
 import { initTestGameOrm } from "../../utils/orm.ts";
@@ -49,17 +51,10 @@ describe("search command messages", () => {
         ["Black Luna EX", "form dependent spell effects"],
         ["Shark Fang EX", "form dependent spell effects AND only status effects"],
     ])("returns the complete %s message (%s)", async (name) => {
-        const followUp = vi.fn();
-        const interaction = {
-            options: { terms: name, show_response: true },
-            reply: vi.fn(),
-            followUp,
-        };
+        const result = await searchCommand({ options: { terms: name, show_response: true } });
+        const plan = planSearchResponse(result);
 
-        await searchCommand(interaction);
-
-        expect(interaction.reply).toHaveBeenCalledOnce();
-        expect(followUp).not.toHaveBeenCalled();
-        expect(interaction.reply.mock.calls[0]?.[0]).toMatchSnapshot();
+        expect(plan.followUps).toBeUndefined();
+        expect(withVisibility(plan.reply)).toMatchSnapshot();
     });
 });

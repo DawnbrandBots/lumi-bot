@@ -4,7 +4,9 @@ import { EAdminResultKind } from "../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../src/application/admin/useCases.types.ts";
 import type { TLfgUseCases } from "../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../src/application/lfg/types.ts";
-import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
+import getRegisteredTestCommands from "../../utils/getRegisteredTestCommands.ts";
+
+const COMMANDS = getRegisteredTestCommands();
 import { ELfgPlayerRemovalKind } from "../../../src/domain/lfg/models/playerRemoval.types.ts";
 import {
     formatJoinButtonId,

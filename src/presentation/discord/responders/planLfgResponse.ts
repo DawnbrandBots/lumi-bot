@@ -1,7 +1,7 @@
 import { MessageFlags, type InteractionReplyOptions } from "discord.js";
 import type { PickDeep } from "type-fest";
 import type { TAdminGuildConfig } from "../../../application/admin/types.ts";
-import type { TCommandGuild, TCommandOptions } from "../commands/interaction.types.ts";
+import type { TCommandGuild } from "../commands/interaction.types.ts";
 import type TLfgCommandResult from "../commands/lfg/result.ts";
 import lfg from "../mappers/lfg.ts";
 import { EMessageKind } from "../message.types.ts";
@@ -14,7 +14,7 @@ export type TLfgResponseContext = {
 
 export type TLfgResponseInteraction = TLfgResponseContext & {
     readonly guild: Pick<TCommandGuild, "channels"> | null;
-    readonly options?: Pick<TCommandOptions, "getBoolean">;
+    readonly options?: { readonly show_response?: boolean | null };
     reply(message: InteractionReplyOptions): Promise<unknown>;
 };
 
