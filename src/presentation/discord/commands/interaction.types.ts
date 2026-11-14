@@ -38,7 +38,6 @@ export type TCommandInteraction = {
     readonly user: IUser;
     readonly options: TCommandOptions;
     readonly guild: TCommandGuild | null;
-    readonly memberPermissions: { has(permission: bigint): boolean } | null;
     reply(message: InteractionReplyOptions): Promise<unknown>;
     followUp(message: InteractionReplyOptions): Promise<unknown>;
 };

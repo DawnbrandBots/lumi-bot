@@ -1,4 +1,4 @@
-import { ChannelType, MessageFlags, PermissionFlagsBits } from "discord.js";
+import { ChannelType, MessageFlags } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../src/application/admin/useCases.types.ts";
@@ -15,29 +15,16 @@ const GUILD_ID = "guild-1";
 const CHANNEL_ID = "channel-1";
 const ROLE_ID = "role-1";
 
-function getAdminInteractionFixture({
-    guildId = GUILD_ID,
-    canManageGuild = true,
-}: {
-    readonly guildId?: string | null;
-    readonly canManageGuild?: boolean;
-} = {}) {
+function getAdminInteractionFixture(guildId: string | null = GUILD_ID) {
     return {
         ...getInteractionFixture(guildId),
-        memberPermissions: { has: vi.fn().mockReturnValue(canManageGuild) },
         followUp: vi.fn(),
     };
 }
 
 describe("admin command", () => {
-    test.each([
-        { inGuild: false, canManageGuild: true, title: "Admin unavailable" },
-        { inGuild: true, canManageGuild: false, title: "Missing permission" },
-    ])("rejects interactions with $title", async (arg) => {
-        const interaction = getAdminInteractionFixture({
-            guildId: arg.inGuild ? GUILD_ID : null,
-            canManageGuild: arg.canManageGuild,
-        });
+    test("rejects interactions outside a guild", async () => {
+        const interaction = getAdminInteractionFixture(null);
         const getGuildConfig = vi.fn<TAdminUseCases["getGuildConfig"]>();
 
         await COMMANDS.admin.lfg.show({ useCases: { admin: { getGuildConfig } } }, interaction);
@@ -45,7 +32,7 @@ describe("admin command", () => {
         expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: MessageFlags.Ephemeral,
-                embeds: [expect.objectContaining({ title: arg.title })],
+                embeds: [expect.objectContaining({ title: "Admin unavailable" })],
             }),
         );
         expect(getGuildConfig).not.toHaveBeenCalled();
@@ -73,7 +60,6 @@ describe("admin command", () => {
         expect(setLfgChannel).toHaveBeenCalledWith({ guildId: GUILD_ID, channelId: CHANNEL_ID });
         expect(interaction.options.getString).toHaveBeenCalledWith(ADMIN_ACTION_OPTION_NAME, false);
         expect(interaction.options.getChannel).toHaveBeenCalledWith(ADMIN_CHANNEL_OPTION_NAME, false);
-        expect(interaction.memberPermissions.has).toHaveBeenCalledWith(PermissionFlagsBits.ManageGuild);
         expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
@@ -109,7 +95,6 @@ describe("admin command", () => {
         expect(addLfgRole).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
         expect(interaction.options.getString).toHaveBeenCalledWith(ADMIN_ACTION_OPTION_NAME, false);
         expect(interaction.options.getRole).toHaveBeenCalledWith(ADMIN_ROLE_OPTION_NAME, false);
-        expect(interaction.memberPermissions.has).toHaveBeenCalledWith(PermissionFlagsBits.ManageGuild);
         expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
@@ -149,7 +134,6 @@ describe("admin command", () => {
         expect(setLfgRolePingCooldown).toHaveBeenCalledWith({ guildId: GUILD_ID, minutes: 45 });
         expect(interaction.options.getString).toHaveBeenCalledWith(ADMIN_ACTION_OPTION_NAME, false);
         expect(interaction.options.getInteger).toHaveBeenCalledWith(ADMIN_MINUTES_OPTION_NAME, false);
-        expect(interaction.memberPermissions.has).toHaveBeenCalledWith(PermissionFlagsBits.ManageGuild);
         expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
@@ -174,7 +158,6 @@ describe("admin command", () => {
         await COMMANDS.admin.lfg.show({ useCases: { admin: { getGuildConfig } } }, interaction);
 
         expect(getGuildConfig).toHaveBeenCalledWith({ guildId: GUILD_ID });
-        expect(interaction.memberPermissions.has).toHaveBeenCalledWith(PermissionFlagsBits.ManageGuild);
         expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],

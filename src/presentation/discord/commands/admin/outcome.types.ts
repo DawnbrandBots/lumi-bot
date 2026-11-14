@@ -10,7 +10,6 @@ export enum EAdminCommandResultKind {
     ROLE_HELP = "ROLE_HELP",
     COOLDOWN_HELP = "COOLDOWN_HELP",
     NOT_IN_GUILD = "NOT_IN_GUILD",
-    MISSING_PERMISSION = "MISSING_PERMISSION",
 }
 
 export type TAdminCommandOutcome =
@@ -22,5 +21,4 @@ export type TAdminCommandOutcome =
     | { readonly kind: EAdminCommandResultKind.CHANNEL_HELP; readonly channel: string | null | undefined }
     | { readonly kind: EAdminCommandResultKind.ROLE_HELP; readonly roles: readonly string[] }
     | { readonly kind: EAdminCommandResultKind.COOLDOWN_HELP; readonly minutes: number | null | undefined }
-    | { readonly kind: EAdminCommandResultKind.NOT_IN_GUILD }
-    | { readonly kind: EAdminCommandResultKind.MISSING_PERMISSION };
+    | { readonly kind: EAdminCommandResultKind.NOT_IN_GUILD };

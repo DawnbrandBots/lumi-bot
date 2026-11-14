@@ -7,7 +7,6 @@ import cooldownHelp from "./admin/cooldownHelp.ts";
 import invalidAction from "./admin/invalidAction.ts";
 import invalidChannelType from "./admin/invalidChannelType.ts";
 import invalidOptions from "./admin/invalidOptions.ts";
-import missingPermission from "./admin/missingPermission.ts";
 import missingValue from "./admin/missingValue.ts";
 import notInGuild from "./admin/notInGuild.ts";
 import roleHelp from "./admin/roleHelp.ts";
@@ -23,7 +22,6 @@ const HANDLERS: { [Kind in EAdminCommandResultKind]: (outcome: TOutcomeOfKind<Ki
     [EAdminCommandResultKind.INVALID_ACTION]: invalidAction,
     [EAdminCommandResultKind.INVALID_CHANNEL_TYPE]: invalidChannelType,
     [EAdminCommandResultKind.NOT_IN_GUILD]: notInGuild,
-    [EAdminCommandResultKind.MISSING_PERMISSION]: missingPermission,
 };
 const getHandler = functify(HANDLERS);
 

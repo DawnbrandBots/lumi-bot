@@ -36,7 +36,7 @@ import { runLfgManageFeatureCommand } from "../../presentation/discord/commands/
 import { search } from "../../presentation/discord/commands/search.ts";
 import runAdminCommand from "../../presentation/discord/commands/runAdminCommand.ts";
 import type { TCommandRunHandlers, TCommandRunRegistry } from "../../presentation/discord/commands/types.ts";
-import withAdminPermission from "../../presentation/discord/commands/withAdminPermission.ts";
+import withAdminGuild from "./commands/withAdminGuild.ts";
 
 // TODO: good enough for now to have moved built command registries from src/presentation/ to here,
 // however the higher order functions should definitely be applied in DRYer way
@@ -44,10 +44,10 @@ import withAdminPermission from "../../presentation/discord/commands/withAdminPe
 
 export const ADMIN_COMMANDS = {
     lfg: {
-        channel: runAdminCommand(withAdminPermission(lfgChannel)),
-        role: runAdminCommand(withAdminPermission(lfgRole)),
-        "role-ping-cooldown": runAdminCommand(withAdminPermission(lfgRolePingCooldown)),
-        show: runAdminCommand(withAdminPermission(lfgShow)),
+        channel: runAdminCommand(withAdminGuild(lfgChannel)),
+        role: runAdminCommand(withAdminGuild(lfgRole)),
+        "role-ping-cooldown": runAdminCommand(withAdminGuild(lfgRolePingCooldown)),
+        show: runAdminCommand(withAdminGuild(lfgShow)),
     },
 } satisfies TCommandRunHandlers<typeof adminCommandCommandRegistrationData>;
 
