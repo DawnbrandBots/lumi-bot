@@ -7,5 +7,5 @@ export const search: TSearchCommandBase<"useCases.search.resolveSearchInput"> = 
     const input = interaction.options.getString(SEARCH_TERMS_OPTION_NAME, true);
     const showResponse = interaction.options.getBoolean(SHOW_RESPONSE_OPTION_NAME, false);
     const result = await arg.useCases.search.resolveSearchInput(input);
-    return { kind: ESearchCommandResultKind.SEARCH_RESULT, result, showResponse: showResponse === true };
+    return { kind: ESearchCommandResultKind.APPLICATION_RESULT, result, showResponse: showResponse === true };
 };

@@ -26,8 +26,8 @@ import { transfer as transferManagedLfgRoom } from "../../presentation/discord/c
 import { pingRoom as pingOwnedLfgRoom } from "../../presentation/discord/commands/lfg/pingRoom.ts";
 import { pingRoom as pingManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/pingRoom.ts";
 import links from "../../presentation/discord/commands/links.ts";
-import mapHelpCommandOutcomeToMessage from "../../presentation/discord/mappers/mapHelpCommandOutcomeToMessage.ts";
-import mapLinksCommandOutcomeToMessage from "../../presentation/discord/mappers/mapLinksCommandOutcomeToMessage.ts";
+import helpMapper from "../../presentation/discord/mappers/help.ts";
+import linksMapper from "../../presentation/discord/mappers/links.ts";
 import runPublicCommand from "./commands/runPublicCommand.ts";
 import runSearchCommand from "./commands/runSearchCommand.ts";
 import { SHOW_RESPONSE_OPTION_NAME } from "../../presentation/discord/commands/constants.ts";
@@ -83,8 +83,8 @@ export const COMMANDS = {
     lfg: LFG_COMMANDS,
     "lfg-manage": LFG_MANAGE_COMMANDS,
     search: runSearchCommand(search),
-    help: runPublicCommand({ command: help, mapOutcomeToMessage: mapHelpCommandOutcomeToMessage }),
-    links: runPublicCommand({ command: links, mapOutcomeToMessage: mapLinksCommandOutcomeToMessage }),
+    help: runPublicCommand({ command: help, mapOutcomeToMessage: helpMapper }),
+    links: runPublicCommand({ command: links, mapOutcomeToMessage: linksMapper }),
 } satisfies TCommandRunRegistry<TAllCommandRegistrationData>;
 
 export default COMMANDS;

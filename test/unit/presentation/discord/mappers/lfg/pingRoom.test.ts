@@ -3,7 +3,7 @@ import { inlineCode } from "discord.js";
 import { expect, test } from "vitest";
 import { ELfgResultKind } from "../../../../../../src/application/lfg/types.ts";
 import { DISCORD_MESSAGE_POSITIVE_COLOR } from "../../../../../../src/presentation/discord/constants.ts";
-import applicationResult from "../../../../../../src/presentation/discord/mappers/lfg/mapLfgCommandResultToMessageBase/applicationResult.ts";
+import applicationResult from "../../../../../../src/presentation/discord/mappers/lfg/applicationResult.ts";
 import { EMessageKind } from "../../../../../../src/presentation/discord/message.types.ts";
 
 const roomPingedResult = {

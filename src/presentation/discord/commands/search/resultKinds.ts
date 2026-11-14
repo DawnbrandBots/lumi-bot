@@ -1,5 +1,5 @@
 enum ESearchCommandResultKind {
-    SEARCH_RESULT = "SEARCH_RESULT",
+    APPLICATION_RESULT = "APPLICATION_RESULT",
 }
 
 export default ESearchCommandResultKind;

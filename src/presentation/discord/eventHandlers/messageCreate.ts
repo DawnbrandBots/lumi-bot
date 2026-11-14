@@ -2,8 +2,8 @@ import debug from "debug";
 import { userMention, type ClientEvents, type Events } from "discord.js";
 import type { TSearchUseCases } from "../../../application/search/useCases.types.ts";
 import EHelpCommandResultKind from "../commands/help/resultKinds.ts";
-import mapHelpCommandOutcomeToMessage from "../mappers/mapHelpCommandOutcomeToMessage.ts";
-import mapSearchResultToMessages from "../mappers/search/mapSearchResultToMessages.ts";
+import help from "../mappers/help.ts";
+import applicationResult from "../mappers/search/applicationResult.ts";
 
 export type TMessageCreateEventInteraction = ClientEvents[Events.MessageCreate][0];
 export type THandleMessageCreate = (interaction: TMessageCreateEventInteraction) => Promise<void>;
@@ -28,7 +28,7 @@ export async function handleMessageCreate(arg: {
     const botMention = userMention(arg.interaction.client.user.id);
     // TODO: trim message content?
     if (arg.interaction.content === botMention) {
-        await arg.interaction.reply(mapHelpCommandOutcomeToMessage({ kind: EHelpCommandResultKind.HELP }));
+        await arg.interaction.reply(help({ kind: EHelpCommandResultKind.HELP }));
         return;
     }
     const startingBotMentionAndSpaceStr = botMention + " ";
@@ -37,7 +37,7 @@ export async function handleMessageCreate(arg: {
     }
     const input = arg.interaction.content.slice(startingBotMentionAndSpaceStr.length);
     const result = await arg.resolveSearchInput(input);
-    const { reply, followUps } = mapSearchResultToMessages(result);
+    const { reply, followUps } = applicationResult({ result });
     await arg.interaction.reply(reply);
     for (const followUp of followUps ?? []) {
         await arg.interaction.reply(followUp);

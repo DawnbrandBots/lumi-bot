@@ -1,4 +1,4 @@
-import type { LfgStatusGuildConfig } from "../status.types.ts";
+import type { LfgStatusGuildConfig } from "../types/status.ts";
 import { LFG_NOT_CONFIGURED_DESCRIPTION } from "../status.constants.ts";
 import formatLfgRoleStatus from "./formatLfgRoles/formatLfgRoleStatus.ts";
 

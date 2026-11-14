@@ -2,7 +2,7 @@ import type { TSearchUseCases } from "../../../../application/search/useCases.ty
 import type ESearchCommandResultKind from "./resultKinds.ts";
 
 type TSearchCommandResult = {
-    readonly kind: ESearchCommandResultKind.SEARCH_RESULT;
+    readonly kind: ESearchCommandResultKind.APPLICATION_RESULT;
     readonly result: Awaited<ReturnType<TSearchUseCases["resolveSearchInput"]>>;
     readonly showResponse: boolean;
 };

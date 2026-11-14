@@ -1,6 +1,6 @@
 import { channelMention, heading, unorderedList } from "discord.js";
 import type { IRoom } from "../../../../domain/lfg/models/room.types.ts";
-import type { LfgStatusGuildConfig } from "./status.types.ts";
+import type { LfgStatusGuildConfig } from "./types/status.ts";
 import { LFG_NOT_CONFIGURED_DESCRIPTION } from "./status.constants.ts";
 import formatList from "./formatStatus/formatList.ts";
 import formatLfgRoles from "./formatStatus/formatLfgRoles.ts";

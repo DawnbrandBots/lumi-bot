@@ -1,5 +1,5 @@
 import { roleMention, time } from "discord.js";
-import type { LfgRoleStatus } from "../../status.types.ts";
+import type { LfgRoleStatus } from "../../types/status.ts";
 
 export default function formatLfgRoleStatus(arg: { lfgRole: LfgRoleStatus; cooldownMs: number; now: Date }) {
     const pingableAt = arg.lfgRole.lastPingedAt

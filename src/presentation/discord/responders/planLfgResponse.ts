@@ -3,7 +3,7 @@ import type { PickDeep } from "type-fest";
 import type { TAdminGuildConfig } from "../../../application/admin/types.ts";
 import type { TCommandGuild, TCommandOptions } from "../commands/interaction.types.ts";
 import type TLfgCommandResult from "../commands/lfg/result.ts";
-import mapLfgCommandResultToMessageBase from "../mappers/lfg/mapLfgCommandResultToMessageBase.ts";
+import lfg from "../mappers/lfg.ts";
 import { EMessageKind } from "../message.types.ts";
 import type { TResponsePlan } from "./responsePlan.ts";
 
@@ -27,7 +27,7 @@ export default function planLfgResponse(arg: {
 }): TResponsePlan {
     const lfgChannelId = arg.guildConfig?.lfgChannel;
     const interactionSentFromLfgChannel = !!lfgChannelId && arg.interaction.channelId === lfgChannelId;
-    const replyMessage = mapLfgCommandResultToMessageBase({
+    const replyMessage = lfg({
         result: arg.result,
         callerId: arg.interaction.user.id,
         isPublic: interactionSentFromLfgChannel,
@@ -37,7 +37,7 @@ export default function planLfgResponse(arg: {
             ? "public"
             : "private";
     if (replyMessage.kind === EMessageKind.POSITIVE && lfgChannelId && !interactionSentFromLfgChannel) {
-        const publicMessage = mapLfgCommandResultToMessageBase({
+        const publicMessage = lfg({
             result: arg.result,
             callerId: arg.interaction.user.id,
             isPublic: true,
