@@ -4,9 +4,7 @@ import { EAdminResultKind } from "../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../src/application/admin/useCases.types.ts";
 import { ELfgResultKind } from "../../../src/application/lfg/types.ts";
 import type { TLfgUseCases } from "../../../src/application/lfg/useCases.types.ts";
-import getRegisteredTestCommands from "../../utils/getRegisteredTestCommands.ts";
-
-const COMMANDS = getRegisteredTestCommands();
+import getRegisteredCommand from "../../utils/getRegisteredCommand.ts";
 import { SHOW_RESPONSE_OPTION_NAME } from "../../../src/presentation/discord/commands/constants.ts";
 import {
     LFG_CANNOT_PING_EVERYONE_DESCRIPTION,
@@ -132,7 +130,10 @@ describe("lfg command", () => {
             kind: ELfgResultKind.ROOM_PINGED,
             value: { room: { id: ROOM_ID, code: ROOM_CODE, ownerId: "owner", playerIds: ["owner"] } },
         });
-        await COMMANDS.lfg["ping-room"]({ useCases: { ...fixture, lfg: { pingCurrentRoom } } }, interaction);
+        await getRegisteredCommand({ route: ["lfg", "ping-room"] })(
+            { useCases: { ...fixture, lfg: { pingCurrentRoom } } },
+            interaction,
+        );
         expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
@@ -151,7 +152,10 @@ describe("lfg command", () => {
                 room: { id: ROOM_ID, code: ROOM_CODE, ownerId: USER_ID, playerIds: [USER_ID, "other-player"] },
             },
         });
-        await COMMANDS.lfg["ping-room"]({ useCases: { ...fixture, lfg: { pingCurrentRoom } } }, interaction);
+        await getRegisteredCommand({ route: ["lfg", "ping-room"] })(
+            { useCases: { ...fixture, lfg: { pingCurrentRoom } } },
+            interaction,
+        );
         expect(pingCurrentRoom).toHaveBeenCalledWith({
             guildId: GUILD_ID,
             user: { id: USER_ID },
@@ -171,7 +175,7 @@ describe("lfg command", () => {
         const { channelFetch, interaction } = getResponseFixture({ channelId: OTHER_CHANNEL_ID });
 
         const createRoom = vi.fn<TLfgUseCases["createRoom"]>().mockResolvedValue(POSITIVE_RESULT);
-        await COMMANDS.lfg.create(
+        await getRegisteredCommand({ route: ["lfg", "create"] })(
             { useCases: { ...useCases, lfg: { createRoom } } },
             {
                 ...interaction,
@@ -191,7 +195,7 @@ describe("lfg command", () => {
         const { channelFetch, interaction } = getResponseFixture({ channelId: OTHER_CHANNEL_ID, send });
 
         const createRoom = vi.fn<TLfgUseCases["createRoom"]>().mockResolvedValue(POSITIVE_RESULT);
-        await COMMANDS.lfg.create(
+        await getRegisteredCommand({ route: ["lfg", "create"] })(
             { useCases: { ...useCases, lfg: { createRoom } } },
             {
                 ...interaction,
@@ -213,7 +217,7 @@ describe("lfg command", () => {
         const { channelFetch, interaction } = getResponseFixture({ channelId: PUBLIC_CHANNEL_ID });
 
         const createRoom = vi.fn<TLfgUseCases["createRoom"]>().mockResolvedValue(POSITIVE_RESULT);
-        await COMMANDS.lfg.create(
+        await getRegisteredCommand({ route: ["lfg", "create"] })(
             { useCases: { ...useCases, lfg: { createRoom } } },
             {
                 ...interaction,
@@ -243,7 +247,10 @@ describe("lfg command", () => {
             value: { guildConfig: null, rooms: [] },
         });
 
-        await COMMANDS.lfg.status({ useCases: { ...useCases, lfg: { getLfgStatus } } }, interaction);
+        await getRegisteredCommand({ route: ["lfg", "status"] })(
+            { useCases: { ...useCases, lfg: { getLfgStatus } } },
+            interaction,
+        );
 
         expect(interaction.reply).toHaveBeenCalledWith(
             expect.not.objectContaining({ flags: [MessageFlags.Ephemeral] }),
@@ -258,7 +265,7 @@ describe("lfg command", () => {
         const createRoom = vi
             .fn<TLfgUseCases["createRoom"]>()
             .mockResolvedValue({ kind: ELfgResultKind.INVALID_ROOM_CODE });
-        await COMMANDS.lfg.create(
+        await getRegisteredCommand({ route: ["lfg", "create"] })(
             { useCases: { ...useCases, lfg: { createRoom } } },
             {
                 ...interaction,
@@ -286,7 +293,7 @@ describe("lfg command", () => {
         });
 
         const changeOwnedRoomCode = vi.fn<TLfgUseCases["changeOwnedRoomCode"]>().mockResolvedValue(result);
-        await COMMANDS.lfg["change-code"](
+        await getRegisteredCommand({ route: ["lfg", "change-code"] })(
             { useCases: { ...useCases, lfg: { changeOwnedRoomCode } } },
             {
                 ...interaction,
@@ -311,7 +318,7 @@ describe("lfg command", () => {
         const createRoom = vi
             .fn<TLfgUseCases["createRoom"]>()
             .mockResolvedValue({ kind: ELfgResultKind.INVALID_ROOM_CODE });
-        await COMMANDS.lfg.create(
+        await getRegisteredCommand({ route: ["lfg", "create"] })(
             { useCases: { ...useCases, lfg: { createRoom } } },
             {
                 ...interaction,
@@ -333,7 +340,7 @@ describe("lfg command", () => {
         const createRoom = vi
             .fn<TLfgUseCases["createRoom"]>()
             .mockResolvedValue({ kind: ELfgResultKind.INVALID_ROOM_CODE });
-        await COMMANDS.lfg.create(
+        await getRegisteredCommand({ route: ["lfg", "create"] })(
             { useCases: { ...useCases, lfg: { createRoom } } },
             {
                 ...interaction,
@@ -354,7 +361,7 @@ describe("lfg command", () => {
             channelId: OTHER_CHANNEL_ID,
         });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await getRegisteredCommand({ route: ["lfg", "ping"] })({ useCases }, interaction);
 
         expect(useCases.admin.getLfgRoleConfig).not.toHaveBeenCalled();
 
@@ -375,7 +382,7 @@ describe("lfg command", () => {
             channelExists: false,
         });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await getRegisteredCommand({ route: ["lfg", "ping"] })({ useCases }, interaction);
 
         expect(useCases.admin.getLfgRoleConfig).not.toHaveBeenCalled();
 
@@ -395,7 +402,7 @@ describe("lfg command", () => {
             channelId: OTHER_CHANNEL_ID,
         });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await getRegisteredCommand({ route: ["lfg", "ping"] })({ useCases }, interaction);
 
         expect(useCases.admin.getLfgRoleConfig).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
 
@@ -416,7 +423,7 @@ describe("lfg command", () => {
             roleId: GUILD_ID,
         });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await getRegisteredCommand({ route: ["lfg", "ping"] })({ useCases }, interaction);
 
         expect(useCases.admin.getLfgRoleConfig).not.toHaveBeenCalled();
 
@@ -438,7 +445,7 @@ describe("lfg command", () => {
             roleExists: false,
         });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await getRegisteredCommand({ route: ["lfg", "ping"] })({ useCases }, interaction);
 
         expect(useCases.admin.getLfgRoleConfig).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
 
@@ -465,7 +472,7 @@ describe("lfg command", () => {
             channelId: OTHER_CHANNEL_ID,
         });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await getRegisteredCommand({ route: ["lfg", "ping"] })({ useCases }, interaction);
 
         expect(useCases.admin.getLfgRoleConfig).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
 
@@ -494,7 +501,7 @@ describe("lfg command", () => {
             channelId: OTHER_CHANNEL_ID,
         });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await getRegisteredCommand({ route: ["lfg", "ping"] })({ useCases }, interaction);
 
         expect(useCases.admin.getLfgRoleConfig).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
 
@@ -524,7 +531,7 @@ describe("lfg command", () => {
             send,
         });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await getRegisteredCommand({ route: ["lfg", "ping"] })({ useCases }, interaction);
 
         expect(useCases.admin.getLfgRoleConfig).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
 
@@ -548,7 +555,7 @@ describe("lfg command", () => {
             send,
         });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await getRegisteredCommand({ route: ["lfg", "ping"] })({ useCases }, interaction);
 
         expect(useCases.admin.getLfgRoleConfig).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
 
@@ -585,7 +592,7 @@ describe("lfg command", () => {
             channelId: PUBLIC_CHANNEL_ID,
         });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await getRegisteredCommand({ route: ["lfg", "ping"] })({ useCases }, interaction);
 
         expect(useCases.admin.getLfgRoleConfig).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
 

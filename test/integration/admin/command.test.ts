@@ -2,9 +2,7 @@ import { ChannelType, MessageFlags } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../src/application/admin/useCases.types.ts";
-import getRegisteredTestCommands from "../../utils/getRegisteredTestCommands.ts";
-
-const COMMANDS = getRegisteredTestCommands();
+import getRegisteredCommand from "../../utils/getRegisteredCommand.ts";
 import {
     ADMIN_ACTION_OPTION_NAME,
     ADMIN_CHANNEL_OPTION_NAME,
@@ -29,7 +27,10 @@ describe("admin command", () => {
         const interaction = getAdminInteractionFixture(null);
         const getGuildConfig = vi.fn<TAdminUseCases["getGuildConfig"]>();
 
-        await COMMANDS.admin.lfg.show({ useCases: { admin: { getGuildConfig } } }, interaction);
+        await getRegisteredCommand({ route: ["admin", "lfg", "show"] })(
+            { useCases: { admin: { getGuildConfig } } },
+            interaction,
+        );
 
         expect(interaction.reply).toHaveBeenCalledWith(
             expect.objectContaining({
@@ -54,7 +55,7 @@ describe("admin command", () => {
             },
         };
 
-        await COMMANDS.admin.lfg.channel(
+        await getRegisteredCommand({ route: ["admin", "lfg", "channel"] })(
             { useCases: { admin: { clearLfgChannel: vi.fn(), getGuildConfig: vi.fn(), setLfgChannel } } },
             interaction,
         );
@@ -89,7 +90,7 @@ describe("admin command", () => {
             },
         };
 
-        await COMMANDS.admin.lfg.role(
+        await getRegisteredCommand({ route: ["admin", "lfg", "role"] })(
             { useCases: { admin: { addLfgRole, getGuildConfig: vi.fn(), removeLfgRole: vi.fn() } } },
             interaction,
         );
@@ -124,7 +125,7 @@ describe("admin command", () => {
             },
         };
 
-        await COMMANDS.admin.lfg["role-ping-cooldown"](
+        await getRegisteredCommand({ route: ["admin", "lfg", "role-ping-cooldown"] })(
             {
                 useCases: {
                     admin: { clearLfgRolePingCooldown: vi.fn(), getGuildConfig: vi.fn(), setLfgRolePingCooldown },
@@ -157,7 +158,10 @@ describe("admin command", () => {
 
         const interaction = getAdminInteractionFixture();
 
-        await COMMANDS.admin.lfg.show({ useCases: { admin: { getGuildConfig } } }, interaction);
+        await getRegisteredCommand({ route: ["admin", "lfg", "show"] })(
+            { useCases: { admin: { getGuildConfig } } },
+            interaction,
+        );
 
         expect(getGuildConfig).toHaveBeenCalledWith({ guildId: GUILD_ID });
         expect(interaction.reply).toHaveBeenCalledWith(

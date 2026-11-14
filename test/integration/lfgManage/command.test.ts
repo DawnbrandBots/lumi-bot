@@ -4,9 +4,7 @@ import { EAdminResultKind } from "../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../src/application/admin/useCases.types.ts";
 import type { TLfgUseCases } from "../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../src/application/lfg/types.ts";
-import getRegisteredTestCommands from "../../utils/getRegisteredTestCommands.ts";
-
-const COMMANDS = getRegisteredTestCommands();
+import getRegisteredCommand from "../../utils/getRegisteredCommand.ts";
 import { ELfgPlayerRemovalKind } from "../../../src/domain/lfg/models/playerRemoval.types.ts";
 import {
     formatJoinButtonId,
@@ -79,7 +77,7 @@ describe("lfg-manage command", () => {
             value: { room: { id: ROOM_ID, code: ROOM_CODE, ownerId: "owner", playerIds: ["owner"] } },
         });
         const { interaction, send } = getResponseFixture();
-        await COMMANDS["lfg-manage"]["ping-room"](
+        await getRegisteredCommand({ route: ["lfg-manage", "ping-room"] })(
             { useCases: { admin: { getGuildConfig }, lfg: { pingRoom } } },
             { ...interaction, options: { ...interaction.options, getString: vi.fn().mockReturnValue(ROOM_CODE) } },
         );
@@ -101,7 +99,7 @@ describe("lfg-manage command", () => {
             },
         });
         const { interaction, send } = getResponseFixture({ channelId });
-        await COMMANDS["lfg-manage"]["ping-room"](
+        await getRegisteredCommand({ route: ["lfg-manage", "ping-room"] })(
             { useCases: { admin: { getGuildConfig }, lfg: { pingRoom } } },
             { ...interaction, options: { ...interaction.options, getString: vi.fn().mockReturnValue(ROOM_CODE) } },
         );
@@ -126,7 +124,7 @@ describe("lfg-manage command", () => {
             .mockResolvedValue({ kind: ELfgResultKind.INVALID_ROOM_CODE });
         const { interaction } = getResponseFixture({ guildId: null });
 
-        await COMMANDS["lfg-manage"]["create"](
+        await getRegisteredCommand({ route: ["lfg-manage", "create"] })(
             { useCases: { admin: { getGuildConfig }, lfg: { createRoom } } },
             {
                 ...interaction,
@@ -159,7 +157,7 @@ describe("lfg-manage command", () => {
                         room: { id: ROOM_ID, code: ROOM_CODE, ownerId: PLAYER_ID, playerIds: [PLAYER_ID] },
                     },
                 });
-                await COMMANDS["lfg-manage"]["create"](
+                await getRegisteredCommand({ route: ["lfg-manage", "create"] })(
                     { useCases: { admin: { getGuildConfig }, lfg: { createRoom } } },
                     {
                         ...interaction,
@@ -187,7 +185,7 @@ describe("lfg-manage command", () => {
                         room: { id: ROOM_ID, code: ROOM_CODE, ownerId: PLAYER_ID, playerIds: [PLAYER_ID] },
                     },
                 });
-                await COMMANDS["lfg-manage"]["move"](
+                await getRegisteredCommand({ route: ["lfg-manage", "move"] })(
                     { useCases: { admin: { getGuildConfig }, lfg: { movePlayerToRoomByCode } } },
                     {
                         ...interaction,
@@ -215,7 +213,7 @@ describe("lfg-manage command", () => {
                         newCode: NEW_ROOM_CODE,
                     },
                 });
-                await COMMANDS["lfg-manage"]["change-code"](
+                await getRegisteredCommand({ route: ["lfg-manage", "change-code"] })(
                     { useCases: { admin: { getGuildConfig }, lfg: { changeRoomCode } } },
                     {
                         ...interaction,
@@ -244,7 +242,7 @@ describe("lfg-manage command", () => {
                         removalResult: { kind: ELfgPlayerRemovalKind.ROOM_DELETED },
                     },
                 });
-                await COMMANDS["lfg-manage"]["kick"](
+                await getRegisteredCommand({ route: ["lfg-manage", "kick"] })(
                     { useCases: { admin: { getGuildConfig }, lfg: { kickPlayerFromRoom } } },
                     {
                         ...interaction,
@@ -273,7 +271,7 @@ describe("lfg-manage command", () => {
                         room: { id: ROOM_ID, code: ROOM_CODE, ownerId: PLAYER_ID, playerIds: [PLAYER_ID] },
                     },
                 });
-                await COMMANDS["lfg-manage"]["transfer"](
+                await getRegisteredCommand({ route: ["lfg-manage", "transfer"] })(
                     { useCases: { admin: { getGuildConfig }, lfg: { transferRoomToPlayer } } },
                     {
                         ...interaction,
@@ -298,7 +296,7 @@ describe("lfg-manage command", () => {
                     kind: ELfgResultKind.ROOM_DISBANDED,
                     value: { userId: PLAYER_ID, code: ROOM_CODE },
                 });
-                await COMMANDS["lfg-manage"]["disband"](
+                await getRegisteredCommand({ route: ["lfg-manage", "disband"] })(
                     { useCases: { admin: { getGuildConfig }, lfg: { disbandRoom } } },
                     {
                         ...interaction,
@@ -345,7 +343,7 @@ describe("lfg-manage command", () => {
         const send = vi.fn().mockResolvedValue({});
         const { channelFetch, interaction } = getResponseFixture({ send });
 
-        await COMMANDS["lfg-manage"]["create"](
+        await getRegisteredCommand({ route: ["lfg-manage", "create"] })(
             { useCases: { admin: { getGuildConfig }, lfg: { createRoom } } },
             {
                 ...interaction,
@@ -376,7 +374,7 @@ describe("lfg-manage command", () => {
             .mockResolvedValue({ kind: ELfgResultKind.ROOM_NOT_FOUND, value: { code: ROOM_CODE } });
         const { channelFetch, interaction } = getResponseFixture();
 
-        await COMMANDS["lfg-manage"]["disband"](
+        await getRegisteredCommand({ route: ["lfg-manage", "disband"] })(
             { useCases: { admin: { getGuildConfig }, lfg: { disbandRoom } } },
             {
                 ...interaction,
