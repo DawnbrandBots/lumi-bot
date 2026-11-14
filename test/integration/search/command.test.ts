@@ -6,7 +6,6 @@ import { createSearchEngine } from "../../../src/composition/infrastructure/sear
 import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
 import type { TSearchIndexEntry } from "../../../src/domain/search/types.ts";
 import type { ISearchEngine } from "../../../src/infrastructure/search/types.ts";
-import { SEARCH_TERMS_OPTION_NAME } from "../../../src/presentation/discord/commands/search/constants.ts";
 import { initTestGameOrm } from "../../utils/orm.ts";
 
 let orm: Awaited<ReturnType<typeof initTestGameOrm>>;
@@ -52,13 +51,7 @@ describe("search command messages", () => {
     ])("returns the complete %s message (%s)", async (name) => {
         const followUp = vi.fn();
         const interaction = {
-            options: {
-                getString: (optionName: string) => {
-                    expect(optionName).toBe(SEARCH_TERMS_OPTION_NAME);
-                    return name;
-                },
-                getBoolean: () => true,
-            },
+            options: { terms: name, show_response: true },
             reply: vi.fn(),
             followUp,
         };

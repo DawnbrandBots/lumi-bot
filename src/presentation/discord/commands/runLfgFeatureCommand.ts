@@ -6,10 +6,12 @@ import type { TUncheckedGuildInteraction } from "./interaction.types.ts";
 import type { TLfgFeatureCommand } from "./lfg/types.ts";
 import { runLfgWithGuild } from "./runLfgWithGuild.ts";
 import type { TCommandArgs, TCommandRunHandler } from "./types.ts";
+import { LFG_STATUS_SUBCOMMAND_NAME } from "./lfg/constants.ts";
+import { SHOW_RESPONSE_OPTION_NAME } from "./constants.ts";
 
 export function runLfgFeatureCommand<Dependencies, Interaction>(arg: {
     readonly command: TLfgFeatureCommand<Dependencies, Interaction>;
-    readonly showResponse?: (interaction: TLfgResponseInteraction) => boolean;
+    readonly route?: readonly string[];
 }): TCommandRunHandler<
     Dependencies & PickDeep<TCommandArgs, "useCases.admin.getGuildConfig">,
     TUncheckedGuildInteraction<Interaction> & TLfgResponseInteraction
@@ -25,7 +27,9 @@ export function runLfgFeatureCommand<Dependencies, Interaction>(arg: {
                     guildConfig: configResult.value,
                     interaction: guildInteraction,
                     result: await arg.command(dependencies, guildInteraction),
-                    showResponse: arg.showResponse?.(guildInteraction),
+                    showResponse:
+                        arg.route?.[0] === LFG_STATUS_SUBCOMMAND_NAME &&
+                        guildInteraction.options?.getBoolean(SHOW_RESPONSE_OPTION_NAME, false) === true,
                 });
             },
         });

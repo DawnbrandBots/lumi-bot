@@ -30,19 +30,18 @@ import helpMapper from "../../presentation/discord/mappers/help.ts";
 import linksMapper from "../../presentation/discord/mappers/links.ts";
 import runPublicCommand from "./commands/runPublicCommand.ts";
 import runSearchCommand from "./commands/runSearchCommand.ts";
-import { SHOW_RESPONSE_OPTION_NAME } from "../../presentation/discord/commands/constants.ts";
 import { runLfgFeatureCommand } from "../../presentation/discord/commands/runLfgFeatureCommand.ts";
 import { runLfgManageFeatureCommand } from "../../presentation/discord/commands/runLfgManageFeatureCommand.ts";
 import { search } from "../../presentation/discord/commands/search.ts";
 import runAdminCommand from "../../presentation/discord/commands/runAdminCommand.ts";
-import type { TCommandRunHandlers, TCommandRunRegistry } from "../../presentation/discord/commands/types.ts";
+import type { TCommandRunHandlers, TParsedCommandRunRegistry } from "../../presentation/discord/commands/types.ts";
 import withAdminGuild from "./commands/withAdminGuild.ts";
 
 // TODO: good enough for now to have moved built command registries from src/presentation/ to here,
 // however the higher order functions should definitely be applied in DRYer way
 // and probably in a composition function too rather than being exported as is
 
-export const ADMIN_COMMANDS = {
+const ADMIN_COMMANDS = {
     lfg: {
         channel: runAdminCommand(withAdminGuild(lfgChannel)),
         role: runAdminCommand(withAdminGuild(lfgRole)),
@@ -51,7 +50,7 @@ export const ADMIN_COMMANDS = {
     },
 } satisfies TCommandRunHandlers<typeof adminCommandCommandRegistrationData>;
 
-export const LFG_COMMANDS = {
+const LFG_COMMANDS = {
     "ping-room": runLfgFeatureCommand({ command: pingOwnedLfgRoom }),
     create: runLfgFeatureCommand({ command: createOwnedLfgRoom }),
     "change-code": runLfgFeatureCommand({ command: changeOwnedRoomCode }),
@@ -60,15 +59,12 @@ export const LFG_COMMANDS = {
     kick: runLfgFeatureCommand({ command: kickFromOwnedRoom }),
     leave: runLfgFeatureCommand({ command: leave }),
     disband: runLfgFeatureCommand({ command: disbandOwnedRoom }),
-    status: runLfgFeatureCommand({
-        command: status,
-        showResponse: (interaction) => interaction.options?.getBoolean(SHOW_RESPONSE_OPTION_NAME, false) === true,
-    }),
+    status: runLfgFeatureCommand({ command: status, route: ["status"] }),
     help: runLfgFeatureCommand({ command: lfgHelp }),
     ping: runLfgFeatureCommand({ command: pingLfgRole }),
 } satisfies TCommandRunHandlers<typeof lfgCommandCommandRegistrationData>;
 
-export const LFG_MANAGE_COMMANDS = {
+const LFG_MANAGE_COMMANDS = {
     "ping-room": runLfgManageFeatureCommand(pingManagedLfgRoom),
     create: runLfgManageFeatureCommand(createManagedLfgRoom),
     move: runLfgManageFeatureCommand(move),
@@ -85,6 +81,6 @@ export const COMMANDS = {
     search: runSearchCommand(search),
     help: runPublicCommand({ command: help, mapOutcomeToMessage: helpMapper }),
     links: runPublicCommand({ command: links, mapOutcomeToMessage: linksMapper }),
-} satisfies TCommandRunRegistry<TAllCommandRegistrationData>;
+} satisfies TParsedCommandRunRegistry<TAllCommandRegistrationData>;
 
 export default COMMANDS;

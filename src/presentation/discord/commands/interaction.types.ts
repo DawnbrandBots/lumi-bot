@@ -9,7 +9,7 @@ type TOptionGetter<Value> = {
 
 export type TCommandOptions = Pick<
     ChatInputCommandInteraction["options"],
-    "getString" | "getBoolean" | "getInteger"
+    "getString" | "getBoolean" | "getInteger" | "getNumber" | "getMentionable" | "getAttachment"
 > & {
     readonly getUser: TOptionGetter<IUser>;
     readonly getRole: TOptionGetter<{ readonly id: string }>;

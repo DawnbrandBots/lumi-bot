@@ -1,10 +1,14 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
+import type { ChatInputCommandInteraction } from "discord.js";
 import { COMMANDS } from "../../../../../../src/composition/presentation/commands.ts";
-import type { TCommandRunHandler } from "../../../../../../src/presentation/discord/commands/types.ts";
+import { allCommandRegistrationData } from "../../../../../../src/presentation/discord/commandRegistrationData.ts";
+import { searchCommandCommandRegistrationData } from "../../../../../../src/presentation/discord/commandRegistrationData/search.ts";
 import getCommandRunHandler from "../../../../../../src/composition/presentation/getCommandRunHandler.ts";
+import getCommandRoute from "../../../../../../src/composition/presentation/getCommandRoute.ts";
+import getHandlerAtRoute from "../../../../../../src/composition/utils/getHandlerAtRoute.ts";
 import { commandHandlers, findRun, getMockChatInputInteraction, moveRun, rootRun } from "./fixtures.ts";
 
-describe(getCommandRunHandler.name, () => {
+describe("raw command routing", () => {
     test.each([
         ["root command", { commandName: "search" }, rootRun],
         ["direct subcommand", { commandName: "rooms", subcommand: "find" }, findRun],
@@ -13,11 +17,32 @@ describe(getCommandRunHandler.name, () => {
     ] as const)("%s", (_name, interactionOptions, expected) => {
         const interaction = getMockChatInputInteraction(interactionOptions);
 
-        expect(getCommandRunHandler(commandHandlers)(interaction)).toBe(expected);
+        expect(getHandlerAtRoute(commandHandlers, getCommandRoute(interaction))).toBe(expected);
     });
 });
 
 describe("registered command routing", () => {
+    test("handles a missing required option before invoking the selected handler", async () => {
+        const command = vi.fn();
+        const reply = vi.fn();
+        const routeInteraction = getMockChatInputInteraction({ commandName: "search" });
+        const interaction = {
+            ...routeInteraction,
+            options: { ...routeInteraction.options, getString: vi.fn().mockReturnValue(null) },
+            reply,
+        } as unknown as ChatInputCommandInteraction;
+        const handler = getCommandRunHandler({
+            commands: { search: command },
+            registrationData: [searchCommandCommandRegistrationData],
+        })(interaction);
+
+        if (!handler) throw new Error("Search handler was not found.");
+        await Reflect.apply(handler, undefined, [{}, interaction]);
+
+        expect(command).not.toHaveBeenCalled();
+        expect(reply).toHaveBeenCalledOnce();
+    });
+
     test.each([
         ["search", null, null, COMMANDS.search],
         ["help", null, null, COMMANDS.help],
@@ -51,11 +76,14 @@ describe("registered command routing", () => {
         ["admin", "channel", null, undefined],
         ["admin", "channel", "unknown", undefined],
         ["admin", "unknown", "lfg", undefined],
-    ] satisfies [string, string | null, string | null, TCommandRunHandler | undefined][])(
+    ] satisfies [string, string | null, string | null, ((...args: never[]) => unknown) | undefined][])(
         "%s / %s / %s resolves to its registered handler",
         (commandName, subcommand, subcommandGroup, expected) => {
             const interaction = getMockChatInputInteraction({ commandName, subcommand, subcommandGroup });
-            expect(getCommandRunHandler(COMMANDS)(interaction)).toBe(expected);
+            const handler = getCommandRunHandler({ commands: COMMANDS, registrationData: allCommandRegistrationData })(
+                interaction,
+            );
+            expect(typeof handler).toBe(expected ? "function" : "undefined");
         },
     );
 });

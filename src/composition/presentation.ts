@@ -20,6 +20,7 @@ import { handleMessageCreate } from "../presentation/discord/eventHandlers/messa
 import { createErrorMessage } from "../presentation/discord/message.ts";
 import { AUTOCOMPLETE } from "./presentation/autocomplete.ts";
 import { COMMANDS } from "./presentation/commands.ts";
+import { allCommandRegistrationData } from "../presentation/discord/commandRegistrationData.ts";
 import getRawAutocompleteHandlerFromHandlers from "./presentation/getAutocompleteHandler.ts";
 import getRawCommandRunHandlerFromCommands from "./presentation/getCommandRunHandler.ts";
 import buildDependentFunction from "./utils/buildDependentFunction.ts";
@@ -33,7 +34,10 @@ export default function presentation(arg: { readonly useCases: TApplicationUseCa
     const messageCreateHandler: THandleMessageCreate = (interaction) =>
         handleMessageCreate({ interaction, resolveSearchInput: arg.useCases.search.resolveSearchInput });
 
-    const getRawCommandRunHandler = getRawCommandRunHandlerFromCommands(COMMANDS);
+    const getRawCommandRunHandler = getRawCommandRunHandlerFromCommands({
+        commands: COMMANDS,
+        registrationData: allCommandRegistrationData,
+    });
     const getCommandRunHandler: TBuiltCommandRunHandlerGetter = (interaction) => {
         const command = getRawCommandRunHandler(interaction);
         // TODO: not sure buildDependentFunction is even needed here?
