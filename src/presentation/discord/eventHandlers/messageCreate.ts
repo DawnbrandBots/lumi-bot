@@ -1,7 +1,8 @@
 import debug from "debug";
 import { userMention, type ClientEvents, type Events } from "discord.js";
 import type { TSearchUseCases } from "../../../application/search/useCases.types.ts";
-import { helpMessage } from "../commands/help.ts";
+import EHelpCommandResultKind from "../commands/help/resultKinds.ts";
+import mapHelpCommandOutcomeToMessage from "../mappers/mapHelpCommandOutcomeToMessage.ts";
 import mapSearchResultToMessages from "../mappers/search/mapSearchResultToMessages.ts";
 
 export type TMessageCreateEventInteraction = ClientEvents[Events.MessageCreate][0];
@@ -27,7 +28,7 @@ export async function handleMessageCreate(arg: {
     const botMention = userMention(arg.interaction.client.user.id);
     // TODO: trim message content?
     if (arg.interaction.content === botMention) {
-        await arg.interaction.reply(helpMessage);
+        await arg.interaction.reply(mapHelpCommandOutcomeToMessage({ kind: EHelpCommandResultKind.HELP }));
         return;
     }
     const startingBotMentionAndSpaceStr = botMention + " ";

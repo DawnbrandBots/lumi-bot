@@ -1,35 +1,5 @@
-import { heading, inlineCode, unorderedList } from "discord.js";
-import type { TResponsePlan } from "../responders/responsePlan.ts";
-import {
-    DISCORD_BOT_DEVELOPMENT_FULL_MARKDOWN_SUPPORT,
-    DISCORD_BOT_INTRODUCTION,
-    DISCORD_BOT_NAME,
-} from "../constants.ts";
-import { createNeutralMessage } from "../message.ts";
-import allCommandRuntimeInfo from "../runtimeInfo.ts";
+import EHelpCommandResultKind from "./help/resultKinds.ts";
 
-const commandsStr = unorderedList(
-    allCommandRuntimeInfo.map((runtimeInfo) => {
-        const pingEquivalent = "pingEquivalent" in runtimeInfo ? runtimeInfo.pingEquivalent : undefined;
-        return `${inlineCode(`/${runtimeInfo.commandRegistrationData.name}`)}: ${runtimeInfo.commandRegistrationData.description}${pingEquivalent ? ` (also try ${inlineCode(pingEquivalent)})` : ""}`;
-    }),
-);
-
-const description = [
-    heading(DISCORD_BOT_NAME, 3),
-    DISCORD_BOT_INTRODUCTION,
-    "",
-    DISCORD_BOT_DEVELOPMENT_FULL_MARKDOWN_SUPPORT,
-    heading("Commands", 3),
-    commandsStr,
-].join("\n");
-
-export const helpMessage = createNeutralMessage({
-    embed: {
-        description,
-    },
-});
-
-export const help = function (): TResponsePlan {
-    return { reply: { message: helpMessage, visibility: "public" } };
-};
+export default function help() {
+    return { kind: EHelpCommandResultKind.HELP };
+}
