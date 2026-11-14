@@ -1,9 +1,5 @@
 import type { ChatInputCommandInteraction } from "discord.js";
-import { COMMANDS } from "../../src/composition/presentation/commands.ts";
-import getCommandRunHandler from "../../src/composition/presentation/getCommandRunHandler.ts";
-import { allCommandRegistrationData } from "../../src/presentation/discord/commandRegistrationData.ts";
-
-const getHandler = getCommandRunHandler({ commands: COMMANDS, registrationData: allCommandRegistrationData });
+import getBuiltCommandRunHandler from "../../src/composition/presentation/getBuiltCommandRunHandler.ts";
 
 export default function getRegisteredCommand(arg: { readonly route: readonly [string, ...string[]] }) {
     return async (dependencies: unknown, interaction: unknown): Promise<void> => {
@@ -19,8 +15,8 @@ export default function getRegisteredCommand(arg: { readonly route: readonly [st
                 getSubcommand: () => (arg.route.length > 1 ? arg.route[arg.route.length - 1] : null),
             },
         } as unknown as ChatInputCommandInteraction;
-        const handler = getHandler(routedInteraction);
+        const handler = getBuiltCommandRunHandler(dependencies)(routedInteraction);
         if (!handler) throw new Error(`Missing handler for ${arg.route.join("/")}.`);
-        await Reflect.apply(handler, undefined, [dependencies, routedInteraction]);
+        await handler(routedInteraction);
     };
 }

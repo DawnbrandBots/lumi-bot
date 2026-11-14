@@ -5,6 +5,7 @@ import { EAdminResultKind } from "../../../../../../src/application/admin/types.
 import type { TAdminUseCases } from "../../../../../../src/application/admin/useCases.types.ts";
 import { ELfgResultKind } from "../../../../../../src/application/lfg/types.ts";
 import type { TLfgUseCases } from "../../../../../../src/application/lfg/useCases.types.ts";
+import getComponentInteractionHandler from "../../../../../../src/composition/presentation/getComponentInteractionHandler.ts";
 import { formatJoinButtonId } from "../../../../../../src/presentation/discord/commands/lfg/constants.ts";
 import { handleComponentInteraction } from "../../../../../../src/presentation/discord/eventHandlers/interactions/component.ts";
 import { getInteractionFixture } from "../../../../../utils/interaction.ts";
@@ -39,7 +40,7 @@ describe(handleComponentInteraction.name, () => {
 
         await handleComponentInteraction({
             interaction: interaction as unknown as MessageComponentInteraction,
-            useCases,
+            getComponentInteractionHandler: getComponentInteractionHandler(useCases),
         });
 
         expect(useCases.lfg.movePlayerToRoomById).toHaveBeenCalledWith({
@@ -69,7 +70,7 @@ describe(handleComponentInteraction.name, () => {
 
         await handleComponentInteraction({
             interaction: interaction as unknown as MessageComponentInteraction,
-            useCases,
+            getComponentInteractionHandler: getComponentInteractionHandler(useCases),
         });
 
         expect(useCases.lfg.movePlayerToRoomById).not.toHaveBeenCalled();
