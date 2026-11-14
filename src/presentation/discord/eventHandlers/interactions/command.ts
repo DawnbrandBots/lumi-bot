@@ -4,15 +4,15 @@ import type { TBuiltCommandRunHandlerGetter } from "../../commands/types.ts";
 export type TCommandInteraction = ChatInputCommandInteraction<CacheType>;
 export type THandleCommandInteraction = (interaction: CommandInteraction<CacheType>) => Promise<void>;
 
-export async function handleCommandInteraction(arg: {
+export default async function command(arg: {
     interaction: CommandInteraction<CacheType>;
-    getCommandRunHandler: TBuiltCommandRunHandlerGetter;
+    handlerGetter: TBuiltCommandRunHandlerGetter;
 }) {
     if (!arg.interaction.isChatInputCommand()) {
         return;
     }
 
-    const run = arg.getCommandRunHandler(arg.interaction);
+    const run = arg.handlerGetter(arg.interaction);
 
     if (!run) {
         // TODO: this should be reported in another PR

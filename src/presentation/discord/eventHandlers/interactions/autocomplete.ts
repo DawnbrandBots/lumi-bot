@@ -4,11 +4,11 @@ import type { TAutocompleteHandlerGetter, TBuiltCommandAutocompleteHandler } fro
 export type TAutocompleteInteraction = AutocompleteInteraction<CacheType>;
 export type THandleAutocompleteInteraction = (interaction: TAutocompleteInteraction) => Promise<void>;
 
-export async function handleAutocompleteInteraction(arg: {
+export default async function autocomplete(arg: {
     interaction: TAutocompleteInteraction;
-    getAutocompleteHandler: TAutocompleteHandlerGetter<TBuiltCommandAutocompleteHandler>;
+    handlerGetter: TAutocompleteHandlerGetter<TBuiltCommandAutocompleteHandler>;
 }) {
-    const autocomplete = arg.getAutocompleteHandler(arg.interaction);
+    const autocomplete = arg.handlerGetter(arg.interaction);
     const choices = await autocomplete?.(arg.interaction);
 
     // TODO: this condition should be handled in a separate location

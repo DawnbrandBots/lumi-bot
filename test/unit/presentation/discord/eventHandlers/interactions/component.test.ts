@@ -7,14 +7,14 @@ import { ELfgResultKind } from "../../../../../../src/application/lfg/types.ts";
 import type { TLfgUseCases } from "../../../../../../src/application/lfg/useCases.types.ts";
 import getComponentInteractionHandler from "../../../../../../src/composition/presentation/getComponentInteractionHandler.ts";
 import { formatJoinButtonId } from "../../../../../../src/presentation/discord/commands/lfg/constants.ts";
-import { handleComponentInteraction } from "../../../../../../src/presentation/discord/eventHandlers/interactions/component.ts";
+import component from "../../../../../../src/presentation/discord/eventHandlers/interactions/component.ts";
 import { getInteractionFixture } from "../../../../../utils/interaction.ts";
 
 const GUILD_ID = "guild-id";
 const ROOM_ID = "room-id";
 const USER_ID = "user-id";
 
-describe(handleComponentInteraction.name, () => {
+describe(component.name, () => {
     test("moves the player using the room id from a join button", async () => {
         const interaction = {
             ...getInteractionFixture(GUILD_ID),
@@ -38,9 +38,9 @@ describe(handleComponentInteraction.name, () => {
             },
         };
 
-        await handleComponentInteraction({
+        await component({
             interaction: interaction as unknown as MessageComponentInteraction,
-            getComponentInteractionHandler: getComponentInteractionHandler(useCases),
+            handlerGetter: getComponentInteractionHandler(useCases),
         });
 
         expect(useCases.lfg.movePlayerToRoomById).toHaveBeenCalledWith({
@@ -68,9 +68,9 @@ describe(handleComponentInteraction.name, () => {
             lfg: { movePlayerToRoomById: vi.fn() },
         };
 
-        await handleComponentInteraction({
+        await component({
             interaction: interaction as unknown as MessageComponentInteraction,
-            getComponentInteractionHandler: getComponentInteractionHandler(useCases),
+            handlerGetter: getComponentInteractionHandler(useCases),
         });
 
         expect(useCases.lfg.movePlayerToRoomById).not.toHaveBeenCalled();

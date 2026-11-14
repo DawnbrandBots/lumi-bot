@@ -5,9 +5,9 @@ export type TComponentInteractionHandlerGetter = (
 ) => (() => Promise<void>) | undefined;
 export type THandleComponentInteraction = (interaction: MessageComponentInteraction) => Promise<void>;
 
-export async function handleComponentInteraction(arg: {
+export default async function component(arg: {
     readonly interaction: MessageComponentInteraction;
-    readonly getComponentInteractionHandler: TComponentInteractionHandlerGetter;
+    readonly handlerGetter: TComponentInteractionHandlerGetter;
 }): Promise<void> {
-    await arg.getComponentInteractionHandler(arg.interaction)?.();
+    await arg.handlerGetter(arg.interaction)?.();
 }
