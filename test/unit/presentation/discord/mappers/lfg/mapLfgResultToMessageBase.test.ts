@@ -1,7 +1,12 @@
+import type {
+    TLfgCaseArg,
+    TLfgCaseKind,
+} from "../../../../../../src/presentation/discord/mappers/lfg/mapLfgCommandResultToMessageBase/applicationResult.types.ts";
+import ELfgCommandResultKind from "../../../../../../src/presentation/discord/commands/lfg/resultKinds.ts";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { ELfgResultKind } from "../../../../../../src/application/lfg/types.ts";
 import { ELfgPlayerRemovalKind } from "../../../../../../src/domain/lfg/models/playerRemoval.types.ts";
-import mapLfgResultToMessageBase from "../../../../../../src/presentation/discord/mappers/lfg/mapLfgResultToMessageBase.ts";
+import applicationResult from "../../../../../../src/presentation/discord/mappers/lfg/mapLfgCommandResultToMessageBase/applicationResult.ts";
 import { GUILD_CONFIG, ROOM } from "./fixtures.ts";
 
 const STATUS_NOW = new Date("2026-07-19T10:00:00.000Z");
@@ -10,10 +15,10 @@ afterEach(() => {
     vi.useRealTimers();
 });
 
-describe(mapLfgResultToMessageBase.name, () => {
+describe("mapLfgResultToMessageBase", () => {
     test.each<{
         readonly name: string;
-        readonly input: Parameters<typeof mapLfgResultToMessageBase>[0];
+        readonly input: TLfgCaseArg<TLfgCaseKind>;
         readonly setup?: () => void;
     }>([
         {
@@ -386,6 +391,11 @@ describe(mapLfgResultToMessageBase.name, () => {
     ])("maps $name", (testCase) => {
         testCase.setup?.();
 
-        expect(mapLfgResultToMessageBase(testCase.input)).toMatchSnapshot();
+        expect(
+            applicationResult({
+                ...testCase.input,
+                result: { kind: ELfgCommandResultKind.APPLICATION_RESULT, result: testCase.input.result },
+            }),
+        ).toMatchSnapshot();
     });
 });

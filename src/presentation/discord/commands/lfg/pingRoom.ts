@@ -1,4 +1,4 @@
-import { ELfgResultKind } from "../../../../application/lfg/types.ts";
+import ELfgCommandResultKind from "./resultKinds.ts";
 import type { TLfgCommandBase } from "./types.ts";
 
 export const pingRoom: TLfgCommandBase<
@@ -7,7 +7,10 @@ export const pingRoom: TLfgCommandBase<
 > = async function (arg, interaction) {
     const config = await arg.useCases.admin.getGuildConfig({ guildId: interaction.guildId });
     if (!config.value?.lfgChannel) {
-        return { kind: ELfgResultKind.LFG_CHANNEL_NOT_FOUND };
+        return { kind: ELfgCommandResultKind.LFG_CHANNEL_NOT_FOUND };
     }
-    return arg.useCases.lfg.pingCurrentRoom({ guildId: interaction.guildId, user: interaction.user });
+    return {
+        kind: ELfgCommandResultKind.APPLICATION_RESULT,
+        result: await arg.useCases.lfg.pingCurrentRoom({ guildId: interaction.guildId, user: interaction.user }),
+    };
 };

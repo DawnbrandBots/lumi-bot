@@ -45,12 +45,6 @@ type TLfgResultValueByKind = {
     };
     [ELfgResultKind.ROOM_LEFT]: { readonly userId: string; readonly code: string } & TLfgPlayerRemovalResult;
     [ELfgResultKind.ROOM_DISBANDED]: { readonly userId: string; readonly code: string };
-    [ELfgResultKind.LFG_ROLE_ON_COOLDOWN]: { readonly roleId: string; readonly nextPingAt: Date };
-    [ELfgResultKind.LFG_ROLE_PINGED]: {
-        readonly channelId: string;
-        readonly roleId: string;
-        readonly userId: string;
-    };
 } & {
     [
         _ in
@@ -58,11 +52,6 @@ type TLfgResultValueByKind = {
             | ELfgResultKind.NOT_ROOM_OWNER
             | ELfgResultKind.CANNOT_KICK_YOURSELF
             | ELfgResultKind.NOT_IN_A_ROOM
-            | ELfgResultKind.HELP
-            | ELfgResultKind.LFG_CHANNEL_NOT_FOUND
-            | ELfgResultKind.LFG_ROLE_CANNOT_BE_EVERYONE
-            | ELfgResultKind.LFG_ROLE_NOT_CONFIGURED
-            | ELfgResultKind.LFG_ROLE_NOT_FOUND
     ]: never;
 };
 

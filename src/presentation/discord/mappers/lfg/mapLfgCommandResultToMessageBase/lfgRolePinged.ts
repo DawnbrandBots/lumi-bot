@@ -1,11 +1,11 @@
-import type { ELfgResultKind } from "../../../../../application/lfg/types.ts";
-import type { TLfgCaseArg } from "../mapLfgResultToMessageBase.types.ts";
+import type ELfgCommandResultKind from "../../../commands/lfg/resultKinds.ts";
+import type { TLfgCommandCaseArg } from "../mapLfgCommandResultToMessageBase.types.ts";
 import { type InteractionReplyOptions } from "discord.js";
 import { channelMention, roleMention, userMention } from "discord.js";
 import { createPositiveMessage } from "../../../../../presentation/discord/message.ts";
 import { EMessageKind } from "../../../../../presentation/discord/message.types.ts";
 
-export default function lfgRolePinged(arg: TLfgCaseArg<ELfgResultKind.LFG_ROLE_PINGED>) {
+export default function lfgRolePinged(arg: TLfgCommandCaseArg<ELfgCommandResultKind.LFG_ROLE_PINGED>) {
     if (arg.isPublic) {
         return {
             // TODO: may have to move the "kind" property elsewhere

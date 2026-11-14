@@ -19,7 +19,7 @@ import {
     DISCORD_MESSAGE_POSITIVE_COLOR,
 } from "../../../src/presentation/discord/constants.ts";
 import { EMessageKind } from "../../../src/presentation/discord/message.types.ts";
-import type { TLfgPresentationResult } from "../../../src/presentation/discord/commands/types/lfg.types.ts";
+import type { TLfgApplicationResult } from "../../../src/presentation/discord/commands/types/lfg.types.ts";
 import { getInteractionFixture } from "../../utils/interaction.ts";
 
 const GUILD_ID = "guild-1";
@@ -36,7 +36,7 @@ const POSITIVE_RESULT = {
         userId: USER_ID,
         room: { id: ROOM_ID, code: ROOM_CODE, ownerId: USER_ID, playerIds: [USER_ID] },
     },
-} satisfies TLfgPresentationResult;
+} satisfies TLfgApplicationResult;
 
 function getRoomCodeOption(name: string) {
     expect(name).toBe(LFG_CODE_OPTION_NAME);
@@ -277,7 +277,7 @@ describe("lfg command", () => {
                 oldCode: "old",
                 newCode: ROOM_CODE,
             },
-        } satisfies TLfgPresentationResult;
+        } satisfies TLfgApplicationResult;
         const useCases = getGuildConfigFixture(null);
         const { interaction } = getResponseFixture({
             channelId: OTHER_CHANNEL_ID,

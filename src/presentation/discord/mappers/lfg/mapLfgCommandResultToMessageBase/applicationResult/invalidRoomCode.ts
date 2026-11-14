@@ -1,8 +1,8 @@
 import {
     FRIEND_BATTLE_CODE_MAXIMUM_LENGTH,
     FRIEND_BATTLE_CODE_MINIMUM_LENGTH,
-} from "../../../../../domain/game/constants.ts";
-import { createNegativeMessage } from "../../../../../presentation/discord/message.ts";
+} from "../../../../../../domain/game/constants.ts";
+import { createNegativeMessage } from "../../../../message.ts";
 
 export default function invalidRoomCode() {
     return createNegativeMessage({

@@ -20,16 +20,6 @@ const enum ELfgResultKind {
     ROOM_LEFT = "ROOM_LEFT",
     NOT_IN_A_ROOM = "NOT_IN_A_ROOM",
     ROOM_DISBANDED = "ROOM_DISBANDED",
-    // TODO: one one hand, HELP_REQUESTED could be removed
-    // on the other, maybe this is a sign some kinds (or all?)
-    // actually belong at the presentation level rather than application
-    HELP = "HELP",
-    LFG_CHANNEL_NOT_FOUND = "LFG_CHANNEL_NOT_FOUND",
-    LFG_ROLE_CANNOT_BE_EVERYONE = "LFG_ROLE_CANNOT_BE_EVERYONE",
-    LFG_ROLE_NOT_CONFIGURED = "LFG_ROLE_NOT_CONFIGURED",
-    LFG_ROLE_NOT_FOUND = "LFG_ROLE_NOT_FOUND",
-    LFG_ROLE_ON_COOLDOWN = "LFG_ROLE_ON_COOLDOWN",
-    LFG_ROLE_PINGED = "LFG_ROLE_PINGED",
 }
 
 export default ELfgResultKind;

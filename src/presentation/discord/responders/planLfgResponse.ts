@@ -2,8 +2,8 @@ import { MessageFlags, type InteractionReplyOptions } from "discord.js";
 import type { PickDeep } from "type-fest";
 import type { TAdminGuildConfig } from "../../../application/admin/types.ts";
 import type { TCommandGuild, TCommandOptions } from "../commands/interaction.types.ts";
-import type { TLfgPresentationResult } from "../commands/types/lfg.types.ts";
-import mapLfgResultToMessageBase from "../mappers/lfg/mapLfgResultToMessageBase.ts";
+import type TLfgCommandResult from "../commands/lfg/result.ts";
+import mapLfgCommandResultToMessageBase from "../mappers/lfg/mapLfgCommandResultToMessageBase.ts";
 import { EMessageKind } from "../message.types.ts";
 import type { TResponsePlan } from "./responsePlan.ts";
 
@@ -22,12 +22,12 @@ export type TLfgResponseInteraction = TLfgResponseContext & {
 export default function planLfgResponse(arg: {
     readonly guildConfig: PickDeep<TAdminGuildConfig, "lfgChannel"> | null;
     readonly interaction: TLfgResponseContext;
-    readonly result: TLfgPresentationResult;
+    readonly result: TLfgCommandResult;
     readonly showResponse?: boolean;
 }): TResponsePlan {
     const lfgChannelId = arg.guildConfig?.lfgChannel;
     const interactionSentFromLfgChannel = !!lfgChannelId && arg.interaction.channelId === lfgChannelId;
-    const replyMessage = mapLfgResultToMessageBase({
+    const replyMessage = mapLfgCommandResultToMessageBase({
         result: arg.result,
         callerId: arg.interaction.user.id,
         isPublic: interactionSentFromLfgChannel,
@@ -37,7 +37,7 @@ export default function planLfgResponse(arg: {
             ? "public"
             : "private";
     if (replyMessage.kind === EMessageKind.POSITIVE && lfgChannelId && !interactionSentFromLfgChannel) {
-        const publicMessage = mapLfgResultToMessageBase({
+        const publicMessage = mapLfgCommandResultToMessageBase({
             result: arg.result,
             callerId: arg.interaction.user.id,
             isPublic: true,

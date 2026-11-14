@@ -1,8 +1,9 @@
+import ELfgCommandResultKind from "../../../../../../src/presentation/discord/commands/lfg/resultKinds.ts";
 import { inlineCode } from "discord.js";
 import { expect, test } from "vitest";
 import { ELfgResultKind } from "../../../../../../src/application/lfg/types.ts";
 import { DISCORD_MESSAGE_POSITIVE_COLOR } from "../../../../../../src/presentation/discord/constants.ts";
-import mapLfgResultToMessageBase from "../../../../../../src/presentation/discord/mappers/lfg/mapLfgResultToMessageBase.ts";
+import applicationResult from "../../../../../../src/presentation/discord/mappers/lfg/mapLfgCommandResultToMessageBase/applicationResult.ts";
 import { EMessageKind } from "../../../../../../src/presentation/discord/message.types.ts";
 
 const roomPingedResult = {
@@ -39,5 +40,10 @@ test.each([
         },
     },
 ] as const)("room ping visibility: public=%s", (arg) => {
-    expect(mapLfgResultToMessageBase(arg.input)).toMatchObject(arg.expected);
+    expect(
+        applicationResult({
+            ...arg.input,
+            result: { kind: ELfgCommandResultKind.APPLICATION_RESULT, result: arg.input.result },
+        }),
+    ).toMatchObject(arg.expected);
 });

@@ -1,8 +1,8 @@
-import type { ELfgResultKind } from "../../../../../application/lfg/types.ts";
-import type { TLfgCaseArg } from "../mapLfgResultToMessageBase.types.ts";
+import type { ELfgResultKind } from "../../../../../../application/lfg/types.ts";
+import type { TLfgCaseArg } from "../applicationResult.types.ts";
 import { inlineCode, userMention } from "discord.js";
-import { createPositiveMessage } from "../../../../../presentation/discord/message.ts";
-import { EMessageKind } from "../../../../../presentation/discord/message.types.ts";
+import { createPositiveMessage } from "../../../../message.ts";
+import { EMessageKind } from "../../../../message.types.ts";
 
 export default function roomPinged(arg: TLfgCaseArg<ELfgResultKind.ROOM_PINGED>) {
     if (arg.isPublic) {

@@ -1,14 +1,14 @@
 import type { Paths, PickDeep } from "type-fest";
 import type { MaybePromise } from "../../../../utils/types.ts";
 import type { TCommandArgs, TGuildCommandInteraction } from "../types.ts";
-import type { TLfgPresentationResult } from "../types/lfg.types.ts";
+import type TLfgCommandResult from "../lfg/result.ts";
 
 export type TLfgCommandArgs = TCommandArgs;
 
 export type TLfgCommandBase<
     ArgPaths extends Paths<TLfgCommandArgs>,
     InteractionPaths extends Paths<TGuildCommandInteraction>,
-    Return = MaybePromise<TLfgPresentationResult>,
+    Return = MaybePromise<TLfgCommandResult>,
 > = (
     arg: PickDeep<TLfgCommandArgs, ArgPaths>,
     interaction: [InteractionPaths] extends [never] ? object : PickDeep<TGuildCommandInteraction, InteractionPaths>,
@@ -17,4 +17,4 @@ export type TLfgCommandBase<
 export type TLfgFeatureCommand<Dependencies = TLfgCommandArgs, Interaction = TGuildCommandInteraction> = (
     arg: Dependencies,
     interaction: Interaction,
-) => MaybePromise<TLfgPresentationResult>;
+) => MaybePromise<TLfgCommandResult>;

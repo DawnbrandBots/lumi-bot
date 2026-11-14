@@ -1,8 +1,8 @@
-import type { ELfgResultKind } from "../../../../../application/lfg/types.ts";
-import type { TLfgCaseArg } from "../mapLfgResultToMessageBase.types.ts";
-import { createNegativeMessage } from "../../../../../presentation/discord/message.ts";
+import type { ELfgResultKind } from "../../../../../../application/lfg/types.ts";
+import type { TLfgCaseArg } from "../applicationResult.types.ts";
+import { createNegativeMessage } from "../../../../message.ts";
 import { userMention } from "discord.js";
-import formatRoomCode from "../formatRoomCode.ts";
+import formatRoomCode from "../../formatRoomCode.ts";
 
 export default function playerNotInRoom(arg: TLfgCaseArg<ELfgResultKind.PLAYER_NOT_IN_ROOM>) {
     return createNegativeMessage({

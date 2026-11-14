@@ -1,7 +1,7 @@
-import { ELfgResultKind } from "../../../../application/lfg/types.ts";
+import ELfgCommandResultKind from "./resultKinds.ts";
 import type { TLfgCommandBase } from "./types.ts";
 
 // TODO: omit type argument when nothing is needed?
 export const help: TLfgCommandBase<"useCases", never> = function () {
-    return { kind: ELfgResultKind.HELP };
+    return { kind: ELfgCommandResultKind.HELP };
 };

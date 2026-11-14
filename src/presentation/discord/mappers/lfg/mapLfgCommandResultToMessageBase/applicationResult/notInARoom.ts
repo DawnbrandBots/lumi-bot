@@ -1,4 +1,4 @@
-import { createNegativeMessage } from "../../../../../presentation/discord/message.ts";
+import { createNegativeMessage } from "../../../../message.ts";
 
 export default function notInARoom() {
     return createNegativeMessage({

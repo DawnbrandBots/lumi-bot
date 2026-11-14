@@ -1,11 +1,11 @@
-import type { ELfgResultKind } from "../../../../../application/lfg/types.ts";
-import type { TLfgCaseArg } from "../mapLfgResultToMessageBase.types.ts";
+import type { ELfgResultKind } from "../../../../../../application/lfg/types.ts";
+import type { TLfgCaseArg } from "../applicationResult.types.ts";
 import { ButtonStyle, ContainerBuilder, MessageFlags, userMention } from "discord.js";
-import { formatJoinButtonId } from "../../../../../presentation/discord/commands/lfg/constants.ts";
-import { DISCORD_MESSAGE_POSITIVE_COLOR } from "../../../../../presentation/discord/constants.ts";
-import { createPositiveMessage } from "../../../../../presentation/discord/message.ts";
-import { EMessageKind } from "../../../../../presentation/discord/message.types.ts";
-import formatRoomCode from "../formatRoomCode.ts";
+import { formatJoinButtonId } from "../../../../commands/lfg/constants.ts";
+import { DISCORD_MESSAGE_POSITIVE_COLOR } from "../../../../constants.ts";
+import { createPositiveMessage } from "../../../../message.ts";
+import { EMessageKind } from "../../../../message.types.ts";
+import formatRoomCode from "../../formatRoomCode.ts";
 
 export default function roomCreated(arg: TLfgCaseArg<ELfgResultKind.ROOM_CREATED>) {
     const description =
