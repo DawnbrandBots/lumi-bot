@@ -20,6 +20,10 @@
     "description": "Deal 40% more weapon damage against Stone foes."
   },
   {
+    "id": "WEAPON_DAMAGE_VS_STONE_50",
+    "description": "Deal 50% more weapon damage against Stone foes."
+  },
+  {
     "id": "WEAPON_DAMAGE_WHEN_HP_GE_50_20",
     "description": "Deal 20% more weapon damage while HP equals or is greater than 50%."
   },
@@ -134,5 +138,9 @@
   {
     "id": "WEAPON_DAMAGE_VS_ARMORED_50",
     "description": "Deal 50% more weapon damage against Armored foes."
+  },
+  {
+    "id": "WEAPON_DAMAGE_VS_ARMORED_AND_CAVALRY_WHEN_HP_GE_50_40",
+    "description": "Deal 40% more weapon damage against Armored and Cavalry foes while HP equals or is greater than 50%."
   }
 ]

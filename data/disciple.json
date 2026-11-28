@@ -428,5 +428,25 @@
     "weaponType": "TOME",
     "prfWeapon": "MERCHANT_LOG_PLUS",
     "shadowMusic": "BETRAYAL_AN_ISLAND_APART"
+  },
+  {
+    "id": "JULIA",
+    "name": "Julia",
+    "epithet": "Girl Divided",
+    "description": "An ephemeral young disciple. She is continually pursued by the goddess of shadow, who covets Julia's strange powers.",
+    "movementType": "FLYING",
+    "weaponType": "TOME",
+    "prfWeapon": "TOME_OF_NAGA_PLUS",
+    "shadowMusic": "BETRAYAL_GENEALOGY_OF_THE_HOLY_WAR"
+  },
+  {
+    "id": "CAEDA",
+    "name": "Caeda",
+    "epithet": "Love Keeper",
+    "description": "A disciple of light who can draw anyone in. Even miscreants melt in the face of her unwavering kindness.",
+    "movementType": "FLYING",
+    "weaponType": "LANCE",
+    "prfWeapon": "WING_SPEAR_PLUS",
+    "shadowMusic": "BETRAYAL_MYSTERY_OF_THE_EMBLEM"
   }
 ]

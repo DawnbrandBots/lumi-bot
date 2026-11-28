@@ -140,6 +140,16 @@
     "uniqueSkill": "PRIDEFUL_SOUL"
   },
   {
+    "id": "WING_SPEAR_PLUS",
+    "name": "Wing Spear +",
+    "weaponType": "LANCE",
+    "level": 8,
+    "hp": 6,
+    "atk": 35,
+    "freeSkillSlots": 3,
+    "uniqueSkill": "WHITE_FEATHERED_MAIDEN"
+  },
+  {
     "id": "BULL_AXE_PLUS",
     "name": "Bull Axe +",
     "weaponType": "AXE",
@@ -268,6 +278,16 @@
     "atk": 35,
     "freeSkillSlots": 3,
     "uniqueSkill": "STILETTO"
+  },
+  {
+    "id": "TOME_OF_NAGA_PLUS",
+    "name": "Tome of Naga +",
+    "weaponType": "TOME",
+    "level": 8,
+    "hp": 6,
+    "atk": 35,
+    "freeSkillSlots": 3,
+    "uniqueSkill": "SPECTRAL_LIGHT"
   },
   {
     "id": "PANTHER_STAFF_PLUS",
@@ -580,6 +600,16 @@
     "uniqueSkill": "PRIDEFUL_SOUL"
   },
   {
+    "id": "WING_SPEAR",
+    "name": "Wing Spear",
+    "weaponType": "LANCE",
+    "level": 7,
+    "hp": 6,
+    "atk": 30,
+    "freeSkillSlots": 3,
+    "uniqueSkill": "WHITE_FEATHERED_MAIDEN"
+  },
+  {
     "id": "RESOLUTE_LANCE",
     "name": "Resolute Lance",
     "weaponType": "LANCE",
@@ -740,6 +770,16 @@
     "uniqueSkill": "STILETTO"
   },
   {
+    "id": "TOME_OF_NAGA",
+    "name": "Tome of Naga",
+    "weaponType": "TOME",
+    "level": 7,
+    "hp": 6,
+    "atk": 30,
+    "freeSkillSlots": 3,
+    "uniqueSkill": "SPECTRAL_LIGHT"
+  },
+  {
     "id": "RESOLUTE_TOME",
     "name": "Resolute Tome",
     "weaponType": "TOME",
@@ -878,6 +918,16 @@
     "uniqueSkill": "BLOODSTAINED_ROSE"
   },
   {
+    "id": "INEXHAUSTIBLE",
+    "name": "Inexhaustible",
+    "weaponType": "BOW",
+    "level": 7,
+    "hp": 6,
+    "atk": 30,
+    "freeSkillSlots": 3,
+    "uniqueSkill": "BURROWING_DREAD"
+  },
+  {
     "id": "RESOLUTE_BOW",
     "name": "Resolute Bow",
     "weaponType": "BOW",
@@ -888,14 +938,13 @@
     "uniqueSkill": "BATTLE_FERVOR"
   },
   {
-    "id": "INEXHAUSTIBLE",
-    "name": "Inexhaustible",
+    "id": "MOONFLARE_BOW",
+    "name": "Moonflare Bow",
     "weaponType": "BOW",
     "level": 7,
     "hp": 6,
-    "atk": 30,
-    "freeSkillSlots": 3,
-    "uniqueSkill": "BURROWING_DREAD"
+    "atk": 35,
+    "freeSkillSlots": 3
   },
   {
     "id": "SIGHT_STONE",
@@ -946,6 +995,16 @@
     "atk": 30,
     "freeSkillSlots": 3,
     "uniqueSkill": "NIGHTMARE_S_END"
+  },
+  {
+    "id": "RESOLUTE_STONE",
+    "name": "Resolute Stone",
+    "weaponType": "STONE",
+    "level": 7,
+    "hp": 6,
+    "atk": 30,
+    "freeSkillSlots": 3,
+    "uniqueSkill": "BATTLE_FERVOR"
   },
   {
     "id": "SUMMER_FAIR_STAFF",

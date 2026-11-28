@@ -234,5 +234,13 @@
   {
     "id": "BETRAYAL_FORTUNE_S_WEAVE_RESULTS_SCREEN",
     "name": "Betrayal – Fortune's Weave (Results screen)"
+  },
+  {
+    "id": "BETRAYAL_GENEALOGY_OF_THE_HOLY_WAR",
+    "name": "Betrayal – Genealogy of the Holy War"
+  },
+  {
+    "id": "BETRAYAL_GENEALOGY_OF_THE_HOLY_WAR_RESULTS_SCREEN",
+    "name": "Betrayal – Genealogy of the Holy War (Results screen)"
   }
 ]

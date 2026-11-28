@@ -5748,17 +5748,6 @@
       "shape": "1_TILE",
       "effects": [
         {
-          "kind": "DAMAGE",
-          "amount": {
-            "base": 40,
-            "unit": {
-              "kind": "FIXED"
-            }
-          },
-          "color": "RED",
-          "target": "ANY"
-        },
-        {
           "kind": "STATUS",
           "effect": {
             "kind": "STAT",
@@ -5773,6 +5762,17 @@
             },
             "stat": "HP"
           },
+          "target": "ANY"
+        },
+        {
+          "kind": "DAMAGE",
+          "amount": {
+            "base": 40,
+            "unit": {
+              "kind": "FIXED"
+            }
+          },
+          "color": "RED",
           "target": "ANY"
         }
       ]
@@ -5825,6 +5825,297 @@
           "atk": {
             "base": 50
           },
+          "target": "ANY"
+        }
+      ]
+    }
+  },
+  {
+    "id": "WARD_OFF_FIRE_EX",
+    "name": "Ward Off Fire EX",
+    "disciple": "JULIA",
+    "role": "EX",
+    "uses": null,
+    "cast": {
+      "kind": "NORMAL",
+      "cooldown": 5,
+      "shape": "1_TILE",
+      "effects": [
+        {
+          "kind": "CANCEL",
+          "status": {
+            "kind": "STAT",
+            "stat": "RECEIVED_SPELL_DAMAGE",
+            "statChange": "DECREASE"
+          },
+          "target": "ANY"
+        },
+        {
+          "kind": "DAMAGE",
+          "amount": {
+            "base": 60,
+            "unit": { "kind": "FIXED" }
+          },
+          "color": "RED",
+          "target": "ANY"
+        }
+      ]
+    }
+  },
+  {
+    "id": "IMPACT_SELF_HEAL",
+    "name": "Impact Self Heal",
+    "disciple": "JULIA",
+    "role": "LIGHT",
+    "uses": null,
+    "cast": {
+      "kind": "NORMAL",
+      "cooldown": 5,
+      "shape": "1_TILE",
+      "effects": [
+        {
+          "kind": "DAMAGE",
+          "amount": {
+            "base": 50,
+            "unit": { "kind": "FIXED" }
+          },
+          "color": "COLORLESS",
+          "target": "ANY"
+        },
+        {
+          "kind": "HEAL",
+          "amount": {
+            "base": 20,
+            "unit": { "kind": "FIXED" }
+          },
+          "target": "SELF"
+        }
+      ]
+    }
+  },
+  {
+    "id": "TRIPLE_HEAL_PULL",
+    "name": "Triple Heal Pull",
+    "disciple": "JULIA",
+    "role": "LIGHT",
+    "uses": 3,
+    "cast": {
+      "kind": "NORMAL",
+      "cooldown": 3,
+      "shape": "1_TILE",
+      "effects": [
+        {
+          "kind": "HEAL",
+          "amount": {
+            "base": 30,
+            "unit": { "kind": "FIXED" }
+          },
+          "target": "ANY"
+        },
+        {
+          "kind": "MOVEMENT",
+          "direction": "DOWN",
+          "count": 1,
+          "target": "ANY"
+        }
+      ]
+    }
+  },
+  {
+    "id": "DARK_FRAGILITY_FIRE_PLUS_TOME",
+    "name": "Dark Fragility Fire + Tome",
+    "disciple": "JULIA",
+    "role": "SHADOW",
+    "uses": null,
+    "onlyFor": ["weaponType", "TOME"],
+    "cast": {
+      "kind": "NORMAL",
+      "cooldown": 4,
+      "countdown": 2,
+      "shape": "1_TILE",
+      "effects": [
+        {
+          "kind": "STATUS",
+          "effect": {
+            "kind": "STAT",
+            "statChange": "DECREASE",
+            "amount": {
+              "base": 20,
+              "unit": { "kind": "PERCENT", "stat": "HP" },
+              "scalingStrategyOverride": "NONE"
+            },
+            "stat": "HP"
+          },
+          "target": "ANY"
+        },
+        {
+          "kind": "DAMAGE",
+          "amount": {
+            "base": 60,
+            "unit": { "kind": "FIXED" }
+          },
+          "color": "RED",
+          "target": "ANY"
+        }
+      ]
+    }
+  },
+  {
+    "id": "BELIEVE_IN_LOVE_EX",
+    "name": "Believe in Love EX",
+    "disciple": "CAEDA",
+    "role": "EX",
+    "uses": null,
+    "cast": {
+      "kind": "FORM_BASED",
+      "light": {
+        "cooldown": 5,
+        "shape": "1_TILE",
+        "effects": [
+          {
+            "kind": "STATUS",
+            "effect": {
+              "kind": "STAT",
+              "statChange": "DECREASE",
+              "amount": {
+                "base": 35,
+                "unit": { "kind": "PERCENT", "stat": "ATK" }
+              },
+              "stat": "ATK"
+            },
+            "target": "ANY"
+          },
+          {
+            "kind": "STATUS",
+            "effect": {
+              "kind": "STAT",
+              "statChange": "INCREASE",
+              "amount": {
+                "base": 100,
+                "unit": { "kind": "PERCENT", "stat": "RECEIVED_WEAPON_DAMAGE" }
+              },
+              "stat": "RECEIVED_WEAPON_DAMAGE"
+            },
+            "target": "ANY"
+          }
+        ]
+      },
+      "shadow": {
+        "cooldown": 1,
+        "shape": "1_TILE",
+        "effects": [
+          {
+            "kind": "STATUS",
+            "effect": {
+              "kind": "STAT",
+              "statChange": "DECREASE",
+              "amount": {
+                "base": 25,
+                "unit": { "kind": "PERCENT", "stat": "ATK" }
+              },
+              "stat": "ATK"
+            },
+            "target": "ANY"
+          },
+          {
+            "kind": "STATUS",
+            "effect": {
+              "kind": "STAT",
+              "statChange": "INCREASE",
+              "amount": {
+                "base": 30,
+                "unit": { "kind": "PERCENT", "stat": "ATK" }
+              },
+              "stat": "ATK"
+            },
+            "target": "SELF"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "THUNDER_LANCE",
+    "name": "Thunder Lance",
+    "disciple": "CAEDA",
+    "role": "LIGHT",
+    "uses": null,
+    "cast": {
+      "kind": "NORMAL",
+      "cooldown": 5,
+      "shape": "1_TILE",
+      "effects": [
+        {
+          "kind": "DAMAGE",
+          "amount": {
+            "base": 40,
+            "unit": { "kind": "FIXED" }
+          },
+          "color": "BLUE",
+          "target": "ANY"
+        },
+        {
+          "kind": "DAMAGE",
+          "amount": {
+            "base": 30,
+            "unit": { "kind": "PERCENT", "stat": "ATK" },
+            "scalingStrategyOverride": "NONE"
+          },
+          "color": "BLUE",
+          "target": "ANY"
+        }
+      ]
+    }
+  },
+  {
+    "id": "THUNDER_STRIKE_PLUS_FLYING",
+    "name": "Thunder Strike + Flying",
+    "disciple": "CAEDA",
+    "role": "LIGHT",
+    "uses": null,
+    "onlyFor": ["movementType", "FLYING"],
+    "cast": {
+      "kind": "NORMAL",
+      "cooldown": 4,
+      "shape": "1_TILE",
+      "effects": [
+        {
+          "kind": "DAMAGE",
+          "amount": {
+            "base": 50,
+            "unit": { "kind": "FIXED" }
+          },
+          "color": "BLUE",
+          "target": "ANY"
+        },
+        {
+          "kind": "MOVEMENT",
+          "direction": "UP",
+          "count": 2,
+          "target": "ANY"
+        }
+      ]
+    }
+  },
+  {
+    "id": "DARK_TETRATHUNDER",
+    "name": "Dark Tetrathunder",
+    "disciple": "CAEDA",
+    "role": "SHADOW",
+    "uses": null,
+    "cast": {
+      "kind": "NORMAL",
+      "cooldown": 5,
+      "countdown": 2,
+      "shape": "2X2_SQUARE",
+      "effects": [
+        {
+          "kind": "DAMAGE",
+          "amount": {
+            "base": 75,
+            "unit": { "kind": "FIXED" }
+          },
+          "color": "BLUE",
           "target": "ANY"
         }
       ]
