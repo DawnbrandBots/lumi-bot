@@ -36,6 +36,7 @@ export const ESpellEffectKind = {
     MOVEMENT: "MOVEMENT",
     STAT: "STAT",
     STATUS: "STATUS",
+    CANCEL: "CANCEL",
     REPEAT: "REPEAT",
     WARP: "WARP",
     OBSTACLE: "OBSTACLE",
@@ -64,6 +65,7 @@ export type TSpellEffectKindToEffectMap = {
     MOVEMENT: IMovementEffect;
     STAT: IStatEffect;
     STATUS: IStatusEffect;
+    CANCEL: ICancelEffect;
     REPEAT: IRepeatEffect;
     WARP: IWarpEffect;
     OBSTACLE: IObstacleEffect;
@@ -120,6 +122,20 @@ export interface IStatusEffect extends ISpellEffect {
     readonly target: keyof typeof ESpellEffectTarget;
 }
 
+/** Effect that cancels matching statuses on the target. */
+export interface ICancelEffect extends ISpellEffect {
+    readonly kind: typeof ESpellEffectKind.CANCEL;
+    readonly status: TStatusEffectMatch;
+    readonly target: keyof typeof ESpellEffectTarget;
+}
+
+export type TStatusEffectMatch =
+    | Pick<IStatEffect, "kind" | "stat" | "statChange">
+    | {
+          readonly kind: IRepeatEffect["kind"];
+          readonly effectKind: IRepeatEffect["effect"]["kind"];
+      };
+
 /** Effect that repeats another effect a certain number of times. */
 export interface IRepeatEffect extends ISpellEffect {
     readonly kind: typeof ESpellEffectKind.REPEAT;
@@ -162,6 +178,7 @@ export type TRootSpellEffect =
     | IHealEffect
     | IMovementEffect
     | IStatusEffect
+    | ICancelEffect
     | IWarpEffect
     | IObstacleEffect
     | ITileEffect

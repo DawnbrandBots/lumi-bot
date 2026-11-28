@@ -26,32 +26,18 @@ import type {
 } from "../../../../domain/game/models/spellEffectValue.types.ts";
 import { ESpellEffectValueUnitKind } from "../../../../domain/game/models/spellEffectValue.types.ts";
 import type { EStat } from "../../../../domain/game/models/stat.types.ts";
-import type { EStatChange } from "../../../../domain/game/models/statChange.types.ts";
+import describeRepeatCount from "./spellEffectDescriptions/describeRepeatCount.ts";
+import describeStatChange from "./spellEffectDescriptions/describeStatChange.ts";
+import STAT_DESCRIPTION_STRINGS from "./spellEffectDescriptions/statDescriptionStrings.ts";
 import {
     describeUnitSelector,
     type TUnitSelectorDescriptionInput,
 } from "./spellEffectDescriptions/unitSelectorDescriptions.ts";
 
-export const STAT_DESCRIPTION_STRINGS = {
-    HP: "HP",
-    ATK: "Atk",
-    RECEIVED_WEAPON_DAMAGE: "Received Weapon Damage",
-    RECEIVED_SPELL_DAMAGE: "Received Spell Damage",
-    MOVEMENT: "Movement",
-    COLOR_AFFINITY: "Color Affinity",
-    COOLDOWN: "Cooldown",
-} as const satisfies Record<keyof typeof EStat, string>;
-
 export const DIRECTION_DESCRIPTION_STRINGS = {
     UP: "up",
     DOWN: "down",
 } as const satisfies Record<keyof typeof EDirection, string>;
-
-export const STAT_CHANGE_DESCRIPTION_STRINGS = {
-    INCREASE: { verb: "Increases", preposition: "by" },
-    DECREASE: { verb: "Decreases", preposition: "by" },
-    LIMIT: { verb: "Limits", preposition: "to" },
-} as const satisfies Record<keyof typeof EStatChange, { readonly verb: string; readonly preposition: string }>;
 
 export const SPELL_EFFECT_TARGET_DESCRIPTION_STRINGS = {
     ANY: "targets",
@@ -107,6 +93,7 @@ type TSpellEffectDescriptionInputMapWithoutKind = {
         readonly effect: TSpellEffectDescriptionInputMap["STAT" | "REPEAT"];
         readonly target: NonNullable<TSpellEffectTargetInput>;
     };
+    CANCEL: Pick<TSpellEffectKindToEffectMap["CANCEL"], "status" | "target">;
     WARP: object;
     OBSTACLE: PickDeep<TSpellEffectKindToEffectMap["OBSTACLE"], "hp.base" | "onlyOn">;
     TILE: TEffectWithOptionalTargetInput & {
@@ -295,21 +282,34 @@ export const SPELL_EFFECT_DESCRIPTION_FORMATTERS: TSpellEffectDescriptionFunctio
         return `Moves ${describeTarget(effect, spell, inline)} ${effect.count} tile${plural} ${DIRECTION_DESCRIPTION_STRINGS[effect.direction]}`;
     },
     STAT(effect) {
-        const valueStr = formatSpellEffectValue(effect.amount, effect.stat);
+        const description = describeStatChange({ effect, value: formatSpellEffectValue(effect.amount, effect.stat) });
         const effectivenessStr = formatEffectiveness(effect.amount, "for");
-        const statChange = STAT_CHANGE_DESCRIPTION_STRINGS[effect.statChange];
         const onlyForStr = effect.onlyFor ? `${describeUnitSelector(effect.onlyFor)} only` : "";
 
-        return `${statChange.verb} ${STAT_DESCRIPTION_STRINGS[effect.stat]} ${statChange.preposition} ${valueStr} (${[effectivenessStr, onlyForStr, effect.duration == null ? "permanent" : effect.duration + " turns"].filter((s) => !!s).join(", ")})`;
+        return `${description} (${[effectivenessStr, onlyForStr, effect.duration == null ? "permanent" : effect.duration + " turns"].filter((s) => !!s).join(", ")})`;
     },
     STATUS(effect, spell, inline) {
         const description = lowercaseFirstLetter(describeSpellEffect(effect.effect, spell, inline));
         return `Grants "${description}" to ${describeTarget(effect, spell, inline)}`;
     },
+    CANCEL(effect, spell, inline) {
+        const targetStr =
+            effect.target === ESpellEffectTarget.ANY && !shouldDescribeShape(effect, inline)
+                ? ""
+                : ` for ${describeTarget(effect, spell, inline)}`;
+
+        const description = (() => {
+            if (effect.status.kind === ESpellEffectKind.STAT) {
+                return lowercaseFirstLetter(describeStatChange({ effect: effect.status, value: "X%" }));
+            }
+            return `${effect.status.effectKind === ESpellEffectKind.DAMAGE ? "deals X damage" : "restores X HP"} ${describeRepeatCount("Y")}`;
+        })();
+
+        return `Cancels "${description}" effects${targetStr}`;
+    },
     REPEAT(effect, spell, inline) {
         const intervalStr = effect.interval > 0 ? ` every ${effect.interval} seconds` : "";
-        const timesStr = effect.times === 1 ? "time" : "times";
-        return `${describeSpellEffect(effect.effect, spell, inline)}${intervalStr} (${effect.times} ${timesStr})`;
+        return `${describeSpellEffect(effect.effect, spell, inline)}${intervalStr} (${describeRepeatCount(effect.times)})`;
     },
     WARP() {
         return "Moves user to target tile";

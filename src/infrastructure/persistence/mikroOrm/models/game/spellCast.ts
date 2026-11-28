@@ -5,6 +5,7 @@ import {
     type TSpellCast,
 } from "../../../../../domain/game/models/spell.types.ts";
 import spellDraggingMode from "../../../../../domain/game/rules/spellDraggingMode.ts";
+import { CancelEffect } from "./cancelEffect.ts";
 import { DamageEffect } from "./damageEffect.ts";
 import { HealEffect } from "./healEffect.ts";
 import { MovementEffect } from "./movementEffect.ts";
@@ -30,6 +31,7 @@ const castProperties = {
                 ObstacleEffect,
                 SummonEffect,
                 StatusEffect,
+                CancelEffect,
             ])
             .array(),
 };
