@@ -65,6 +65,6 @@ describe(SPELL_EFFECT_DESCRIPTION_FORMATTERS.CANCEL.name, () => {
                 { shape: SINGLE_TILE_SHAPE },
                 false,
             ),
-        ).toBe('Cancels "deals X damage Y times" for targets on a 3x3 cross centered around user');
+        ).toBe('Cancels "deals X damage Y times" effects for targets on a 3x3 cross centered around user');
     });
 });
