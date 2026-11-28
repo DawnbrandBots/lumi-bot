@@ -268,5 +268,15 @@
     "id": "STILETTO",
     "name": "Stiletto",
     "effect": "WEAPON_DAMAGE_REDUCTION_FROM_MONSTER_20"
+  },
+  {
+    "id": "SPECTRAL_LIGHT",
+    "name": "Spectral Light",
+    "effect": "WEAPON_DAMAGE_VS_STONE_50"
+  },
+  {
+    "id": "WHITE_FEATHERED_MAIDEN",
+    "name": "White-Feathered Maiden",
+    "effect": "WEAPON_DAMAGE_VS_ARMORED_AND_CAVALRY_WHEN_HP_GE_50_40"
   }
 ]
