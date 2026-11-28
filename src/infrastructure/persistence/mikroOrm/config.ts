@@ -3,6 +3,7 @@ import { defineConfig } from "@mikro-orm/sqlite";
 import path from "node:path";
 import { GuildConfig } from "./models/admin/config.ts";
 import { GuildConfigLfgRole } from "./models/admin/configLfgRole.ts";
+import { CancelEffect } from "./models/game/cancelEffect.ts";
 import { Color } from "./models/game/color.ts";
 import { DamageEffect } from "./models/game/damageEffect.ts";
 import { Disciple } from "./models/game/disciple.ts";
@@ -70,6 +71,7 @@ export const GAME_DATA_ENTITIES = [
     MovementEffect,
     StatEffect,
     StatusEffect,
+    CancelEffect,
     RepeatEffect,
     WarpEffect,
     TileEffect,

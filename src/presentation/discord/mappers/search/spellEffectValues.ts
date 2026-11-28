@@ -29,6 +29,7 @@ type TSpellEffectValueGetterInputMapWithoutKind = {
     STAT: TEffectWithAmountInput;
     REPEAT: { readonly effect: TSpellEffectValueGetterInputMap["DAMAGE" | "HEAL"] };
     STATUS: { readonly effect: TSpellEffectValueGetterInputMap["STAT" | "REPEAT"] };
+    CANCEL: object;
     WARP: object;
     OBSTACLE: PickDeep<TSpellEffectKindToEffectMap["OBSTACLE"], "hp.base">;
     TILE: { readonly effect: TSpellEffectValueGetterInputMap["REPEAT"] };
@@ -180,6 +181,7 @@ const SPELL_EFFECT_VALUE_GETTERS: TSpellEffectValueGetters = {
     MOVEMENT: noValues,
     STAT: withEffectiveness,
     STATUS: withNestedEffect,
+    CANCEL: noValues,
     REPEAT: withNestedEffect,
     WARP: noValues,
     OBSTACLE(effect) {
