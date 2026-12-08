@@ -21,6 +21,15 @@ Lumi displays Fire Emblem Shadows data in chat in reponse to use of the `/search
 | **Read message history**                   | Being able to detect pings to act upon them.    | If you want users to be able to trigger `/help` and `/search` by mentioning the bot                    |
 | **Mention @everyone, @here and All Roles** | Ping roles dedicated to LFG.                    | If roles you want the bot to be able to ping don't have "Allow everyone to @mention this role" enabled |
 
+## Development
+
+### Submodules
+
+This repository uses [git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules). Submodules' contents must be refreshed explicitly.
+
+- For a new clone, run `git clone --recurse-submodules https://github.com/DawnbrandBots/lumi-bot.git`.
+- In an existing clone, run `git submodule update --init --recursive` or `git switch --recurse-submodules <branch>` to update submodules.
+
 ## Running Lumi
 
 ### Locally with Node
@@ -85,13 +94,11 @@ Required variables to set in [`Settings` > `Secrets and variables` > `Actions`](
 - **Variables**:
     - `DOCKER_COMPOSE_PROJECT_NAME`: passed to `docker compose`'s `--project-name` option.
 
-## Development
 
-This repository uses git submodules. Add the `--recurse-submodules` option to `git clone` and `git switch`, or run `git submodule update --init --recursive` in an existing clone to update submodules while working on this repository.
 
 ## Inner workings
 
-Game data is stored as JSON files under `/data/`. `yarn db:game:recreate` recreates an [sqlite](https://sqlite.org) database using these JSON files as source.
+Game data is stored as JSON files under `fire-emblem-shadows-data/data/`. `yarn db:game:recreate` recreates an [SQLite](https://sqlite.org) database using these JSON files as source.
 Bot features data is stored in a separate sqlite database. `yarn db:lumi:migrate` to create it.
 The server connects to the main database and attaches the game data database in a single [MikroORM](https://mikro-orm.io/) connection.
 
