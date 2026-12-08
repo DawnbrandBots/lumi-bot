@@ -14,7 +14,8 @@ RUN yarn build
 FROM base AS db-init
 COPY src ./src
 COPY scripts ./scripts
-COPY data ./data
+COPY fire-emblem-shadows-data/data ./fire-emblem-shadows-data/data
+COPY fire-emblem-shadows-data/LICENSE ./fire-emblem-shadows-data/LICENSE
 CMD ["sh", "scripts/dockerInitDbs.sh"]
 
 FROM base AS bot
