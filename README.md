@@ -30,8 +30,8 @@ This repository uses [git submodules](https://git-scm.com/book/en/v2/Git-Tools-S
 - For a new clone, run `git clone --recurse-submodules https://github.com/DawnbrandBots/lumi-bot.git`.
 - Run `git submodule update --init --recursive` in an existing clone to initialize submodules or sync them to the commits pinned in `.gitmodules`.
   Submodules can also be synced with:
-  - `git switch --recurse-submodules <branch>` 
-  - `git pull --recurse-submodules`
+    - `git switch --recurse-submodules <branch>`
+    - `git pull --recurse-submodules`
 - To update remote submodule's pinned commits to the latest commits in their repository, run `git submodule update --remote` and commit.
 
 ## Running Lumi
@@ -97,8 +97,6 @@ Required variables to set in [`Settings` > `Secrets and variables` > `Actions`](
     - `TS_OAUTH_SECRET`: Shown only once when creating a credential from [Trust Credentials](https://console.tailscale.com/admin/settings/trust-credentials).
 - **Variables**:
     - `DOCKER_COMPOSE_PROJECT_NAME`: passed to `docker compose`'s `--project-name` option.
-
-
 
 ## Inner workings
 
