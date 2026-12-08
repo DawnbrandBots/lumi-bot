@@ -85,6 +85,10 @@ Required variables to set in [`Settings` > `Secrets and variables` > `Actions`](
 - **Variables**:
     - `DOCKER_COMPOSE_PROJECT_NAME`: passed to `docker compose`'s `--project-name` option.
 
+## Development
+
+This repository uses git submodules. Add the `--recurse-submodules` option to `git clone` and `git switch`, or run `git submodule update --init --recursive` in an existing clone to update submodules while working on this repository.
+
 ## Inner workings
 
 Game data is stored as JSON files under `/data/`. `yarn db:game:recreate` recreates an [sqlite](https://sqlite.org) database using these JSON files as source.
