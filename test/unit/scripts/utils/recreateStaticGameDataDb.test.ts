@@ -17,18 +17,18 @@ import { WeaponSkillEffect } from "../../../../src/infrastructure/persistence/mi
 import { WeaponType } from "../../../../src/infrastructure/persistence/mikroOrm/models/game/weaponType.ts";
 import { WeaponTypeWeaponSkill } from "../../../../src/infrastructure/persistence/mikroOrm/models/game/weaponTypeWeaponSkill.ts";
 
-import colors from "../../../../data/color.json" with { type: "json" };
-import disciples from "../../../../data/disciple.json" with { type: "json" };
-import movementTypes from "../../../../data/movementType.json" with { type: "json" };
-import music from "../../../../data/music.json" with { type: "json" };
-import spells from "../../../../data/spell.json" with { type: "json" };
-import spellShapes from "../../../../data/spellShape.json" with { type: "json" };
-import supports from "../../../../data/support.json" with { type: "json" };
-import weapons from "../../../../data/weapon.json" with { type: "json" };
-import weaponSkills from "../../../../data/weaponSkill.json" with { type: "json" };
-import weaponSkillEffects from "../../../../data/weaponSkillEffect.json" with { type: "json" };
-import weaponTypes from "../../../../data/weaponType.json" with { type: "json" };
-import weaponTypeWeaponSkills from "../../../../data/weaponTypeWeaponSkill.json" with { type: "json" };
+import colors from "../../../../fire-emblem-shadows-data/data/color.json" with { type: "json" };
+import disciples from "../../../../fire-emblem-shadows-data/data/disciple.json" with { type: "json" };
+import movementTypes from "../../../../fire-emblem-shadows-data/data/movementType.json" with { type: "json" };
+import music from "../../../../fire-emblem-shadows-data/data/music.json" with { type: "json" };
+import spells from "../../../../fire-emblem-shadows-data/data/spell.json" with { type: "json" };
+import spellShapes from "../../../../fire-emblem-shadows-data/data/spellShape.json" with { type: "json" };
+import supports from "../../../../fire-emblem-shadows-data/data/support.json" with { type: "json" };
+import weapons from "../../../../fire-emblem-shadows-data/data/weapon.json" with { type: "json" };
+import weaponSkills from "../../../../fire-emblem-shadows-data/data/weaponSkill.json" with { type: "json" };
+import weaponSkillEffects from "../../../../fire-emblem-shadows-data/data/weaponSkillEffect.json" with { type: "json" };
+import weaponTypes from "../../../../fire-emblem-shadows-data/data/weaponType.json" with { type: "json" };
+import weaponTypeWeaponSkills from "../../../../fire-emblem-shadows-data/data/weaponTypeWeaponSkill.json" with { type: "json" };
 import getMikroOrmTableEntities from "../../../../scripts/utils/getMikroOrmTableEntities.ts";
 
 // DB already created once in vitest global setup file.
