@@ -129,9 +129,9 @@ function mapDiscipleDataToDiscordSlashCommandReply(data: IDiscipleData): IDiscor
 }
 ```
 
-### `data/`
+### `fire-emblem-shadows-data/`
 
-Contains Fire Emblem Shadows game data in the form of JSON files.
+Git submodule containing Fire Emblem Shadows game data in the form of JSON files.
 
 ### `scripts/`
 
