@@ -1,7 +1,10 @@
 import { type Options } from "@mikro-orm/sqlite";
 import fs from "node:fs";
+import path from "node:path";
 import getMikroOrmTableEntities from "./getMikroOrmTableEntities.ts";
 import recreateDb from "./recreateDb.ts";
+
+const gameDataDirectory = path.resolve(import.meta.dirname, "../../fire-emblem-shadows-data/data");
 
 const mappers = {
     Support: ([discipleOne, discipleTwo]: [string, string]) => ({ discipleOne, discipleTwo }),
@@ -22,8 +25,8 @@ export default async function recreateStaticGameDataDb(config: Options): Promise
 
         for (const entityMetadata of metadata) {
             const entityName = entityMetadata.className;
-            const jsonFileName = `./data/${entityName[0]!.toLowerCase() + entityName.slice(1)}.json`;
-            const str = fs.readFileSync(jsonFileName, {
+            const jsonFile = path.join(gameDataDirectory, `${entityName[0]!.toLowerCase() + entityName.slice(1)}.json`);
+            const str = fs.readFileSync(jsonFile, {
                 encoding: "utf-8",
             });
             const mapper = mappers[entityName as keyof typeof mappers];
