@@ -1,5 +1,10 @@
 import type { EntityManager } from "@mikro-orm/sqlite";
-import type { CacheType, ChatInputCommandInteraction } from "discord.js";
+import {
+    MessageFlags,
+    type CacheType,
+    type ChatInputCommandInteraction,
+    type InteractionReplyOptions,
+} from "discord.js";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import { composeApplication } from "../../../src/composition/application.ts";
 import { composeInfrastructure } from "../../../src/composition/infrastructure.ts";
@@ -92,3 +97,37 @@ describe("search command messages", () => {
         expect(reply.mock.calls[0]?.[0]).toMatchSnapshot();
     });
 });
+
+test.each([true, false, null])(
+    "sends the music reply before the source link with show-response %s",
+    async (showResponse) => {
+        const reply = vi.fn<(message: InteractionReplyOptions) => void>();
+        const followUp = vi.fn<(message: InteractionReplyOptions) => void>();
+        const interaction = {
+            commandName: "search",
+            options: {
+                getSubcommandGroup: () => null,
+                getSubcommand: () => null,
+                getString: () => "The World of Beasts",
+                getBoolean: () => showResponse,
+            },
+            reply,
+            followUp,
+        } as unknown as ChatInputCommandInteraction<CacheType>;
+
+        await searchCommand(interaction);
+
+        expect(reply).toHaveBeenCalledOnce();
+        expect(followUp).toHaveBeenCalledOnce();
+        expect(reply).toHaveBeenCalledBefore(followUp);
+        const messages = [reply.mock.calls[0]?.[0], followUp.mock.calls[0]?.[0]];
+        for (const message of messages) {
+            if (showResponse) {
+                expect(message?.flags).toBeUndefined();
+            } else {
+                expect(message?.flags).toContain(MessageFlags.Ephemeral);
+            }
+        }
+        expect(followUp.mock.calls[0]?.[0].content).toContain("https://www.youtube.com/");
+    },
+);

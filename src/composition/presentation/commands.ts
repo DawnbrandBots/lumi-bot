@@ -35,6 +35,7 @@ import withAdminPermission from "../../presentation/discord/commands/withAdminPe
 import helpMapper from "../../presentation/discord/mappers/help.ts";
 import linksMapper from "../../presentation/discord/mappers/links.ts";
 import runPublicCommand from "../../presentation/discord/responders/runPublicCommand.ts";
+import runSearchCommand from "../../presentation/discord/responders/runSearchCommand.ts";
 
 // TODO: good enough for now to have moved built command registries from src/presentation/ to here,
 // however the higher order functions should definitely be applied in DRYer way
@@ -78,7 +79,7 @@ export const COMMANDS = {
     admin: ADMIN_COMMANDS,
     lfg: LFG_COMMANDS,
     "lfg-manage": LFG_MANAGE_COMMANDS,
-    search,
+    search: runSearchCommand(search),
     help: runPublicCommand({ command: help, mapOutcomeToMessage: helpMapper }),
     links: runPublicCommand({ command: links, mapOutcomeToMessage: linksMapper }),
 } satisfies TCommandRunRegistry<TAllCommandRegistrationData>;
