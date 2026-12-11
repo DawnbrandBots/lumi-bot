@@ -14,10 +14,6 @@ export type TAdminUseCaseArgs = {
     readonly getGuildConfig: {
         readonly guildId: string;
     };
-    readonly getLfgRoleConfig: {
-        readonly guildId: string;
-        readonly roleId: string;
-    };
     readonly removeLfgRole: {
         readonly guildId: string;
         readonly roleId: string;
@@ -25,11 +21,6 @@ export type TAdminUseCaseArgs = {
     readonly setLfgChannel: {
         readonly guildId: string;
         readonly channelId: string;
-    };
-    readonly setLfgRoleLastPingedAt: {
-        readonly guildId: string;
-        readonly roleId: string;
-        readonly date: Date;
     };
     readonly setLfgRolePingCooldown: {
         readonly guildId: string;

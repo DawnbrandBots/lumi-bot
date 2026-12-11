@@ -120,10 +120,8 @@ function getCommand({
         clearLfgChannel: vi.fn(),
         clearLfgRolePingCooldown: vi.fn(),
         getGuildConfig,
-        getLfgRoleConfig: vi.fn(),
         removeLfgRole: vi.fn(),
         setLfgChannel: vi.fn(),
-        setLfgRoleLastPingedAt: vi.fn(),
         setLfgRolePingCooldown: vi.fn(),
     };
     const searchUseCases = {

@@ -4,10 +4,8 @@ import { addLfgRole } from "../../application/admin/useCases/addLfgRole.ts";
 import { clearLfgChannel } from "../../application/admin/useCases/clearLfgChannel.ts";
 import { clearLfgRolePingCooldown } from "../../application/admin/useCases/clearLfgRolePingCooldown.ts";
 import { getGuildConfig } from "../../application/admin/useCases/getGuildConfig.ts";
-import { getLfgRoleConfig } from "../../application/admin/useCases/getLfgRoleConfig.ts";
 import { removeLfgRole } from "../../application/admin/useCases/removeLfgRole.ts";
 import { setLfgChannel } from "../../application/admin/useCases/setLfgChannel.ts";
-import { setLfgRoleLastPingedAt } from "../../application/admin/useCases/setLfgRoleLastPingedAt.ts";
 import { setLfgRolePingCooldown } from "../../application/admin/useCases/setLfgRolePingCooldown.ts";
 import type { TDiscord } from "../../application/discord/types.ts";
 import { changeOwnedRoomCode } from "../../application/lfg/useCases/changeOwnedRoomCode.ts";
@@ -68,10 +66,8 @@ const ADMIN_USE_CASES = {
     clearLfgChannel,
     clearLfgRolePingCooldown,
     getGuildConfig,
-    getLfgRoleConfig,
     removeLfgRole,
     setLfgChannel,
-    setLfgRoleLastPingedAt,
     setLfgRolePingCooldown,
 };
 

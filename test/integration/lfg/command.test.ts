@@ -2,7 +2,7 @@ import type { ChatInputCommandInteraction, InteractionResponse } from "discord.j
 import { channelMention, ChannelType, MessageFlags, roleMention, userMention } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../src/application/admin/types.ts";
-import type { TAdminUseCases } from "../../../src/application/admin/useCases.types.ts";
+import type { TAdminRepository } from "../../../src/application/admin/repositories.types.ts";
 import type { TDiscord } from "../../../src/application/discord/types.ts";
 import { ELfgResultKind } from "../../../src/application/lfg/types.ts";
 import pingRole from "../../../src/application/lfg/useCases/pingRole.ts";
@@ -53,7 +53,7 @@ type ReplyArg = {
 type SetLfgRoleLastPingedAtMock = ReturnType<typeof getSetLfgRoleLastPingedAtMock>;
 
 function getSetLfgRoleLastPingedAtMock() {
-    return vi.fn<TAdminUseCases["setLfgRoleLastPingedAt"]>();
+    return vi.fn<TAdminRepository["setLfgRoleLastPingedAt"]>();
 }
 
 function getLfgUseCaseMocks(result: TLfgPresentationResult) {
@@ -165,10 +165,8 @@ function getCommand({
             clearLfgChannel: vi.fn(),
             clearLfgRolePingCooldown: vi.fn(),
             getGuildConfig,
-            getLfgRoleConfig: vi.fn(),
             removeLfgRole: vi.fn(),
             setLfgChannel: vi.fn(),
-            setLfgRoleLastPingedAt: vi.fn(),
             setLfgRolePingCooldown: vi.fn(),
         },
         lfg: {
