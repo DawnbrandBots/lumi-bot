@@ -47,7 +47,7 @@ export default defineConfig(
      * "eslint.execArgv": ["--experimental-strip-types"],
      * ```
      */
-    { ...eslintConfigPrettier, files: checkedFiles },
+    { ...eslintConfigPrettier, rules: {...eslintConfigPrettier.rules, curly: ["error", "all"]}, files: checkedFiles },
     {
         files: ["src/domain/**/*.{js,mjs,cjs,ts,mts,cts}"],
         rules: {
