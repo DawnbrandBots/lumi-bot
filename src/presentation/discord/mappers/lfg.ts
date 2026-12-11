@@ -412,7 +412,7 @@ ${result.value.ownershipTransfers.map((transfer) => `- ${userMention(transfer.ne
             return createPositiveMessage({
                 embed: { description: `Pinged ${inlineCode(result.value.room.code)} players.` },
             });
-        case ELfgResultKind.LFG_ROLE_PINGED:
+        case ELfgResultKind.LFG_ROLE_PING_COOLDOWN_UPDATED:
             if (isPublic) {
                 return {
                     // TODO: may have to move the "kind" property elsewhere

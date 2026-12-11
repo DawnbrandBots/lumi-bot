@@ -14,18 +14,23 @@ const orm = await initOrm(appMikroOrmConfig);
 const em = orm.em.fork({ useContext: true });
 const searchEngine = await createSearchEngine({ em });
 
-const { queries, repositories, withinTransaction } = composeInfrastructure({ em, searchEngine });
+const intents = [GatewayIntentBits.Guilds, GatewayIntentBits.MessageContent, GatewayIntentBits.GuildMessages];
+const bot = new Client({ intents });
+const { queries, repositories, discord, withinTransaction } = composeInfrastructure({
+    em,
+    searchEngine,
+    discordClient: bot,
+});
 
 const { useCases: builtUseCases } = composeApplication({
     queries,
     repositories,
+    discord,
     useCaseMiddleware: withinTransaction,
 });
 
 const eventHandlers = composePresentation({ useCases: builtUseCases });
 
-const intents = [GatewayIntentBits.Guilds, GatewayIntentBits.MessageContent, GatewayIntentBits.GuildMessages];
-const bot = new Client({ intents });
 bot.on(Events.ClientReady, eventHandlers[Events.ClientReady]);
 bot.on(Events.MessageCreate, eventHandlers[Events.MessageCreate]);
 bot.on(Events.InteractionCreate, eventHandlers[Events.InteractionCreate]);

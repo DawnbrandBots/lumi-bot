@@ -94,6 +94,7 @@ function getCommand({
     const lfgUseCases = {
         changeRoomCode: vi.fn().mockResolvedValue(result),
         changeOwnedRoomCode: vi.fn().mockResolvedValue(result),
+        pingRole: vi.fn(),
         createRoom: vi.fn().mockResolvedValue(result),
         disbandOwnedRoom: vi.fn().mockResolvedValue(result),
         movePlayerToRoomByCode: vi.fn().mockResolvedValue(result),

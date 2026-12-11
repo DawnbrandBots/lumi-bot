@@ -11,6 +11,7 @@ import type { TSearchIndexEntry } from "../../../src/domain/search/types.ts";
 import type { ISearchEngine } from "../../../src/infrastructure/search/types.ts";
 import { SEARCH_TERMS_OPTION_NAME } from "../../../src/presentation/discord/commands/search/constants.ts";
 import type { TBuiltCommandRunHandler } from "../../../src/presentation/discord/commands/types.ts";
+import { UNUSED_DISCORD_CLIENT } from "../../utils/discord.ts";
 import { initTestGameOrm } from "../../utils/orm.ts";
 
 let orm: Awaited<ReturnType<typeof initTestGameOrm>>;
@@ -22,8 +23,17 @@ beforeAll(async () => {
     orm = await initTestGameOrm();
     em = orm.em.fork({ useContext: true });
     searchEngine = await createSearchEngine({ em });
-    const { queries, repositories, withinTransaction } = composeInfrastructure({ em, searchEngine });
-    const { useCases } = composeApplication({ queries, repositories, useCaseMiddleware: withinTransaction });
+    const { queries, repositories, discord, withinTransaction } = composeInfrastructure({
+        em,
+        searchEngine,
+        discordClient: UNUSED_DISCORD_CLIENT,
+    });
+    const { useCases } = composeApplication({
+        queries,
+        repositories,
+        discord,
+        useCaseMiddleware: withinTransaction,
+    });
     const getRawCommandRunHandler = getCommandRunHandler(COMMANDS);
     searchCommand = (interaction) => {
         const command = getRawCommandRunHandler(interaction);
