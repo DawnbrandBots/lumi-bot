@@ -32,6 +32,7 @@ import type { TCommandRunHandlers, TCommandRunRegistry } from "../../presentatio
 import helpMapper from "../../presentation/discord/mappers/help.ts";
 import linksMapper from "../../presentation/discord/mappers/links.ts";
 import runPublicCommand from "../../presentation/discord/responders/runPublicCommand.ts";
+import runSearchCommand from "../../presentation/discord/responders/runSearchCommand.ts";
 import withAdminResponse from "./commands/withAdminResponse.ts";
 import withLfgResponse from "./commands/withLfgResponse.ts";
 
@@ -77,7 +78,7 @@ export const COMMANDS = {
     admin: ADMIN_COMMANDS,
     lfg: LFG_COMMANDS,
     "lfg-manage": LFG_MANAGE_COMMANDS,
-    search,
+    search: runSearchCommand(search),
     help: runPublicCommand({ command: help, mapOutcomeToMessage: helpMapper }),
     links: runPublicCommand({ command: links, mapOutcomeToMessage: linksMapper }),
 } satisfies TCommandRunRegistry<TAllCommandRegistrationData>;
