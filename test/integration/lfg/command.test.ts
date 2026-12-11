@@ -6,6 +6,7 @@ import type { TAdminRepository } from "../../../src/application/admin/repositori
 import type { TDiscord } from "../../../src/application/discord/types.ts";
 import { ELfgResultKind } from "../../../src/application/lfg/types.ts";
 import pingRole from "../../../src/application/lfg/useCases/pingRole.ts";
+import { ESearchResultKind } from "../../../src/application/search/types.ts";
 import type { TApplicationUseCases } from "../../../src/application/useCases.types.ts";
 import composeDiscord from "../../../src/composition/infrastructure/composeDiscord.ts";
 import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
@@ -180,7 +181,7 @@ function getCommand({
         },
         search: {
             resolveSearchInput: vi.fn(),
-            suggestSearchResults: vi.fn().mockResolvedValue([]),
+            suggestSearchResults: vi.fn().mockResolvedValue({ kind: ESearchResultKind.SUGGESTIONS, value: [] }),
         },
     };
 }

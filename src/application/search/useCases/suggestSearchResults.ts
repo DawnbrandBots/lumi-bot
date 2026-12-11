@@ -1,6 +1,9 @@
-import type { TSearchUseCaseBase } from "../types.ts";
+import { ESearchResultKind, type TSearchUseCaseBase } from "../types.ts";
 
-export const suggestSearchResults: TSearchUseCaseBase<"suggestSearchResults", "queries.search.getSearchIndexEntries"> =
-    function (dependencies, { input, limit }) {
-        return dependencies.queries.search.getSearchIndexEntries({ input, limit });
-    };
+export const suggestSearchResults: TSearchUseCaseBase<
+    "suggestSearchResults",
+    "queries.search.getSearchIndexEntries"
+> = async (dependencies, arg) => ({
+    kind: ESearchResultKind.SUGGESTIONS,
+    value: await dependencies.queries.search.getSearchIndexEntries(arg),
+});

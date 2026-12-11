@@ -8,6 +8,7 @@ import {
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../src/application/admin/types.ts";
 import { ELfgResultKind } from "../../../src/application/lfg/types.ts";
+import { ESearchResultKind } from "../../../src/application/search/types.ts";
 import type { TApplicationUseCases } from "../../../src/application/useCases.types.ts";
 import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
 import getCommandRunHandler from "../../../src/composition/presentation/getCommandRunHandler.ts";
@@ -126,7 +127,7 @@ function getCommand({
     };
     const searchUseCases = {
         resolveSearchInput: vi.fn(),
-        suggestSearchResults: vi.fn().mockResolvedValue([]),
+        suggestSearchResults: vi.fn().mockResolvedValue({ kind: ESearchResultKind.SUGGESTIONS, value: [] }),
     };
 
     return {
