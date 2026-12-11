@@ -88,6 +88,7 @@ function getAdminCommandArgs(arg: Partial<TAdminUseCases> = {}): TAdminCommandAr
                 ...arg,
             },
             lfg: {
+                pingRole: vi.fn(),
                 changeRoomCode: vi.fn(),
                 changeOwnedRoomCode: vi.fn(),
                 createRoom: vi.fn(),

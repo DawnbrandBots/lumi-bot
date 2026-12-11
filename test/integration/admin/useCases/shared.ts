@@ -6,6 +6,7 @@ import { composeInfrastructure } from "../../../../src/composition/infrastructur
 import { GuildConfig } from "../../../../src/infrastructure/persistence/mikroOrm/models/admin/config.ts";
 import { GuildConfigLfgRole } from "../../../../src/infrastructure/persistence/mikroOrm/models/admin/configLfgRole.ts";
 import { migrationMikroOrmConfig } from "../../../mikro-orm.test.config.ts";
+import { UNUSED_DISCORD_CLIENT } from "../../../utils/discord.ts";
 import getSameConfigInMemory from "../../../utils/getSameConfigInMemory.ts";
 import { EMPTY_SEARCH_ENGINE } from "../../../utils/searchEngine.ts";
 
@@ -30,11 +31,17 @@ export function useAdminUseCases() {
         orm = await MikroORM.init(config);
         await orm.schema.create();
         const em = orm.em.fork({ useContext: true });
-        const { queries, repositories, withinTransaction } = composeInfrastructure({
+        const { queries, repositories, discord, withinTransaction } = composeInfrastructure({
             em,
             searchEngine: EMPTY_SEARCH_ENGINE,
+            discordClient: UNUSED_DISCORD_CLIENT,
         });
-        useCases = composeApplication({ queries, repositories, useCaseMiddleware: withinTransaction }).useCases.admin;
+        useCases = composeApplication({
+            queries,
+            repositories,
+            discord,
+            useCaseMiddleware: withinTransaction,
+        }).useCases.admin;
     });
 
     afterEach(async () => {

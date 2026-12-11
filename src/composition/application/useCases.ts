@@ -9,6 +9,7 @@ import { removeLfgRole } from "../../application/admin/useCases/removeLfgRole.ts
 import { setLfgChannel } from "../../application/admin/useCases/setLfgChannel.ts";
 import { setLfgRoleLastPingedAt } from "../../application/admin/useCases/setLfgRoleLastPingedAt.ts";
 import { setLfgRolePingCooldown } from "../../application/admin/useCases/setLfgRolePingCooldown.ts";
+import type { TDiscord } from "../../application/discord/types.ts";
 import { changeOwnedRoomCode } from "../../application/lfg/useCases/changeOwnedRoomCode.ts";
 import { changeRoomCode } from "../../application/lfg/useCases/changeRoomCode.ts";
 import { createRoom } from "../../application/lfg/useCases/createRoom.ts";
@@ -21,6 +22,7 @@ import { kickPlayerFromRoom } from "../../application/lfg/useCases/kickPlayerFro
 import { leaveRoom } from "../../application/lfg/useCases/leaveRoom.ts";
 import { movePlayerToRoomByCode } from "../../application/lfg/useCases/movePlayerToRoomByCode.ts";
 import { movePlayerToRoomById } from "../../application/lfg/useCases/movePlayerToRoomById.ts";
+import pingRole from "../../application/lfg/useCases/pingRole.ts";
 import { transferOwnedRoomToPlayer } from "../../application/lfg/useCases/transferOwnedRoomToPlayer.ts";
 import { transferRoomToPlayer } from "../../application/lfg/useCases/transferRoomToPlayer.ts";
 import { swapPlayers } from "../../application/lfg/useCases/swapPlayers.ts";
@@ -41,6 +43,7 @@ export const SEARCH_USE_CASES = {
 };
 
 const LFG_USE_CASES = {
+    pingRole,
     pingRoom,
     pingCurrentRoom,
     changeRoomCode: changeRoomCode,
@@ -78,20 +81,24 @@ const USE_CASES = {
     search: SEARCH_USE_CASES,
 } as const;
 
-export function composeUseCases({
-    queries,
-    repositories,
-    services,
-    middleware,
-}: {
+export function composeUseCases(arg: {
     readonly queries: TApplicationQueries;
     readonly repositories: TApplicationRepositories;
     readonly services: TApplicationServices;
-    readonly middleware: TBuildableFunctionMiddleware;
+    readonly discord: TDiscord;
+    readonly useCaseMiddleware: TBuildableFunctionMiddleware;
 }): TApplicationUseCases {
     return {
-        admin: buildDependentFunctionsRecord({ repositories }, USE_CASES.admin, middleware),
-        lfg: buildDependentFunctionsRecord({ repositories, services: services.lfg }, USE_CASES.lfg, middleware),
-        search: buildDependentFunctionsRecord({ queries }, USE_CASES.search, middleware),
+        admin: buildDependentFunctionsRecord(
+            { repositories: arg.repositories },
+            USE_CASES.admin,
+            arg.useCaseMiddleware,
+        ),
+        lfg: buildDependentFunctionsRecord(
+            { repositories: arg.repositories, services: arg.services.lfg, discord: arg.discord },
+            USE_CASES.lfg,
+            arg.useCaseMiddleware,
+        ),
+        search: buildDependentFunctionsRecord({ queries: arg.queries }, USE_CASES.search, arg.useCaseMiddleware),
     };
 }
