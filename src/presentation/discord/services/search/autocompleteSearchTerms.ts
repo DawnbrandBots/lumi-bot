@@ -6,7 +6,7 @@ export const autocompleteSearchTerms: TServiceBase<"autocompleteSearchTerms", "u
     async function ({ useCases }, interaction) {
         const input = interaction.options.getFocused();
         const results = await useCases.search.suggestSearchResults({ input, limit: SEARCH_AUTOCOMPLETE_RESULTS_LIMIT });
-        return results.map((item) => ({ name: item.name, value: item.name }));
+        return results.value.map((item) => ({ name: item.name, value: item.name }));
     };
 
 export default autocompleteSearchTerms;

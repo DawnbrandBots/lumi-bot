@@ -17,6 +17,7 @@ export type TSearchUseCaseBase<
 ) => ReturnType<TSearchUseCases[Name]>;
 
 export const enum ESearchResultKind {
+    SUGGESTIONS = "SUGGESTIONS",
     SUCCESS = "SUCCESS",
     INPUT_TOO_LONG = "INPUT_TOO_LONG",
     NO_RESULT = "NO_RESULT",
