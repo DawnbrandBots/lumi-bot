@@ -1,5 +1,6 @@
 import type { TAdminCommand } from "../../../presentation/discord/commands/admin/types.ts";
 import type { TCommandRunHandler } from "../../../presentation/discord/commands/types.ts";
+import admin from "../../../presentation/discord/mappers/admin.ts";
 import { runWithGuild } from "../../../presentation/discord/utils/runWithGuild.ts";
 
 export default function withAdminResponse<Dependencies>(
@@ -9,7 +10,7 @@ export default function withAdminResponse<Dependencies>(
         runWithGuild({
             interaction,
             run: async (guildInteraction) => {
-                await guildInteraction.reply(await command(arg, guildInteraction));
+                await guildInteraction.reply(admin(await command(arg, guildInteraction)));
             },
         });
 }
