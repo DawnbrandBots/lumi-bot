@@ -41,10 +41,10 @@ import linksMapper from "../../presentation/discord/mappers/links.ts";
 import runAdminCommand from "../../presentation/discord/responders/runAdminCommand.ts";
 import runPublicCommand from "../../presentation/discord/responders/runPublicCommand.ts";
 import runSearchCommand from "../../presentation/discord/responders/runSearchCommand.ts";
-import defineCommandRoot, { type TCommandRoot } from "./defineCommandRoot.ts";
+import defineCommandRoots, { type TCommandRootConfig } from "./defineCommandRoots.ts";
 
-export const COMMANDS = {
-    admin: defineCommandRoot({
+const COMMAND_CONFIG = {
+    admin: {
         accessChecks: [checkGuildAccess, checkManageGuildPermission],
         wrapCommand: runAdminCommand,
         commands: {
@@ -55,8 +55,8 @@ export const COMMANDS = {
                 show: lfgShow,
             },
         } satisfies TCommandRunHandlers<typeof adminCommandCommandRegistrationData, TAdminCommand>,
-    }),
-    lfg: defineCommandRoot({
+    },
+    lfg: {
         accessChecks: [checkGuildAccess],
         wrapCommand: runLfgFeatureCommand,
         commands: {
@@ -72,8 +72,8 @@ export const COMMANDS = {
             help: lfgHelp,
             ping: pingLfgRole,
         } satisfies TCommandRunHandlers<typeof lfgCommandCommandRegistrationData, TLfgFeatureCommand>,
-    }),
-    "lfg-manage": defineCommandRoot({
+    },
+    "lfg-manage": {
         accessChecks: [checkGuildAccess],
         wrapCommand: runLfgManageFeatureCommand,
         commands: {
@@ -86,18 +86,18 @@ export const COMMANDS = {
             transfer: transferManagedLfgRoom,
             disband: disbandManagedLfgRoom,
         } satisfies TCommandRunHandlers<typeof lfgManageCommandCommandRegistrationData, TLfgManageFeatureCommand>,
-    }),
-    search: defineCommandRoot({ accessChecks: [], commands: search, wrapCommand: runSearchCommand }),
-    help: defineCommandRoot({
-        accessChecks: [],
+    },
+    search: { commands: search, wrapCommand: runSearchCommand },
+    help: {
         commands: help,
         wrapCommand: (command: typeof help) => runPublicCommand({ command, mapOutcomeToMessage: helpMapper }),
-    }),
-    links: defineCommandRoot({
-        accessChecks: [],
+    },
+    links: {
         commands: links,
         wrapCommand: (command: typeof links) => runPublicCommand({ command, mapOutcomeToMessage: linksMapper }),
-    }),
-} satisfies Record<TAllCommandRegistrationData["name"], TCommandRoot>;
+    },
+} as const satisfies Record<TAllCommandRegistrationData["name"], TCommandRootConfig>;
+
+export const COMMANDS = defineCommandRoots(COMMAND_CONFIG);
 
 export default COMMANDS;
