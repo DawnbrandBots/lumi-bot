@@ -1,10 +1,10 @@
-import { EAdminCommandResultKind } from "../result.types.ts";
 import {
     ADMIN_ACTION_ADD,
     ADMIN_ACTION_OPTION_NAME,
     ADMIN_ACTION_REMOVE,
     ADMIN_ROLE_OPTION_NAME,
 } from "../constants.ts";
+import { EAdminCommandResultKind } from "../result.types.ts";
 import type { TAdminCommandBase } from "../types.ts";
 
 export const lfgRole: TAdminCommandBase<

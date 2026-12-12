@@ -1,4 +1,3 @@
-import { EAdminCommandResultKind } from "../result.types.ts";
 import { ChannelType } from "discord.js";
 import {
     ADMIN_ACTION_CLEAR,
@@ -6,6 +5,7 @@ import {
     ADMIN_ACTION_SET,
     ADMIN_CHANNEL_OPTION_NAME,
 } from "../constants.ts";
+import { EAdminCommandResultKind } from "../result.types.ts";
 import type { TAdminCommandBase } from "../types.ts";
 
 export const lfgChannel: TAdminCommandBase<
