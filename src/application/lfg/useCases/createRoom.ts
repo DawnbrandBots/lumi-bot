@@ -1,11 +1,9 @@
+import type { EUseCase } from "../../useCaseIds.ts";
 import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
 import { isValidRoomCode } from "../../../domain/lfg/rules/room.ts";
-import type { TLfgUseCaseBase } from "../types.ts";
+import type { TUseCases } from "../../useCases.types.ts";
 
-export const createRoom: TLfgUseCaseBase<
-    "createRoom",
-    "repositories.lfg.findRoomByUser" | "repositories.lfg.findRoomByCode" | "repositories.lfg.createRoom"
-> = async function (dependencies, { guildId, owner, code }) {
+export const createRoom: TUseCases[EUseCase.LFG_CREATE_ROOM] = async function (dependencies, { guildId, owner, code }) {
     if (!isValidRoomCode(code)) {
         return { kind: EUseCaseResultKind.LFG_INVALID_ROOM_CODE } as const;
     }

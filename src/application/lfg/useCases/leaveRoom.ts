@@ -1,10 +1,8 @@
+import type { EUseCase } from "../../useCaseIds.ts";
 import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
-import type { TLfgUseCaseBase } from "../types.ts";
+import type { TUseCases } from "../../useCases.types.ts";
 
-export const leaveRoom: TLfgUseCaseBase<
-    "leaveRoom",
-    "repositories.lfg.findRoomByUser" | "services.removePlayerFromRoom"
-> = async function (dependencies, { guildId, user }) {
+export const leaveRoom: TUseCases[EUseCase.LFG_LEAVE_ROOM] = async function (dependencies, { guildId, user }) {
     const room = await dependencies.repositories.lfg.findRoomByUser({ guildId, userId: user.id });
     if (!room) {
         return { kind: EUseCaseResultKind.LFG_NOT_IN_A_ROOM } as const;

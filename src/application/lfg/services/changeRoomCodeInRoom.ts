@@ -1,12 +1,12 @@
 import type { EService } from "../../serviceIds.ts";
 import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
 import { isValidRoomCode } from "../../../domain/lfg/rules/room.ts";
-import type { TLfgServiceBase } from "../serviceBase.types.ts";
+import type { TServices } from "../../services.types.ts";
 
-export const changeRoomCodeInRoom: TLfgServiceBase<
-    EService.LFG_CHANGE_ROOM_CODE_IN_ROOM,
-    "repositories.lfg.changeRoomCode" | "repositories.lfg.findRoomByCode"
-> = async function (dependencies, { guildId, room, newCode }) {
+export const changeRoomCodeInRoom: TServices[EService.LFG_CHANGE_ROOM_CODE_IN_ROOM] = async function (
+    dependencies,
+    { guildId, room, newCode },
+) {
     if (!isValidRoomCode(newCode)) {
         return { kind: EUseCaseResultKind.LFG_INVALID_ROOM_CODE } as const;
     }

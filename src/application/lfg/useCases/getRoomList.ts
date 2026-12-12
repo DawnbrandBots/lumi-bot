@@ -1,7 +1,8 @@
+import type { EUseCase } from "../../useCaseIds.ts";
 import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
-import type { TLfgUseCaseBase } from "../types.ts";
+import type { TUseCases } from "../../useCases.types.ts";
 
-export const getRoomList: TLfgUseCaseBase<"getRoomList", "repositories.lfg.listRooms"> = async function (
+export const getRoomList: TUseCases[EUseCase.LFG_GET_ROOM_LIST] = async function (
     dependencies,
     { guildId, omitFullRooms },
 ) {

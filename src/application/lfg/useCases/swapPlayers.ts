@@ -1,10 +1,11 @@
+import type { EUseCase } from "../../useCaseIds.ts";
 import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
-import type { TLfgUseCaseBase } from "../types.ts";
+import type { TUseCases } from "../../useCases.types.ts";
 
-export const swapPlayers: TLfgUseCaseBase<
-    "swapPlayers",
-    "repositories.lfg.findRoomByUser" | "repositories.lfg.swapPlayers"
-> = async function (dependencies, { guildId, firstUser, secondUser }) {
+export const swapPlayers: TUseCases[EUseCase.LFG_SWAP_PLAYERS] = async function (
+    dependencies,
+    { guildId, firstUser, secondUser },
+) {
     if (firstUser.id === secondUser.id) {
         return { kind: EUseCaseResultKind.LFG_ATTEMPTED_TO_SWAP_THE_SAME_PLAYER };
     }

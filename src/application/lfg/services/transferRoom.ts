@@ -1,11 +1,11 @@
 import type { EService } from "../../serviceIds.ts";
 import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
-import type { TLfgServiceBase } from "../serviceBase.types.ts";
+import type { TServices } from "../../services.types.ts";
 
-export const transferRoom: TLfgServiceBase<
-    EService.LFG_TRANSFER_ROOM,
-    "repositories.lfg.findRoomByUser" | "repositories.lfg.setRoomOwner"
-> = async function (dependencies, { guildId, room, target }) {
+export const transferRoom: TServices[EService.LFG_TRANSFER_ROOM] = async function (
+    dependencies,
+    { guildId, room, target },
+) {
     const previousOwnerId = room.ownerId;
     if (previousOwnerId === target.id) {
         return {

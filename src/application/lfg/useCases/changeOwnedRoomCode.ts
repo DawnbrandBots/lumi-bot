@@ -1,9 +1,10 @@
-import type { TLfgUseCaseBase } from "../types.ts";
+import type { EUseCase } from "../../useCaseIds.ts";
+import type { TUseCases } from "../../useCases.types.ts";
 
-export const changeOwnedRoomCode: TLfgUseCaseBase<
-    "changeOwnedRoomCode",
-    "services.getOwnedRoom" | "services.changeRoomCodeInRoom"
-> = async function (dependencies, { guildId, owner, newCode }) {
+export const changeOwnedRoomCode: TUseCases[EUseCase.LFG_CHANGE_OWNED_ROOM_CODE] = async function (
+    dependencies,
+    { guildId, owner, newCode },
+) {
     const result = await dependencies.services.getOwnedRoom({ guildId, owner });
     if (!result.success) {
         return result.value;

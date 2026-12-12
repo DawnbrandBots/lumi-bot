@@ -1,11 +1,9 @@
+import type { EUseCase } from "../../useCaseIds.ts";
 import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
 import { ADMIN_LFG_ROLE_LIMIT } from "../constants.ts";
-import { type TAdminUseCaseBase } from "../types.ts";
+import type { TUseCases } from "../../useCases.types.ts";
 
-export const addLfgRole: TAdminUseCaseBase<
-    "addLfgRole",
-    "repositories.admin.listLfgRoles" | "repositories.admin.addLfgRole"
-> = async function (dependencies, arg) {
+export const addLfgRole: TUseCases[EUseCase.ADMIN_ADD_LFG_ROLE] = async function (dependencies, arg) {
     if (arg.roleId === arg.guildId) {
         return { kind: EUseCaseResultKind.LFG_ROLE_CANNOT_BE_EVERYONE };
     }

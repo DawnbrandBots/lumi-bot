@@ -1,10 +1,8 @@
+import type { EUseCase } from "../../useCaseIds.ts";
 import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
-import { type TAdminUseCaseBase } from "../types.ts";
+import type { TUseCases } from "../../useCases.types.ts";
 
-export const removeLfgRole: TAdminUseCaseBase<
-    "removeLfgRole",
-    "repositories.admin.getLfgRole" | "repositories.admin.removeLfgRole"
-> = async function (dependencies, arg) {
+export const removeLfgRole: TUseCases[EUseCase.ADMIN_REMOVE_LFG_ROLE] = async function (dependencies, arg) {
     const lfgRole = await dependencies.repositories.admin.getLfgRole(arg);
     if (!lfgRole) {
         return { kind: EUseCaseResultKind.LFG_ROLE_CONFIG_NOT_FOUND, value: { role: arg.roleId } };

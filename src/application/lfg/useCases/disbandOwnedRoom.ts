@@ -1,10 +1,11 @@
+import type { EUseCase } from "../../useCaseIds.ts";
 import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
-import type { TLfgUseCaseBase } from "../types.ts";
+import type { TUseCases } from "../../useCases.types.ts";
 
-export const disbandOwnedRoom: TLfgUseCaseBase<
-    "disbandOwnedRoom",
-    "services.getOwnedRoom" | "repositories.lfg.removeRoom"
-> = async function (dependencies, { guildId, owner }) {
+export const disbandOwnedRoom: TUseCases[EUseCase.LFG_DISBAND_OWNED_ROOM] = async function (
+    dependencies,
+    { guildId, owner },
+) {
     const result = await dependencies.services.getOwnedRoom({ guildId, owner });
     if (!result.success) {
         return result.value;

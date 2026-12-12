@@ -1,13 +1,8 @@
+import type { EUseCase } from "../../useCaseIds.ts";
 import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
-import { type TLfgUseCaseBase } from "../types.ts";
+import type { TUseCases } from "../../useCases.types.ts";
 
-const pingRole: TLfgUseCaseBase<
-    "pingRole",
-    | "repositories.admin.getGuildConfig"
-    | "repositories.admin.getLfgRole"
-    | "repositories.admin.setLfgRoleLastPingedAt"
-    | "discord"
-> = async (dependencies, arg) => {
+const pingRole: TUseCases[EUseCase.LFG_PING_ROLE] = async (dependencies, arg) => {
     const config = await dependencies.repositories.admin.getGuildConfig(arg);
     if (
         !config?.lfgChannel ||

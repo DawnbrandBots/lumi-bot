@@ -1,11 +1,12 @@
+import type { EUseCase } from "../../useCaseIds.ts";
 import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
 import { SEARCH_MAX_INPUT_LENGTH } from "../constants.ts";
-import { type TSearchUseCaseBase } from "../types.ts";
+import type { TUseCases } from "../../useCases.types.ts";
 
-export const resolveSearchInput: TSearchUseCaseBase<
-    "resolveSearchInput",
-    "queries.search.getBestSearchIndexEntry" | "queries.search.getEntityByKindAndId"
-> = async function (dependencies, input) {
+export const resolveSearchInput: TUseCases[EUseCase.SEARCH_RESOLVE_SEARCH_INPUT] = async function (
+    dependencies,
+    input,
+) {
     if (input.length > SEARCH_MAX_INPUT_LENGTH) {
         return { kind: EUseCaseResultKind.SEARCH_INPUT_TOO_LONG };
     }
