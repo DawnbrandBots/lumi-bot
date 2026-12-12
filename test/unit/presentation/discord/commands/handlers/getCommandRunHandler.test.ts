@@ -14,8 +14,16 @@ describe(getCommandRunHandler.name, () => {
         const interaction = getMockChatInputInteraction(interactionOptions);
 
         const route = getCommandRunHandler({
-            search: defineCommandRoot({ accessChecks: [], handlers: commandHandlers.search }),
-            rooms: defineCommandRoot({ accessChecks: [], handlers: commandHandlers.rooms }),
+            search: defineCommandRoot({
+                accessChecks: [],
+                commands: commandHandlers.search,
+                wrapCommand: (command: TCommandRunHandler) => command,
+            }),
+            rooms: defineCommandRoot({
+                accessChecks: [],
+                commands: commandHandlers.rooms,
+                wrapCommand: (command: TCommandRunHandler) => command,
+            }),
         })(interaction);
         if (!expected) {
             expect(route).toBeUndefined();
