@@ -1,11 +1,4 @@
-import type { InteractionReplyOptions } from "discord.js";
-import { MessageFlags } from "discord.js";
-import mapAdminResultToMessage, {
-    mapAdminInvalidOptionsToMessage,
-    mapAdminLfgRoleHelpToMessage,
-    mapAdminMissingValueToMessage,
-} from "../../../mappers/admin.ts";
-import { createErrorMessage } from "../../../message.ts";
+import { EAdminCommandResultKind } from "../outcome.types.ts";
 import {
     ADMIN_ACTION_ADD,
     ADMIN_ACTION_OPTION_NAME,
@@ -16,41 +9,39 @@ import type { TAdminCommandBase } from "../types.ts";
 
 export const lfgRole: TAdminCommandBase<
     "useCases.admin.addLfgRole" | "useCases.admin.getGuildConfig" | "useCases.admin.removeLfgRole"
-> = async function (arg, interaction): Promise<InteractionReplyOptions> {
+> = async function (arg, interaction) {
     const action = interaction.options.getString(ADMIN_ACTION_OPTION_NAME, false);
     const role = interaction.options.getRole(ADMIN_ROLE_OPTION_NAME, false);
 
     if (action !== null && action !== ADMIN_ACTION_ADD && action !== ADMIN_ACTION_REMOVE) {
-        return createErrorMessage<InteractionReplyOptions>({
-            embed: {
-                description: `Action must be \`${ADMIN_ACTION_ADD}\` or \`${ADMIN_ACTION_REMOVE}\`.`,
-            },
-            flags: [MessageFlags.Ephemeral],
-        });
+        return { kind: EAdminCommandResultKind.INVALID_ACTION, actions: [ADMIN_ACTION_ADD, ADMIN_ACTION_REMOVE] };
     }
 
     if (action === null && !role) {
         const configResult = await arg.useCases.admin.getGuildConfig({ guildId: interaction.guildId });
-        return mapAdminLfgRoleHelpToMessage({
+        return {
+            kind: EAdminCommandResultKind.ROLE_HELP,
             roles: configResult.value?.lfgRoles.map((lfgRole) => lfgRole.role) ?? [],
-        });
+        };
     }
 
     if (action === ADMIN_ACTION_ADD && role) {
-        return mapAdminResultToMessage(
-            await arg.useCases.admin.addLfgRole({ guildId: interaction.guildId, roleId: role.id }),
-        );
+        return {
+            kind: EAdminCommandResultKind.APPLICATION_RESULT,
+            result: await arg.useCases.admin.addLfgRole({ guildId: interaction.guildId, roleId: role.id }),
+        };
     }
 
     if (action === ADMIN_ACTION_REMOVE && role) {
-        return mapAdminResultToMessage(
-            await arg.useCases.admin.removeLfgRole({ guildId: interaction.guildId, roleId: role.id }),
-        );
+        return {
+            kind: EAdminCommandResultKind.APPLICATION_RESULT,
+            result: await arg.useCases.admin.removeLfgRole({ guildId: interaction.guildId, roleId: role.id }),
+        };
     }
 
     if ((action === ADMIN_ACTION_ADD || action === ADMIN_ACTION_REMOVE) && !role) {
-        return mapAdminMissingValueToMessage("Missing role");
+        return { kind: EAdminCommandResultKind.MISSING_VALUE, value: "role" };
     }
 
-    return mapAdminInvalidOptionsToMessage();
+    return { kind: EAdminCommandResultKind.INVALID_OPTIONS };
 };
