@@ -1,9 +1,10 @@
+import type { EService } from "../../serviceIds.ts";
 import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
 import { AMOUNT_OF_PLAYERS_IN_A_BATTLE } from "../../../domain/game/constants.ts";
-import type { TLfgServiceBase } from "../types.ts";
+import type { TLfgServiceBase } from "../serviceBase.types.ts";
 
 export const movePlayerToExistingRoom: TLfgServiceBase<
-    "movePlayerToExistingRoom",
+    EService.LFG_MOVE_PLAYER_TO_EXISTING_ROOM,
     "repositories.lfg.findRoomByUser" | "repositories.lfg.moveUserToRoom" | "services.removePlayerFromRoom"
 > = async function (dependencies, { guildId, user, room }) {
     const currentRoom = await dependencies.repositories.lfg.findRoomByUser({ guildId, userId: user.id });

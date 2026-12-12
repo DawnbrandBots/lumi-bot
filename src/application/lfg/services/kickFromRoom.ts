@@ -1,12 +1,14 @@
+import type { EService } from "../../serviceIds.ts";
 import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
 import { ELfgPlayerRemovalKind } from "../../../domain/lfg/models/playerRemoval.types.ts";
 import type { IRoom } from "../../../domain/lfg/models/room.types.ts";
-import type { TLfgServiceBase, TLfgServices } from "../types.ts";
+import type { TLfgServiceBase } from "../serviceBase.types.ts";
+import type { TServiceResults } from "../../serviceResults.types.ts";
 
 function applyPlayerRemoval(
     room: IRoom,
     userId: string,
-    removalResult: Awaited<ReturnType<TLfgServices["removePlayerFromRoom"]>>,
+    removalResult: TServiceResults[EService.LFG_REMOVE_PLAYER_FROM_ROOM],
 ): IRoom {
     return {
         ...room,
@@ -19,7 +21,7 @@ function applyPlayerRemoval(
 }
 
 export const kickFromRoom: TLfgServiceBase<
-    "kickFromRoom",
+    EService.LFG_KICK_FROM_ROOM,
     "repositories.lfg.findRoomByUser" | "services.removePlayerFromRoom"
 > = async function (dependencies, { guildId, room, target }) {
     const targetRoom = await dependencies.repositories.lfg.findRoomByUser({ guildId, userId: target.id });

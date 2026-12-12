@@ -1,9 +1,10 @@
+import type { EService } from "../../serviceIds.ts";
 import type { TLfgPlayerRemovalResult } from "../../../domain/lfg/models/playerRemoval.types.ts";
 import { ELfgPlayerRemovalKind } from "../../../domain/lfg/models/playerRemoval.types.ts";
-import type { TLfgServiceBase } from "../types.ts";
+import type { TLfgServiceBase } from "../serviceBase.types.ts";
 
 export const removePlayerFromRoom: TLfgServiceBase<
-    "removePlayerFromRoom",
+    EService.LFG_REMOVE_PLAYER_FROM_ROOM,
     "repositories.lfg.removeRoom" | "repositories.lfg.removeRoomPlayer" | "repositories.lfg.setRoomOwner"
 > = async function (dependencies, { room, userId }): Promise<TLfgPlayerRemovalResult> {
     const nextPlayerId = room.playerIds.find((playerId) => playerId !== userId);

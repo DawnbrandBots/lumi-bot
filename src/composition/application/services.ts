@@ -4,7 +4,7 @@ import { kickFromRoom } from "../../application/lfg/services/kickFromRoom.ts";
 import { movePlayerToExistingRoom } from "../../application/lfg/services/movePlayerToExistingRoom.ts";
 import { removePlayerFromRoom } from "../../application/lfg/services/removePlayerFromRoom.ts";
 import { transferRoom } from "../../application/lfg/services/transferRoom.ts";
-import type { TLfgServices } from "../../application/lfg/types.ts";
+import type { TLfgServices } from "../../application/lfg/services.types.ts";
 import type { TApplicationRepositories } from "../../application/repositories.types.ts";
 import { buildDependentFunctionsRecord } from "../utils/buildDependentFunctionsRecord.ts";
 
