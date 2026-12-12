@@ -17,6 +17,6 @@ describe("removeLfgRole", () => {
     test("rejects removing role that was not added", async () => {
         const result = await admin.useCases.removeLfgRole(LFG_ROLE_ARG);
 
-        expect(result).toEqual({ kind: EAdminResultKind.LFG_ROLE_NOT_FOUND, value: { role: ROLE_ID } });
+        expect(result).toEqual({ kind: EAdminResultKind.LFG_ROLE_CONFIG_NOT_FOUND, value: { role: ROLE_ID } });
     });
 });

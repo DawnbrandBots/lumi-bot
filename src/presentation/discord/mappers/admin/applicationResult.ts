@@ -65,7 +65,7 @@ export default function applicationResult(result: TAdminResult) {
                 },
                 flags: [MessageFlags.Ephemeral],
             });
-        case EAdminResultKind.LFG_ROLE_NOT_FOUND:
+        case EAdminResultKind.LFG_ROLE_CONFIG_NOT_FOUND:
             return createErrorMessage<InteractionReplyOptions>({
                 embed: {
                     description: `${roleMention(result.value.role)} is not a pingable role.`,
