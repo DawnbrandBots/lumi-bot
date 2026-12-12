@@ -41,7 +41,7 @@ import {
     LFG_STATUS_SUBCOMMAND_NAME,
     LFG_TRANSFER_SUBCOMMAND_NAME,
 } from "../commands/lfg/constants.ts";
-import type { TLfgPresentationResult } from "../commands/types/lfg.types.ts";
+import { ELfgPresentationResultKind, type TLfgPresentationResult } from "../commands/types/lfg.types.ts";
 import { DISCORD_MESSAGE_POSITIVE_COLOR } from "../constants.ts";
 import { createErrorMessage, createNegativeMessage, createNeutralMessage, createPositiveMessage } from "../message.ts";
 import { EMessageKind } from "../message.types.ts";
@@ -399,7 +399,7 @@ ${result.value.ownershipTransfers.map((transfer) => `- ${userMention(transfer.ne
                     description: `${userMention(callerId)} disbanded ${formatRoomCode(result.value.code)}.`,
                 },
             });
-        case ELfgResultKind.HELP:
+        case ELfgPresentationResultKind.HELP:
             return createLfgHelpMessageBase();
         case ELfgResultKind.ROOM_PINGED:
             if (isPublic) {

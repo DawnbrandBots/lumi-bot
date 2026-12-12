@@ -9,7 +9,7 @@ import { EAdminRouteKind } from "./commandDefinitions/adminRouteKind.ts";
 import routeLfgChannel from "./commandDefinitions/routeLfgChannel.ts";
 import routeLfgRole from "./commandDefinitions/routeLfgRole.ts";
 import routeLfgRolePingCooldown from "./commandDefinitions/routeLfgRolePingCooldown.ts";
-import { ELfgResultKind } from "../../application/lfg/types.ts";
+import { ELfgPresentationResultKind } from "../../presentation/discord/commands/types/lfg.types.ts";
 import {
     EAdminCommandResultKind,
     type TAdminCommandOutcome,
@@ -281,7 +281,7 @@ export const COMMAND_DEFINITIONS = {
     } satisfies TUseCaseCommand<readonly ["lfg", "disband"], EUseCase.LFG_DISBAND_OWNED_ROOM, never>,
     [ECommand.LFG_HELP]: {
         route: ["lfg", "help"],
-        handling: { kind: ECommandHandlingKind.CONST, value: { kind: ELfgResultKind.HELP } },
+        handling: { kind: ECommandHandlingKind.CONST, value: { kind: ELfgPresentationResultKind.HELP } },
     },
     [ECommand.LFG_JOIN]: {
         route: ["lfg", "join"],

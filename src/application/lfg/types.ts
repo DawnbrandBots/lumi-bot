@@ -34,10 +34,6 @@ export const enum ELfgResultKind {
     ATTEMPTED_TO_SWAP_THE_SAME_PLAYER = "ATTEMPTED_TO_SWAP_THE_SAME_PLAYER",
     CANNOT_SWAP_TWO_PLAYERS_NOT_IN_A_ROOM = "CANNOT_SWAP_TWO_PLAYERS_NOT_IN_A_ROOM",
     CANNOT_SWAP_PLAYERS_IN_SAME_ROOM = "CANNOT_SWAP_PLAYERS_IN_SAME_ROOM",
-    // TODO: one one hand, HELP_REQUESTED could be removed
-    // on the other, maybe this is a sign some kinds (or all?)
-    // actually belong at the presentation level rather than application
-    HELP = "HELP",
     LFG_CHANNEL_NOT_FOUND = "LFG_CHANNEL_NOT_FOUND",
     LFG_CHANNEL_NOT_SET = "LFG_CHANNEL_NOT_SET",
     LFG_ROLE_CANNOT_BE_EVERYONE = "LFG_ROLE_CANNOT_BE_EVERYONE",
@@ -113,7 +109,6 @@ type TLfgResultValueByKind = {
             | ELfgResultKind.ATTEMPTED_TO_SWAP_THE_SAME_PLAYER
             | ELfgResultKind.CANNOT_SWAP_TWO_PLAYERS_NOT_IN_A_ROOM
             | ELfgResultKind.CANNOT_SWAP_PLAYERS_IN_SAME_ROOM
-            | ELfgResultKind.HELP
             | ELfgResultKind.LFG_CHANNEL_NOT_FOUND
             | ELfgResultKind.LFG_CHANNEL_NOT_SET
             | ELfgResultKind.LFG_ROLE_CANNOT_BE_EVERYONE

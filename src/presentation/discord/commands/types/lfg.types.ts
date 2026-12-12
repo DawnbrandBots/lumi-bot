@@ -1,4 +1,9 @@
 import type { ELfgResultKind, TLfgResult } from "../../../../application/lfg/types.ts";
 
-/** TLfgResult without ROOM_LIST, as it is the only kind to not be used in LFG Discord mappers. */
-export type TLfgPresentationResult = Exclude<TLfgResult, TLfgResult & { kind: ELfgResultKind.ROOM_LIST }>;
+export const enum ELfgPresentationResultKind {
+    HELP = "HELP",
+}
+
+export type TLfgPresentationResult =
+    | Exclude<TLfgResult, { readonly kind: ELfgResultKind.ROOM_LIST }>
+    | { readonly kind: ELfgPresentationResultKind.HELP };

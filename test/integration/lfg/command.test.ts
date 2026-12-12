@@ -1,3 +1,4 @@
+import { createLfgHelpMessageBase } from "../../../src/presentation/discord/mappers/lfg.ts";
 import type { ChatInputCommandInteraction, InteractionResponse } from "discord.js";
 import {
     ApplicationCommandOptionType,
@@ -214,6 +215,22 @@ async function runCommand(useCases: TApplicationUseCases, interaction: ChatInput
 }
 
 describe("lfg command", () => {
+    test("renders the presentation-only help outcome", async () => {
+        const fixture = getCommand({ result: POSITIVE_RESULT, channel: PUBLIC_CHANNEL_ID });
+        const { interaction, reply, channelFetch } = getInteractionFixture({
+            channelId: OTHER_CHANNEL_ID,
+            subcommand: "help",
+        });
+
+        await runCommand(fixture, interaction);
+
+        expect(reply).toHaveBeenCalledExactlyOnceWith({
+            ...createLfgHelpMessageBase(),
+            flags: [MessageFlags.Ephemeral],
+        });
+        expect(channelFetch).not.toHaveBeenCalled();
+    });
+
     test("runs configured kick with the parsed player", async () => {
         const fixture = getCommand({ result: { kind: ELfgResultKind.NOT_ROOM_OWNER }, channel: PUBLIC_CHANNEL_ID });
         const { interaction, reply } = getInteractionFixture({ channelId: PUBLIC_CHANNEL_ID, subcommand: "kick" });
