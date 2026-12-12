@@ -39,6 +39,7 @@ export const enum ELfgResultKind {
     // actually belong at the presentation level rather than application
     HELP = "HELP",
     LFG_CHANNEL_NOT_FOUND = "LFG_CHANNEL_NOT_FOUND",
+    LFG_CHANNEL_NOT_SET = "LFG_CHANNEL_NOT_SET",
     LFG_ROLE_CANNOT_BE_EVERYONE = "LFG_ROLE_CANNOT_BE_EVERYONE",
     LFG_ROLE_NOT_CONFIGURED = "LFG_ROLE_NOT_CONFIGURED",
     LFG_ROLE_NOT_FOUND = "LFG_ROLE_NOT_FOUND",
@@ -114,6 +115,7 @@ type TLfgResultValueByKind = {
             | ELfgResultKind.CANNOT_SWAP_PLAYERS_IN_SAME_ROOM
             | ELfgResultKind.HELP
             | ELfgResultKind.LFG_CHANNEL_NOT_FOUND
+            | ELfgResultKind.LFG_CHANNEL_NOT_SET
             | ELfgResultKind.LFG_ROLE_CANNOT_BE_EVERYONE
             | ELfgResultKind.LFG_ROLE_NOT_CONFIGURED
             | ELfgResultKind.LFG_ROLE_NOT_FOUND
@@ -139,8 +141,12 @@ export type TLfgResultTypes = {
         | ELfgResultKind.LFG_ROLE_ON_COOLDOWN
         | ELfgResultKind.LFG_ROLE_PING_COOLDOWN_UPDATED
     >;
-    pingCurrentRoom: TLfgResultOfKind<ELfgResultKind.ROOM_PINGED | ELfgResultKind.NOT_IN_A_ROOM>;
-    pingRoom: TLfgResultOfKind<ELfgResultKind.ROOM_PINGED | ELfgResultKind.ROOM_NOT_FOUND>;
+    pingCurrentRoom: TLfgResultOfKind<
+        ELfgResultKind.ROOM_PINGED | ELfgResultKind.NOT_IN_A_ROOM | ELfgResultKind.LFG_CHANNEL_NOT_SET
+    >;
+    pingRoom: TLfgResultOfKind<
+        ELfgResultKind.ROOM_PINGED | ELfgResultKind.ROOM_NOT_FOUND | ELfgResultKind.LFG_CHANNEL_NOT_SET
+    >;
     getLfgStatus: TLfgResultOfKind<ELfgResultKind.STATUS>;
     getRoomList: TLfgResultOfKind<ELfgResultKind.ROOM_LIST>;
     createRoom: TLfgResultOfKind<

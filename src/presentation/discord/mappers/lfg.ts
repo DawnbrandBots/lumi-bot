@@ -508,6 +508,10 @@ ${result.value.ownershipTransfers.map((transfer) => `- ${userMention(transfer.ne
             return createNegativeMessage({
                 embed: { description: "Join or create a room first." },
             });
+        case ELfgResultKind.LFG_CHANNEL_NOT_SET:
+            return createNegativeMessage({
+                embed: { description: "No LFG channel configured in this server." },
+            });
         case ELfgResultKind.LFG_CHANNEL_NOT_FOUND:
             return createNegativeMessage({
                 embed: { description: LFG_NO_CHANNEL_TO_PING_DESCRIPTION },

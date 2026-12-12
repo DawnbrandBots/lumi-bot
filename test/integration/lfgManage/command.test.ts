@@ -1,11 +1,9 @@
-import { handleCommandInteraction } from "../../../src/presentation/discord/eventHandlers/interactions/command.ts";
-import { ApplicationCommandOptionType } from "discord.js";
 import {
-    ChannelType,
+    ApplicationCommandOptionType, ChannelType,
     MessageFlags,
     userMention,
     type ChatInputCommandInteraction,
-    type InteractionResponse,
+    type InteractionResponse
 } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../src/application/admin/types.ts";
@@ -30,6 +28,7 @@ import {
     LFG_MANAGE_SECOND_PLAYER_OPTION_NAME,
 } from "../../../src/presentation/discord/commands/lfgManage/constants.ts";
 import type { TLfgPresentationResult } from "../../../src/presentation/discord/commands/types/lfg.types.ts";
+import { handleCommandInteraction } from "../../../src/presentation/discord/eventHandlers/interactions/command.ts";
 
 const GUILD_ID = "guild-1";
 const ADMIN_ID = "admin";
@@ -188,17 +187,14 @@ describe("lfg-manage command", () => {
 
     test("does not ping when the LFG channel is not configured", async () => {
         const fixture = getCommand({
-            result: {
-                kind: ELfgResultKind.ROOM_PINGED,
-                value: { room: { id: ROOM_ID, code: ROOM_CODE, ownerId: "owner", playerIds: ["owner"] } },
-            },
+            result: { kind: ELfgResultKind.LFG_CHANNEL_NOT_SET },
         });
         const { interaction, reply, send } = getInteractionFixture({ subcommand: "ping-room" });
         await runCommand(fixture.command, interaction);
         expect(reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
-                embeds: [expect.objectContaining({ description: "LFG channel does not exist." })],
+                embeds: [expect.objectContaining({ description: "No LFG channel configured in this server." })],
             }),
         );
         expect(send).not.toHaveBeenCalled();

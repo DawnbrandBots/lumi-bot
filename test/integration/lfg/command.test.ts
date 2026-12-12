@@ -1,10 +1,8 @@
-import { handleCommandInteraction } from "../../../src/presentation/discord/eventHandlers/interactions/command.ts";
-import { ApplicationCommandOptionType } from "discord.js";
 import type { ChatInputCommandInteraction, InteractionResponse } from "discord.js";
-import { channelMention, ChannelType, MessageFlags, roleMention, userMention } from "discord.js";
+import { ApplicationCommandOptionType, channelMention, ChannelType, MessageFlags, roleMention, userMention } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
-import { EAdminResultKind } from "../../../src/application/admin/types.ts";
 import type { TAdminRepository } from "../../../src/application/admin/repositories.types.ts";
+import { EAdminResultKind } from "../../../src/application/admin/types.ts";
 import type { TDiscord } from "../../../src/application/discord/types.ts";
 import { ELfgResultKind } from "../../../src/application/lfg/types.ts";
 import pingRole from "../../../src/application/lfg/useCases/pingRole.ts";
@@ -26,6 +24,7 @@ import {
     LFG_ROLE_TO_PING_DELETED_DESCRIPTION,
 } from "../../../src/presentation/discord/commands/lfg/constants.ts";
 import type { TLfgPresentationResult } from "../../../src/presentation/discord/commands/types/lfg.types.ts";
+import { handleCommandInteraction } from "../../../src/presentation/discord/eventHandlers/interactions/command.ts";
 import { UNUSED_DISCORD } from "../../utils/discord.ts";
 
 const GUILD_ID = "guild-1";
@@ -208,10 +207,7 @@ describe("lfg command", () => {
     test("does not ping when the LFG channel is not configured", async () => {
         const fixture = getCommand({
             channel: null,
-            result: {
-                kind: ELfgResultKind.ROOM_PINGED,
-                value: { room: { id: ROOM_ID, code: ROOM_CODE, ownerId: "owner", playerIds: ["owner"] } },
-            },
+            result: { kind: ELfgResultKind.LFG_CHANNEL_NOT_SET },
         });
         const { interaction, reply, send } = getInteractionFixture({
             channelId: OTHER_CHANNEL_ID,
@@ -221,7 +217,7 @@ describe("lfg command", () => {
         expect(reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
-                embeds: [expect.objectContaining({ description: "LFG channel does not exist." })],
+                embeds: [expect.objectContaining({ description: "No LFG channel configured in this server." })],
             }),
         );
         expect(send).not.toHaveBeenCalled();

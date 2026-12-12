@@ -1,6 +1,6 @@
 import { MikroORM } from "@mikro-orm/sqlite";
 import { afterEach, beforeEach } from "vitest";
-import type TLfgUseCases from "../../../../src/application/lfg/useCases.types.ts";
+import type { TApplicationUseCases } from "../../../../src/application/useCases.types.ts";
 import { composeApplication } from "../../../../src/composition/application.ts";
 import { composeInfrastructure } from "../../../../src/composition/infrastructure.ts";
 import type { IUser } from "../../../../src/domain/lfg/models/user.types.ts";
@@ -32,7 +32,7 @@ function timestamp(value: Date | string): number {
 
 export function useLfgUseCases() {
     let orm: MikroORM;
-    let useCases: TLfgUseCases;
+    let useCases: TApplicationUseCases;
 
     beforeEach(async () => {
         orm = await MikroORM.init(config);
@@ -48,7 +48,7 @@ export function useLfgUseCases() {
             repositories,
             discord,
             useCaseMiddleware: withinTransaction,
-        }).useCases.lfg;
+        }).useCases;
     });
 
     afterEach(async () => {
@@ -57,7 +57,10 @@ export function useLfgUseCases() {
 
     return {
         get useCases() {
-            return useCases;
+            return useCases.lfg;
+        },
+        get setLfgChannel() {
+            return useCases.admin.setLfgChannel;
         },
         getRooms: async (guildId: string): Promise<TestRoom[]> => {
             const em = orm.em.fork();
