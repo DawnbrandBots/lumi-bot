@@ -1,4 +1,5 @@
 import { handleCommandInteraction } from "../../../src/presentation/discord/eventHandlers/interactions/command.ts";
+import { ApplicationCommandOptionType } from "discord.js";
 import type { EntityManager } from "@mikro-orm/sqlite";
 import {
     MessageFlags,
@@ -85,6 +86,13 @@ describe("search command messages", () => {
             isChatInputCommand: () => true,
             commandName: "search",
             options: {
+                get: (name: string) => {
+                    const options: Readonly<Record<string, { type: ApplicationCommandOptionType }>> = {
+                        [SEARCH_TERMS_OPTION_NAME]: { type: ApplicationCommandOptionType.String },
+                        ["show_response"]: { type: ApplicationCommandOptionType.Boolean },
+                    };
+                    return options[name] ?? null;
+                },
                 getSubcommandGroup: () => null,
                 getSubcommand: () => null,
                 getString: (optionName: string) => (optionName === SEARCH_TERMS_OPTION_NAME ? name : null),
@@ -111,6 +119,13 @@ test.each([true, false, null])(
             isChatInputCommand: () => true,
             commandName: "search",
             options: {
+                get: (name: string) => {
+                    const options: Readonly<Record<string, { type: ApplicationCommandOptionType }>> = {
+                        [SEARCH_TERMS_OPTION_NAME]: { type: ApplicationCommandOptionType.String },
+                        ["show_response"]: { type: ApplicationCommandOptionType.Boolean },
+                    };
+                    return options[name] ?? null;
+                },
                 getSubcommandGroup: () => null,
                 getSubcommand: () => null,
                 getString: () => "The World of Beasts",

@@ -1,12 +1,16 @@
+import type { ChatInputCommandInteraction } from "discord.js";
 import defineCommandRoot from "../../../../../../src/composition/presentation/defineCommandRoot.ts";
-import type { TCommandRunHandler } from "../../../../../../src/presentation/discord/commands/types.ts";
+import type {
+    TCommandRunHandler,
+    TParsedCommandRunHandler,
+} from "../../../../../../src/presentation/discord/commands/types.ts";
 import { describe, expect, test } from "vitest";
 import getCommandRunHandler from "../../../../../../src/composition/presentation/getCommandRunHandler.ts";
 import { commandHandlers, findRun, getMockChatInputInteraction, moveRun, rootRun } from "./fixtures.ts";
 
 describe(getCommandRunHandler.name, () => {
     test.each([
-        ["root command", { commandName: "search" }, rootRun],
+        ["root command", { commandName: "help" }, rootRun],
         ["direct subcommand", { commandName: "rooms", subcommand: "find" }, findRun],
         ["grouped subcommand", { commandName: "rooms", subcommand: "move", subcommandGroup: "admin" }, moveRun],
         ["unknown route", { commandName: "rooms", subcommand: "unknown" }, undefined],
@@ -14,15 +18,21 @@ describe(getCommandRunHandler.name, () => {
         const interaction = getMockChatInputInteraction(interactionOptions);
 
         const route = getCommandRunHandler({
-            search: defineCommandRoot({
+            help: defineCommandRoot({
                 accessChecks: [],
                 commands: commandHandlers.search,
-                wrapCommand: (command: TCommandRunHandler) => command,
+                wrapCommand:
+                    (command: TCommandRunHandler): TParsedCommandRunHandler<ChatInputCommandInteraction, object> =>
+                    (dependencies, input) =>
+                        command(dependencies, input.interaction),
             }),
             rooms: defineCommandRoot({
                 accessChecks: [],
                 commands: commandHandlers.rooms,
-                wrapCommand: (command: TCommandRunHandler) => command,
+                wrapCommand:
+                    (command: TCommandRunHandler): TParsedCommandRunHandler<ChatInputCommandInteraction, object> =>
+                    (dependencies, input) =>
+                        command(dependencies, input.interaction),
             }),
         })(interaction);
         if (!expected) {

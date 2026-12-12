@@ -1,4 +1,5 @@
 import { handleCommandInteraction } from "../../../src/presentation/discord/eventHandlers/interactions/command.ts";
+import { ApplicationCommandOptionType } from "discord.js";
 import type { ChatInputCommandInteraction, InteractionResponse } from "discord.js";
 import { channelMention, ChannelType, MessageFlags, roleMention, userMention } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
@@ -123,6 +124,14 @@ function getInteractionFixture({
             },
         },
         options: {
+            get: (name: string) => {
+                const options: Readonly<Record<string, { type: ApplicationCommandOptionType }>> = {
+                    [LFG_CODE_OPTION_NAME]: { type: ApplicationCommandOptionType.String },
+                    [LFG_ROLE_OPTION_NAME]: { type: ApplicationCommandOptionType.Role },
+                    ["show_response"]: { type: ApplicationCommandOptionType.Boolean },
+                };
+                return options[name] ?? null;
+            },
             getSubcommandGroup: vi.fn().mockReturnValue(null),
             getSubcommand: vi.fn().mockReturnValue(subcommand),
             getString: vi.fn((name: string) => (name === LFG_CODE_OPTION_NAME ? ROOM_CODE : null)),

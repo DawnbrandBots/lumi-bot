@@ -35,7 +35,7 @@ import links from "../../presentation/discord/commands/links.ts";
 import { runLfgFeatureCommand } from "../../presentation/discord/commands/runLfgFeatureCommand.ts";
 import { runLfgManageFeatureCommand } from "../../presentation/discord/commands/runLfgManageFeatureCommand.ts";
 import { search } from "../../presentation/discord/commands/search.ts";
-import type { TCommandRunHandlers } from "../../presentation/discord/commands/types.ts";
+import type { TCommandOptionHandlers } from "../../presentation/discord/commands/options.types.ts";
 import helpMapper from "../../presentation/discord/mappers/help.ts";
 import linksMapper from "../../presentation/discord/mappers/links.ts";
 import runAdminCommand from "../../presentation/discord/responders/runAdminCommand.ts";
@@ -46,7 +46,7 @@ import defineCommandRoots, { type TCommandRootConfig } from "./defineCommandRoot
 const COMMAND_CONFIG = {
     admin: {
         accessChecks: [checkGuildAccess, checkManageGuildPermission],
-        wrapCommand: runAdminCommand,
+        wrapCommand: runAdminCommand<never>,
         commands: {
             lfg: {
                 channel: lfgChannel,
@@ -54,11 +54,11 @@ const COMMAND_CONFIG = {
                 "role-ping-cooldown": lfgRolePingCooldown,
                 show: lfgShow,
             },
-        } satisfies TCommandRunHandlers<typeof adminCommandCommandRegistrationData, TAdminCommand>,
+        } satisfies TCommandOptionHandlers<typeof adminCommandCommandRegistrationData, TAdminCommand<never>>,
     },
     lfg: {
         accessChecks: [checkGuildAccess],
-        wrapCommand: runLfgFeatureCommand,
+        wrapCommand: runLfgFeatureCommand<never>,
         commands: {
             "ping-room": pingOwnedLfgRoom,
             create: createOwnedLfgRoom,
@@ -71,11 +71,11 @@ const COMMAND_CONFIG = {
             status: status,
             help: lfgHelp,
             ping: pingLfgRole,
-        } satisfies TCommandRunHandlers<typeof lfgCommandCommandRegistrationData, TLfgFeatureCommand>,
+        } satisfies TCommandOptionHandlers<typeof lfgCommandCommandRegistrationData, TLfgFeatureCommand<never>>,
     },
     "lfg-manage": {
         accessChecks: [checkGuildAccess],
-        wrapCommand: runLfgManageFeatureCommand,
+        wrapCommand: runLfgManageFeatureCommand<never>,
         commands: {
             "ping-room": pingManagedLfgRoom,
             create: createManagedLfgRoom,
@@ -85,7 +85,10 @@ const COMMAND_CONFIG = {
             kick: kickFromManagedLfgRoom,
             transfer: transferManagedLfgRoom,
             disband: disbandManagedLfgRoom,
-        } satisfies TCommandRunHandlers<typeof lfgManageCommandCommandRegistrationData, TLfgManageFeatureCommand>,
+        } satisfies TCommandOptionHandlers<
+            typeof lfgManageCommandCommandRegistrationData,
+            TLfgManageFeatureCommand<never>
+        >,
     },
     search: { commands: search, wrapCommand: runSearchCommand },
     help: {

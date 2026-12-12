@@ -1,16 +1,16 @@
 import { lfgResponder } from "../responders/lfg.ts";
 import type { TLfgManageFeatureCommand } from "./lfgManage/types.ts";
-import type { TCommandRunHandler, TGuildCommandInteraction } from "./types.ts";
+import type { TParsedCommandRunHandler, TGuildCommandInteraction } from "./types.ts";
 
-export function runLfgManageFeatureCommand(
-    command: TLfgManageFeatureCommand,
-): TCommandRunHandler<TGuildCommandInteraction> {
-    return async (arg, interaction) => {
-        const configResult = await arg.useCases.admin.getGuildConfig({ guildId: interaction.guildId });
+export function runLfgManageFeatureCommand<Options extends object>(
+    command: TLfgManageFeatureCommand<Options>,
+): TParsedCommandRunHandler<TGuildCommandInteraction, Options> {
+    return async (arg, input) => {
+        const configResult = await arg.useCases.admin.getGuildConfig({ guildId: input.interaction.guildId });
         await lfgResponder({
             guildConfig: configResult.value,
-            interaction,
-            result: await command(arg, interaction),
+            interaction: input.interaction,
+            result: await command(arg, input),
         });
     };
 }

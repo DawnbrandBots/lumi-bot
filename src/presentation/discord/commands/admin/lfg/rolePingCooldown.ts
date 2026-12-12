@@ -10,31 +10,32 @@ import type { TAdminCommandBase } from "../types.ts";
 export const lfgRolePingCooldown: TAdminCommandBase<
     | "useCases.admin.clearLfgRolePingCooldown"
     | "useCases.admin.getGuildConfig"
-    | "useCases.admin.setLfgRolePingCooldown"
-> = async function (arg, interaction) {
-    const action = interaction.options.getString(ADMIN_ACTION_OPTION_NAME, false);
-    const minutes = interaction.options.getInteger(ADMIN_MINUTES_OPTION_NAME, false);
+    | "useCases.admin.setLfgRolePingCooldown",
+    "role-ping-cooldown"
+> = async function (arg, input) {
+    const action = input.options[ADMIN_ACTION_OPTION_NAME];
+    const minutes = input.options[ADMIN_MINUTES_OPTION_NAME];
 
     if (action !== null && action !== ADMIN_ACTION_SET && action !== ADMIN_ACTION_CLEAR) {
         return { kind: EAdminCommandResultKind.INVALID_ACTION, actions: [ADMIN_ACTION_SET, ADMIN_ACTION_CLEAR] };
     }
 
     if (action === null && minutes === null) {
-        const configResult = await arg.useCases.admin.getGuildConfig({ guildId: interaction.guildId });
+        const configResult = await arg.useCases.admin.getGuildConfig({ guildId: input.interaction.guildId });
         return { kind: EAdminCommandResultKind.COOLDOWN_HELP, minutes: configResult.value?.lfgRolePingCooldownMinutes };
     }
 
     if (action === ADMIN_ACTION_SET && minutes !== null) {
         return {
             kind: EAdminCommandResultKind.APPLICATION_RESULT,
-            result: await arg.useCases.admin.setLfgRolePingCooldown({ guildId: interaction.guildId, minutes }),
+            result: await arg.useCases.admin.setLfgRolePingCooldown({ guildId: input.interaction.guildId, minutes }),
         };
     }
 
     if (action === ADMIN_ACTION_CLEAR && minutes === null) {
         return {
             kind: EAdminCommandResultKind.APPLICATION_RESULT,
-            result: await arg.useCases.admin.clearLfgRolePingCooldown({ guildId: interaction.guildId }),
+            result: await arg.useCases.admin.clearLfgRolePingCooldown({ guildId: input.interaction.guildId }),
         };
     }
 

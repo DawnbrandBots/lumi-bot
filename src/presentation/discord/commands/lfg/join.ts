@@ -1,14 +1,10 @@
-import type { TGuildCommandInteraction } from "../types.ts";
 import { LFG_CODE_OPTION_NAME } from "./constants.ts";
 import type { TLfgCommandBase } from "./types.ts";
 
-export const join: TLfgCommandBase<"useCases.lfg.movePlayerToRoomByCode"> = function (
-    arg,
-    interaction: TGuildCommandInteraction,
-) {
+export const join: TLfgCommandBase<"useCases.lfg.movePlayerToRoomByCode", "join"> = function (arg, input) {
     return arg.useCases.lfg.movePlayerToRoomByCode({
-        guildId: interaction.guildId,
-        user: interaction.user,
-        code: interaction.options.getString(LFG_CODE_OPTION_NAME, true),
+        guildId: input.interaction.guildId,
+        user: input.interaction.user,
+        code: input.options[LFG_CODE_OPTION_NAME],
     });
 };

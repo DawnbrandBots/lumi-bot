@@ -1,9 +1,9 @@
 import { LFG_ROLE_OPTION_NAME } from "./constants.ts";
 import type { TLfgCommandBase } from "./types.ts";
 
-export const ping: TLfgCommandBase<"useCases.lfg.pingRole"> = (arg, interaction) =>
+export const ping: TLfgCommandBase<"useCases.lfg.pingRole", "ping"> = (arg, input) =>
     arg.useCases.lfg.pingRole({
-        guildId: interaction.guildId,
-        roleId: interaction.options.getRole(LFG_ROLE_OPTION_NAME, true).id,
-        userId: interaction.user.id,
+        guildId: input.interaction.guildId,
+        roleId: input.options[LFG_ROLE_OPTION_NAME].id,
+        userId: input.interaction.user.id,
     });

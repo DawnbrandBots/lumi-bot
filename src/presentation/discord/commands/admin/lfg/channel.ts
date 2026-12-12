@@ -9,10 +9,11 @@ import {
 import type { TAdminCommandBase } from "../types.ts";
 
 export const lfgChannel: TAdminCommandBase<
-    "useCases.admin.clearLfgChannel" | "useCases.admin.getGuildConfig" | "useCases.admin.setLfgChannel"
-> = async function (arg, interaction) {
-    const action = interaction.options.getString(ADMIN_ACTION_OPTION_NAME, false);
-    const channel = interaction.options.getChannel(ADMIN_CHANNEL_OPTION_NAME, false);
+    "useCases.admin.clearLfgChannel" | "useCases.admin.getGuildConfig" | "useCases.admin.setLfgChannel",
+    "channel"
+> = async function (arg, input) {
+    const action = input.options[ADMIN_ACTION_OPTION_NAME];
+    const channel = input.options[ADMIN_CHANNEL_OPTION_NAME];
 
     if (channel && channel.type !== ChannelType.GuildText) {
         return { kind: EAdminCommandResultKind.INVALID_CHANNEL_TYPE };
@@ -23,21 +24,24 @@ export const lfgChannel: TAdminCommandBase<
     }
 
     if (action === null && !channel) {
-        const configResult = await arg.useCases.admin.getGuildConfig({ guildId: interaction.guildId });
+        const configResult = await arg.useCases.admin.getGuildConfig({ guildId: input.interaction.guildId });
         return { kind: EAdminCommandResultKind.CHANNEL_HELP, channel: configResult.value?.lfgChannel };
     }
 
     if (action === ADMIN_ACTION_SET && channel) {
         return {
             kind: EAdminCommandResultKind.APPLICATION_RESULT,
-            result: await arg.useCases.admin.setLfgChannel({ guildId: interaction.guildId, channelId: channel.id }),
+            result: await arg.useCases.admin.setLfgChannel({
+                guildId: input.interaction.guildId,
+                channelId: channel.id,
+            }),
         };
     }
 
     if (action === ADMIN_ACTION_CLEAR && !channel) {
         return {
             kind: EAdminCommandResultKind.APPLICATION_RESULT,
-            result: await arg.useCases.admin.clearLfgChannel({ guildId: interaction.guildId }),
+            result: await arg.useCases.admin.clearLfgChannel({ guildId: input.interaction.guildId }),
         };
     }
 

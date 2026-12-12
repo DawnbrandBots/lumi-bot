@@ -41,7 +41,11 @@ test.each(cases)("sends one private denial $name", async (entry) => {
         interaction,
         dependencies: {} as Parameters<typeof handler>[0],
         getCommandRunHandler: () =>
-            runCheckedCommand({ accessChecks: [checkGuildAccess, checkManageGuildPermission], run: handler }),
+            runCheckedCommand({
+                accessChecks: [checkGuildAccess, checkManageGuildPermission],
+                optionDefinitions: [],
+                run: handler,
+            }),
     });
 
     expect(has).toHaveBeenCalledTimes(Number(entry.input.inGuild));

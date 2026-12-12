@@ -1,4 +1,5 @@
 import { handleCommandInteraction } from "../../../src/presentation/discord/eventHandlers/interactions/command.ts";
+import { ApplicationCommandOptionType } from "discord.js";
 import {
     ChannelType,
     MessageFlags,
@@ -66,6 +67,16 @@ function getInteractionFixture({
             },
         },
         options: {
+            get: (name: string) => {
+                const options: Readonly<Record<string, { type: ApplicationCommandOptionType }>> = {
+                    [LFG_CODE_OPTION_NAME]: { type: ApplicationCommandOptionType.String },
+                    [LFG_NEW_CODE_OPTION_NAME]: { type: ApplicationCommandOptionType.String },
+                    [LFG_PLAYER_OPTION_NAME]: { type: ApplicationCommandOptionType.User },
+                    [LFG_MANAGE_FIRST_PLAYER_OPTION_NAME]: { type: ApplicationCommandOptionType.User },
+                    [LFG_MANAGE_SECOND_PLAYER_OPTION_NAME]: { type: ApplicationCommandOptionType.User },
+                };
+                return options[name] ?? null;
+            },
             getBoolean: vi.fn().mockReturnValue(false),
             getSubcommandGroup: vi.fn().mockReturnValue(null),
             getSubcommand: vi.fn().mockReturnValue(subcommand),
@@ -166,7 +177,7 @@ describe("lfg-manage command", () => {
 
         await runCommand(command, interaction);
 
-        expect(interaction.options.getString).not.toHaveBeenCalledWith(LFG_CODE_OPTION_NAME, true);
+        expect(interaction.options.getString).not.toHaveBeenCalled();
         expect(reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],

@@ -1,3 +1,4 @@
+import type { TCommandInput } from "./options.types.ts";
 /**
  * @file
  * Disclaimer: Codex generated most of this file.
@@ -27,6 +28,11 @@ export type TCommandArgs = {
 };
 
 export type TCommandDependencies = TCommandArgs;
+
+export type TParsedCommandRunHandler<Interaction, Options extends object> = (
+    dependencies: TCommandDependencies,
+    input: TCommandInput<Interaction, Options>,
+) => MaybePromise<void>;
 
 export type TCommandRunHandler<Interaction extends ChatInputCommandInteraction = ChatInputCommandInteraction> = (
     dependencies: TCommandDependencies,

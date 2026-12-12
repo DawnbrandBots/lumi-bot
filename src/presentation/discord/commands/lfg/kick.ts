@@ -1,14 +1,10 @@
-import type { TGuildCommandInteraction } from "../types.ts";
 import { LFG_PLAYER_OPTION_NAME } from "./constants.ts";
 import type { TLfgCommandBase } from "./types.ts";
 
-export const kick: TLfgCommandBase<"useCases.lfg.kickPlayerFromOwnedRoom"> = function (
-    arg,
-    interaction: TGuildCommandInteraction,
-) {
+export const kick: TLfgCommandBase<"useCases.lfg.kickPlayerFromOwnedRoom", "kick"> = function (arg, input) {
     return arg.useCases.lfg.kickPlayerFromOwnedRoom({
-        guildId: interaction.guildId,
-        owner: interaction.user,
-        target: interaction.options.getUser(LFG_PLAYER_OPTION_NAME, true),
+        guildId: input.interaction.guildId,
+        owner: input.interaction.user,
+        target: input.options[LFG_PLAYER_OPTION_NAME],
     });
 };

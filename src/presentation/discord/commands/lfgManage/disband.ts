@@ -1,13 +1,9 @@
-import type { TGuildCommandInteraction } from "../types.ts";
 import { LFG_CODE_OPTION_NAME } from "../lfg/constants.ts";
 import type { TLfgManageCommandBase } from "./types.ts";
 
-export const disband: TLfgManageCommandBase<"useCases.lfg.disbandRoom"> = function (
-    arg,
-    interaction: TGuildCommandInteraction,
-) {
+export const disband: TLfgManageCommandBase<"useCases.lfg.disbandRoom", "disband"> = function (arg, input) {
     return arg.useCases.lfg.disbandRoom({
-        guildId: interaction.guildId,
-        code: interaction.options.getString(LFG_CODE_OPTION_NAME, true),
+        guildId: input.interaction.guildId,
+        code: input.options[LFG_CODE_OPTION_NAME],
     });
 };

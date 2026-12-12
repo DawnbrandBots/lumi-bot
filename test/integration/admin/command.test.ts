@@ -1,4 +1,5 @@
 import { handleCommandInteraction } from "../../../src/presentation/discord/eventHandlers/interactions/command.ts";
+import { ApplicationCommandOptionType } from "discord.js";
 import { ChannelType, MessageFlags, PermissionFlagsBits, type ChatInputCommandInteraction } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../src/application/admin/types.ts";
@@ -52,6 +53,15 @@ function getInteractionFixture({
             has: vi.fn((permission) => permission === PermissionFlagsBits.ManageGuild && canManageGuild),
         },
         options: {
+            get: (name: string) => {
+                const options: Readonly<Record<string, { type: ApplicationCommandOptionType }>> = {
+                    [ADMIN_ACTION_OPTION_NAME]: { type: ApplicationCommandOptionType.String },
+                    [ADMIN_CHANNEL_OPTION_NAME]: { type: ApplicationCommandOptionType.Channel },
+                    [ADMIN_MINUTES_OPTION_NAME]: { type: ApplicationCommandOptionType.Integer },
+                    [ADMIN_ROLE_OPTION_NAME]: { type: ApplicationCommandOptionType.Role },
+                };
+                return options[name] ?? null;
+            },
             getSubcommandGroup: vi.fn().mockReturnValue(ADMIN_LFG_GROUP_NAME),
             getSubcommand: vi.fn().mockReturnValue(subcommand),
             getString: vi.fn((name: string) => (name === ADMIN_ACTION_OPTION_NAME ? action : null)),
