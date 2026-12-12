@@ -11,30 +11,9 @@ import checkManageGuildPermission from "../../presentation/discord/commands/admi
 import { lfgChannel } from "../../presentation/discord/commands/admin/lfg/channel.ts";
 import { lfgRole } from "../../presentation/discord/commands/admin/lfg/role.ts";
 import { lfgRolePingCooldown } from "../../presentation/discord/commands/admin/lfg/rolePingCooldown.ts";
-import { lfgShow } from "../../presentation/discord/commands/admin/lfg/show.ts";
 import checkGuildAccess from "../../presentation/discord/commands/checkGuildAccess.ts";
-import help from "../../presentation/discord/commands/help.ts";
-import { changeCode as changeOwnedRoomCode } from "../../presentation/discord/commands/lfg/changeCode.ts";
-import { create as createOwnedLfgRoom } from "../../presentation/discord/commands/lfg/create.ts";
-import { disband as disbandOwnedRoom } from "../../presentation/discord/commands/lfg/disband.ts";
-import { help as lfgHelp } from "../../presentation/discord/commands/lfg/help.ts";
-import { join as joinLfgRoom } from "../../presentation/discord/commands/lfg/join.ts";
-import { leave } from "../../presentation/discord/commands/lfg/leave.ts";
-import { ping as pingLfgRole } from "../../presentation/discord/commands/lfg/ping.ts";
-import { pingRoom as pingOwnedLfgRoom } from "../../presentation/discord/commands/lfg/pingRoom.ts";
-import { status } from "../../presentation/discord/commands/lfg/status.ts";
-import { transfer as transferOwnedRoom } from "../../presentation/discord/commands/lfg/transfer.ts";
-import { changeCode as changeRoomCode } from "../../presentation/discord/commands/lfgManage/changeCode.ts";
-import { create as createManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/create.ts";
-import { disband as disbandManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/disband.ts";
-import { kick as kickFromManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/kick.ts";
-import { move } from "../../presentation/discord/commands/lfgManage/move.ts";
-import { pingRoom as pingManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/pingRoom.ts";
-import { swap } from "../../presentation/discord/commands/lfgManage/swap.ts";
-import { transfer as transferManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/transfer.ts";
 import { runLfgFeatureCommand } from "../../presentation/discord/commands/runLfgFeatureCommand.ts";
 import { runLfgManageFeatureCommand } from "../../presentation/discord/commands/runLfgManageFeatureCommand.ts";
-import { search } from "../../presentation/discord/commands/search.ts";
 import type { TCommandOptionHandlers } from "../../presentation/discord/commands/options.types.ts";
 import helpMapper from "../../presentation/discord/mappers/help.ts";
 import linksMapper from "../../presentation/discord/mappers/links.ts";
@@ -46,6 +25,28 @@ import defineCommandRoots, { type TCommandRootConfig } from "./defineCommandRoot
 const kickConfig = COMMAND_DEFINITIONS[ECommand.LFG_KICK];
 const linksConfig = COMMAND_DEFINITIONS[ECommand.LINKS];
 
+const configLfgChangeCode = COMMAND_DEFINITIONS[ECommand.LFG_CHANGE_CODE];
+const configLfgCreate = COMMAND_DEFINITIONS[ECommand.LFG_CREATE];
+const configLfgDisband = COMMAND_DEFINITIONS[ECommand.LFG_DISBAND];
+const configLfgHelp = COMMAND_DEFINITIONS[ECommand.LFG_HELP];
+const configLfgJoin = COMMAND_DEFINITIONS[ECommand.LFG_JOIN];
+const configLfgLeave = COMMAND_DEFINITIONS[ECommand.LFG_LEAVE];
+const configLfgPing = COMMAND_DEFINITIONS[ECommand.LFG_PING];
+const configLfgPingRoom = COMMAND_DEFINITIONS[ECommand.LFG_PING_ROOM];
+const configLfgStatus = COMMAND_DEFINITIONS[ECommand.LFG_STATUS];
+const configLfgTransfer = COMMAND_DEFINITIONS[ECommand.LFG_TRANSFER];
+const configLfgManageChangeCode = COMMAND_DEFINITIONS[ECommand.LFG_MANAGE_CHANGE_CODE];
+const configLfgManageCreate = COMMAND_DEFINITIONS[ECommand.LFG_MANAGE_CREATE];
+const configLfgManageDisband = COMMAND_DEFINITIONS[ECommand.LFG_MANAGE_DISBAND];
+const configLfgManageKick = COMMAND_DEFINITIONS[ECommand.LFG_MANAGE_KICK];
+const configLfgManageMove = COMMAND_DEFINITIONS[ECommand.LFG_MANAGE_MOVE];
+const configLfgManagePingRoom = COMMAND_DEFINITIONS[ECommand.LFG_MANAGE_PING_ROOM];
+const configLfgManageSwap = COMMAND_DEFINITIONS[ECommand.LFG_MANAGE_SWAP];
+const configLfgManageTransfer = COMMAND_DEFINITIONS[ECommand.LFG_MANAGE_TRANSFER];
+const configHelp = COMMAND_DEFINITIONS[ECommand.HELP];
+const configSearch = COMMAND_DEFINITIONS[ECommand.SEARCH];
+const configAdminLfgShow = COMMAND_DEFINITIONS[ECommand.ADMIN_LFG_SHOW];
+
 const COMMAND_CONFIG = {
     admin: {
         accessChecks: [checkGuildAccess, checkManageGuildPermission],
@@ -55,7 +56,7 @@ const COMMAND_CONFIG = {
                 channel: lfgChannel,
                 role: lfgRole,
                 "role-ping-cooldown": lfgRolePingCooldown,
-                show: lfgShow,
+                [configAdminLfgShow.route[2]]: compileUseCaseCommand(configAdminLfgShow),
             },
         } satisfies TCommandOptionHandlers<typeof adminCommandCommandRegistrationData, TAdminCommand<never>>,
     },
@@ -63,40 +64,41 @@ const COMMAND_CONFIG = {
         accessChecks: [checkGuildAccess],
         wrapCommand: runLfgFeatureCommand<never>,
         commands: {
-            "ping-room": pingOwnedLfgRoom,
-            create: createOwnedLfgRoom,
-            "change-code": changeOwnedRoomCode,
-            join: joinLfgRoom,
-            transfer: transferOwnedRoom,
+            [configLfgChangeCode.route[1]]: compileUseCaseCommand(configLfgChangeCode),
+            [configLfgCreate.route[1]]: compileUseCaseCommand(configLfgCreate),
+            [configLfgDisband.route[1]]: compileUseCaseCommand(configLfgDisband),
+            [configLfgHelp.route[1]]: () => configLfgHelp.handling.value,
+            [configLfgJoin.route[1]]: compileUseCaseCommand(configLfgJoin),
+            [configLfgLeave.route[1]]: compileUseCaseCommand(configLfgLeave),
+            [configLfgPing.route[1]]: compileUseCaseCommand(configLfgPing),
+            [configLfgPingRoom.route[1]]: compileUseCaseCommand(configLfgPingRoom),
+            [configLfgStatus.route[1]]: compileUseCaseCommand(configLfgStatus),
+            [configLfgTransfer.route[1]]: compileUseCaseCommand(configLfgTransfer),
             [kickConfig.route[1]]: compileUseCaseCommand(kickConfig),
-            leave: leave,
-            disband: disbandOwnedRoom,
-            status: status,
-            help: lfgHelp,
-            ping: pingLfgRole,
         } satisfies TCommandOptionHandlers<typeof lfgCommandCommandRegistrationData, TLfgFeatureCommand<never>>,
     },
     "lfg-manage": {
         accessChecks: [checkGuildAccess],
         wrapCommand: runLfgManageFeatureCommand<never>,
         commands: {
-            "ping-room": pingManagedLfgRoom,
-            create: createManagedLfgRoom,
-            move: move,
-            swap: swap,
-            "change-code": changeRoomCode,
-            kick: kickFromManagedLfgRoom,
-            transfer: transferManagedLfgRoom,
-            disband: disbandManagedLfgRoom,
+            [configLfgManageChangeCode.route[1]]: compileUseCaseCommand(configLfgManageChangeCode),
+            [configLfgManageCreate.route[1]]: compileUseCaseCommand(configLfgManageCreate),
+            [configLfgManageDisband.route[1]]: compileUseCaseCommand(configLfgManageDisband),
+            [configLfgManageKick.route[1]]: compileUseCaseCommand(configLfgManageKick),
+            [configLfgManageMove.route[1]]: compileUseCaseCommand(configLfgManageMove),
+            [configLfgManagePingRoom.route[1]]: compileUseCaseCommand(configLfgManagePingRoom),
+            [configLfgManageSwap.route[1]]: compileUseCaseCommand(configLfgManageSwap),
+            [configLfgManageTransfer.route[1]]: compileUseCaseCommand(configLfgManageTransfer),
         } satisfies TCommandOptionHandlers<
             typeof lfgManageCommandCommandRegistrationData,
             TLfgManageFeatureCommand<never>
         >,
     },
-    search: { commands: search, wrapCommand: runSearchCommand },
-    help: {
-        commands: help,
-        wrapCommand: (command: typeof help) => runPublicCommand({ command, mapOutcomeToMessage: helpMapper }),
+    [configSearch.route[0]]: { commands: compileUseCaseCommand(configSearch), wrapCommand: runSearchCommand },
+    [configHelp.route[0]]: {
+        commands: () => configHelp.handling.value,
+        wrapCommand: (command: () => typeof configHelp.handling.value) =>
+            runPublicCommand({ command, mapOutcomeToMessage: helpMapper }),
     },
     [linksConfig.route[0]]: {
         commands: () => linksConfig.handling.value,

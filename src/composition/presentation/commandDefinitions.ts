@@ -1,3 +1,12 @@
+import { ELfgResultKind } from "../../application/lfg/types.ts";
+import {
+    EAdminCommandResultKind,
+    type TAdminCommandOutcome,
+} from "../../presentation/discord/commands/admin/outcome.types.ts";
+import {
+    ESearchCommandResultKind,
+    type TSearchCommandOutcome,
+} from "../../presentation/discord/commands/search/types.ts";
 import type { MaybePromise } from "../../utils/types.ts";
 import type { APIApplicationCommandOption, ApplicationCommandOptionType, InteractionContextType } from "discord.js";
 import type { TApplicationUseCases } from "../../application/useCases.types.ts";
@@ -9,10 +18,48 @@ import type { TGuildCommandInteraction } from "../../presentation/discord/comman
 export enum ECommand {
     LFG_KICK = "LFG_KICK",
     LINKS = "LINKS",
+    LFG_CHANGE_CODE = "LFG_CHANGE_CODE",
+    LFG_CREATE = "LFG_CREATE",
+    LFG_DISBAND = "LFG_DISBAND",
+    LFG_HELP = "LFG_HELP",
+    LFG_JOIN = "LFG_JOIN",
+    LFG_LEAVE = "LFG_LEAVE",
+    LFG_PING = "LFG_PING",
+    LFG_PING_ROOM = "LFG_PING_ROOM",
+    LFG_STATUS = "LFG_STATUS",
+    LFG_TRANSFER = "LFG_TRANSFER",
+    LFG_MANAGE_CHANGE_CODE = "LFG_MANAGE_CHANGE_CODE",
+    LFG_MANAGE_CREATE = "LFG_MANAGE_CREATE",
+    LFG_MANAGE_DISBAND = "LFG_MANAGE_DISBAND",
+    LFG_MANAGE_KICK = "LFG_MANAGE_KICK",
+    LFG_MANAGE_MOVE = "LFG_MANAGE_MOVE",
+    LFG_MANAGE_PING_ROOM = "LFG_MANAGE_PING_ROOM",
+    LFG_MANAGE_SWAP = "LFG_MANAGE_SWAP",
+    LFG_MANAGE_TRANSFER = "LFG_MANAGE_TRANSFER",
+    HELP = "HELP",
+    SEARCH = "SEARCH",
+    ADMIN_LFG_SHOW = "ADMIN_LFG_SHOW",
 }
 
 export enum EUseCase {
     LFG_KICK_PLAYER_FROM_OWNED_ROOM = "LFG_KICK_PLAYER_FROM_OWNED_ROOM",
+    ADMIN_GET_GUILD_CONFIG = "ADMIN_GET_GUILD_CONFIG",
+    LFG_CHANGE_OWNED_ROOM_CODE = "LFG_CHANGE_OWNED_ROOM_CODE",
+    LFG_CHANGE_ROOM_CODE = "LFG_CHANGE_ROOM_CODE",
+    LFG_CREATE_ROOM = "LFG_CREATE_ROOM",
+    LFG_DISBAND_OWNED_ROOM = "LFG_DISBAND_OWNED_ROOM",
+    LFG_DISBAND_ROOM = "LFG_DISBAND_ROOM",
+    LFG_GET_LFG_STATUS = "LFG_GET_LFG_STATUS",
+    LFG_KICK_PLAYER_FROM_ROOM = "LFG_KICK_PLAYER_FROM_ROOM",
+    LFG_LEAVE_ROOM = "LFG_LEAVE_ROOM",
+    LFG_MOVE_PLAYER_TO_ROOM_BY_CODE = "LFG_MOVE_PLAYER_TO_ROOM_BY_CODE",
+    LFG_PING_CURRENT_ROOM = "LFG_PING_CURRENT_ROOM",
+    LFG_PING_ROLE = "LFG_PING_ROLE",
+    LFG_PING_ROOM = "LFG_PING_ROOM",
+    LFG_SWAP_PLAYERS = "LFG_SWAP_PLAYERS",
+    LFG_TRANSFER_OWNED_ROOM_TO_PLAYER = "LFG_TRANSFER_OWNED_ROOM_TO_PLAYER",
+    LFG_TRANSFER_ROOM_TO_PLAYER = "LFG_TRANSFER_ROOM_TO_PLAYER",
+    SEARCH_RESOLVE_SEARCH_INPUT = "SEARCH_RESOLVE_SEARCH_INPUT",
 }
 
 export enum ECommandHandlingKind {
@@ -20,19 +67,38 @@ export enum ECommandHandlingKind {
     CONST = "CONST",
 }
 
-type TUseCases = {
-    [EUseCase.LFG_KICK_PLAYER_FROM_OWNED_ROOM]: TApplicationUseCases["lfg"]["kickPlayerFromOwnedRoom"];
-};
+const USE_CASE_LOOKUP = {
+    [EUseCase.LFG_KICK_PLAYER_FROM_OWNED_ROOM]: (useCases: TApplicationUseCases) =>
+        useCases.lfg.kickPlayerFromOwnedRoom,
+    [EUseCase.ADMIN_GET_GUILD_CONFIG]: (useCases: TApplicationUseCases) => useCases.admin.getGuildConfig,
+    [EUseCase.LFG_CHANGE_OWNED_ROOM_CODE]: (useCases: TApplicationUseCases) => useCases.lfg.changeOwnedRoomCode,
+    [EUseCase.LFG_CHANGE_ROOM_CODE]: (useCases: TApplicationUseCases) => useCases.lfg.changeRoomCode,
+    [EUseCase.LFG_CREATE_ROOM]: (useCases: TApplicationUseCases) => useCases.lfg.createRoom,
+    [EUseCase.LFG_DISBAND_OWNED_ROOM]: (useCases: TApplicationUseCases) => useCases.lfg.disbandOwnedRoom,
+    [EUseCase.LFG_DISBAND_ROOM]: (useCases: TApplicationUseCases) => useCases.lfg.disbandRoom,
+    [EUseCase.LFG_GET_LFG_STATUS]: (useCases: TApplicationUseCases) => useCases.lfg.getLfgStatus,
+    [EUseCase.LFG_KICK_PLAYER_FROM_ROOM]: (useCases: TApplicationUseCases) => useCases.lfg.kickPlayerFromRoom,
+    [EUseCase.LFG_LEAVE_ROOM]: (useCases: TApplicationUseCases) => useCases.lfg.leaveRoom,
+    [EUseCase.LFG_MOVE_PLAYER_TO_ROOM_BY_CODE]: (useCases: TApplicationUseCases) => useCases.lfg.movePlayerToRoomByCode,
+    [EUseCase.LFG_PING_CURRENT_ROOM]: (useCases: TApplicationUseCases) => useCases.lfg.pingCurrentRoom,
+    [EUseCase.LFG_PING_ROLE]: (useCases: TApplicationUseCases) => useCases.lfg.pingRole,
+    [EUseCase.LFG_PING_ROOM]: (useCases: TApplicationUseCases) => useCases.lfg.pingRoom,
+    [EUseCase.LFG_SWAP_PLAYERS]: (useCases: TApplicationUseCases) => useCases.lfg.swapPlayers,
+    [EUseCase.LFG_TRANSFER_OWNED_ROOM_TO_PLAYER]: (useCases: TApplicationUseCases) =>
+        useCases.lfg.transferOwnedRoomToPlayer,
+    [EUseCase.LFG_TRANSFER_ROOM_TO_PLAYER]: (useCases: TApplicationUseCases) => useCases.lfg.transferRoomToPlayer,
+    [EUseCase.SEARCH_RESOLVE_SEARCH_INPUT]: (useCases: TApplicationUseCases) => useCases.search.resolveSearchInput,
+} satisfies Record<EUseCase, (useCases: TApplicationUseCases) => unknown>;
+
+type TUseCases = { [Kind in EUseCase]: ReturnType<(typeof USE_CASE_LOOKUP)[Kind]> };
 type TUseCaseArguments = { [Kind in EUseCase]: Parameters<TUseCases[Kind]>[0] };
-type TUseCaseResults = { [Kind in EUseCase]: Awaited<ReturnType<TUseCases[Kind]>> };
+export type TUseCaseResults = { [Kind in EUseCase]: Awaited<ReturnType<TUseCases[Kind]>> };
 
 export const USE_CASE_SELECTORS: {
     readonly [Kind in EUseCase]: (
         useCases: TApplicationUseCases,
     ) => (arg: TUseCaseArguments[Kind]) => MaybePromise<TUseCaseResults[Kind]>;
-} = {
-    [EUseCase.LFG_KICK_PLAYER_FROM_OWNED_ROOM]: (useCases) => useCases.lfg.kickPlayerFromOwnedRoom,
-};
+} = USE_CASE_LOOKUP;
 
 type TSubcommand<Options extends readonly APIApplicationCommandOption[]> = Extract<
     Options[number],
@@ -49,7 +115,10 @@ type TLeafRoute<Node extends { readonly name: string }> = Node extends {
 
 export type TCommandRoute = TLeafRoute<TAllCommandRegistrationData>;
 
-type TInputAtRoute<Route extends TCommandRoute> = Route extends readonly [infer Name, ...infer Path extends string[]]
+export type TInputAtRoute<Route extends TCommandRoute> = Route extends readonly [
+    infer Name,
+    ...infer Path extends string[],
+]
     ? TCommandInput<
           Extract<TAllCommandRegistrationData, { name: Name }> extends {
               readonly contexts: readonly [InteractionContextType.Guild];
@@ -81,6 +150,7 @@ type TCommandDefinition = {
               readonly kind: ECommandHandlingKind.USE_CASE;
               readonly useCase: EUseCase;
               readonly argumentMapper: (input: never) => unknown;
+              readonly resultMapper?: (arg: never) => { readonly kind: string };
           };
 };
 
@@ -104,4 +174,223 @@ export const COMMAND_DEFINITIONS = {
             value: { kind: "LINKS" },
         },
     },
+    [ECommand.LFG_CHANGE_CODE]: {
+        route: ["lfg", "change-code"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.LFG_CHANGE_OWNED_ROOM_CODE,
+            argumentMapper: (input) => ({
+                guildId: input.interaction.guildId,
+                owner: input.interaction.user,
+                newCode: input.options.code,
+            }),
+        },
+    } satisfies TUseCaseCommand<readonly ["lfg", "change-code"], EUseCase.LFG_CHANGE_OWNED_ROOM_CODE, never>,
+    [ECommand.LFG_CREATE]: {
+        route: ["lfg", "create"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.LFG_CREATE_ROOM,
+            argumentMapper: (input) => ({
+                guildId: input.interaction.guildId,
+                owner: input.interaction.user,
+                code: input.options.code,
+            }),
+        },
+    } satisfies TUseCaseCommand<readonly ["lfg", "create"], EUseCase.LFG_CREATE_ROOM, never>,
+    [ECommand.LFG_DISBAND]: {
+        route: ["lfg", "disband"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.LFG_DISBAND_OWNED_ROOM,
+            argumentMapper: (input) => ({ guildId: input.interaction.guildId, owner: input.interaction.user }),
+        },
+    } satisfies TUseCaseCommand<readonly ["lfg", "disband"], EUseCase.LFG_DISBAND_OWNED_ROOM, never>,
+    [ECommand.LFG_HELP]: {
+        route: ["lfg", "help"],
+        handling: { kind: ECommandHandlingKind.CONST, value: { kind: ELfgResultKind.HELP } },
+    },
+    [ECommand.LFG_JOIN]: {
+        route: ["lfg", "join"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.LFG_MOVE_PLAYER_TO_ROOM_BY_CODE,
+            argumentMapper: (input) => ({
+                guildId: input.interaction.guildId,
+                user: input.interaction.user,
+                code: input.options.code,
+            }),
+        },
+    } satisfies TUseCaseCommand<readonly ["lfg", "join"], EUseCase.LFG_MOVE_PLAYER_TO_ROOM_BY_CODE, never>,
+    [ECommand.LFG_LEAVE]: {
+        route: ["lfg", "leave"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.LFG_LEAVE_ROOM,
+            argumentMapper: (input) => ({ guildId: input.interaction.guildId, user: input.interaction.user }),
+        },
+    } satisfies TUseCaseCommand<readonly ["lfg", "leave"], EUseCase.LFG_LEAVE_ROOM, never>,
+    [ECommand.LFG_PING]: {
+        route: ["lfg", "ping"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.LFG_PING_ROLE,
+            argumentMapper: (input) => ({
+                guildId: input.interaction.guildId,
+                roleId: input.options.role.id,
+                userId: input.interaction.user.id,
+            }),
+        },
+    } satisfies TUseCaseCommand<readonly ["lfg", "ping"], EUseCase.LFG_PING_ROLE, never>,
+    [ECommand.LFG_PING_ROOM]: {
+        route: ["lfg", "ping-room"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.LFG_PING_CURRENT_ROOM,
+            argumentMapper: (input) => ({ guildId: input.interaction.guildId, user: input.interaction.user }),
+        },
+    } satisfies TUseCaseCommand<readonly ["lfg", "ping-room"], EUseCase.LFG_PING_CURRENT_ROOM, never>,
+    [ECommand.LFG_STATUS]: {
+        route: ["lfg", "status"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.LFG_GET_LFG_STATUS,
+            argumentMapper: (input) => ({ guildId: input.interaction.guildId }),
+        },
+    } satisfies TUseCaseCommand<readonly ["lfg", "status"], EUseCase.LFG_GET_LFG_STATUS, never>,
+    [ECommand.LFG_TRANSFER]: {
+        route: ["lfg", "transfer"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.LFG_TRANSFER_OWNED_ROOM_TO_PLAYER,
+            argumentMapper: (input) => ({
+                guildId: input.interaction.guildId,
+                owner: input.interaction.user,
+                target: input.options.player,
+            }),
+        },
+    } satisfies TUseCaseCommand<readonly ["lfg", "transfer"], EUseCase.LFG_TRANSFER_OWNED_ROOM_TO_PLAYER, never>,
+    [ECommand.LFG_MANAGE_CHANGE_CODE]: {
+        route: ["lfg-manage", "change-code"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.LFG_CHANGE_ROOM_CODE,
+            argumentMapper: (input) => ({
+                guildId: input.interaction.guildId,
+                code: input.options.code,
+                newCode: input.options.new_code,
+            }),
+        },
+    } satisfies TUseCaseCommand<readonly ["lfg-manage", "change-code"], EUseCase.LFG_CHANGE_ROOM_CODE, never>,
+    [ECommand.LFG_MANAGE_CREATE]: {
+        route: ["lfg-manage", "create"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.LFG_CREATE_ROOM,
+            argumentMapper: (input) => ({
+                guildId: input.interaction.guildId,
+                owner: input.options.player,
+                code: input.options.code,
+            }),
+        },
+    } satisfies TUseCaseCommand<readonly ["lfg-manage", "create"], EUseCase.LFG_CREATE_ROOM, never>,
+    [ECommand.LFG_MANAGE_DISBAND]: {
+        route: ["lfg-manage", "disband"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.LFG_DISBAND_ROOM,
+            argumentMapper: (input) => ({
+                guildId: input.interaction.guildId,
+                code: input.options.code,
+            }),
+        },
+    } satisfies TUseCaseCommand<readonly ["lfg-manage", "disband"], EUseCase.LFG_DISBAND_ROOM, never>,
+    [ECommand.LFG_MANAGE_KICK]: {
+        route: ["lfg-manage", "kick"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.LFG_KICK_PLAYER_FROM_ROOM,
+            argumentMapper: (input) => ({
+                guildId: input.interaction.guildId,
+                target: input.options.player,
+            }),
+        },
+    } satisfies TUseCaseCommand<readonly ["lfg-manage", "kick"], EUseCase.LFG_KICK_PLAYER_FROM_ROOM, never>,
+    [ECommand.LFG_MANAGE_MOVE]: {
+        route: ["lfg-manage", "move"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.LFG_MOVE_PLAYER_TO_ROOM_BY_CODE,
+            argumentMapper: (input) => ({
+                guildId: input.interaction.guildId,
+                user: input.options.player,
+                code: input.options.code,
+            }),
+        },
+    } satisfies TUseCaseCommand<readonly ["lfg-manage", "move"], EUseCase.LFG_MOVE_PLAYER_TO_ROOM_BY_CODE, never>,
+    [ECommand.LFG_MANAGE_PING_ROOM]: {
+        route: ["lfg-manage", "ping-room"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.LFG_PING_ROOM,
+            argumentMapper: (input) => ({
+                guildId: input.interaction.guildId,
+                code: input.options.code,
+            }),
+        },
+    } satisfies TUseCaseCommand<readonly ["lfg-manage", "ping-room"], EUseCase.LFG_PING_ROOM, never>,
+    [ECommand.LFG_MANAGE_SWAP]: {
+        route: ["lfg-manage", "swap"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.LFG_SWAP_PLAYERS,
+            argumentMapper: (input) => ({
+                guildId: input.interaction.guildId,
+                firstUser: input.options.first_player,
+                secondUser: input.options.second_player,
+            }),
+        },
+    } satisfies TUseCaseCommand<readonly ["lfg-manage", "swap"], EUseCase.LFG_SWAP_PLAYERS, never>,
+    [ECommand.LFG_MANAGE_TRANSFER]: {
+        route: ["lfg-manage", "transfer"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.LFG_TRANSFER_ROOM_TO_PLAYER,
+            argumentMapper: (input) => ({
+                guildId: input.interaction.guildId,
+                code: input.options.code,
+                target: input.options.player,
+            }),
+        },
+    } satisfies TUseCaseCommand<readonly ["lfg-manage", "transfer"], EUseCase.LFG_TRANSFER_ROOM_TO_PLAYER, never>,
+    [ECommand.HELP]: {
+        route: ["help"],
+        handling: { kind: ECommandHandlingKind.CONST, value: { kind: "HELP" } },
+    },
+    [ECommand.SEARCH]: {
+        route: ["search"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.SEARCH_RESOLVE_SEARCH_INPUT,
+            argumentMapper: (input) => input.options.terms,
+            resultMapper: (arg) => ({
+                kind: ESearchCommandResultKind.APPLICATION_RESULT,
+                result: arg.result,
+                showResponse: arg.input.options.show_response === true,
+            }),
+        },
+    } satisfies TUseCaseCommand<readonly ["search"], EUseCase.SEARCH_RESOLVE_SEARCH_INPUT, TSearchCommandOutcome>,
+    [ECommand.ADMIN_LFG_SHOW]: {
+        route: ["admin", "lfg", "show"],
+        handling: {
+            kind: ECommandHandlingKind.USE_CASE,
+            useCase: EUseCase.ADMIN_GET_GUILD_CONFIG,
+            argumentMapper: (input) => ({ guildId: input.interaction.guildId }),
+            resultMapper: (arg) => ({ kind: EAdminCommandResultKind.APPLICATION_RESULT, result: arg.result }),
+        },
+    } satisfies TUseCaseCommand<
+        readonly ["admin", "lfg", "show"],
+        EUseCase.ADMIN_GET_GUILD_CONFIG,
+        TAdminCommandOutcome
+    >,
 } as const satisfies Record<ECommand, TCommandDefinition>;

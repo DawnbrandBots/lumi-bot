@@ -4,7 +4,7 @@ import type { TParsedCommandRunHandler } from "../commands/types.ts";
 import mapSearchResultToMessages from "../mappers/search.ts";
 
 export default function runSearchCommand(
-    command: TSearchCommandBase<"useCases.search.resolveSearchInput">,
+    command: TSearchCommandBase<"useCases">,
 ): TParsedCommandRunHandler<Parameters<typeof command>[1]["interaction"], Parameters<typeof command>[1]["options"]> {
     return async (dependencies, input) => {
         const outcome = await command(dependencies, input);
