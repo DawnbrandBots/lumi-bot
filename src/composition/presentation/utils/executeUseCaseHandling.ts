@@ -1,7 +1,7 @@
+import type { EUseCase } from "../../../application/useCaseIds.ts";
 import type { TApplicationUseCases } from "../../../application/useCases.types.ts";
 import {
     USE_CASE_SELECTORS,
-    type EUseCase,
     type TRoutedUseCaseHandling,
     type TUseCaseHandling,
     type TUseCaseResults,

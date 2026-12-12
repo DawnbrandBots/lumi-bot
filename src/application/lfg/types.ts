@@ -1,3 +1,4 @@
+import type TOperationBase from "../utils/TOperationBase.ts";
 import type { Paths, PickDeep } from "type-fest";
 import type { TLfgPlayerRemovalResult } from "../../domain/lfg/models/playerRemoval.types.ts";
 import type { IRoom } from "../../domain/lfg/models/room.types.ts";
@@ -5,7 +6,7 @@ import type { IUser } from "../../domain/lfg/models/user.types.ts";
 import type { MaybePromise } from "../../utils/types.ts";
 import type { TDiscord } from "../discord/types.ts";
 import type { TApplicationRepositories } from "../repositories.types.ts";
-import type { TLfgUseCaseArgs, TLfgUseCases } from "./useCases.types.ts";
+import type { TLfgUseCases } from "./useCases.types.ts";
 
 export const enum ELfgResultKind {
     ROOM_PINGED = "ROOM_PINGED",
@@ -289,10 +290,10 @@ export type TLfgUseCaseDependencies = TLfgDependencies;
 
 export type TLfgUseCase<Arg, Return> = (dependencies: TLfgUseCaseDependencies, arg: Arg) => MaybePromise<Return>;
 
-export type TLfgUseCaseBase<Name extends keyof TLfgUseCases, DependencyPaths extends Paths<TLfgDependencies>> = (
-    dependencies: PickDeep<TLfgDependencies, DependencyPaths>,
-    arg: TLfgUseCaseArgs[Name],
-) => ReturnType<TLfgUseCases[Name]>;
+export type TLfgUseCaseBase<
+    Name extends keyof TLfgUseCases,
+    DependencyPaths extends Paths<TLfgDependencies>,
+> = TOperationBase<TLfgDependencies, TLfgUseCases[Name], DependencyPaths>;
 
 export type TLfgServiceBase<Name extends keyof TLfgServices, DependencyPaths extends Paths<TLfgDependencies>> = (
     dependencies: PickDeep<TLfgDependencies, DependencyPaths>,

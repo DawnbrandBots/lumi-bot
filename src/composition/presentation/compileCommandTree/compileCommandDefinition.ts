@@ -1,7 +1,7 @@
+import type { EUseCase } from "../../../application/useCaseIds.ts";
 import type { THandler } from "../../utils/getHandlerAtRoute.ts";
 import {
     ECommandHandlingKind,
-    type EUseCase,
     type TCommandDefinition,
     type TCommandRoute,
     type TRoutingCommand,

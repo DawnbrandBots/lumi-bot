@@ -1,6 +1,7 @@
-import type { Paths, PickDeep } from "type-fest";
+import type TOperationBase from "../utils/TOperationBase.ts";
+import type { Paths } from "type-fest";
 import type { TApplicationRepositories } from "../repositories.types.ts";
-import type { TAdminUseCaseArgs, TAdminUseCases } from "./useCases.types.ts";
+import type { TAdminUseCases } from "./useCases.types.ts";
 
 export type TAdminUseCaseDependencies = {
     readonly repositories: TApplicationRepositories;
@@ -78,7 +79,4 @@ export type TAdminResultTypes = {
 export type TAdminUseCaseBase<
     Name extends keyof TAdminUseCases,
     DependencyPaths extends Paths<TAdminUseCaseDependencies>,
-> = (
-    dependencies: PickDeep<TAdminUseCaseDependencies, DependencyPaths>,
-    arg: TAdminUseCaseArgs[Name],
-) => ReturnType<TAdminUseCases[Name]>;
+> = TOperationBase<TAdminUseCaseDependencies, TAdminUseCases[Name], DependencyPaths>;

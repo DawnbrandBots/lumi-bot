@@ -1,3 +1,5 @@
+import type { TUseCaseArgs } from "../../application/useCaseArgs.types.ts";
+import { EUseCase } from "../../application/useCaseIds.ts";
 import type { TAdminResult } from "../../application/admin/types.ts";
 import {
     ADMIN_ACTION_ADD,
@@ -55,36 +57,6 @@ export enum ECommand {
     ADMIN_LFG_SHOW = "ADMIN_LFG_SHOW",
 }
 
-export enum EUseCase {
-    ADMIN_SET_LFG_ROLE_PING_COOLDOWN = "ADMIN_SET_LFG_ROLE_PING_COOLDOWN",
-    ADMIN_SET_LFG_CHANNEL = "ADMIN_SET_LFG_CHANNEL",
-    ADMIN_REMOVE_LFG_ROLE = "ADMIN_REMOVE_LFG_ROLE",
-    ADMIN_CLEAR_LFG_ROLE_PING_COOLDOWN = "ADMIN_CLEAR_LFG_ROLE_PING_COOLDOWN",
-    ADMIN_CLEAR_LFG_CHANNEL = "ADMIN_CLEAR_LFG_CHANNEL",
-    ADMIN_ADD_LFG_ROLE = "ADMIN_ADD_LFG_ROLE",
-    LFG_KICK_PLAYER_FROM_OWNED_ROOM = "LFG_KICK_PLAYER_FROM_OWNED_ROOM",
-    ADMIN_GET_GUILD_CONFIG = "ADMIN_GET_GUILD_CONFIG",
-    LFG_CHANGE_OWNED_ROOM_CODE = "LFG_CHANGE_OWNED_ROOM_CODE",
-    LFG_CHANGE_ROOM_CODE = "LFG_CHANGE_ROOM_CODE",
-    LFG_CREATE_ROOM = "LFG_CREATE_ROOM",
-    LFG_DISBAND_OWNED_ROOM = "LFG_DISBAND_OWNED_ROOM",
-    LFG_DISBAND_ROOM = "LFG_DISBAND_ROOM",
-    LFG_GET_LFG_STATUS = "LFG_GET_LFG_STATUS",
-    LFG_KICK_PLAYER_FROM_ROOM = "LFG_KICK_PLAYER_FROM_ROOM",
-    LFG_LEAVE_ROOM = "LFG_LEAVE_ROOM",
-    LFG_MOVE_PLAYER_TO_ROOM_BY_CODE = "LFG_MOVE_PLAYER_TO_ROOM_BY_CODE",
-    LFG_PING_CURRENT_ROOM = "LFG_PING_CURRENT_ROOM",
-    LFG_PING_ROLE = "LFG_PING_ROLE",
-    LFG_PING_ROOM = "LFG_PING_ROOM",
-    LFG_SWAP_PLAYERS = "LFG_SWAP_PLAYERS",
-    LFG_TRANSFER_OWNED_ROOM_TO_PLAYER = "LFG_TRANSFER_OWNED_ROOM_TO_PLAYER",
-    LFG_TRANSFER_ROOM_TO_PLAYER = "LFG_TRANSFER_ROOM_TO_PLAYER",
-    SEARCH_RESOLVE_SEARCH_INPUT = "SEARCH_RESOLVE_SEARCH_INPUT",
-    LFG_GET_ROOM_LIST = "LFG_GET_ROOM_LIST",
-    LFG_MOVE_PLAYER_TO_ROOM_BY_ID = "LFG_MOVE_PLAYER_TO_ROOM_BY_ID",
-    SEARCH_SUGGEST_SEARCH_RESULTS = "SEARCH_SUGGEST_SEARCH_RESULTS",
-}
-
 export enum ECommandHandlingKind {
     USE_CASE = "USE_CASE",
     CONST = "CONST",
@@ -126,13 +98,12 @@ const USE_CASE_LOOKUP = {
 } satisfies Record<EUseCase, (useCases: TApplicationUseCases) => unknown>;
 
 type TUseCases = { [Kind in EUseCase]: ReturnType<(typeof USE_CASE_LOOKUP)[Kind]> };
-type TUseCaseArguments = { [Kind in EUseCase]: Parameters<TUseCases[Kind]>[0] };
 export type TUseCaseResults = { [Kind in EUseCase]: Awaited<ReturnType<TUseCases[Kind]>> };
 
 export const USE_CASE_SELECTORS: {
     readonly [Kind in EUseCase]: (
         useCases: TApplicationUseCases,
-    ) => (arg: TUseCaseArguments[Kind]) => MaybePromise<TUseCaseResults[Kind]>;
+    ) => (arg: TUseCaseArgs[Kind]) => MaybePromise<TUseCaseResults[Kind]>;
 } = USE_CASE_LOOKUP;
 
 type TSubcommand<Options extends readonly APIApplicationCommandOption[]> = Extract<
@@ -167,7 +138,7 @@ export type TInputAtRoute<Route extends TCommandRoute> = Route extends readonly 
 export type TUseCaseHandling<Input, Kind extends EUseCase, Outcome> = {
     readonly kind: ECommandHandlingKind.USE_CASE;
     readonly useCase: Kind;
-    readonly argumentMapper: (input: Input) => TUseCaseArguments[Kind];
+    readonly argumentMapper: (input: Input) => TUseCaseArgs[Kind];
     readonly resultMapper?: (arg: { readonly input: Input; readonly result: TUseCaseResults[Kind] }) => Outcome;
 };
 

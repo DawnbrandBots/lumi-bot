@@ -1,3 +1,4 @@
+import type { EUseCase } from "../../../application/useCaseIds.ts";
 import type { TAllCommandRegistrationData } from "../../../presentation/discord/commandRegistrationData.ts";
 import type { TAdminCommandOutcome } from "../../../presentation/discord/commands/admin/outcome.types.ts";
 import type { TCommandInput, TCommandOptionHandlers } from "../../../presentation/discord/commands/options.types.ts";
@@ -7,7 +8,6 @@ import type { TLfgPresentationResult } from "../../../presentation/discord/comma
 import type { MaybePromise } from "../../../utils/types.ts";
 import type {
     ECommandHandlingKind,
-    EUseCase,
     TCommandDefinition,
     TCommandRoute,
     TConstHandling,

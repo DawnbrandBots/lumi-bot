@@ -1,8 +1,9 @@
-import type { Paths, PickDeep } from "type-fest";
+import type TOperationBase from "../utils/TOperationBase.ts";
+import type { Paths } from "type-fest";
 import type { TId } from "../../domain/game/models/base.types.ts";
 import type { TSearchEntity, TSearchIndexEntry, TSearchKind } from "../../domain/search/types.ts";
 import type { TApplicationQueries } from "../queries.types.ts";
-import type { TSearchUseCaseArgs, TSearchUseCases } from "./useCases.types.ts";
+import type { TSearchUseCases } from "./useCases.types.ts";
 
 export type TSearchUseCaseDependencies = {
     readonly queries: TApplicationQueries;
@@ -11,10 +12,7 @@ export type TSearchUseCaseDependencies = {
 export type TSearchUseCaseBase<
     Name extends keyof TSearchUseCases,
     DependencyPaths extends Paths<TSearchUseCaseDependencies>,
-> = (
-    dependencies: PickDeep<TSearchUseCaseDependencies, DependencyPaths>,
-    arg: TSearchUseCaseArgs[Name],
-) => ReturnType<TSearchUseCases[Name]>;
+> = TOperationBase<TSearchUseCaseDependencies, TSearchUseCases[Name], DependencyPaths>;
 
 export const enum ESearchResultKind {
     SUGGESTIONS = "SUGGESTIONS",

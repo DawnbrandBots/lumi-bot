@@ -1,7 +1,7 @@
+import type { EUseCase } from "../../application/useCaseIds.ts";
 import executeUseCaseHandling from "./utils/executeUseCaseHandling.ts";
 import type { TCommandDependencies } from "../../presentation/discord/commands/types.ts";
 import {
-    type EUseCase,
     type TCommandRoute,
     type TInputAtRoute,
     type TUseCaseCommand,
