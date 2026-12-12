@@ -1,10 +1,10 @@
+import { EUseCaseResultKind } from "../../../../src/application/useCaseResultKinds.ts";
 import { describe, expect, test } from "vitest";
-import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { movePlayerToRoomById } from "../../../../src/application/lfg/useCases/movePlayerToRoomById.ts";
 import typeGuardExpectToStrictEqual from "../../../utils/typeGuardExpectToStrictEqual.ts";
 import { GUILD_ID, OTHER_GUILD_ID, OWNER, PLAYER_1, useLfgUseCases } from "./shared.ts";
 const expectedRoomCreated = {
-    kind: ELfgResultKind.ROOM_CREATED,
+    kind: EUseCaseResultKind.LFG_ROOM_CREATED,
     value: {
         room: {
             code: "room",
@@ -34,7 +34,7 @@ describe(movePlayerToRoomById.name, () => {
         });
 
         expect(response).toMatchObject({
-            kind: ELfgResultKind.ROOM_JOINED,
+            kind: EUseCaseResultKind.LFG_ROOM_JOINED,
             value: {
                 userId: PLAYER_1.id,
                 room: { code: "room", ownerId: OWNER.id, playerIds: [OWNER.id, PLAYER_1.id] },
@@ -58,6 +58,6 @@ describe(movePlayerToRoomById.name, () => {
             roomId: creation.value.room.id,
         });
 
-        expect(response).toEqual({ kind: ELfgResultKind.ROOM_NOT_FOUND, value: {} });
+        expect(response).toEqual({ kind: EUseCaseResultKind.LFG_ROOM_NOT_FOUND, value: {} });
     });
 });

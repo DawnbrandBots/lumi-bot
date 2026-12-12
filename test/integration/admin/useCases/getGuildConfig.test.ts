@@ -1,5 +1,5 @@
+import { EUseCaseResultKind } from "../../../../src/application/useCaseResultKinds.ts";
 import { describe, expect, test } from "vitest";
-import { EAdminResultKind } from "../../../../src/application/admin/types.ts";
 import { CHANNEL_ID, GUILD_ARG, LFG_CHANNEL_ARG, LFG_ROLE_ARG, ROLE_ID, useAdminUseCases } from "./shared.ts";
 
 describe("getGuildConfig", () => {
@@ -9,7 +9,7 @@ describe("getGuildConfig", () => {
         const result = await admin.useCases.getGuildConfig(GUILD_ARG);
 
         expect(result).toEqual({
-            kind: EAdminResultKind.LFG_GET_CONFIG,
+            kind: EUseCaseResultKind.LFG_GET_CONFIG,
             value: null,
         });
         expect(await admin.getStoredConfig()).toBeNull();
@@ -22,7 +22,7 @@ describe("getGuildConfig", () => {
 
         const result = await admin.useCases.getGuildConfig(GUILD_ARG);
 
-        expect(result.kind).toBe(EAdminResultKind.LFG_GET_CONFIG);
+        expect(result.kind).toBe(EUseCaseResultKind.LFG_GET_CONFIG);
         expect(result.value?.lfgChannel).toBe(CHANNEL_ID);
         expect(result.value?.lfgRoles).toEqual([{ role: ROLE_ID, lastPingedAt: "2026-06-16T10:00:00.000Z" }]);
     });

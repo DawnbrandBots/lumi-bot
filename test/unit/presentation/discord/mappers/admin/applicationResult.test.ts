@@ -1,27 +1,27 @@
+import { EUseCaseResultKind } from "../../../../../../src/application/useCaseResultKinds.ts";
 import { describe, expect, test } from "vitest";
-import { EAdminResultKind } from "../../../../../../src/application/admin/types.ts";
 import applicationResult from "../../../../../../src/presentation/discord/mappers/admin/applicationResult.ts";
 import { CHANNEL_ID, ROLE_ID } from "./fixtures.ts";
 
 describe(applicationResult.name, () => {
     test.each([
         [
-            EAdminResultKind.LFG_CHANNEL_SET,
+            EUseCaseResultKind.LFG_CHANNEL_SET,
             {
-                kind: EAdminResultKind.LFG_CHANNEL_SET,
+                kind: EUseCaseResultKind.LFG_CHANNEL_SET,
                 value: { channel: CHANNEL_ID },
             },
         ],
         [
-            EAdminResultKind.LFG_CHANNEL_CLEARED,
+            EUseCaseResultKind.LFG_CHANNEL_CLEARED,
             {
-                kind: EAdminResultKind.LFG_CHANNEL_CLEARED,
+                kind: EUseCaseResultKind.LFG_CHANNEL_CLEARED,
             },
         ],
         [
-            EAdminResultKind.LFG_GET_CONFIG,
+            EUseCaseResultKind.LFG_GET_CONFIG,
             {
-                kind: EAdminResultKind.LFG_GET_CONFIG,
+                kind: EUseCaseResultKind.LFG_GET_CONFIG,
                 value: {
                     lfgChannel: CHANNEL_ID,
                     lfgRolePingCooldownMinutes: 45,
@@ -30,23 +30,23 @@ describe(applicationResult.name, () => {
             },
         ],
         [
-            EAdminResultKind.LFG_ROLE_PING_COOLDOWN_SET,
+            EUseCaseResultKind.LFG_ROLE_PING_COOLDOWN_SET,
             {
-                kind: EAdminResultKind.LFG_ROLE_PING_COOLDOWN_SET,
+                kind: EUseCaseResultKind.LFG_ROLE_PING_COOLDOWN_SET,
                 value: { minutes: 45 },
             },
         ],
         [
-            EAdminResultKind.LFG_ROLE_ADDED,
+            EUseCaseResultKind.LFG_ROLE_ADDED,
             {
-                kind: EAdminResultKind.LFG_ROLE_ADDED,
+                kind: EUseCaseResultKind.LFG_ROLE_ADDED,
                 value: { role: ROLE_ID },
             },
         ],
         [
-            EAdminResultKind.LFG_ROLE_REMOVED,
+            EUseCaseResultKind.LFG_ROLE_REMOVED,
             {
-                kind: EAdminResultKind.LFG_ROLE_REMOVED,
+                kind: EUseCaseResultKind.LFG_ROLE_REMOVED,
                 value: { role: ROLE_ID },
             },
         ],

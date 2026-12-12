@@ -1,5 +1,5 @@
+import { EUseCaseResultKind } from "../../../../src/application/useCaseResultKinds.ts";
 import { describe, expect, test } from "vitest";
-import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { kickPlayerFromOwnedRoom } from "../../../../src/application/lfg/useCases/kickPlayerFromOwnedRoom.ts";
 import { ELfgPlayerRemovalKind } from "../../../../src/domain/lfg/models/playerRemoval.types.ts";
 import { GUILD_ID, OWNER, PLAYER_1, useLfgUseCases } from "./shared.ts";
@@ -18,7 +18,7 @@ describe(kickPlayerFromOwnedRoom.name, () => {
         });
 
         expect(response).toMatchObject({
-            kind: ELfgResultKind.PLAYER_KICKED,
+            kind: EUseCaseResultKind.LFG_PLAYER_KICKED,
             value: {
                 userId: OWNER.id,
                 targetId: PLAYER_1.id,
@@ -39,7 +39,7 @@ describe(kickPlayerFromOwnedRoom.name, () => {
         });
 
         expect(response).toEqual({
-            kind: ELfgResultKind.TARGET_USER_NOT_IN_TARGET_ROOM,
+            kind: EUseCaseResultKind.LFG_TARGET_USER_NOT_IN_TARGET_ROOM,
             value: { ownerId: OWNER.id, targetId: PLAYER_1.id, code: "room" },
         });
     });
@@ -49,7 +49,7 @@ describe(kickPlayerFromOwnedRoom.name, () => {
 
         const response = await lfg.useCases.kickPlayerFromOwnedRoom({ guildId: GUILD_ID, owner: OWNER, target: OWNER });
 
-        expect(response).toEqual({ kind: ELfgResultKind.CANNOT_KICK_YOURSELF });
+        expect(response).toEqual({ kind: EUseCaseResultKind.LFG_CANNOT_KICK_YOURSELF });
     });
 
     test("rejects non-owners", async () => {
@@ -62,6 +62,6 @@ describe(kickPlayerFromOwnedRoom.name, () => {
             target: OWNER,
         });
 
-        expect(response).toEqual({ kind: ELfgResultKind.NOT_ROOM_OWNER });
+        expect(response).toEqual({ kind: EUseCaseResultKind.LFG_NOT_ROOM_OWNER });
     });
 });

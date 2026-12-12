@@ -1,7 +1,7 @@
+import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
 import { ELfgPlayerRemovalKind } from "../../../domain/lfg/models/playerRemoval.types.ts";
 import type { IRoom } from "../../../domain/lfg/models/room.types.ts";
 import type { TLfgServiceBase, TLfgServices } from "../types.ts";
-import { ELfgResultKind } from "../types.ts";
 
 function applyPlayerRemoval(
     room: IRoom,
@@ -25,14 +25,14 @@ export const kickFromRoom: TLfgServiceBase<
     const targetRoom = await dependencies.repositories.lfg.findRoomByUser({ guildId, userId: target.id });
     if (targetRoom?.id !== room.id) {
         return {
-            kind: ELfgResultKind.TARGET_USER_NOT_IN_TARGET_ROOM,
+            kind: EUseCaseResultKind.LFG_TARGET_USER_NOT_IN_TARGET_ROOM,
             value: { ownerId: room.ownerId, targetId: target.id, code: room.code },
         } as const;
     }
 
     const removalResult = await dependencies.services.removePlayerFromRoom({ room, userId: target.id });
     return {
-        kind: ELfgResultKind.PLAYER_KICKED,
+        kind: EUseCaseResultKind.LFG_PLAYER_KICKED,
         value: {
             userId: room.ownerId,
             targetId: target.id,

@@ -1,5 +1,5 @@
+import { EUseCaseResultKind } from "../../../../../src/application/useCaseResultKinds.ts";
 import { expect, test, vi } from "vitest";
-import { ELfgResultKind } from "../../../../../src/application/lfg/types.ts";
 import type { TApplicationUseCases } from "../../../../../src/application/useCases.types.ts";
 import { COMMAND_DEFINITIONS, ECommand } from "../../../../../src/composition/presentation/commandDefinitions.ts";
 import executeUseCaseHandling from "../../../../../src/composition/presentation/utils/executeUseCaseHandling.ts";
@@ -10,7 +10,7 @@ export const cases = [
     {
         name: "returns the composed use case result directly without a result mapper",
         input: { interaction: { guildId: "guild", user: { id: "owner" } }, options: { player: { id: "player" } } },
-        expected: { kind: ELfgResultKind.NOT_ROOM_OWNER },
+        expected: { kind: EUseCaseResultKind.LFG_NOT_ROOM_OWNER },
     },
 ] as const;
 

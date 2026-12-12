@@ -1,5 +1,5 @@
+import { EUseCaseResultKind } from "../../../../src/application/useCaseResultKinds.ts";
 import { describe, expect, test } from "vitest";
-import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { changeRoomCode } from "../../../../src/application/lfg/useCases/changeRoomCode.ts";
 import { FRIEND_BATTLE_CODE_MAXIMUM_LENGTH } from "../../../../src/domain/game/constants.ts";
 import { GUILD_ID, NEW_ROOM_CODE, OWNER, PLAYER_1, useLfgUseCases } from "./shared.ts";
@@ -14,7 +14,7 @@ describe(changeRoomCode.name, () => {
         const response = await lfg.useCases.changeRoomCode({ guildId: GUILD_ID, code: "old", newCode: NEW_ROOM_CODE });
 
         expect(response).toEqual({
-            kind: ELfgResultKind.ROOM_CODE_CHANGED,
+            kind: EUseCaseResultKind.LFG_ROOM_CODE_CHANGED,
             value: {
                 oldCode: "old",
                 newCode: NEW_ROOM_CODE,
@@ -33,7 +33,7 @@ describe(changeRoomCode.name, () => {
         });
 
         expect(response).toEqual({
-            kind: ELfgResultKind.ROOM_NOT_FOUND,
+            kind: EUseCaseResultKind.LFG_ROOM_NOT_FOUND,
             value: { code: "missing" },
         });
     });
@@ -47,7 +47,7 @@ describe(changeRoomCode.name, () => {
             newCode: "x".repeat(FRIEND_BATTLE_CODE_MAXIMUM_LENGTH + 1),
         });
 
-        expect(response).toEqual({ kind: ELfgResultKind.INVALID_ROOM_CODE });
+        expect(response).toEqual({ kind: EUseCaseResultKind.LFG_INVALID_ROOM_CODE });
         expect(await lfg.getRooms(GUILD_ID)).toEqual([{ code: "old", ownerId: OWNER.id, playerIds: [OWNER.id] }]);
     });
 
@@ -58,7 +58,7 @@ describe(changeRoomCode.name, () => {
         const response = await lfg.useCases.changeRoomCode({ guildId: GUILD_ID, code: "old", newCode: NEW_ROOM_CODE });
 
         expect(response).toEqual({
-            kind: ELfgResultKind.ROOM_ALREADY_EXISTS,
+            kind: EUseCaseResultKind.LFG_ROOM_ALREADY_EXISTS,
             value: { code: NEW_ROOM_CODE },
         });
         expect(await lfg.getRooms(GUILD_ID)).toEqual([

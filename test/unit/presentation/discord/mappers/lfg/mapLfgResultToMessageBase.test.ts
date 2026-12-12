@@ -1,5 +1,5 @@
+import { EUseCaseResultKind } from "../../../../../../src/application/useCaseResultKinds.ts";
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { ELfgResultKind } from "../../../../../../src/application/lfg/types.ts";
 import { ELfgPlayerRemovalKind } from "../../../../../../src/domain/lfg/models/playerRemoval.types.ts";
 import { mapLfgResultToMessageBase } from "../../../../../../src/presentation/discord/mappers/lfg.ts";
 import { GUILD_CONFIG, ROOM } from "./fixtures.ts";
@@ -19,21 +19,21 @@ describe(mapLfgResultToMessageBase.name, () => {
         {
             name: "non-empty room list",
             input: {
-                result: { kind: ELfgResultKind.STATUS, value: { guildConfig: null, rooms: [ROOM] } },
+                result: { kind: EUseCaseResultKind.LFG_STATUS, value: { guildConfig: null, rooms: [ROOM] } },
                 callerId: "owner",
             },
         },
         {
             name: "empty room list",
             input: {
-                result: { kind: ELfgResultKind.STATUS, value: { guildConfig: null, rooms: [] } },
+                result: { kind: EUseCaseResultKind.LFG_STATUS, value: { guildConfig: null, rooms: [] } },
                 callerId: "owner",
             },
         },
         {
             name: "status with configured LFG channel",
             input: {
-                result: { kind: ELfgResultKind.STATUS, value: { guildConfig: GUILD_CONFIG, rooms: [ROOM] } },
+                result: { kind: EUseCaseResultKind.LFG_STATUS, value: { guildConfig: GUILD_CONFIG, rooms: [ROOM] } },
                 callerId: "owner",
             },
             setup: () => {
@@ -44,14 +44,14 @@ describe(mapLfgResultToMessageBase.name, () => {
         {
             name: "room created",
             input: {
-                result: { kind: ELfgResultKind.ROOM_CREATED, value: { userId: "owner", room: ROOM } },
+                result: { kind: EUseCaseResultKind.LFG_ROOM_CREATED, value: { userId: "owner", room: ROOM } },
                 callerId: "owner",
             },
         },
         {
             name: "public room created",
             input: {
-                result: { kind: ELfgResultKind.ROOM_CREATED, value: { userId: "owner", room: ROOM } },
+                result: { kind: EUseCaseResultKind.LFG_ROOM_CREATED, value: { userId: "owner", room: ROOM } },
                 callerId: "owner",
                 isPublic: true,
             },
@@ -59,7 +59,7 @@ describe(mapLfgResultToMessageBase.name, () => {
         {
             name: "managed room creation",
             input: {
-                result: { kind: ELfgResultKind.ROOM_CREATED, value: { userId: "owner", room: ROOM } },
+                result: { kind: EUseCaseResultKind.LFG_ROOM_CREATED, value: { userId: "owner", room: ROOM } },
                 callerId: "admin",
             },
         },
@@ -67,7 +67,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "room code changed",
             input: {
                 result: {
-                    kind: ELfgResultKind.ROOM_CODE_CHANGED,
+                    kind: EUseCaseResultKind.LFG_ROOM_CODE_CHANGED,
                     value: { oldCode: "beta", newCode: ROOM.code },
                 },
                 callerId: "owner",
@@ -77,7 +77,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "managed room code change",
             input: {
                 result: {
-                    kind: ELfgResultKind.ROOM_CODE_CHANGED,
+                    kind: EUseCaseResultKind.LFG_ROOM_CODE_CHANGED,
                     value: { oldCode: "beta", newCode: ROOM.code },
                 },
                 callerId: "admin",
@@ -87,7 +87,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "room joined with previous room context",
             input: {
                 result: {
-                    kind: ELfgResultKind.ROOM_JOINED,
+                    kind: EUseCaseResultKind.LFG_ROOM_JOINED,
                     value: { userId: "player-1", room: ROOM, leftRoomCode: "beta" },
                 },
                 callerId: "player-1",
@@ -97,7 +97,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "managed player move",
             input: {
                 result: {
-                    kind: ELfgResultKind.ROOM_JOINED,
+                    kind: EUseCaseResultKind.LFG_ROOM_JOINED,
                     value: { userId: "player-1", room: ROOM },
                 },
                 callerId: "admin",
@@ -107,7 +107,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "managed player move with ownership transfer consequence",
             input: {
                 result: {
-                    kind: ELfgResultKind.ROOM_JOINED,
+                    kind: EUseCaseResultKind.LFG_ROOM_JOINED,
                     value: {
                         userId: "owner",
                         room: ROOM,
@@ -125,7 +125,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "managed player move with room deletion consequence",
             input: {
                 result: {
-                    kind: ELfgResultKind.ROOM_JOINED,
+                    kind: EUseCaseResultKind.LFG_ROOM_JOINED,
                     value: {
                         userId: "owner",
                         room: ROOM,
@@ -140,7 +140,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "ownership transferred",
             input: {
                 result: {
-                    kind: ELfgResultKind.OWNERSHIP_TRANSFERRED,
+                    kind: EUseCaseResultKind.LFG_OWNERSHIP_TRANSFERRED,
                     value: { userId: "owner", targetId: "player-1", room: ROOM },
                 },
                 callerId: "owner",
@@ -150,7 +150,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "managed ownership transfer",
             input: {
                 result: {
-                    kind: ELfgResultKind.OWNERSHIP_TRANSFERRED,
+                    kind: EUseCaseResultKind.LFG_OWNERSHIP_TRANSFERRED,
                     value: { userId: "owner", targetId: "player-1", room: ROOM },
                 },
                 callerId: "admin",
@@ -160,7 +160,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "player kicked",
             input: {
                 result: {
-                    kind: ELfgResultKind.PLAYER_KICKED,
+                    kind: EUseCaseResultKind.LFG_PLAYER_KICKED,
                     value: {
                         userId: "owner",
                         targetId: "player-1",
@@ -175,7 +175,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "managed player kick",
             input: {
                 result: {
-                    kind: ELfgResultKind.PLAYER_KICKED,
+                    kind: EUseCaseResultKind.LFG_PLAYER_KICKED,
                     value: {
                         userId: "owner",
                         targetId: "player-1",
@@ -190,7 +190,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "managed player kick with ownership transfer consequence",
             input: {
                 result: {
-                    kind: ELfgResultKind.PLAYER_KICKED,
+                    kind: EUseCaseResultKind.LFG_PLAYER_KICKED,
                     value: {
                         userId: "owner",
                         targetId: "owner",
@@ -208,7 +208,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "managed player kick with room deletion consequence",
             input: {
                 result: {
-                    kind: ELfgResultKind.PLAYER_KICKED,
+                    kind: EUseCaseResultKind.LFG_PLAYER_KICKED,
                     value: {
                         userId: "owner",
                         targetId: "owner",
@@ -223,7 +223,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "room left",
             input: {
                 result: {
-                    kind: ELfgResultKind.ROOM_LEFT,
+                    kind: EUseCaseResultKind.LFG_ROOM_LEFT,
                     value: { kind: ELfgPlayerRemovalKind.LEFT_ROOM_NORMALLY, userId: "player-1", code: ROOM.code },
                 },
                 callerId: "owner",
@@ -233,7 +233,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "room left and deleted",
             input: {
                 result: {
-                    kind: ELfgResultKind.ROOM_LEFT,
+                    kind: EUseCaseResultKind.LFG_ROOM_LEFT,
                     value: { kind: ELfgPlayerRemovalKind.ROOM_DELETED, userId: "owner", code: ROOM.code },
                 },
                 callerId: "owner",
@@ -243,7 +243,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "room left and ownership transferred",
             input: {
                 result: {
-                    kind: ELfgResultKind.ROOM_LEFT,
+                    kind: EUseCaseResultKind.LFG_ROOM_LEFT,
                     value: {
                         kind: ELfgPlayerRemovalKind.OWNERSHIP_TRANSFERRED,
                         userId: "owner",
@@ -257,53 +257,53 @@ describe(mapLfgResultToMessageBase.name, () => {
         {
             name: "room disbanded",
             input: {
-                result: { kind: ELfgResultKind.ROOM_DISBANDED, value: { userId: "owner", code: ROOM.code } },
+                result: { kind: EUseCaseResultKind.LFG_ROOM_DISBANDED, value: { userId: "owner", code: ROOM.code } },
                 callerId: "owner",
             },
         },
         {
             name: "managed room disband",
             input: {
-                result: { kind: ELfgResultKind.ROOM_DISBANDED, value: { userId: "owner", code: ROOM.code } },
+                result: { kind: EUseCaseResultKind.LFG_ROOM_DISBANDED, value: { userId: "owner", code: ROOM.code } },
                 callerId: "admin",
             },
         },
         {
             name: "invalid room code",
-            input: { result: { kind: ELfgResultKind.INVALID_ROOM_CODE }, callerId: "owner" },
+            input: { result: { kind: EUseCaseResultKind.LFG_INVALID_ROOM_CODE }, callerId: "owner" },
         },
         {
             name: "already in a room",
             input: {
-                result: { kind: ELfgResultKind.ALREADY_IN_A_ROOM, value: { userId: "owner" } },
+                result: { kind: EUseCaseResultKind.LFG_ALREADY_IN_A_ROOM, value: { userId: "owner" } },
                 callerId: "owner",
             },
         },
         {
             name: "managed player already in a room",
             input: {
-                result: { kind: ELfgResultKind.ALREADY_IN_A_ROOM, value: { userId: "owner" } },
+                result: { kind: EUseCaseResultKind.LFG_ALREADY_IN_A_ROOM, value: { userId: "owner" } },
                 callerId: "admin",
             },
         },
         {
             name: "room already exists",
             input: {
-                result: { kind: ELfgResultKind.ROOM_ALREADY_EXISTS, value: { code: ROOM.code } },
+                result: { kind: EUseCaseResultKind.LFG_ROOM_ALREADY_EXISTS, value: { code: ROOM.code } },
                 callerId: "owner",
             },
         },
         {
             name: "room not found",
             input: {
-                result: { kind: ELfgResultKind.ROOM_NOT_FOUND, value: { code: ROOM.code } },
+                result: { kind: EUseCaseResultKind.LFG_ROOM_NOT_FOUND, value: { code: ROOM.code } },
                 callerId: "owner",
             },
         },
         {
             name: "room referenced by button no longer exists",
             input: {
-                result: { kind: ELfgResultKind.ROOM_NOT_FOUND, value: {} },
+                result: { kind: EUseCaseResultKind.LFG_ROOM_NOT_FOUND, value: {} },
                 callerId: "owner",
             },
         },
@@ -311,7 +311,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "already in target room",
             input: {
                 result: {
-                    kind: ELfgResultKind.ALREADY_IN_TARGET_ROOM,
+                    kind: EUseCaseResultKind.LFG_ALREADY_IN_TARGET_ROOM,
                     value: { room: ROOM, userId: "player-1" },
                 },
                 callerId: "player-1",
@@ -321,7 +321,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "managed player already in target room",
             input: {
                 result: {
-                    kind: ELfgResultKind.ALREADY_IN_TARGET_ROOM,
+                    kind: EUseCaseResultKind.LFG_ALREADY_IN_TARGET_ROOM,
                     value: { userId: "owner", room: ROOM },
                 },
                 callerId: "admin",
@@ -329,13 +329,16 @@ describe(mapLfgResultToMessageBase.name, () => {
         },
         {
             name: "room full",
-            input: { result: { kind: ELfgResultKind.ROOM_IS_FULL, value: { code: ROOM.code } }, callerId: "owner" },
+            input: {
+                result: { kind: EUseCaseResultKind.LFG_ROOM_IS_FULL, value: { code: ROOM.code } },
+                callerId: "owner",
+            },
         },
         {
             name: "cannot transfer to yourself",
             input: {
                 result: {
-                    kind: ELfgResultKind.CANNOT_TRANSFER_TO_YOURSELF,
+                    kind: EUseCaseResultKind.LFG_CANNOT_TRANSFER_TO_YOURSELF,
                     value: { code: ROOM.code, userId: "user" },
                 },
                 callerId: "user",
@@ -345,7 +348,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "managed current owner selected for transfer",
             input: {
                 result: {
-                    kind: ELfgResultKind.CANNOT_TRANSFER_TO_YOURSELF,
+                    kind: EUseCaseResultKind.LFG_CANNOT_TRANSFER_TO_YOURSELF,
                     value: { userId: "owner", code: ROOM.code },
                 },
                 callerId: "admin",
@@ -355,7 +358,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "player not in room",
             input: {
                 result: {
-                    kind: ELfgResultKind.TARGET_USER_NOT_IN_TARGET_ROOM,
+                    kind: EUseCaseResultKind.LFG_TARGET_USER_NOT_IN_TARGET_ROOM,
                     value: { ownerId: "owner", targetId: "target", code: ROOM.code },
                 },
                 callerId: "owner",
@@ -365,7 +368,7 @@ describe(mapLfgResultToMessageBase.name, () => {
             name: "managed player not in target room",
             input: {
                 result: {
-                    kind: ELfgResultKind.TARGET_USER_NOT_IN_TARGET_ROOM,
+                    kind: EUseCaseResultKind.LFG_TARGET_USER_NOT_IN_TARGET_ROOM,
                     value: { ownerId: "owner", targetId: "player-1", code: ROOM.code },
                 },
                 callerId: "admin",
@@ -373,15 +376,15 @@ describe(mapLfgResultToMessageBase.name, () => {
         },
         {
             name: "not room owner",
-            input: { result: { kind: ELfgResultKind.NOT_ROOM_OWNER }, callerId: "owner" },
+            input: { result: { kind: EUseCaseResultKind.LFG_NOT_ROOM_OWNER }, callerId: "owner" },
         },
         {
             name: "cannot kick yourself",
-            input: { result: { kind: ELfgResultKind.CANNOT_KICK_YOURSELF }, callerId: "owner" },
+            input: { result: { kind: EUseCaseResultKind.LFG_CANNOT_KICK_YOURSELF }, callerId: "owner" },
         },
         {
             name: "not in a room",
-            input: { result: { kind: ELfgResultKind.NOT_IN_A_ROOM }, callerId: "owner" },
+            input: { result: { kind: EUseCaseResultKind.LFG_NOT_IN_A_ROOM }, callerId: "owner" },
         },
     ])("maps $name", (testCase) => {
         testCase.setup?.();

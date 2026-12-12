@@ -1,5 +1,5 @@
+import { EUseCaseResultKind } from "../../../../src/application/useCaseResultKinds.ts";
 import { describe, expect, test } from "vitest";
-import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { transferRoomToPlayer } from "../../../../src/application/lfg/useCases/transferRoomToPlayer.ts";
 import { GUILD_ID, OWNER, PLAYER_1, useLfgUseCases } from "./shared.ts";
 
@@ -13,7 +13,7 @@ describe(transferRoomToPlayer.name, () => {
         const response = await lfg.useCases.transferRoomToPlayer({ guildId: GUILD_ID, code: "room", target: PLAYER_1 });
 
         expect(response).toMatchObject({
-            kind: ELfgResultKind.OWNERSHIP_TRANSFERRED,
+            kind: EUseCaseResultKind.LFG_OWNERSHIP_TRANSFERRED,
             value: {
                 userId: OWNER.id,
                 targetId: PLAYER_1.id,
@@ -34,7 +34,7 @@ describe(transferRoomToPlayer.name, () => {
         });
 
         expect(response).toEqual({
-            kind: ELfgResultKind.ROOM_NOT_FOUND,
+            kind: EUseCaseResultKind.LFG_ROOM_NOT_FOUND,
             value: { code: "missing" },
         });
     });
@@ -45,7 +45,7 @@ describe(transferRoomToPlayer.name, () => {
         const response = await lfg.useCases.transferRoomToPlayer({ guildId: GUILD_ID, code: "room", target: PLAYER_1 });
 
         expect(response).toEqual({
-            kind: ELfgResultKind.TARGET_USER_NOT_IN_TARGET_ROOM,
+            kind: EUseCaseResultKind.LFG_TARGET_USER_NOT_IN_TARGET_ROOM,
             value: { ownerId: OWNER.id, targetId: PLAYER_1.id, code: "room" },
         });
     });
@@ -56,7 +56,7 @@ describe(transferRoomToPlayer.name, () => {
         const response = await lfg.useCases.transferRoomToPlayer({ guildId: GUILD_ID, code: "room", target: OWNER });
 
         expect(response).toEqual({
-            kind: ELfgResultKind.CANNOT_TRANSFER_TO_YOURSELF,
+            kind: EUseCaseResultKind.LFG_CANNOT_TRANSFER_TO_YOURSELF,
             value: { userId: OWNER.id, code: "room" },
         });
     });

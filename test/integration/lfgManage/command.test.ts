@@ -1,3 +1,4 @@
+import { EUseCaseResultKind } from "../../../src/application/useCaseResultKinds.ts";
 import {
     ApplicationCommandOptionType,
     ChannelType,
@@ -7,9 +8,6 @@ import {
     type InteractionResponse,
 } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
-import { EAdminResultKind } from "../../../src/application/admin/types.ts";
-import { ELfgResultKind } from "../../../src/application/lfg/types.ts";
-import { ESearchResultKind } from "../../../src/application/search/types.ts";
 import type { TApplicationUseCases } from "../../../src/application/useCases.types.ts";
 import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
 import getCommandRunHandler from "../../../src/composition/presentation/getCommandRunHandler.ts";
@@ -125,7 +123,7 @@ function getCommand({
         disbandRoom: vi.fn().mockResolvedValue(result),
     };
     const getGuildConfig = vi.fn().mockResolvedValue({
-        kind: EAdminResultKind.LFG_GET_CONFIG,
+        kind: EUseCaseResultKind.LFG_GET_CONFIG,
         value: channel ? { guild: GUILD_ID, lfgChannel: channel } : null,
     });
     const adminUseCases = {
@@ -139,7 +137,7 @@ function getCommand({
     };
     const searchUseCases = {
         resolveSearchInput: vi.fn(),
-        suggestSearchResults: vi.fn().mockResolvedValue({ kind: ESearchResultKind.SUGGESTIONS, value: [] }),
+        suggestSearchResults: vi.fn().mockResolvedValue({ kind: EUseCaseResultKind.SEARCH_SUGGESTIONS, value: [] }),
     };
 
     return {
@@ -171,7 +169,7 @@ describe("lfg-manage command", () => {
 
     test("reports when the player selected for kick has no room", async () => {
         const { command } = getCommand({
-            result: { kind: ELfgResultKind.TARGET_USER_NOT_IN_ANY_ROOM, value: { targetId: PLAYER_ID } },
+            result: { kind: EUseCaseResultKind.LFG_TARGET_USER_NOT_IN_ANY_ROOM, value: { targetId: PLAYER_ID } },
         });
         const { interaction, reply } = getInteractionFixture({ subcommand: LFG_MANAGE_KICK_SUBCOMMAND_NAME });
 
@@ -188,7 +186,7 @@ describe("lfg-manage command", () => {
 
     test("does not ping when the LFG channel is not configured", async () => {
         const fixture = getCommand({
-            result: { kind: ELfgResultKind.LFG_CHANNEL_NOT_SET },
+            result: { kind: EUseCaseResultKind.LFG_CHANNEL_NOT_SET },
         });
         const { interaction, reply, send } = getInteractionFixture({ subcommand: "ping-room" });
         await runCommand(fixture.command, interaction);
@@ -205,7 +203,7 @@ describe("lfg-manage command", () => {
         const fixture = getCommand({
             channel: PUBLIC_CHANNEL_ID,
             result: {
-                kind: ELfgResultKind.ROOM_PINGED,
+                kind: EUseCaseResultKind.LFG_ROOM_PINGED,
                 value: {
                     room: { id: ROOM_ID, code: ROOM_CODE, ownerId: ADMIN_ID, playerIds: [ADMIN_ID, "other-player"] },
                 },
@@ -230,7 +228,7 @@ describe("lfg-manage command", () => {
 
     test("rejects non-guild interactions", async () => {
         const { command, getGuildConfig, lfgUseCases } = getCommand({
-            result: { kind: ELfgResultKind.INVALID_ROOM_CODE },
+            result: { kind: EUseCaseResultKind.LFG_INVALID_ROOM_CODE },
         });
         const { interaction, reply } = getInteractionFixture({ guildId: null });
 
@@ -251,7 +249,7 @@ describe("lfg-manage command", () => {
             subcommand: "create",
             method: "createRoom",
             result: {
-                kind: ELfgResultKind.ROOM_CREATED,
+                kind: EUseCaseResultKind.LFG_ROOM_CREATED,
                 value: {
                     userId: PLAYER_ID,
                     room: { id: ROOM_ID, code: ROOM_CODE, ownerId: PLAYER_ID, playerIds: [PLAYER_ID] },
@@ -263,7 +261,7 @@ describe("lfg-manage command", () => {
             subcommand: "move",
             method: "movePlayerToRoomByCode",
             result: {
-                kind: ELfgResultKind.ROOM_JOINED,
+                kind: EUseCaseResultKind.LFG_ROOM_JOINED,
                 value: {
                     userId: PLAYER_ID,
                     room: { id: ROOM_ID, code: ROOM_CODE, ownerId: PLAYER_ID, playerIds: [PLAYER_ID] },
@@ -275,7 +273,7 @@ describe("lfg-manage command", () => {
             subcommand: "swap",
             method: "swapPlayers",
             result: {
-                kind: ELfgResultKind.PLAYERS_SWAPPED,
+                kind: EUseCaseResultKind.LFG_PLAYERS_SWAPPED,
                 value: {
                     firstUserId: PLAYER_ID,
                     secondUserId: "other-player",
@@ -293,7 +291,7 @@ describe("lfg-manage command", () => {
             subcommand: LFG_MANAGE_CHANGE_CODE_SUBCOMMAND_NAME,
             method: "changeRoomCode",
             result: {
-                kind: ELfgResultKind.ROOM_CODE_CHANGED,
+                kind: EUseCaseResultKind.LFG_ROOM_CODE_CHANGED,
                 value: {
                     oldCode: ROOM_CODE,
                     newCode: NEW_ROOM_CODE,
@@ -305,7 +303,7 @@ describe("lfg-manage command", () => {
             subcommand: LFG_MANAGE_KICK_SUBCOMMAND_NAME,
             method: "kickPlayerFromRoom",
             result: {
-                kind: ELfgResultKind.PLAYER_KICKED,
+                kind: EUseCaseResultKind.LFG_PLAYER_KICKED,
                 value: {
                     userId: PLAYER_ID,
                     targetId: PLAYER_ID,
@@ -319,7 +317,7 @@ describe("lfg-manage command", () => {
             subcommand: "transfer",
             method: "transferRoomToPlayer",
             result: {
-                kind: ELfgResultKind.OWNERSHIP_TRANSFERRED,
+                kind: EUseCaseResultKind.LFG_OWNERSHIP_TRANSFERRED,
                 value: {
                     userId: PLAYER_ID,
                     targetId: PLAYER_ID,
@@ -332,7 +330,7 @@ describe("lfg-manage command", () => {
             subcommand: "disband",
             method: "disbandRoom",
             result: {
-                kind: ELfgResultKind.ROOM_DISBANDED,
+                kind: EUseCaseResultKind.LFG_ROOM_DISBANDED,
                 value: { userId: PLAYER_ID, code: ROOM_CODE },
             } satisfies TLfgPresentationResult,
             expectedArg: { guildId: GUILD_ID, code: ROOM_CODE },
@@ -394,7 +392,7 @@ describe("lfg-manage command", () => {
     ])("formats the swap result", async (caseItem) => {
         const { command } = getCommand({
             result: {
-                kind: ELfgResultKind.PLAYERS_SWAPPED,
+                kind: EUseCaseResultKind.LFG_PLAYERS_SWAPPED,
                 value: { firstUserId: PLAYER_ID, secondUserId: "other-player", ...caseItem },
             },
         });
@@ -412,15 +410,15 @@ describe("lfg-manage command", () => {
 
     test.each([
         {
-            kind: ELfgResultKind.ATTEMPTED_TO_SWAP_THE_SAME_PLAYER,
+            kind: EUseCaseResultKind.LFG_ATTEMPTED_TO_SWAP_THE_SAME_PLAYER,
             expected: "Choose two different players.",
         },
         {
-            kind: ELfgResultKind.CANNOT_SWAP_TWO_PLAYERS_NOT_IN_A_ROOM,
+            kind: EUseCaseResultKind.LFG_CANNOT_SWAP_TWO_PLAYERS_NOT_IN_A_ROOM,
             expected: "Neither player is in a room.",
         },
         {
-            kind: ELfgResultKind.CANNOT_SWAP_PLAYERS_IN_SAME_ROOM,
+            kind: EUseCaseResultKind.LFG_CANNOT_SWAP_PLAYERS_IN_SAME_ROOM,
             expected: "Both players are already in the same room.",
         },
     ] as const)("returns the $kind rejection message", async ({ kind, expected }) => {
@@ -441,7 +439,7 @@ describe("lfg-manage command", () => {
         const { command } = getCommand({
             channel: PUBLIC_CHANNEL_ID,
             result: {
-                kind: ELfgResultKind.ROOM_CREATED,
+                kind: EUseCaseResultKind.LFG_ROOM_CREATED,
                 value: {
                     userId: PLAYER_ID,
                     room: { id: ROOM_ID, code: ROOM_CODE, ownerId: PLAYER_ID, playerIds: [PLAYER_ID] },
@@ -468,7 +466,7 @@ describe("lfg-manage command", () => {
     test("does not publish negative results", async () => {
         const { command } = getCommand({
             channel: PUBLIC_CHANNEL_ID,
-            result: { kind: ELfgResultKind.ROOM_NOT_FOUND, value: { code: ROOM_CODE } },
+            result: { kind: EUseCaseResultKind.LFG_ROOM_NOT_FOUND, value: { code: ROOM_CODE } },
         });
         const { channelFetch, interaction, reply } = getInteractionFixture({ subcommand: "disband" });
 

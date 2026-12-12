@@ -1,5 +1,5 @@
+import { EUseCaseResultKind } from "../../../../src/application/useCaseResultKinds.ts";
 import { describe, expect, test } from "vitest";
-import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { leaveRoom } from "../../../../src/application/lfg/useCases/leaveRoom.ts";
 import { ELfgPlayerRemovalKind } from "../../../../src/domain/lfg/models/playerRemoval.types.ts";
 import { GUILD_ID, OWNER, PLAYER_1, PLAYER_2, useLfgUseCases } from "./shared.ts";
@@ -13,7 +13,7 @@ describe(leaveRoom.name, () => {
         const response = await lfg.useCases.leaveRoom({ guildId: GUILD_ID, user: OWNER });
 
         expect(response).toEqual({
-            kind: ELfgResultKind.ROOM_LEFT,
+            kind: EUseCaseResultKind.LFG_ROOM_LEFT,
             value: { kind: ELfgPlayerRemovalKind.ROOM_DELETED, userId: OWNER.id, code: "room" },
         });
         expect(await lfg.getRooms(GUILD_ID)).toEqual([]);
@@ -27,7 +27,7 @@ describe(leaveRoom.name, () => {
         const response = await lfg.useCases.leaveRoom({ guildId: GUILD_ID, user: OWNER });
 
         expect(response).toEqual({
-            kind: ELfgResultKind.ROOM_LEFT,
+            kind: EUseCaseResultKind.LFG_ROOM_LEFT,
             value: {
                 kind: ELfgPlayerRemovalKind.OWNERSHIP_TRANSFERRED,
                 userId: OWNER.id,
@@ -45,6 +45,6 @@ describe(leaveRoom.name, () => {
     test("rejects users who are not in a room", async () => {
         const response = await lfg.useCases.leaveRoom({ guildId: GUILD_ID, user: OWNER });
 
-        expect(response).toEqual({ kind: ELfgResultKind.NOT_IN_A_ROOM });
+        expect(response).toEqual({ kind: EUseCaseResultKind.LFG_NOT_IN_A_ROOM });
     });
 });

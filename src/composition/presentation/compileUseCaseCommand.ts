@@ -1,12 +1,8 @@
+import type { TUseCaseResults } from "../../application/useCaseResults.types.ts";
 import type { EUseCase } from "../../application/useCaseIds.ts";
 import executeUseCaseHandling from "./utils/executeUseCaseHandling.ts";
 import type { TCommandDependencies } from "../../presentation/discord/commands/types.ts";
-import {
-    type TCommandRoute,
-    type TInputAtRoute,
-    type TUseCaseCommand,
-    type TUseCaseResults,
-} from "./commandDefinitions.ts";
+import { type TCommandRoute, type TInputAtRoute, type TUseCaseCommand } from "./commandDefinitions.ts";
 
 type TCompiledCommand<Route extends TCommandRoute, Outcome> = (
     dependencies: TCommandDependencies,

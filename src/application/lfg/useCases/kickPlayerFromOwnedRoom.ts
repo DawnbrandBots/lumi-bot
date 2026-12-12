@@ -1,4 +1,4 @@
-import { ELfgResultKind } from "../types.ts";
+import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
 import type { TLfgUseCaseBase } from "../types.ts";
 
 export const kickPlayerFromOwnedRoom: TLfgUseCaseBase<
@@ -10,7 +10,7 @@ export const kickPlayerFromOwnedRoom: TLfgUseCaseBase<
         return result.value;
     }
     if (owner.id === target.id) {
-        return { kind: ELfgResultKind.CANNOT_KICK_YOURSELF } as const;
+        return { kind: EUseCaseResultKind.LFG_CANNOT_KICK_YOURSELF } as const;
     }
     return dependencies.services.kickFromRoom({ guildId, room: result.value.room, target });
 };

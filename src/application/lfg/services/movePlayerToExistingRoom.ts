@@ -1,6 +1,6 @@
+import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
 import { AMOUNT_OF_PLAYERS_IN_A_BATTLE } from "../../../domain/game/constants.ts";
 import type { TLfgServiceBase } from "../types.ts";
-import { ELfgResultKind } from "../types.ts";
 
 export const movePlayerToExistingRoom: TLfgServiceBase<
     "movePlayerToExistingRoom",
@@ -9,13 +9,13 @@ export const movePlayerToExistingRoom: TLfgServiceBase<
     const currentRoom = await dependencies.repositories.lfg.findRoomByUser({ guildId, userId: user.id });
     if (currentRoom?.id === room.id) {
         return {
-            kind: ELfgResultKind.ALREADY_IN_TARGET_ROOM,
+            kind: EUseCaseResultKind.LFG_ALREADY_IN_TARGET_ROOM,
             value: { userId: user.id, room },
         } as const;
     }
 
     if (room.playerIds.length >= AMOUNT_OF_PLAYERS_IN_A_BATTLE) {
-        return { kind: ELfgResultKind.ROOM_IS_FULL, value: { code: room.code } } as const;
+        return { kind: EUseCaseResultKind.LFG_ROOM_IS_FULL, value: { code: room.code } } as const;
     }
 
     const leftRoomCode = currentRoom?.code;
@@ -25,7 +25,7 @@ export const movePlayerToExistingRoom: TLfgServiceBase<
     const updatedRoom = await dependencies.repositories.lfg.moveUserToRoom({ roomId: room.id, userId: user.id });
 
     return {
-        kind: ELfgResultKind.ROOM_JOINED,
+        kind: EUseCaseResultKind.LFG_ROOM_JOINED,
         value: { userId: user.id, room: updatedRoom, leftRoomCode, removalResult },
     } as const;
 };

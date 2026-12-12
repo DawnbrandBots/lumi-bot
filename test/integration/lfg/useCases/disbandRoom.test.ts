@@ -1,5 +1,5 @@
+import { EUseCaseResultKind } from "../../../../src/application/useCaseResultKinds.ts";
 import { describe, expect, test } from "vitest";
-import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { disbandRoom } from "../../../../src/application/lfg/useCases/disbandRoom.ts";
 import { GUILD_ID, OWNER, PLAYER_1, useLfgUseCases } from "./shared.ts";
 
@@ -13,7 +13,7 @@ describe(disbandRoom.name, () => {
         const response = await lfg.useCases.disbandRoom({ guildId: GUILD_ID, code: "room" });
 
         expect(response).toEqual({
-            kind: ELfgResultKind.ROOM_DISBANDED,
+            kind: EUseCaseResultKind.LFG_ROOM_DISBANDED,
             value: { userId: OWNER.id, code: "room" },
         });
         expect(await lfg.getRooms(GUILD_ID)).toEqual([]);
@@ -23,7 +23,7 @@ describe(disbandRoom.name, () => {
         const response = await lfg.useCases.disbandRoom({ guildId: GUILD_ID, code: "missing" });
 
         expect(response).toEqual({
-            kind: ELfgResultKind.ROOM_NOT_FOUND,
+            kind: EUseCaseResultKind.LFG_ROOM_NOT_FOUND,
             value: { code: "missing" },
         });
     });

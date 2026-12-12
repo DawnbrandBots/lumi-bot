@@ -1,5 +1,5 @@
+import { EUseCaseResultKind } from "../../../../src/application/useCaseResultKinds.ts";
 import { describe, expect, test } from "vitest";
-import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { getRoomList } from "../../../../src/application/lfg/useCases/getRoomList.ts";
 import { GUILD_ID, OTHER_GUILD_ID, OWNER, PLAYER_1, PLAYER_2, PLAYER_3, useLfgUseCases } from "./shared.ts";
 
@@ -13,7 +13,7 @@ describe(getRoomList.name, () => {
         const response = await lfg.useCases.getRoomList({ guildId: GUILD_ID });
 
         expect(response).toMatchObject({
-            kind: ELfgResultKind.ROOM_LIST,
+            kind: EUseCaseResultKind.LFG_ROOM_LIST,
             value: [{ code: "one", ownerId: OWNER.id, playerIds: [OWNER.id] }],
         });
     });
@@ -23,12 +23,12 @@ describe(getRoomList.name, () => {
         await lfg.useCases.movePlayerToRoomByCode({ guildId: GUILD_ID, code: "one", user: PLAYER_2 });
         const roomListBeforeRoomIsFull = await lfg.useCases.getRoomList({ guildId: GUILD_ID, omitFullRooms: true });
         expect(roomListBeforeRoomIsFull).toMatchObject({
-            kind: ELfgResultKind.ROOM_LIST,
+            kind: EUseCaseResultKind.LFG_ROOM_LIST,
             value: [{ code: "one", ownerId: OWNER.id, playerIds: [OWNER.id, PLAYER_2.id] }],
         });
 
         await lfg.useCases.movePlayerToRoomByCode({ guildId: GUILD_ID, code: "one", user: PLAYER_3 });
         const roomListWhenRoomIsFull = await lfg.useCases.getRoomList({ guildId: GUILD_ID, omitFullRooms: true });
-        expect(roomListWhenRoomIsFull).toMatchObject({ kind: ELfgResultKind.ROOM_LIST, value: [] });
+        expect(roomListWhenRoomIsFull).toMatchObject({ kind: EUseCaseResultKind.LFG_ROOM_LIST, value: [] });
     });
 });

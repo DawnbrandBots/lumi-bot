@@ -1,4 +1,5 @@
-import { ELfgResultKind, type TLfgUseCaseBase } from "../types.ts";
+import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
+import { type TLfgUseCaseBase } from "../types.ts";
 
 const pingRole: TLfgUseCaseBase<
     "pingRole",
@@ -15,19 +16,19 @@ const pingRole: TLfgUseCaseBase<
             channelId: config.lfgChannel,
         }))
     ) {
-        return { kind: ELfgResultKind.LFG_CHANNEL_NOT_FOUND };
+        return { kind: EUseCaseResultKind.LFG_CHANNEL_NOT_FOUND };
     }
 
     if (arg.roleId === arg.guildId) {
-        return { kind: ELfgResultKind.LFG_ROLE_CANNOT_BE_EVERYONE };
+        return { kind: EUseCaseResultKind.LFG_ROLE_CANNOT_BE_EVERYONE };
     }
 
     const role = await dependencies.repositories.admin.getLfgRole(arg);
     if (!role) {
-        return { kind: ELfgResultKind.LFG_ROLE_NOT_CONFIGURED };
+        return { kind: EUseCaseResultKind.LFG_ROLE_NOT_CONFIGURED };
     }
     if (!(await dependencies.discord.roleExists(arg))) {
-        return { kind: ELfgResultKind.LFG_ROLE_NOT_FOUND };
+        return { kind: EUseCaseResultKind.LFG_ROLE_NOT_FOUND };
     }
 
     const now = new Date();
@@ -35,7 +36,7 @@ const pingRole: TLfgUseCaseBase<
         const cooldownMs = (config.lfgRolePingCooldownMinutes ?? 0) * 60_000;
         const nextPingAt = new Date(new Date(role.lastPingedAt).getTime() + cooldownMs);
         if (now < nextPingAt) {
-            return { kind: ELfgResultKind.LFG_ROLE_ON_COOLDOWN, value: { roleId: arg.roleId, nextPingAt } };
+            return { kind: EUseCaseResultKind.LFG_ROLE_ON_COOLDOWN, value: { roleId: arg.roleId, nextPingAt } };
         }
     }
 
@@ -45,7 +46,7 @@ const pingRole: TLfgUseCaseBase<
         date: now,
     });
     return {
-        kind: ELfgResultKind.LFG_ROLE_PING_COOLDOWN_UPDATED,
+        kind: EUseCaseResultKind.LFG_ROLE_PING_COOLDOWN_UPDATED,
         value: { channelId: config.lfgChannel, roleId: arg.roleId, userId: arg.userId },
     };
 };

@@ -1,4 +1,5 @@
-import { ELfgResultKind, type TLfgUseCaseBase } from "../types.ts";
+import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
+import { type TLfgUseCaseBase } from "../types.ts";
 
 export const pingRoom: TLfgUseCaseBase<
     "pingRoom",
@@ -6,12 +7,12 @@ export const pingRoom: TLfgUseCaseBase<
 > = async function (dependencies, { guildId, code }) {
     const config = await dependencies.repositories.admin.getGuildConfig({ guildId });
     if (!config?.lfgChannel) {
-        return { kind: ELfgResultKind.LFG_CHANNEL_NOT_SET };
+        return { kind: EUseCaseResultKind.LFG_CHANNEL_NOT_SET };
     }
 
     const room = await dependencies.repositories.lfg.findRoomByCode({ guildId, code });
     if (!room) {
-        return { kind: ELfgResultKind.ROOM_NOT_FOUND, value: { code } };
+        return { kind: EUseCaseResultKind.LFG_ROOM_NOT_FOUND, value: { code } };
     }
-    return { kind: ELfgResultKind.ROOM_PINGED, value: { room } };
+    return { kind: EUseCaseResultKind.LFG_ROOM_PINGED, value: { room } };
 };

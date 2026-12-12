@@ -1,5 +1,5 @@
+import { EUseCaseResultKind } from "../../../../src/application/useCaseResultKinds.ts";
 import { expect, test, vi } from "vitest";
-import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { COMMAND_DEFINITIONS, ECommand } from "../../../../src/composition/presentation/commandDefinitions.ts";
 import compileUseCaseCommand from "../../../../src/composition/presentation/compileUseCaseCommand.ts";
 
@@ -8,8 +8,8 @@ const config = COMMAND_DEFINITIONS[ECommand.LFG_KICK];
 export const cases = [
     {
         name: "can adapt a use-case result using the command input",
-        input: { result: { kind: ELfgResultKind.NOT_ROOM_OWNER }, targetId: "target" },
-        expected: { kind: ELfgResultKind.NOT_ROOM_OWNER, targetId: "target" },
+        input: { result: { kind: EUseCaseResultKind.LFG_NOT_ROOM_OWNER }, targetId: "target" },
+        expected: { kind: EUseCaseResultKind.LFG_NOT_ROOM_OWNER, targetId: "target" },
     },
 ] as const;
 

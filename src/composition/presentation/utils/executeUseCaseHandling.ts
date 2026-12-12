@@ -1,11 +1,7 @@
+import type { TUseCaseResults } from "../../../application/useCaseResults.types.ts";
 import type { EUseCase } from "../../../application/useCaseIds.ts";
 import type { TApplicationUseCases } from "../../../application/useCases.types.ts";
-import {
-    USE_CASE_SELECTORS,
-    type TRoutedUseCaseHandling,
-    type TUseCaseHandling,
-    type TUseCaseResults,
-} from "../commandDefinitions.ts";
+import { USE_CASE_SELECTORS, type TRoutedUseCaseHandling, type TUseCaseHandling } from "../commandDefinitions.ts";
 
 export default function executeUseCaseHandling<Input, Kind extends EUseCase, Outcome>(arg: {
     readonly useCases: TApplicationUseCases;

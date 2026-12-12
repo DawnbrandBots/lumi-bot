@@ -1,8 +1,8 @@
+import { EUseCaseResultKind } from "../../../src/application/useCaseResultKinds.ts";
 import { handleCommandInteraction } from "../../../src/presentation/discord/eventHandlers/interactions/command.ts";
 import { ApplicationCommandOptionType } from "discord.js";
 import { ChannelType, MessageFlags, PermissionFlagsBits, type ChatInputCommandInteraction } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
-import { EAdminResultKind } from "../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../src/application/admin/useCases.types.ts";
 import type { TApplicationUseCases } from "../../../src/application/useCases.types.ts";
 import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
@@ -155,7 +155,7 @@ describe("admin command", () => {
 
     test("dispatches lfg channel", async () => {
         const setLfgChannel = vi.fn().mockResolvedValue({
-            kind: EAdminResultKind.LFG_CHANNEL_SET,
+            kind: EUseCaseResultKind.LFG_CHANNEL_SET,
             value: { channel: CHANNEL_ID },
         });
         const { useCases } = getAdminCommandArgs({ setLfgChannel });
@@ -182,7 +182,7 @@ describe("admin command", () => {
 
     test("dispatches lfg role", async () => {
         const addLfgRole = vi.fn().mockResolvedValue({
-            kind: EAdminResultKind.LFG_ROLE_ADDED,
+            kind: EUseCaseResultKind.LFG_ROLE_ADDED,
             value: { role: ROLE_ID },
         });
         const { useCases } = getAdminCommandArgs({ addLfgRole });
@@ -210,7 +210,7 @@ describe("admin command", () => {
 
     test("dispatches lfg role ping cooldown", async () => {
         const setLfgRolePingCooldown = vi.fn().mockResolvedValue({
-            kind: EAdminResultKind.LFG_ROLE_PING_COOLDOWN_SET,
+            kind: EUseCaseResultKind.LFG_ROLE_PING_COOLDOWN_SET,
             value: { minutes: 45 },
         });
         const { useCases } = getAdminCommandArgs({ setLfgRolePingCooldown });
@@ -238,7 +238,7 @@ describe("admin command", () => {
 
     test("dispatches lfg show", async () => {
         const getGuildConfig = vi.fn().mockResolvedValue({
-            kind: EAdminResultKind.LFG_GET_CONFIG,
+            kind: EUseCaseResultKind.LFG_GET_CONFIG,
             value: null,
         });
         const { useCases } = getAdminCommandArgs({ getGuildConfig });

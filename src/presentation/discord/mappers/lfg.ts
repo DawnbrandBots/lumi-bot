@@ -1,3 +1,5 @@
+import type { TUseCaseResultOfKind } from "../../../application/useCaseResults.types.ts";
+import { EUseCaseResultKind } from "../../../application/useCaseResultKinds.ts";
 import type { InteractionReplyOptions } from "discord.js";
 import {
     bold,
@@ -13,8 +15,7 @@ import {
     unorderedList,
     userMention,
 } from "discord.js";
-import type { TLfgResultOfKind, TLfgStatusGuildConfig } from "../../../application/lfg/types.ts";
-import { ELfgResultKind } from "../../../application/lfg/types.ts";
+import type { TLfgStatusGuildConfig } from "../../../application/lfg/types.ts";
 import {
     AMOUNT_OF_PLAYERS_IN_A_BATTLE,
     FRIEND_BATTLE_CODE_MAXIMUM_LENGTH,
@@ -200,7 +201,7 @@ function formatRoomJoined(
     userId: string,
     room: IRoom,
     leftRoomCode?: string,
-    removalResult?: TLfgResultOfKind<ELfgResultKind.ROOM_JOINED>["value"]["removalResult"],
+    removalResult?: TUseCaseResultOfKind<EUseCaseResultKind.LFG_ROOM_JOINED>["value"]["removalResult"],
 ) {
     if (callerId !== userId) {
         const result = `${userMention(callerId)} moved ${userMention(userId)} to room ${formatRoomCode(room.code)}.`;
@@ -232,7 +233,7 @@ function formatPlayerKicked(
     userId: string,
     targetId: string,
     room: IRoom,
-    removalResult: TLfgResultOfKind<ELfgResultKind.PLAYER_KICKED>["value"]["removalResult"],
+    removalResult: TUseCaseResultOfKind<EUseCaseResultKind.LFG_PLAYER_KICKED>["value"]["removalResult"],
 ) {
     const result = `${userMention(callerId === userId ? userId : callerId)} kicked ${userMention(targetId)} from ${formatRoomCode(room.code)}.`;
     switch (removalResult.kind) {
@@ -245,7 +246,7 @@ function formatPlayerKicked(
     }
 }
 
-function formatRoomLeft(arg: TLfgResultOfKind<ELfgResultKind.ROOM_LEFT>) {
+function formatRoomLeft(arg: TUseCaseResultOfKind<EUseCaseResultKind.LFG_ROOM_LEFT>) {
     const res = `${userMention(arg.value.userId)} left ${formatRoomCode(arg.value.code)}.`;
     switch (arg.value.kind) {
         case ELfgPlayerRemovalKind.OWNERSHIP_TRANSFERRED:
@@ -295,12 +296,12 @@ export function mapLfgResultToMessageBase({
     isPublic?: boolean;
 }) {
     switch (result.kind) {
-        case ELfgResultKind.STATUS: {
+        case EUseCaseResultKind.LFG_STATUS: {
             return createNeutralMessage({
                 embed: { description: formatStatus(result.value.rooms, result.value.guildConfig) },
             });
         }
-        case ELfgResultKind.ROOM_CREATED:
+        case EUseCaseResultKind.LFG_ROOM_CREATED:
             if (isPublic) {
                 return {
                     kind: EMessageKind.POSITIVE,
@@ -331,13 +332,13 @@ export function mapLfgResultToMessageBase({
                     description: formatRoomCreated(callerId, result.value.userId, result.value.room),
                 },
             });
-        case ELfgResultKind.ROOM_CODE_CHANGED:
+        case EUseCaseResultKind.LFG_ROOM_CODE_CHANGED:
             return createPositiveMessage({
                 embed: {
                     description: formatRoomCodeChanged(callerId, result.value.oldCode, result.value.newCode),
                 },
             });
-        case ELfgResultKind.ROOM_JOINED:
+        case EUseCaseResultKind.LFG_ROOM_JOINED:
             return createPositiveMessage({
                 embed: {
                     description: formatRoomJoined(
@@ -349,7 +350,7 @@ export function mapLfgResultToMessageBase({
                     ),
                 },
             });
-        case ELfgResultKind.PLAYERS_SWAPPED:
+        case EUseCaseResultKind.LFG_PLAYERS_SWAPPED:
             return createPositiveMessage({
                 embed: {
                     description: `${userMention(callerId)} swapped ${userMention(result.value.firstUserId)} and ${userMention(result.value.secondUserId)}:
@@ -364,7 +365,7 @@ ${result.value.ownershipTransfers.map((transfer) => `- ${userMention(transfer.ne
                     }`,
                 },
             });
-        case ELfgResultKind.OWNERSHIP_TRANSFERRED:
+        case EUseCaseResultKind.LFG_OWNERSHIP_TRANSFERRED:
             return createPositiveMessage({
                 embed: {
                     description: formatOwnershipTransferred(
@@ -375,7 +376,7 @@ ${result.value.ownershipTransfers.map((transfer) => `- ${userMention(transfer.ne
                     ),
                 },
             });
-        case ELfgResultKind.PLAYER_KICKED:
+        case EUseCaseResultKind.LFG_PLAYER_KICKED:
             return createPositiveMessage({
                 embed: {
                     description: formatPlayerKicked(
@@ -387,13 +388,13 @@ ${result.value.ownershipTransfers.map((transfer) => `- ${userMention(transfer.ne
                     ),
                 },
             });
-        case ELfgResultKind.ROOM_LEFT:
+        case EUseCaseResultKind.LFG_ROOM_LEFT:
             return createPositiveMessage({
                 embed: {
                     description: formatRoomLeft(result),
                 },
             });
-        case ELfgResultKind.ROOM_DISBANDED:
+        case EUseCaseResultKind.LFG_ROOM_DISBANDED:
             return createPositiveMessage({
                 embed: {
                     description: `${userMention(callerId)} disbanded ${formatRoomCode(result.value.code)}.`,
@@ -401,7 +402,7 @@ ${result.value.ownershipTransfers.map((transfer) => `- ${userMention(transfer.ne
             });
         case ELfgPresentationResultKind.HELP:
             return createLfgHelpMessageBase();
-        case ELfgResultKind.ROOM_PINGED:
+        case EUseCaseResultKind.LFG_ROOM_PINGED:
             if (isPublic) {
                 return {
                     kind: EMessageKind.POSITIVE,
@@ -412,7 +413,7 @@ ${result.value.ownershipTransfers.map((transfer) => `- ${userMention(transfer.ne
             return createPositiveMessage({
                 embed: { description: `Pinged ${inlineCode(result.value.room.code)} players.` },
             });
-        case ELfgResultKind.LFG_ROLE_PING_COOLDOWN_UPDATED:
+        case EUseCaseResultKind.LFG_ROLE_PING_COOLDOWN_UPDATED:
             if (isPublic) {
                 return {
                     // TODO: may have to move the "kind" property elsewhere
@@ -427,31 +428,31 @@ ${result.value.ownershipTransfers.map((transfer) => `- ${userMention(transfer.ne
                     },
                 });
             }
-        case ELfgResultKind.INVALID_ROOM_CODE:
+        case EUseCaseResultKind.LFG_INVALID_ROOM_CODE:
             return createNegativeMessage({
                 embed: {
                     description: `Room codes must be between ${FRIEND_BATTLE_CODE_MINIMUM_LENGTH} and ${FRIEND_BATTLE_CODE_MAXIMUM_LENGTH} characters.`,
                 },
             });
-        case ELfgResultKind.ATTEMPTED_TO_SWAP_THE_SAME_PLAYER:
+        case EUseCaseResultKind.LFG_ATTEMPTED_TO_SWAP_THE_SAME_PLAYER:
             return createNegativeMessage({ embed: { description: "Choose two different players." } });
-        case ELfgResultKind.CANNOT_SWAP_TWO_PLAYERS_NOT_IN_A_ROOM:
+        case EUseCaseResultKind.LFG_CANNOT_SWAP_TWO_PLAYERS_NOT_IN_A_ROOM:
             return createNegativeMessage({ embed: { description: "Neither player is in a room." } });
-        case ELfgResultKind.CANNOT_SWAP_PLAYERS_IN_SAME_ROOM:
+        case EUseCaseResultKind.LFG_CANNOT_SWAP_PLAYERS_IN_SAME_ROOM:
             return createNegativeMessage({ embed: { description: "Both players are already in the same room." } });
-        case ELfgResultKind.ALREADY_IN_A_ROOM:
+        case EUseCaseResultKind.LFG_ALREADY_IN_A_ROOM:
             return createNegativeMessage({
                 embed: {
                     description: formatAlreadyInRoom(callerId, result.value.userId),
                 },
             });
-        case ELfgResultKind.ROOM_ALREADY_EXISTS:
+        case EUseCaseResultKind.LFG_ROOM_ALREADY_EXISTS:
             return createNegativeMessage({
                 embed: {
                     description: `Room ${formatRoomCode(result.value.code)} already exists.`,
                 },
             });
-        case ELfgResultKind.ROOM_NOT_FOUND:
+        case EUseCaseResultKind.LFG_ROOM_NOT_FOUND:
             return createNegativeMessage({
                 embed: {
                     description: !result.value.code
@@ -459,25 +460,25 @@ ${result.value.ownershipTransfers.map((transfer) => `- ${userMention(transfer.ne
                         : `Room ${formatRoomCode(result.value.code)} does not exist.`,
                 },
             });
-        case ELfgResultKind.ALREADY_IN_TARGET_ROOM:
+        case EUseCaseResultKind.LFG_ALREADY_IN_TARGET_ROOM:
             return createNegativeMessage({
                 embed: {
                     description: formatAlreadyInTargetRoom(callerId, result.value.userId, result.value.room),
                 },
             });
-        case ELfgResultKind.ROOM_IS_FULL:
+        case EUseCaseResultKind.LFG_ROOM_IS_FULL:
             return createNegativeMessage({
                 embed: {
                     description: `Room ${formatRoomCode(result.value.code)} already has ${AMOUNT_OF_PLAYERS_IN_A_BATTLE} players.`,
                 },
             });
-        case ELfgResultKind.CANNOT_TRANSFER_TO_YOURSELF:
+        case EUseCaseResultKind.LFG_CANNOT_TRANSFER_TO_YOURSELF:
             return createNegativeMessage({
                 embed: {
                     description: formatCannotTransferToCurrentOwner(callerId, result.value.userId, result.value.code),
                 },
             });
-        case ELfgResultKind.TARGET_USER_NOT_IN_TARGET_ROOM:
+        case EUseCaseResultKind.LFG_TARGET_USER_NOT_IN_TARGET_ROOM:
             return createNegativeMessage({
                 embed: {
                     description: formatPlayerNotInRoom(
@@ -488,47 +489,47 @@ ${result.value.ownershipTransfers.map((transfer) => `- ${userMention(transfer.ne
                     ),
                 },
             });
-        case ELfgResultKind.TARGET_USER_NOT_IN_ANY_ROOM:
+        case EUseCaseResultKind.LFG_TARGET_USER_NOT_IN_ANY_ROOM:
             return createNegativeMessage({
                 embed: { description: `${userMention(result.value.targetId)} is not in a room.` },
             });
-        case ELfgResultKind.NOT_ROOM_OWNER:
+        case EUseCaseResultKind.LFG_NOT_ROOM_OWNER:
             return createNegativeMessage({
                 embed: {
                     description: "Only the room owner can do that.",
                 },
             });
-        case ELfgResultKind.CANNOT_KICK_YOURSELF:
+        case EUseCaseResultKind.LFG_CANNOT_KICK_YOURSELF:
             return createNegativeMessage({
                 embed: {
                     description: `Use ${inlineCode(`${LFG_COMMAND_NAME} ${LFG_LEAVE_SUBCOMMAND_NAME}`)} to leave your room.`,
                 },
             });
-        case ELfgResultKind.NOT_IN_A_ROOM:
+        case EUseCaseResultKind.LFG_NOT_IN_A_ROOM:
             return createNegativeMessage({
                 embed: { description: "Join or create a room first." },
             });
-        case ELfgResultKind.LFG_CHANNEL_NOT_SET:
+        case EUseCaseResultKind.LFG_CHANNEL_NOT_SET:
             return createNegativeMessage({
                 embed: { description: "No LFG channel configured in this server." },
             });
-        case ELfgResultKind.LFG_CHANNEL_NOT_FOUND:
+        case EUseCaseResultKind.LFG_CHANNEL_NOT_FOUND:
             return createNegativeMessage({
                 embed: { description: LFG_NO_CHANNEL_TO_PING_DESCRIPTION },
             });
-        case ELfgResultKind.LFG_ROLE_CANNOT_BE_EVERYONE:
+        case EUseCaseResultKind.LFG_ROLE_CANNOT_BE_EVERYONE:
             return createNegativeMessage({
                 embed: { description: LFG_CANNOT_PING_EVERYONE_DESCRIPTION },
             });
-        case ELfgResultKind.LFG_ROLE_NOT_CONFIGURED:
+        case EUseCaseResultKind.LFG_ROLE_NOT_CONFIGURED:
             return createNegativeMessage({
                 embed: { description: LFG_ROLE_NOT_CONFIGURED_DESCRIPTION },
             });
-        case ELfgResultKind.LFG_ROLE_NOT_FOUND:
+        case EUseCaseResultKind.LFG_ROLE_NOT_FOUND:
             return createNegativeMessage({
                 embed: { description: LFG_ROLE_TO_PING_DELETED_DESCRIPTION },
             });
-        case ELfgResultKind.LFG_ROLE_ON_COOLDOWN:
+        case EUseCaseResultKind.LFG_ROLE_ON_COOLDOWN:
             return createNegativeMessage({
                 embed: {
                     description: `${roleMention(result.value.roleId)} can be pinged again on ${time(result.value.nextPingAt)}.`,

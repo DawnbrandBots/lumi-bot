@@ -1,9 +1,9 @@
+import { EUseCaseResultKind } from "../../../src/application/useCaseResultKinds.ts";
 import type { EntityManager } from "@mikro-orm/sqlite";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import { SEARCH_MAX_INPUT_LENGTH } from "../../../src/application/search/constants.ts";
 import type { TSearchQueries } from "../../../src/application/search/queries.types.ts";
 import type { TSearchUseCaseDependencies } from "../../../src/application/search/types.ts";
-import { ESearchResultKind } from "../../../src/application/search/types.ts";
 import { resolveSearchInput } from "../../../src/application/search/useCases/resolveSearchInput.ts";
 import { composeQueries } from "../../../src/composition/infrastructure/queries.ts";
 import { createSearchEngine } from "../../../src/composition/infrastructure/search.ts";
@@ -48,7 +48,7 @@ describe(resolveSearchInput.name, () => {
         const result = await resolveSearchInput(getSearchQueries({}), NO_SEARCH_RESULT_INPUT);
 
         expect(result).toEqual({
-            kind: ESearchResultKind.NO_RESULT,
+            kind: EUseCaseResultKind.SEARCH_NO_RESULT,
         });
     });
 
@@ -77,7 +77,7 @@ describe(resolveSearchInput.name, () => {
         );
 
         expect(result).toEqual({
-            kind: ESearchResultKind.FOUND_BY_ENGINE_BUT_NOT_BY_DB,
+            kind: EUseCaseResultKind.SEARCH_FOUND_BY_ENGINE_BUT_NOT_BY_DB,
             value: {
                 kind: missingSearchItem.kind,
                 id: missingSearchItem.id,
@@ -89,7 +89,7 @@ describe(resolveSearchInput.name, () => {
         const result = await resolveSearchInput(getSearchQueries({}), "x".repeat(SEARCH_MAX_INPUT_LENGTH + 1));
 
         expect(result).toEqual({
-            kind: ESearchResultKind.INPUT_TOO_LONG,
+            kind: EUseCaseResultKind.SEARCH_INPUT_TOO_LONG,
         });
     });
 
@@ -101,7 +101,7 @@ describe(resolveSearchInput.name, () => {
         const result = await resolveSearchInput(getSearchQueries({}), input);
 
         expect(result).toMatchObject({
-            kind: ESearchResultKind.SUCCESS,
+            kind: EUseCaseResultKind.SEARCH_SUCCESS,
             value: {
                 searchItem,
                 entity: {

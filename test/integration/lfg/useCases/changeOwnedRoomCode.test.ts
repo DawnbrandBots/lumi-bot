@@ -1,5 +1,5 @@
+import { EUseCaseResultKind } from "../../../../src/application/useCaseResultKinds.ts";
 import { describe, expect, test } from "vitest";
-import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { changeOwnedRoomCode } from "../../../../src/application/lfg/useCases/changeOwnedRoomCode.ts";
 import { FRIEND_BATTLE_CODE_MAXIMUM_LENGTH } from "../../../../src/domain/game/constants.ts";
 import { GUILD_ID, NEW_ROOM_CODE, OWNER, PLAYER_1, useLfgUseCases } from "./shared.ts";
@@ -18,7 +18,7 @@ describe(changeOwnedRoomCode.name, () => {
         });
 
         expect(response).toEqual({
-            kind: ELfgResultKind.ROOM_CODE_CHANGED,
+            kind: EUseCaseResultKind.LFG_ROOM_CODE_CHANGED,
             value: {
                 oldCode: "old",
                 newCode: NEW_ROOM_CODE,
@@ -38,7 +38,7 @@ describe(changeOwnedRoomCode.name, () => {
             newCode: "x".repeat(FRIEND_BATTLE_CODE_MAXIMUM_LENGTH + 1),
         });
 
-        expect(response).toEqual({ kind: ELfgResultKind.INVALID_ROOM_CODE });
+        expect(response).toEqual({ kind: EUseCaseResultKind.LFG_INVALID_ROOM_CODE });
         expect(await lfg.getRooms(GUILD_ID)).toEqual([{ code: "old", ownerId: OWNER.id, playerIds: [OWNER.id] }]);
     });
 
@@ -53,7 +53,7 @@ describe(changeOwnedRoomCode.name, () => {
         });
 
         expect(response).toEqual({
-            kind: ELfgResultKind.ROOM_ALREADY_EXISTS,
+            kind: EUseCaseResultKind.LFG_ROOM_ALREADY_EXISTS,
             value: { code: NEW_ROOM_CODE },
         });
         expect(await lfg.getRooms(GUILD_ID)).toEqual([
@@ -72,7 +72,7 @@ describe(changeOwnedRoomCode.name, () => {
             newCode: NEW_ROOM_CODE,
         });
 
-        expect(response).toEqual({ kind: ELfgResultKind.NOT_ROOM_OWNER });
+        expect(response).toEqual({ kind: EUseCaseResultKind.LFG_NOT_ROOM_OWNER });
         expect(await lfg.getRooms(GUILD_ID)).toEqual([
             { code: "old", ownerId: OWNER.id, playerIds: [OWNER.id, PLAYER_1.id] },
         ]);
@@ -85,6 +85,6 @@ describe(changeOwnedRoomCode.name, () => {
             newCode: NEW_ROOM_CODE,
         });
 
-        expect(response).toEqual({ kind: ELfgResultKind.NOT_IN_A_ROOM });
+        expect(response).toEqual({ kind: EUseCaseResultKind.LFG_NOT_IN_A_ROOM });
     });
 });

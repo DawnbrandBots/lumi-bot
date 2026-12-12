@@ -1,5 +1,5 @@
+import { EUseCaseResultKind } from "../../../../../../src/application/useCaseResultKinds.ts";
 import { describe, expect, test } from "vitest";
-import { EAdminResultKind } from "../../../../../../src/application/admin/types.ts";
 import { EAdminCommandResultKind } from "../../../../../../src/presentation/discord/commands/admin/outcome.types.ts";
 import admin from "../../../../../../src/presentation/discord/mappers/admin.ts";
 
@@ -20,7 +20,7 @@ describe("admin option error messages", () => {
         expect(
             admin({
                 kind: EAdminCommandResultKind.APPLICATION_RESULT,
-                result: { kind: EAdminResultKind.LFG_ROLE_CANNOT_BE_EVERYONE },
+                result: { kind: EUseCaseResultKind.LFG_ROLE_CANNOT_BE_EVERYONE },
             }),
         ).toMatchSnapshot();
     });

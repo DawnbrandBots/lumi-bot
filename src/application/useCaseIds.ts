@@ -63,3 +63,6 @@ export type TUseCaseIdsByFeature = {
         suggestSearchResults: EUseCase.SEARCH_SUGGEST_SEARCH_RESULTS;
     };
 };
+
+export type TUseCaseIdForFeature<Feature extends keyof TUseCaseIdsByFeature> =
+    TUseCaseIdsByFeature[Feature][keyof TUseCaseIdsByFeature[Feature]];

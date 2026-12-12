@@ -1,8 +1,7 @@
+import { EUseCaseResultKind } from "../../../../../../src/application/useCaseResultKinds.ts";
 import type { MessageComponentInteraction } from "discord.js";
 import { MessageFlags } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
-import { EAdminResultKind } from "../../../../../../src/application/admin/types.ts";
-import { ELfgResultKind } from "../../../../../../src/application/lfg/types.ts";
 import { formatJoinButtonId } from "../../../../../../src/presentation/discord/commands/lfg/constants.ts";
 import { handleComponentInteraction } from "../../../../../../src/presentation/discord/eventHandlers/interactions/component.ts";
 
@@ -22,11 +21,11 @@ function createFixture(customId: string = formatJoinButtonId(ROOM_ID)) {
         user: { id: USER_ID },
     } as unknown as MessageComponentInteraction;
     const movePlayerToRoomById = vi.fn().mockResolvedValue({
-        kind: ELfgResultKind.ROOM_NOT_FOUND,
+        kind: EUseCaseResultKind.LFG_ROOM_NOT_FOUND,
         value: {},
     });
     const getGuildConfig = vi.fn().mockResolvedValue({
-        kind: EAdminResultKind.LFG_GET_CONFIG,
+        kind: EUseCaseResultKind.LFG_GET_CONFIG,
         value: null,
     });
 

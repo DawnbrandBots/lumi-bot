@@ -1,13 +1,13 @@
+import { EUseCaseResultKind } from "../../../../../../src/application/useCaseResultKinds.ts";
 import { MessageFlags } from "discord.js";
 import { expect, test } from "vitest";
-import { ESearchResultKind } from "../../../../../../src/application/search/types.ts";
 import { ESearchCommandResultKind } from "../../../../../../src/presentation/discord/commands/search/types.ts";
 import searchPlanner from "../../../../../../src/presentation/discord/responsePlans/commands/search.ts";
 
 test("plans a private reply for an unsuccessful private search", () => {
     const outcome = {
         kind: ESearchCommandResultKind.APPLICATION_RESULT,
-        result: { kind: ESearchResultKind.NO_RESULT },
+        result: { kind: EUseCaseResultKind.SEARCH_NO_RESULT },
     } as const;
     const plan = searchPlanner({
         dependencies: {} as Parameters<typeof searchPlanner>[0]["dependencies"],

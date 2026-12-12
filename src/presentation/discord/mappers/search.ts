@@ -1,7 +1,7 @@
+import { EUseCaseResultKind } from "../../../application/useCaseResultKinds.ts";
 import type { APIEmbed, BaseMessageOptions } from "discord.js";
 import { SEARCH_MAX_INPUT_LENGTH } from "../../../application/search/constants.ts";
 import type { TSearchSuccessValue } from "../../../application/search/types.ts";
-import { ESearchResultKind } from "../../../application/search/types.ts";
 import type { TSearchUseCases } from "../../../application/search/useCases.types.ts";
 import type { TSearchEntity, TSearchKind } from "../../../domain/search/types.ts";
 import { createErrorMessage, createNegativeMessage, createPositiveMessage } from "../message.ts";
@@ -42,11 +42,11 @@ export function mapSearchSuccessValueToMessages<Kind extends TSearchKind>(value:
 
 function mapSearchResultToMessages(result: Awaited<ReturnType<TSearchUseCases["resolveSearchInput"]>>) {
     switch (result.kind) {
-        case ESearchResultKind.SUCCESS: {
+        case EUseCaseResultKind.SEARCH_SUCCESS: {
             const { reply, followUps } = mapSearchSuccessValueToMessages(result.value);
             return { reply: createPositiveMessage(reply), followUps };
         }
-        case ESearchResultKind.INPUT_TOO_LONG:
+        case EUseCaseResultKind.SEARCH_INPUT_TOO_LONG:
             return {
                 reply: createNegativeMessage({
                     embed: {
@@ -54,7 +54,7 @@ function mapSearchResultToMessages(result: Awaited<ReturnType<TSearchUseCases["r
                     },
                 }),
             };
-        case ESearchResultKind.NO_RESULT:
+        case EUseCaseResultKind.SEARCH_NO_RESULT:
             return {
                 reply: createNegativeMessage({
                     embed: {
@@ -62,7 +62,7 @@ function mapSearchResultToMessages(result: Awaited<ReturnType<TSearchUseCases["r
                     },
                 }),
             };
-        case ESearchResultKind.FOUND_BY_ENGINE_BUT_NOT_BY_DB:
+        case EUseCaseResultKind.SEARCH_FOUND_BY_ENGINE_BUT_NOT_BY_DB:
             return {
                 reply: createErrorMessage({
                     embed: {

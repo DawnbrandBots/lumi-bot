@@ -1,3 +1,4 @@
+import type { TUseCaseResults } from "../../application/useCaseResults.types.ts";
 import type { TUseCaseArgs } from "../../application/useCaseArgs.types.ts";
 import { EUseCase } from "../../application/useCaseIds.ts";
 import type { TAdminResult } from "../../application/admin/types.ts";
@@ -96,9 +97,6 @@ const USE_CASE_LOOKUP = {
     [EUseCase.LFG_MOVE_PLAYER_TO_ROOM_BY_ID]: (useCases: TApplicationUseCases) => useCases.lfg.movePlayerToRoomById,
     [EUseCase.SEARCH_SUGGEST_SEARCH_RESULTS]: (useCases: TApplicationUseCases) => useCases.search.suggestSearchResults,
 } satisfies Record<EUseCase, (useCases: TApplicationUseCases) => unknown>;
-
-type TUseCases = { [Kind in EUseCase]: ReturnType<(typeof USE_CASE_LOOKUP)[Kind]> };
-export type TUseCaseResults = { [Kind in EUseCase]: Awaited<ReturnType<TUseCases[Kind]>> };
 
 export const USE_CASE_SELECTORS: {
     readonly [Kind in EUseCase]: (

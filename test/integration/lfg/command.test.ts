@@ -1,3 +1,4 @@
+import { EUseCaseResultKind } from "../../../src/application/useCaseResultKinds.ts";
 import { createLfgHelpMessageBase } from "../../../src/presentation/discord/mappers/lfg.ts";
 import type { ChatInputCommandInteraction, InteractionResponse } from "discord.js";
 import {
@@ -10,11 +11,8 @@ import {
 } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import type { TAdminRepository } from "../../../src/application/admin/repositories.types.ts";
-import { EAdminResultKind } from "../../../src/application/admin/types.ts";
 import type { TDiscord } from "../../../src/application/discord/types.ts";
-import { ELfgResultKind } from "../../../src/application/lfg/types.ts";
 import pingRole from "../../../src/application/lfg/useCases/pingRole.ts";
-import { ESearchResultKind } from "../../../src/application/search/types.ts";
 import type { TApplicationUseCases } from "../../../src/application/useCases.types.ts";
 import composeDiscord from "../../../src/composition/infrastructure/composeDiscord.ts";
 import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
@@ -47,7 +45,7 @@ const ROLE_NAME = "Raid";
 const REPLY = {} as InteractionResponse<boolean>;
 const ANY_DATE: unknown = expect.any(Date);
 const POSITIVE_RESULT = {
-    kind: ELfgResultKind.ROOM_CREATED,
+    kind: EUseCaseResultKind.LFG_ROOM_CREATED,
     value: {
         userId: USER_ID,
         room: { id: ROOM_ID, code: ROOM_CODE, ownerId: USER_ID, playerIds: [USER_ID] },
@@ -177,7 +175,7 @@ function getCommand({
         : null;
     const roleConfig = lfgRole ? { role: lfgRole, lastPingedAt: lfgRoleLastPingedAt?.toISOString() ?? null } : null;
     const getGuildConfig = vi.fn().mockResolvedValue({
-        kind: EAdminResultKind.LFG_GET_CONFIG,
+        kind: EUseCaseResultKind.LFG_GET_CONFIG,
         value: guildConfig,
     });
     return {
@@ -201,7 +199,7 @@ function getCommand({
         },
         search: {
             resolveSearchInput: vi.fn(),
-            suggestSearchResults: vi.fn().mockResolvedValue({ kind: ESearchResultKind.SUGGESTIONS, value: [] }),
+            suggestSearchResults: vi.fn().mockResolvedValue({ kind: EUseCaseResultKind.SEARCH_SUGGESTIONS, value: [] }),
         },
     };
 }
@@ -232,7 +230,10 @@ describe("lfg command", () => {
     });
 
     test("runs configured kick with the parsed player", async () => {
-        const fixture = getCommand({ result: { kind: ELfgResultKind.NOT_ROOM_OWNER }, channel: PUBLIC_CHANNEL_ID });
+        const fixture = getCommand({
+            result: { kind: EUseCaseResultKind.LFG_NOT_ROOM_OWNER },
+            channel: PUBLIC_CHANNEL_ID,
+        });
         const { interaction, reply } = getInteractionFixture({ channelId: PUBLIC_CHANNEL_ID, subcommand: "kick" });
 
         await runCommand(fixture, interaction);
@@ -248,7 +249,7 @@ describe("lfg command", () => {
     test("does not ping when the LFG channel is not configured", async () => {
         const fixture = getCommand({
             channel: null,
-            result: { kind: ELfgResultKind.LFG_CHANNEL_NOT_SET },
+            result: { kind: EUseCaseResultKind.LFG_CHANNEL_NOT_SET },
         });
         const { interaction, reply, send } = getInteractionFixture({
             channelId: OTHER_CHANNEL_ID,
@@ -268,7 +269,7 @@ describe("lfg command", () => {
         const fixture = getCommand({
             channel: PUBLIC_CHANNEL_ID,
             result: {
-                kind: ELfgResultKind.ROOM_PINGED,
+                kind: EUseCaseResultKind.LFG_ROOM_PINGED,
                 value: {
                     room: { id: ROOM_ID, code: ROOM_CODE, ownerId: USER_ID, playerIds: [USER_ID, "other-player"] },
                 },
@@ -340,7 +341,7 @@ describe("lfg command", () => {
 
     test("replies ephemerally to a non-positive result in the configured channel", async () => {
         const command = getCommand({
-            result: { kind: ELfgResultKind.INVALID_ROOM_CODE },
+            result: { kind: EUseCaseResultKind.LFG_INVALID_ROOM_CODE },
             channel: PUBLIC_CHANNEL_ID,
         });
         const { interaction, reply } = getInteractionFixture({ channelId: PUBLIC_CHANNEL_ID });
@@ -352,7 +353,7 @@ describe("lfg command", () => {
 
     test("dispatches lfg change-code", async () => {
         const result = {
-            kind: ELfgResultKind.ROOM_CODE_CHANGED,
+            kind: EUseCaseResultKind.LFG_ROOM_CODE_CHANGED,
             value: {
                 oldCode: "old",
                 newCode: ROOM_CODE,
@@ -376,7 +377,7 @@ describe("lfg command", () => {
 
     test("does not mirror error responses", async () => {
         const command = getCommand({
-            result: { kind: ELfgResultKind.INVALID_ROOM_CODE },
+            result: { kind: EUseCaseResultKind.LFG_INVALID_ROOM_CODE },
             channel: PUBLIC_CHANNEL_ID,
         });
         const { channelFetch, interaction, reply } = getInteractionFixture({ channelId: OTHER_CHANNEL_ID });
@@ -389,7 +390,7 @@ describe("lfg command", () => {
 
     test("does not mirror negative responses", async () => {
         const command = getCommand({
-            result: { kind: ELfgResultKind.INVALID_ROOM_CODE },
+            result: { kind: EUseCaseResultKind.LFG_INVALID_ROOM_CODE },
             channel: PUBLIC_CHANNEL_ID,
         });
         const { channelFetch, interaction, reply } = getInteractionFixture({ channelId: OTHER_CHANNEL_ID });

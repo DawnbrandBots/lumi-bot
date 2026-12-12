@@ -1,5 +1,5 @@
+import { EUseCaseResultKind } from "../../../../src/application/useCaseResultKinds.ts";
 import { describe, expect, test } from "vitest";
-import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { GUILD_ID, OTHER_GUILD_ID, OWNER, PLAYER_1, PLAYER_2, PLAYER_3, useLfgUseCases } from "./shared.ts";
 
 describe("swapPlayers", () => {
@@ -14,7 +14,7 @@ describe("swapPlayers", () => {
         const result = await lfg.useCases.swapPlayers({ guildId: GUILD_ID, firstUser: OWNER, secondUser: PLAYER_1 });
 
         expect(result).toMatchObject({
-            kind: ELfgResultKind.PLAYERS_SWAPPED,
+            kind: EUseCaseResultKind.LFG_PLAYERS_SWAPPED,
             value: {
                 ownershipTransfers: [
                     { roomCode: "one", newOwnerId: PLAYER_2.id },
@@ -41,7 +41,7 @@ describe("swapPlayers", () => {
         });
 
         expect(result).toMatchObject({
-            kind: ELfgResultKind.PLAYERS_SWAPPED,
+            kind: EUseCaseResultKind.LFG_PLAYERS_SWAPPED,
             value: {
                 ownershipTransfers: [
                     { roomCode: "one", newOwnerId: PLAYER_1.id },
@@ -68,7 +68,7 @@ describe("swapPlayers", () => {
         });
 
         expect(result).toMatchObject({
-            kind: ELfgResultKind.PLAYERS_SWAPPED,
+            kind: EUseCaseResultKind.LFG_PLAYERS_SWAPPED,
             value: { ownershipTransfers: [{ roomCode: "one", newOwnerId: PLAYER_1.id }] },
         });
 
@@ -96,7 +96,7 @@ describe("swapPlayers", () => {
         const result = await lfg.useCases.swapPlayers({ guildId: GUILD_ID, firstUser: OWNER, secondUser: PLAYER_1 });
 
         expect(result).toMatchObject({
-            kind: ELfgResultKind.PLAYERS_SWAPPED,
+            kind: EUseCaseResultKind.LFG_PLAYERS_SWAPPED,
             value: { ownershipTransfers: [{ roomCode: "one", newOwnerId: PLAYER_1.id }] },
         });
         expect(await lfg.getRooms(GUILD_ID)).toEqual([{ code: "one", ownerId: PLAYER_1.id, playerIds: [PLAYER_1.id] }]);
@@ -107,10 +107,10 @@ describe("swapPlayers", () => {
 
     test("rejects the same player and two roomless players", async () => {
         expect(await lfg.useCases.swapPlayers({ guildId: GUILD_ID, firstUser: OWNER, secondUser: OWNER })).toEqual({
-            kind: ELfgResultKind.ATTEMPTED_TO_SWAP_THE_SAME_PLAYER,
+            kind: EUseCaseResultKind.LFG_ATTEMPTED_TO_SWAP_THE_SAME_PLAYER,
         });
         expect(await lfg.useCases.swapPlayers({ guildId: GUILD_ID, firstUser: OWNER, secondUser: PLAYER_1 })).toEqual({
-            kind: ELfgResultKind.CANNOT_SWAP_TWO_PLAYERS_NOT_IN_A_ROOM,
+            kind: EUseCaseResultKind.LFG_CANNOT_SWAP_TWO_PLAYERS_NOT_IN_A_ROOM,
         });
     });
 
@@ -125,7 +125,7 @@ describe("swapPlayers", () => {
         });
 
         expect(result).toMatchObject({
-            kind: ELfgResultKind.PLAYERS_SWAPPED,
+            kind: EUseCaseResultKind.LFG_PLAYERS_SWAPPED,
             value: { ownershipTransfers: [] },
         });
 
@@ -141,7 +141,7 @@ describe("swapPlayers", () => {
         const result = await lfg.useCases.swapPlayers({ guildId: GUILD_ID, firstUser: OWNER, secondUser: PLAYER_1 });
 
         expect(result).toMatchObject({
-            kind: ELfgResultKind.CANNOT_SWAP_PLAYERS_IN_SAME_ROOM,
+            kind: EUseCaseResultKind.LFG_CANNOT_SWAP_PLAYERS_IN_SAME_ROOM,
         });
         expect(await lfg.getRooms(GUILD_ID)).toEqual([
             { code: "one", ownerId: OWNER.id, playerIds: [OWNER.id, PLAYER_1.id] },

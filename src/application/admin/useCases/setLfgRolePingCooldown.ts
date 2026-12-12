@@ -1,4 +1,5 @@
-import { EAdminResultKind, type TAdminUseCaseBase } from "../types.ts";
+import { EUseCaseResultKind } from "../../useCaseResultKinds.ts";
+import { type TAdminUseCaseBase } from "../types.ts";
 
 export const setLfgRolePingCooldown: TAdminUseCaseBase<
     "setLfgRolePingCooldown",
@@ -6,7 +7,7 @@ export const setLfgRolePingCooldown: TAdminUseCaseBase<
 > = async function (dependencies, arg) {
     await dependencies.repositories.admin.setLfgRolePingCooldown(arg);
     return {
-        kind: EAdminResultKind.LFG_ROLE_PING_COOLDOWN_SET,
+        kind: EUseCaseResultKind.LFG_ROLE_PING_COOLDOWN_SET,
         value: { minutes: arg.minutes },
     };
 };

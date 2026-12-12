@@ -1,5 +1,5 @@
+import { EUseCaseResultKind } from "../../../../src/application/useCaseResultKinds.ts";
 import { describe, expect, test } from "vitest";
-import { EAdminResultKind } from "../../../../src/application/admin/types.ts";
 import { GUILD_ARG, LFG_ROLE_PING_COOLDOWN_ARG, useAdminUseCases } from "./shared.ts";
 
 describe("clearLfgRolePingCooldown", () => {
@@ -10,7 +10,7 @@ describe("clearLfgRolePingCooldown", () => {
 
         const result = await admin.useCases.clearLfgRolePingCooldown(GUILD_ARG);
 
-        expect(result).toEqual({ kind: EAdminResultKind.LFG_ROLE_PING_COOLDOWN_CLEARED });
+        expect(result).toEqual({ kind: EUseCaseResultKind.LFG_ROLE_PING_COOLDOWN_CLEARED });
         expect((await admin.getStoredConfig())?.lfgRolePingCooldownMinutes).toBeNull();
     });
 });

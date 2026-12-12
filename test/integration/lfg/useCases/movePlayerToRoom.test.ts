@@ -1,5 +1,5 @@
+import { EUseCaseResultKind } from "../../../../src/application/useCaseResultKinds.ts";
 import { describe, expect, test } from "vitest";
-import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { movePlayerToRoomByCode } from "../../../../src/application/lfg/useCases/movePlayerToRoomByCode.ts";
 import { ELfgPlayerRemovalKind } from "../../../../src/domain/lfg/models/playerRemoval.types.ts";
 import { GUILD_ID, OWNER, PLAYER_1, PLAYER_2, PLAYER_3, useLfgUseCases } from "./shared.ts";
@@ -13,7 +13,7 @@ describe(movePlayerToRoomByCode.name, () => {
         const response = await lfg.useCases.movePlayerToRoomByCode({ guildId: GUILD_ID, user: PLAYER_1, code: "room" });
 
         expect(response).toMatchObject({
-            kind: ELfgResultKind.ROOM_JOINED,
+            kind: EUseCaseResultKind.LFG_ROOM_JOINED,
             value: {
                 userId: PLAYER_1.id,
                 leftRoomCode: undefined,
@@ -32,7 +32,7 @@ describe(movePlayerToRoomByCode.name, () => {
         });
 
         expect(response).toMatchObject({
-            kind: ELfgResultKind.ROOM_NOT_FOUND,
+            kind: EUseCaseResultKind.LFG_ROOM_NOT_FOUND,
             value: { code: "missing" },
         });
     });
@@ -45,7 +45,7 @@ describe(movePlayerToRoomByCode.name, () => {
         const response = await lfg.useCases.movePlayerToRoomByCode({ guildId: GUILD_ID, user: PLAYER_3, code: "room" });
 
         expect(response).toMatchObject({
-            kind: ELfgResultKind.ROOM_IS_FULL,
+            kind: EUseCaseResultKind.LFG_ROOM_IS_FULL,
             value: { code: "room" },
         });
     });
@@ -57,7 +57,7 @@ describe(movePlayerToRoomByCode.name, () => {
         const response = await lfg.useCases.movePlayerToRoomByCode({ guildId: GUILD_ID, user: PLAYER_1, code: "one" });
 
         expect(response).toMatchObject({
-            kind: ELfgResultKind.ROOM_JOINED,
+            kind: EUseCaseResultKind.LFG_ROOM_JOINED,
             value: {
                 userId: PLAYER_1.id,
                 leftRoomCode: "two",
@@ -78,7 +78,7 @@ describe(movePlayerToRoomByCode.name, () => {
         const response = await lfg.useCases.movePlayerToRoomByCode({ guildId: GUILD_ID, user: OWNER, code: "two" });
 
         expect(response).toMatchObject({
-            kind: ELfgResultKind.ROOM_JOINED,
+            kind: EUseCaseResultKind.LFG_ROOM_JOINED,
             value: {
                 removalResult: {
                     kind: ELfgPlayerRemovalKind.OWNERSHIP_TRANSFERRED,
@@ -99,7 +99,7 @@ describe(movePlayerToRoomByCode.name, () => {
         const response = await lfg.useCases.movePlayerToRoomByCode({ guildId: GUILD_ID, user: OWNER, code: "two" });
 
         expect(response).toMatchObject({
-            kind: ELfgResultKind.ROOM_JOINED,
+            kind: EUseCaseResultKind.LFG_ROOM_JOINED,
             value: {
                 removalResult: { kind: ELfgPlayerRemovalKind.ROOM_DELETED },
             },
@@ -115,7 +115,7 @@ describe(movePlayerToRoomByCode.name, () => {
         const response = await lfg.useCases.movePlayerToRoomByCode({ guildId: GUILD_ID, user: OWNER, code: "room" });
 
         expect(response).toMatchObject({
-            kind: ELfgResultKind.ALREADY_IN_TARGET_ROOM,
+            kind: EUseCaseResultKind.LFG_ALREADY_IN_TARGET_ROOM,
             value: {
                 userId: OWNER.id,
                 room: { code: "room", ownerId: OWNER.id, playerIds: [OWNER.id] },

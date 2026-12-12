@@ -1,5 +1,5 @@
+import { EUseCaseResultKind } from "../../../../src/application/useCaseResultKinds.ts";
 import { describe, expect, test } from "vitest";
-import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { getLfgStatus } from "../../../../src/application/lfg/useCases/getLfgStatus.ts";
 import { GUILD_ID, OTHER_GUILD_ID, OWNER, PLAYER_1, useLfgUseCases } from "./shared.ts";
 
@@ -13,7 +13,7 @@ describe(getLfgStatus.name, () => {
         const response = await lfg.useCases.getLfgStatus({ guildId: GUILD_ID });
 
         expect(response).toMatchObject({
-            kind: ELfgResultKind.STATUS,
+            kind: EUseCaseResultKind.LFG_STATUS,
             value: {
                 guildConfig: null,
                 rooms: [{ code: "one", ownerId: OWNER.id, playerIds: [OWNER.id] }],

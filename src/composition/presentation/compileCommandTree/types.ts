@@ -1,3 +1,4 @@
+import type { TUseCaseResults } from "../../../application/useCaseResults.types.ts";
 import type { EUseCase } from "../../../application/useCaseIds.ts";
 import type { TAllCommandRegistrationData } from "../../../presentation/discord/commandRegistrationData.ts";
 import type { TAdminCommandOutcome } from "../../../presentation/discord/commands/admin/outcome.types.ts";
@@ -16,7 +17,6 @@ import type {
     TRoutingCommand,
     TSelectedRoute,
     TUseCaseCommand,
-    TUseCaseResults,
 } from "../commandDefinitions.ts";
 
 type TOutcomes = {
