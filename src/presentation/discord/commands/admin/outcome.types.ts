@@ -9,7 +9,6 @@ export enum EAdminCommandResultKind {
     CHANNEL_HELP = "CHANNEL_HELP",
     ROLE_HELP = "ROLE_HELP",
     COOLDOWN_HELP = "COOLDOWN_HELP",
-    NOT_IN_GUILD = "NOT_IN_GUILD",
     MISSING_PERMISSION = "MISSING_PERMISSION",
 }
 
@@ -25,7 +24,6 @@ type TAdminOutcomePayloads = {
         Kind in
             | EAdminCommandResultKind.INVALID_CHANNEL_TYPE
             | EAdminCommandResultKind.INVALID_OPTIONS
-            | EAdminCommandResultKind.NOT_IN_GUILD
             | EAdminCommandResultKind.MISSING_PERMISSION
     ]: unknown;
 };

@@ -13,6 +13,7 @@ import type {
     CacheType,
     ChatInputCommandInteraction,
     MessageComponentInteraction,
+    InteractionReplyOptions,
     RESTPostAPIChatInputApplicationCommandsJSONBody,
 } from "discord.js";
 import type { TApplicationUseCases } from "../../../application/useCases.types.ts";
@@ -27,18 +28,27 @@ export type TCommandArgs = {
 
 export type TCommandDependencies = TCommandArgs;
 
-export type TCommandRunHandler = (
+export type TCommandRunHandler<Interaction extends ChatInputCommandInteraction = ChatInputCommandInteraction> = (
     dependencies: TCommandDependencies,
-    interaction: ChatInputCommandInteraction<CacheType>,
+    interaction: Interaction,
 ) => MaybePromise<void>;
 
-export type TBuiltCommandRunHandler = (interaction: ChatInputCommandInteraction<CacheType>) => MaybePromise<void>;
-export type TCommandRunHandlerGetter = (
-    interaction: ChatInputCommandInteraction<CacheType>,
-) => TCommandRunHandler | undefined;
-export type TBuiltCommandRunHandlerGetter = (
-    interaction: ChatInputCommandInteraction<CacheType>,
-) => TBuiltCommandRunHandler | undefined;
+export type TCommandAccess<Interaction> =
+    | { readonly allowed: true; readonly interaction: Interaction }
+    | { readonly allowed: false; readonly reply: InteractionReplyOptions };
+
+export type TCommandAccessCheck<Checked extends ChatInputCommandInteraction = ChatInputCommandInteraction> = (
+    interaction: ChatInputCommandInteraction,
+) => TCommandAccess<Checked>;
+
+export type TCheckedInteraction<Checks extends readonly TCommandAccessCheck[]> = Checks extends readonly [
+    TCommandAccessCheck<infer Checked>,
+    ...infer Rest extends readonly TCommandAccessCheck[],
+]
+    ? Checked & TCheckedInteraction<Rest>
+    : ChatInputCommandInteraction;
+
+export type TCommandRunHandlerGetter = (interaction: ChatInputCommandInteraction) => TCommandRunHandler | undefined;
 /** Executes a Discord chat-input command, replies to its interaction and may run other Discrod-related actions like sending additional messages. */
 /** Produces choices for an option focused by a Discord autocomplete interaction. */
 export type TCommandAutocompleteHandler<Dependencies = never> = (
@@ -89,16 +99,16 @@ type TAutocompletableOption<Options extends readonly APIApplicationCommandOption
 >;
 
 /** Derives either one root run handler or a nested map of handlers for every subcommand route. */
-type TRunHandlersForOptions<Options extends readonly APIApplicationCommandOption[]> = [
+type TRunHandlersForOptions<Options extends readonly APIApplicationCommandOption[], Handler> = [
     TSubcommandRoute<Options>,
 ] extends [never]
-    ? TCommandRunHandler
+    ? Handler
     : {
           readonly [Option in TSubcommandRoute<Options> as Option["name"]]: Option extends {
               readonly type: ApplicationCommandOptionType.SubcommandGroup;
           }
-              ? TRunHandlersForOptions<TOptionsOf<Option>>
-              : TCommandRunHandler;
+              ? TRunHandlersForOptions<TOptionsOf<Option>, Handler>
+              : Handler;
       };
 
 /** Maps each directly declared autocomplete option name to its handler. */
@@ -142,9 +152,10 @@ type TSubcommandAutocompleteHandlers<
  * A command without subcommands resolves to one handler. Commands with
  * subcommands resolve to an object mirroring their subcommand-group structure.
  */
-export type TCommandRunHandlers<CommandRegistrationData extends ICommandRegistrationData> = TRunHandlersForOptions<
-    TOptionsOf<CommandRegistrationData>
->;
+export type TCommandRunHandlers<
+    CommandRegistrationData extends ICommandRegistrationData,
+    Handler = TCommandRunHandler,
+> = TRunHandlersForOptions<TOptionsOf<CommandRegistrationData>, Handler>;
 
 /**
  * Turns command registration data into a command-name to raw run-handler map.

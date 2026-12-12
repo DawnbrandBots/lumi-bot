@@ -1,3 +1,4 @@
+import { handleCommandInteraction } from "../../../src/presentation/discord/eventHandlers/interactions/command.ts";
 import type { EntityManager } from "@mikro-orm/sqlite";
 import {
     MessageFlags,
@@ -11,18 +12,16 @@ import { composeInfrastructure } from "../../../src/composition/infrastructure.t
 import { createSearchEngine } from "../../../src/composition/infrastructure/search.ts";
 import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
 import getCommandRunHandler from "../../../src/composition/presentation/getCommandRunHandler.ts";
-import { buildDependentFunctionsRecord } from "../../../src/composition/utils/buildDependentFunctionsRecord.ts";
 import type { TSearchIndexEntry } from "../../../src/domain/search/types.ts";
 import type { ISearchEngine } from "../../../src/infrastructure/search/types.ts";
 import { SEARCH_TERMS_OPTION_NAME } from "../../../src/presentation/discord/commands/search/constants.ts";
-import type { TBuiltCommandRunHandler } from "../../../src/presentation/discord/commands/types.ts";
 import { UNUSED_DISCORD_CLIENT } from "../../utils/discord.ts";
 import { initTestGameOrm } from "../../utils/orm.ts";
 
 let orm: Awaited<ReturnType<typeof initTestGameOrm>>;
 let em: EntityManager;
 let searchEngine: ISearchEngine<TSearchIndexEntry>;
-let searchCommand: TBuiltCommandRunHandler;
+let searchCommand: (interaction: ChatInputCommandInteraction) => Promise<void>;
 
 beforeAll(async () => {
     orm = await initTestGameOrm();
@@ -45,7 +44,11 @@ beforeAll(async () => {
         if (!command) {
             throw new Error("No run handler found for test interaction.");
         }
-        return buildDependentFunctionsRecord({ useCases }, { command }).command(interaction);
+        return handleCommandInteraction({
+            interaction,
+            getCommandRunHandler: () => command,
+            dependencies: { useCases },
+        });
     };
 });
 
@@ -79,6 +82,7 @@ describe("search command messages", () => {
         const reply = vi.fn();
         const followUp = vi.fn();
         const interaction = {
+            isChatInputCommand: () => true,
             commandName: "search",
             options: {
                 getSubcommandGroup: () => null,
@@ -104,6 +108,7 @@ test.each([true, false, null])(
         const reply = vi.fn<(message: InteractionReplyOptions) => void>();
         const followUp = vi.fn<(message: InteractionReplyOptions) => void>();
         const interaction = {
+            isChatInputCommand: () => true,
             commandName: "search",
             options: {
                 getSubcommandGroup: () => null,

@@ -1,3 +1,4 @@
+import { handleCommandInteraction } from "../../../src/presentation/discord/eventHandlers/interactions/command.ts";
 import {
     ChannelType,
     MessageFlags,
@@ -12,7 +13,6 @@ import { ESearchResultKind } from "../../../src/application/search/types.ts";
 import type { TApplicationUseCases } from "../../../src/application/useCases.types.ts";
 import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
 import getCommandRunHandler from "../../../src/composition/presentation/getCommandRunHandler.ts";
-import { buildDependentFunctionsRecord } from "../../../src/composition/utils/buildDependentFunctionsRecord.ts";
 import { ELfgPlayerRemovalKind } from "../../../src/domain/lfg/models/playerRemoval.types.ts";
 import { lfgManageCommandCommandRegistrationData } from "../../../src/presentation/discord/commandRegistrationData/lfgManage.ts";
 import {
@@ -54,6 +54,7 @@ function getInteractionFixture({
     const channelFetch = vi.fn().mockResolvedValue({ type: ChannelType.GuildText, send });
     const reply = vi.fn().mockResolvedValue(REPLY);
     const interaction = {
+        isChatInputCommand: () => true,
         commandName: LFG_MANAGE_COMMAND_NAME,
         guildId,
         inGuild: vi.fn().mockReturnValue(guildId !== null),
@@ -146,7 +147,7 @@ async function runCommand(useCases: TApplicationUseCases, interaction: ChatInput
     if (!command) {
         throw new Error("No run handler found for test interaction.");
     }
-    await buildDependentFunctionsRecord({ useCases }, { command }).command(interaction);
+    await handleCommandInteraction({ interaction, getCommandRunHandler: () => command, dependencies: { useCases } });
 }
 
 describe("lfg-manage command", () => {
@@ -229,7 +230,7 @@ describe("lfg-manage command", () => {
         expect(reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: MessageFlags.Ephemeral,
-                embeds: [expect.objectContaining({ description: "LFG management is only available in servers." })],
+                embeds: [expect.objectContaining({ description: "`/lfg-manage` is only available in servers." })],
             }),
         );
         expect(getGuildConfig).not.toHaveBeenCalled();

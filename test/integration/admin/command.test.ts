@@ -1,3 +1,4 @@
+import { handleCommandInteraction } from "../../../src/presentation/discord/eventHandlers/interactions/command.ts";
 import { ChannelType, MessageFlags, PermissionFlagsBits, type ChatInputCommandInteraction } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../src/application/admin/types.ts";
@@ -5,7 +6,6 @@ import type { TAdminUseCases } from "../../../src/application/admin/useCases.typ
 import type { TApplicationUseCases } from "../../../src/application/useCases.types.ts";
 import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
 import getCommandRunHandler from "../../../src/composition/presentation/getCommandRunHandler.ts";
-import { buildDependentFunctionsRecord } from "../../../src/composition/utils/buildDependentFunctionsRecord.ts";
 import {
     ADMIN_ACTION_OPTION_NAME,
     ADMIN_CHANNEL_OPTION_NAME,
@@ -44,6 +44,7 @@ function getInteractionFixture({
 } = {}) {
     const reply = vi.fn().mockResolvedValue(REPLY);
     const interaction = {
+        isChatInputCommand: () => true,
         commandName: ADMIN_COMMAND_NAME,
         guildId: GUILD_ID,
         inGuild: vi.fn().mockReturnValue(inGuild),
@@ -68,7 +69,7 @@ async function runCommand(useCases: TApplicationUseCases, interaction: ChatInput
     if (!command) {
         throw new Error("No run handler found for test interaction.");
     }
-    await buildDependentFunctionsRecord({ useCases }, { command }).command(interaction);
+    await handleCommandInteraction({ interaction, getCommandRunHandler: () => command, dependencies: { useCases } });
 }
 
 function getAdminCommandArgs(arg: Partial<TAdminUseCases> = {}): TAdminCommandArgs {
@@ -123,7 +124,7 @@ describe("admin command", () => {
         expect(reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: MessageFlags.Ephemeral,
-                embeds: [expect.objectContaining({ title: "Admin unavailable" })],
+                embeds: [expect.objectContaining({ description: "`/admin` is only available in servers." })],
             }),
         );
     });

@@ -42,14 +42,6 @@ const HANDLERS: THandlers = {
             embed: { description: "Only guild text channels can be used as the LFG public channel." },
             flags: [MessageFlags.Ephemeral],
         }),
-    [EAdminCommandResultKind.NOT_IN_GUILD]: () =>
-        createErrorMessage<InteractionReplyOptions>({
-            embed: {
-                title: "Admin unavailable",
-                description: "Admin commands are only available in servers.",
-            },
-            flags: MessageFlags.Ephemeral,
-        }),
     [EAdminCommandResultKind.MISSING_PERMISSION]: () =>
         createErrorMessage<InteractionReplyOptions>({
             embed: {

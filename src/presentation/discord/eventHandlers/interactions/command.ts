@@ -1,12 +1,13 @@
 import type { CacheType, ChatInputCommandInteraction, CommandInteraction } from "discord.js";
-import type { TBuiltCommandRunHandlerGetter } from "../../commands/types.ts";
+import type { TCommandRunHandlerGetter, TCommandDependencies } from "../../commands/types.ts";
 
 export type TCommandInteraction = ChatInputCommandInteraction<CacheType>;
 export type THandleCommandInteraction = (interaction: CommandInteraction<CacheType>) => Promise<void>;
 
 export async function handleCommandInteraction(arg: {
     interaction: CommandInteraction<CacheType>;
-    getCommandRunHandler: TBuiltCommandRunHandlerGetter;
+    getCommandRunHandler: TCommandRunHandlerGetter;
+    dependencies: TCommandDependencies;
 }) {
     if (!arg.interaction.isChatInputCommand()) {
         return;
@@ -19,5 +20,5 @@ export async function handleCommandInteraction(arg: {
         return;
     }
 
-    await run(arg.interaction);
+    await run(arg.dependencies, arg.interaction);
 }

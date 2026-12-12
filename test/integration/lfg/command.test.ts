@@ -1,3 +1,4 @@
+import { handleCommandInteraction } from "../../../src/presentation/discord/eventHandlers/interactions/command.ts";
 import type { ChatInputCommandInteraction, InteractionResponse } from "discord.js";
 import { channelMention, ChannelType, MessageFlags, roleMention, userMention } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
@@ -11,7 +12,6 @@ import type { TApplicationUseCases } from "../../../src/application/useCases.typ
 import composeDiscord from "../../../src/composition/infrastructure/composeDiscord.ts";
 import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
 import getCommandRunHandler from "../../../src/composition/presentation/getCommandRunHandler.ts";
-import { buildDependentFunctionsRecord } from "../../../src/composition/utils/buildDependentFunctionsRecord.ts";
 import {
     LFG_CANNOT_PING_EVERYONE_DESCRIPTION,
     LFG_CHANGE_CODE_SUBCOMMAND_NAME,
@@ -108,6 +108,7 @@ function getInteractionFixture({
     } as unknown as Parameters<typeof composeDiscord>[0]);
     const reply = vi.fn().mockResolvedValue(REPLY);
     const interaction = {
+        isChatInputCommand: () => true,
         commandName: LFG_COMMAND_NAME,
         guildId: GUILD_ID,
         inGuild: vi.fn().mockReturnValue(true),
@@ -191,7 +192,7 @@ async function runCommand(useCases: TApplicationUseCases, interaction: ChatInput
     if (!command) {
         throw new Error("No run handler found for test interaction.");
     }
-    await buildDependentFunctionsRecord({ useCases }, { command }).command(interaction);
+    await handleCommandInteraction({ interaction, getCommandRunHandler: () => command, dependencies: { useCases } });
 }
 
 describe("lfg command", () => {
