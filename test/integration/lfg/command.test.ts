@@ -1,5 +1,12 @@
 import type { ChatInputCommandInteraction, InteractionResponse } from "discord.js";
-import { ApplicationCommandOptionType, channelMention, ChannelType, MessageFlags, roleMention, userMention } from "discord.js";
+import {
+    ApplicationCommandOptionType,
+    channelMention,
+    ChannelType,
+    MessageFlags,
+    roleMention,
+    userMention,
+} from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import type { TAdminRepository } from "../../../src/application/admin/repositories.types.ts";
 import { EAdminResultKind } from "../../../src/application/admin/types.ts";
@@ -15,6 +22,7 @@ import {
     LFG_CANNOT_PING_EVERYONE_DESCRIPTION,
     LFG_CHANGE_CODE_SUBCOMMAND_NAME,
     LFG_CODE_OPTION_NAME,
+    LFG_PLAYER_OPTION_NAME,
     LFG_COMMAND_NAME,
     LFG_CREATE_SUBCOMMAND_NAME,
     LFG_NO_CHANNEL_TO_PING_DESCRIPTION,
@@ -127,6 +135,7 @@ function getInteractionFixture({
                 const options: Readonly<Record<string, { type: ApplicationCommandOptionType }>> = {
                     [LFG_CODE_OPTION_NAME]: { type: ApplicationCommandOptionType.String },
                     [LFG_ROLE_OPTION_NAME]: { type: ApplicationCommandOptionType.Role },
+                    [LFG_PLAYER_OPTION_NAME]: { type: ApplicationCommandOptionType.User },
                     ["show_response"]: { type: ApplicationCommandOptionType.Boolean },
                 };
                 return options[name] ?? null;
@@ -134,6 +143,7 @@ function getInteractionFixture({
             getSubcommandGroup: vi.fn().mockReturnValue(null),
             getSubcommand: vi.fn().mockReturnValue(subcommand),
             getString: vi.fn((name: string) => (name === LFG_CODE_OPTION_NAME ? ROOM_CODE : null)),
+            getUser: vi.fn((name: string) => (name === LFG_PLAYER_OPTION_NAME ? { id: "target-player" } : null)),
             getRole: vi.fn((name: string) => (name === LFG_ROLE_OPTION_NAME ? { id: roleId } : null)),
             getBoolean: vi.fn().mockReturnValue(showResponse),
         },
@@ -204,6 +214,20 @@ async function runCommand(useCases: TApplicationUseCases, interaction: ChatInput
 }
 
 describe("lfg command", () => {
+    test("runs configured kick with the parsed player", async () => {
+        const fixture = getCommand({ result: { kind: ELfgResultKind.NOT_ROOM_OWNER }, channel: PUBLIC_CHANNEL_ID });
+        const { interaction, reply } = getInteractionFixture({ channelId: PUBLIC_CHANNEL_ID, subcommand: "kick" });
+
+        await runCommand(fixture, interaction);
+
+        expect(fixture.lfg.kickPlayerFromOwnedRoom).toHaveBeenCalledExactlyOnceWith({
+            guildId: GUILD_ID,
+            owner: { id: USER_ID },
+            target: { id: "target-player" },
+        });
+        expect(reply).toHaveBeenCalledOnce();
+    });
+
     test("does not ping when the LFG channel is not configured", async () => {
         const fixture = getCommand({
             channel: null,

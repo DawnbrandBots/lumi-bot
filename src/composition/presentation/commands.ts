@@ -1,3 +1,5 @@
+import { COMMAND_DEFINITIONS, ECommand } from "./commandDefinitions.ts";
+import compileUseCaseCommand from "./compileUseCaseCommand.ts";
 import type { TAdminCommand } from "../../presentation/discord/commands/admin/types.ts";
 import type { TLfgFeatureCommand } from "../../presentation/discord/commands/lfg/types.ts";
 import type { TLfgManageFeatureCommand } from "../../presentation/discord/commands/lfgManage/types.ts";
@@ -17,7 +19,6 @@ import { create as createOwnedLfgRoom } from "../../presentation/discord/command
 import { disband as disbandOwnedRoom } from "../../presentation/discord/commands/lfg/disband.ts";
 import { help as lfgHelp } from "../../presentation/discord/commands/lfg/help.ts";
 import { join as joinLfgRoom } from "../../presentation/discord/commands/lfg/join.ts";
-import { kick as kickFromOwnedRoom } from "../../presentation/discord/commands/lfg/kick.ts";
 import { leave } from "../../presentation/discord/commands/lfg/leave.ts";
 import { ping as pingLfgRole } from "../../presentation/discord/commands/lfg/ping.ts";
 import { pingRoom as pingOwnedLfgRoom } from "../../presentation/discord/commands/lfg/pingRoom.ts";
@@ -31,7 +32,6 @@ import { move } from "../../presentation/discord/commands/lfgManage/move.ts";
 import { pingRoom as pingManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/pingRoom.ts";
 import { swap } from "../../presentation/discord/commands/lfgManage/swap.ts";
 import { transfer as transferManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/transfer.ts";
-import links from "../../presentation/discord/commands/links.ts";
 import { runLfgFeatureCommand } from "../../presentation/discord/commands/runLfgFeatureCommand.ts";
 import { runLfgManageFeatureCommand } from "../../presentation/discord/commands/runLfgManageFeatureCommand.ts";
 import { search } from "../../presentation/discord/commands/search.ts";
@@ -42,6 +42,9 @@ import runAdminCommand from "../../presentation/discord/responders/runAdminComma
 import runPublicCommand from "../../presentation/discord/responders/runPublicCommand.ts";
 import runSearchCommand from "../../presentation/discord/responders/runSearchCommand.ts";
 import defineCommandRoots, { type TCommandRootConfig } from "./defineCommandRoots.ts";
+
+const kickConfig = COMMAND_DEFINITIONS[ECommand.LFG_KICK];
+const linksConfig = COMMAND_DEFINITIONS[ECommand.LINKS];
 
 const COMMAND_CONFIG = {
     admin: {
@@ -56,7 +59,7 @@ const COMMAND_CONFIG = {
             },
         } satisfies TCommandOptionHandlers<typeof adminCommandCommandRegistrationData, TAdminCommand<never>>,
     },
-    lfg: {
+    [kickConfig.route[0]]: {
         accessChecks: [checkGuildAccess],
         wrapCommand: runLfgFeatureCommand<never>,
         commands: {
@@ -65,7 +68,7 @@ const COMMAND_CONFIG = {
             "change-code": changeOwnedRoomCode,
             join: joinLfgRoom,
             transfer: transferOwnedRoom,
-            kick: kickFromOwnedRoom,
+            [kickConfig.route[1]]: compileUseCaseCommand(kickConfig),
             leave: leave,
             disband: disbandOwnedRoom,
             status: status,
@@ -95,9 +98,10 @@ const COMMAND_CONFIG = {
         commands: help,
         wrapCommand: (command: typeof help) => runPublicCommand({ command, mapOutcomeToMessage: helpMapper }),
     },
-    links: {
-        commands: links,
-        wrapCommand: (command: typeof links) => runPublicCommand({ command, mapOutcomeToMessage: linksMapper }),
+    [linksConfig.route[0]]: {
+        commands: () => linksConfig.handling.value,
+        wrapCommand: (command: () => typeof linksConfig.handling.value) =>
+            runPublicCommand({ command, mapOutcomeToMessage: linksMapper }),
     },
 } as const satisfies Record<TAllCommandRegistrationData["name"], TCommandRootConfig>;
 
