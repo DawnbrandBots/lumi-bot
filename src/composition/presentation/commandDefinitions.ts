@@ -1,3 +1,14 @@
+import type { TAdminResult } from "../../application/admin/types.ts";
+import {
+    ADMIN_ACTION_ADD,
+    ADMIN_ACTION_CLEAR,
+    ADMIN_ACTION_REMOVE,
+    ADMIN_ACTION_SET,
+} from "../../presentation/discord/commands/admin/constants.ts";
+import { EAdminRouteKind } from "./commandDefinitions/adminRouteKind.ts";
+import routeLfgChannel from "./commandDefinitions/routeLfgChannel.ts";
+import routeLfgRole from "./commandDefinitions/routeLfgRole.ts";
+import routeLfgRolePingCooldown from "./commandDefinitions/routeLfgRolePingCooldown.ts";
 import { ELfgResultKind } from "../../application/lfg/types.ts";
 import {
     EAdminCommandResultKind,
@@ -16,6 +27,9 @@ import type { TCommandInteraction } from "../../presentation/discord/eventHandle
 import type { TGuildCommandInteraction } from "../../presentation/discord/commands/types.ts";
 
 export enum ECommand {
+    ADMIN_LFG_ROLE_PING_COOLDOWN = "ADMIN_LFG_ROLE_PING_COOLDOWN",
+    ADMIN_LFG_ROLE = "ADMIN_LFG_ROLE",
+    ADMIN_LFG_CHANNEL = "ADMIN_LFG_CHANNEL",
     LFG_KICK = "LFG_KICK",
     LINKS = "LINKS",
     LFG_CHANGE_CODE = "LFG_CHANGE_CODE",
@@ -42,6 +56,12 @@ export enum ECommand {
 }
 
 export enum EUseCase {
+    ADMIN_SET_LFG_ROLE_PING_COOLDOWN = "ADMIN_SET_LFG_ROLE_PING_COOLDOWN",
+    ADMIN_SET_LFG_CHANNEL = "ADMIN_SET_LFG_CHANNEL",
+    ADMIN_REMOVE_LFG_ROLE = "ADMIN_REMOVE_LFG_ROLE",
+    ADMIN_CLEAR_LFG_ROLE_PING_COOLDOWN = "ADMIN_CLEAR_LFG_ROLE_PING_COOLDOWN",
+    ADMIN_CLEAR_LFG_CHANNEL = "ADMIN_CLEAR_LFG_CHANNEL",
+    ADMIN_ADD_LFG_ROLE = "ADMIN_ADD_LFG_ROLE",
     LFG_KICK_PLAYER_FROM_OWNED_ROOM = "LFG_KICK_PLAYER_FROM_OWNED_ROOM",
     ADMIN_GET_GUILD_CONFIG = "ADMIN_GET_GUILD_CONFIG",
     LFG_CHANGE_OWNED_ROOM_CODE = "LFG_CHANGE_OWNED_ROOM_CODE",
@@ -60,14 +80,26 @@ export enum EUseCase {
     LFG_TRANSFER_OWNED_ROOM_TO_PLAYER = "LFG_TRANSFER_OWNED_ROOM_TO_PLAYER",
     LFG_TRANSFER_ROOM_TO_PLAYER = "LFG_TRANSFER_ROOM_TO_PLAYER",
     SEARCH_RESOLVE_SEARCH_INPUT = "SEARCH_RESOLVE_SEARCH_INPUT",
+    LFG_GET_ROOM_LIST = "LFG_GET_ROOM_LIST",
+    LFG_MOVE_PLAYER_TO_ROOM_BY_ID = "LFG_MOVE_PLAYER_TO_ROOM_BY_ID",
+    SEARCH_SUGGEST_SEARCH_RESULTS = "SEARCH_SUGGEST_SEARCH_RESULTS",
 }
 
 export enum ECommandHandlingKind {
     USE_CASE = "USE_CASE",
     CONST = "CONST",
+    ROUTING = "ROUTING",
 }
 
 const USE_CASE_LOOKUP = {
+    [EUseCase.ADMIN_SET_LFG_ROLE_PING_COOLDOWN]: (useCases: TApplicationUseCases) =>
+        useCases.admin.setLfgRolePingCooldown,
+    [EUseCase.ADMIN_SET_LFG_CHANNEL]: (useCases: TApplicationUseCases) => useCases.admin.setLfgChannel,
+    [EUseCase.ADMIN_REMOVE_LFG_ROLE]: (useCases: TApplicationUseCases) => useCases.admin.removeLfgRole,
+    [EUseCase.ADMIN_CLEAR_LFG_ROLE_PING_COOLDOWN]: (useCases: TApplicationUseCases) =>
+        useCases.admin.clearLfgRolePingCooldown,
+    [EUseCase.ADMIN_CLEAR_LFG_CHANNEL]: (useCases: TApplicationUseCases) => useCases.admin.clearLfgChannel,
+    [EUseCase.ADMIN_ADD_LFG_ROLE]: (useCases: TApplicationUseCases) => useCases.admin.addLfgRole,
     [EUseCase.LFG_KICK_PLAYER_FROM_OWNED_ROOM]: (useCases: TApplicationUseCases) =>
         useCases.lfg.kickPlayerFromOwnedRoom,
     [EUseCase.ADMIN_GET_GUILD_CONFIG]: (useCases: TApplicationUseCases) => useCases.admin.getGuildConfig,
@@ -88,6 +120,9 @@ const USE_CASE_LOOKUP = {
         useCases.lfg.transferOwnedRoomToPlayer,
     [EUseCase.LFG_TRANSFER_ROOM_TO_PLAYER]: (useCases: TApplicationUseCases) => useCases.lfg.transferRoomToPlayer,
     [EUseCase.SEARCH_RESOLVE_SEARCH_INPUT]: (useCases: TApplicationUseCases) => useCases.search.resolveSearchInput,
+    [EUseCase.LFG_GET_ROOM_LIST]: (useCases: TApplicationUseCases) => useCases.lfg.getRoomList,
+    [EUseCase.LFG_MOVE_PLAYER_TO_ROOM_BY_ID]: (useCases: TApplicationUseCases) => useCases.lfg.movePlayerToRoomById,
+    [EUseCase.SEARCH_SUGGEST_SEARCH_RESULTS]: (useCases: TApplicationUseCases) => useCases.search.suggestSearchResults,
 } satisfies Record<EUseCase, (useCases: TApplicationUseCases) => unknown>;
 
 type TUseCases = { [Kind in EUseCase]: ReturnType<(typeof USE_CASE_LOOKUP)[Kind]> };
@@ -129,23 +164,56 @@ export type TInputAtRoute<Route extends TCommandRoute> = Route extends readonly 
       >
     : never;
 
+export type TUseCaseHandling<Input, Kind extends EUseCase, Outcome> = {
+    readonly kind: ECommandHandlingKind.USE_CASE;
+    readonly useCase: Kind;
+    readonly argumentMapper: (input: Input) => TUseCaseArguments[Kind];
+    readonly resultMapper?: (arg: { readonly input: Input; readonly result: TUseCaseResults[Kind] }) => Outcome;
+};
+
 export type TUseCaseCommand<Route extends TCommandRoute, Kind extends EUseCase, Outcome> = {
     readonly route: Route;
+    readonly handling: TUseCaseHandling<TInputAtRoute<Route>, Kind, Outcome>;
+};
+
+export type TConstHandling<Outcome> = {
+    readonly kind: ECommandHandlingKind.CONST;
+    readonly value: Outcome;
+};
+
+export type TRoutedUseCaseHandling<Input, Kind extends EUseCase, Outcome> = TUseCaseHandling<Input, Kind, Outcome> &
+    Required<Pick<TUseCaseHandling<Input, Kind, Outcome>, "resultMapper">>;
+
+export type TSelectedRoute = TCommandInput<TCommandInteraction, object> & { readonly kind: string };
+
+export type TRoutingCommand<Route extends TCommandRoute, Selected extends TSelectedRoute, Outcome> = {
+    readonly route: Route;
     readonly handling: {
-        readonly kind: ECommandHandlingKind.USE_CASE;
-        readonly useCase: Kind;
-        readonly argumentMapper: (input: TInputAtRoute<Route>) => TUseCaseArguments[Kind];
-        readonly resultMapper?: (arg: {
-            readonly input: TInputAtRoute<Route>;
-            readonly result: TUseCaseResults[Kind];
-        }) => Outcome;
+        readonly kind: ECommandHandlingKind.ROUTING;
+        readonly routeGetter: (input: TInputAtRoute<Route>) => Selected;
+        readonly handlers: {
+            readonly [Kind in Selected["kind"]]:
+                | TConstHandling<Outcome>
+                | {
+                      [UseCase in EUseCase]: TRoutedUseCaseHandling<
+                          Extract<Selected, { kind: Kind }>,
+                          UseCase,
+                          Outcome
+                      >;
+                  }[EUseCase];
+        };
     };
 };
 
 type TCommandDefinition = {
     readonly route: TCommandRoute;
     readonly handling:
-        | { readonly kind: ECommandHandlingKind.CONST; readonly value: { readonly kind: string } }
+        | TConstHandling<{ readonly kind: string }>
+        | {
+              readonly kind: ECommandHandlingKind.ROUTING;
+              readonly routeGetter: (input: never) => TSelectedRoute;
+              readonly handlers: object;
+          }
         | {
               readonly kind: ECommandHandlingKind.USE_CASE;
               readonly useCase: EUseCase;
@@ -153,6 +221,11 @@ type TCommandDefinition = {
               readonly resultMapper?: (arg: never) => { readonly kind: string };
           };
 };
+
+const adminApplicationResult = (arg: { readonly result: TAdminResult }): TAdminCommandOutcome => ({
+    kind: EAdminCommandResultKind.APPLICATION_RESULT,
+    result: arg.result,
+});
 
 export const COMMAND_DEFINITIONS = {
     [ECommand.LFG_KICK]: {
@@ -391,6 +464,160 @@ export const COMMAND_DEFINITIONS = {
     } satisfies TUseCaseCommand<
         readonly ["admin", "lfg", "show"],
         EUseCase.ADMIN_GET_GUILD_CONFIG,
+        TAdminCommandOutcome
+    >,
+    [ECommand.ADMIN_LFG_CHANNEL]: {
+        route: ["admin", "lfg", "channel"],
+        handling: {
+            kind: ECommandHandlingKind.ROUTING,
+            routeGetter: routeLfgChannel,
+            handlers: {
+                [EAdminRouteKind.HELP]: {
+                    kind: ECommandHandlingKind.USE_CASE,
+                    useCase: EUseCase.ADMIN_GET_GUILD_CONFIG,
+                    argumentMapper: (input) => ({ guildId: input.interaction.guildId }),
+                    resultMapper: (arg) => ({
+                        kind: EAdminCommandResultKind.CHANNEL_HELP,
+                        channel: arg.result.value?.lfgChannel,
+                    }),
+                },
+                [EAdminRouteKind.SET]: {
+                    kind: ECommandHandlingKind.USE_CASE,
+                    useCase: EUseCase.ADMIN_SET_LFG_CHANNEL,
+                    argumentMapper: (input) => ({
+                        guildId: input.interaction.guildId,
+                        channelId: input.options.channel.id,
+                    }),
+                    resultMapper: adminApplicationResult,
+                },
+                [EAdminRouteKind.CLEAR]: {
+                    kind: ECommandHandlingKind.USE_CASE,
+                    useCase: EUseCase.ADMIN_CLEAR_LFG_CHANNEL,
+                    argumentMapper: (input) => ({ guildId: input.interaction.guildId }),
+                    resultMapper: adminApplicationResult,
+                },
+                [EAdminRouteKind.INVALID_ACTION]: {
+                    kind: ECommandHandlingKind.CONST,
+                    value: {
+                        kind: EAdminCommandResultKind.INVALID_ACTION,
+                        actions: [ADMIN_ACTION_SET, ADMIN_ACTION_CLEAR],
+                    },
+                },
+                [EAdminRouteKind.MISSING_VALUE]: {
+                    kind: ECommandHandlingKind.CONST,
+                    value: { kind: EAdminCommandResultKind.MISSING_VALUE, value: "channel" },
+                },
+                [EAdminRouteKind.INVALID_OPTIONS]: {
+                    kind: ECommandHandlingKind.CONST,
+                    value: { kind: EAdminCommandResultKind.INVALID_OPTIONS },
+                },
+                [EAdminRouteKind.INVALID_CHANNEL_TYPE]: {
+                    kind: ECommandHandlingKind.CONST,
+                    value: { kind: EAdminCommandResultKind.INVALID_CHANNEL_TYPE },
+                },
+            },
+        },
+    } satisfies TRoutingCommand<
+        readonly ["admin", "lfg", "channel"],
+        ReturnType<typeof routeLfgChannel>,
+        TAdminCommandOutcome
+    >,
+    [ECommand.ADMIN_LFG_ROLE]: {
+        route: ["admin", "lfg", "role"],
+        handling: {
+            kind: ECommandHandlingKind.ROUTING,
+            routeGetter: routeLfgRole,
+            handlers: {
+                [EAdminRouteKind.HELP]: {
+                    kind: ECommandHandlingKind.USE_CASE,
+                    useCase: EUseCase.ADMIN_GET_GUILD_CONFIG,
+                    argumentMapper: (input) => ({ guildId: input.interaction.guildId }),
+                    resultMapper: (arg) => ({
+                        kind: EAdminCommandResultKind.ROLE_HELP,
+                        roles: arg.result.value?.lfgRoles.map((role) => role.role) ?? [],
+                    }),
+                },
+                [EAdminRouteKind.ADD]: {
+                    kind: ECommandHandlingKind.USE_CASE,
+                    useCase: EUseCase.ADMIN_ADD_LFG_ROLE,
+                    argumentMapper: (input) => ({ guildId: input.interaction.guildId, roleId: input.options.role.id }),
+                    resultMapper: adminApplicationResult,
+                },
+                [EAdminRouteKind.REMOVE]: {
+                    kind: ECommandHandlingKind.USE_CASE,
+                    useCase: EUseCase.ADMIN_REMOVE_LFG_ROLE,
+                    argumentMapper: (input) => ({ guildId: input.interaction.guildId, roleId: input.options.role.id }),
+                    resultMapper: adminApplicationResult,
+                },
+                [EAdminRouteKind.INVALID_ACTION]: {
+                    kind: ECommandHandlingKind.CONST,
+                    value: {
+                        kind: EAdminCommandResultKind.INVALID_ACTION,
+                        actions: [ADMIN_ACTION_ADD, ADMIN_ACTION_REMOVE],
+                    },
+                },
+                [EAdminRouteKind.MISSING_VALUE]: {
+                    kind: ECommandHandlingKind.CONST,
+                    value: { kind: EAdminCommandResultKind.MISSING_VALUE, value: "role" },
+                },
+                [EAdminRouteKind.INVALID_OPTIONS]: {
+                    kind: ECommandHandlingKind.CONST,
+                    value: { kind: EAdminCommandResultKind.INVALID_OPTIONS },
+                },
+            },
+        },
+    } satisfies TRoutingCommand<
+        readonly ["admin", "lfg", "role"],
+        ReturnType<typeof routeLfgRole>,
+        TAdminCommandOutcome
+    >,
+    [ECommand.ADMIN_LFG_ROLE_PING_COOLDOWN]: {
+        route: ["admin", "lfg", "role-ping-cooldown"],
+        handling: {
+            kind: ECommandHandlingKind.ROUTING,
+            routeGetter: routeLfgRolePingCooldown,
+            handlers: {
+                [EAdminRouteKind.HELP]: {
+                    kind: ECommandHandlingKind.USE_CASE,
+                    useCase: EUseCase.ADMIN_GET_GUILD_CONFIG,
+                    argumentMapper: (input) => ({ guildId: input.interaction.guildId }),
+                    resultMapper: (arg) => ({
+                        kind: EAdminCommandResultKind.COOLDOWN_HELP,
+                        minutes: arg.result.value?.lfgRolePingCooldownMinutes,
+                    }),
+                },
+                [EAdminRouteKind.SET]: {
+                    kind: ECommandHandlingKind.USE_CASE,
+                    useCase: EUseCase.ADMIN_SET_LFG_ROLE_PING_COOLDOWN,
+                    argumentMapper: (input) => ({ guildId: input.interaction.guildId, minutes: input.options.minutes }),
+                    resultMapper: adminApplicationResult,
+                },
+                [EAdminRouteKind.CLEAR]: {
+                    kind: ECommandHandlingKind.USE_CASE,
+                    useCase: EUseCase.ADMIN_CLEAR_LFG_ROLE_PING_COOLDOWN,
+                    argumentMapper: (input) => ({ guildId: input.interaction.guildId }),
+                    resultMapper: adminApplicationResult,
+                },
+                [EAdminRouteKind.INVALID_ACTION]: {
+                    kind: ECommandHandlingKind.CONST,
+                    value: {
+                        kind: EAdminCommandResultKind.INVALID_ACTION,
+                        actions: [ADMIN_ACTION_SET, ADMIN_ACTION_CLEAR],
+                    },
+                },
+                [EAdminRouteKind.MISSING_VALUE]: {
+                    kind: ECommandHandlingKind.CONST,
+                    value: { kind: EAdminCommandResultKind.MISSING_VALUE, value: "minutes" },
+                },
+                [EAdminRouteKind.INVALID_OPTIONS]: {
+                    kind: ECommandHandlingKind.CONST,
+                    value: { kind: EAdminCommandResultKind.INVALID_OPTIONS },
+                },
+            },
+        },
+    } satisfies TRoutingCommand<
+        readonly ["admin", "lfg", "role-ping-cooldown"],
+        ReturnType<typeof routeLfgRolePingCooldown>,
         TAdminCommandOutcome
     >,
 } as const satisfies Record<ECommand, TCommandDefinition>;

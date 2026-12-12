@@ -1,3 +1,4 @@
+import compileRoutingCommand from "./compileRoutingCommand.ts";
 import { COMMAND_DEFINITIONS, ECommand } from "./commandDefinitions.ts";
 import compileUseCaseCommand from "./compileUseCaseCommand.ts";
 import type { TAdminCommand } from "../../presentation/discord/commands/admin/types.ts";
@@ -8,9 +9,6 @@ import type { adminCommandCommandRegistrationData } from "../../presentation/dis
 import type { lfgCommandCommandRegistrationData } from "../../presentation/discord/commandRegistrationData/lfg.ts";
 import type { lfgManageCommandCommandRegistrationData } from "../../presentation/discord/commandRegistrationData/lfgManage.ts";
 import checkManageGuildPermission from "../../presentation/discord/commands/admin/checkManageGuildPermission.ts";
-import { lfgChannel } from "../../presentation/discord/commands/admin/lfg/channel.ts";
-import { lfgRole } from "../../presentation/discord/commands/admin/lfg/role.ts";
-import { lfgRolePingCooldown } from "../../presentation/discord/commands/admin/lfg/rolePingCooldown.ts";
 import checkGuildAccess from "../../presentation/discord/commands/checkGuildAccess.ts";
 import { runLfgFeatureCommand } from "../../presentation/discord/commands/runLfgFeatureCommand.ts";
 import { runLfgManageFeatureCommand } from "../../presentation/discord/commands/runLfgManageFeatureCommand.ts";
@@ -47,15 +45,18 @@ const configHelp = COMMAND_DEFINITIONS[ECommand.HELP];
 const configSearch = COMMAND_DEFINITIONS[ECommand.SEARCH];
 const configAdminLfgShow = COMMAND_DEFINITIONS[ECommand.ADMIN_LFG_SHOW];
 
+const configAdminLfgChannel = COMMAND_DEFINITIONS[ECommand.ADMIN_LFG_CHANNEL];
+const configAdminLfgRole = COMMAND_DEFINITIONS[ECommand.ADMIN_LFG_ROLE];
+const configAdminLfgRolePingCooldown = COMMAND_DEFINITIONS[ECommand.ADMIN_LFG_ROLE_PING_COOLDOWN];
 const COMMAND_CONFIG = {
     admin: {
         accessChecks: [checkGuildAccess, checkManageGuildPermission],
         wrapCommand: runAdminCommand<never>,
         commands: {
             lfg: {
-                channel: lfgChannel,
-                role: lfgRole,
-                "role-ping-cooldown": lfgRolePingCooldown,
+                [configAdminLfgChannel.route[2]]: compileRoutingCommand(configAdminLfgChannel),
+                [configAdminLfgRole.route[2]]: compileRoutingCommand(configAdminLfgRole),
+                [configAdminLfgRolePingCooldown.route[2]]: compileRoutingCommand(configAdminLfgRolePingCooldown),
                 [configAdminLfgShow.route[2]]: compileUseCaseCommand(configAdminLfgShow),
             },
         } satisfies TCommandOptionHandlers<typeof adminCommandCommandRegistrationData, TAdminCommand<never>>,

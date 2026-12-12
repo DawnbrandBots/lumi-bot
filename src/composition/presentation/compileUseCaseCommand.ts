@@ -1,6 +1,6 @@
+import executeUseCaseHandling from "./utils/executeUseCaseHandling.ts";
 import type { TCommandDependencies } from "../../presentation/discord/commands/types.ts";
 import {
-    USE_CASE_SELECTORS,
     type EUseCase,
     type TCommandRoute,
     type TInputAtRoute,
@@ -34,9 +34,6 @@ export default function compileUseCaseCommand<
     Kind extends EUseCase,
     Outcome = never,
 >(config: TUseCaseCommand<Route, Kind, Outcome>): TCompiledCommand<Route, TUseCaseResults[Kind] | Outcome> {
-    return async (dependencies, input) => {
-        const useCase = USE_CASE_SELECTORS[config.handling.useCase](dependencies.useCases);
-        const result = await useCase(config.handling.argumentMapper(input));
-        return config.handling.resultMapper ? config.handling.resultMapper({ input, result }) : result;
-    };
+    return (dependencies, input) =>
+        executeUseCaseHandling({ useCases: dependencies.useCases, input, handling: config.handling });
 }
