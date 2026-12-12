@@ -1339,6 +1339,11 @@ qified@^0.10.1:
   dependencies:
     hookified "^2.1.1"
 
+remeda@^2.62.4:
+  version "2.62.4"
+  resolved "https://registry.yarnpkg.com/remeda/-/remeda-2.62.4.tgz#fc488b0fba91ea6c0029d8135ff680d6b5eb7719"
+  integrity sha512-u0uEqb84MKrAEl8oiL98KI0BHT/6h64XlEFv2lg7FBHHMmsWp7FRhPeZo94fzP5UW9dmBgF+067KSwfRczOdoA==
+
 rolldown@~1.2.16:
   version "1.2.16"
   resolved "https://registry.yarnpkg.com/rolldown/-/rolldown-1.2.16.tgz#6c99aafa32361d578fbd945aeb43e533bb8f4c28"
