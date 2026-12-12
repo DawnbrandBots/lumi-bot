@@ -1,13 +1,12 @@
+import lfgResponder from "../../presentation/discord/responders/commands/lfg.ts";
 import type { TAllCommandRegistrationData } from "../../presentation/discord/commandRegistrationData.ts";
 import checkManageGuildPermission from "../../presentation/discord/commands/admin/checkManageGuildPermission.ts";
 import checkGuildAccess from "../../presentation/discord/commands/checkGuildAccess.ts";
-import { runLfgFeatureCommand } from "../../presentation/discord/commands/runLfgFeatureCommand.ts";
-import { runLfgManageFeatureCommand } from "../../presentation/discord/commands/runLfgManageFeatureCommand.ts";
 import helpMapper from "../../presentation/discord/mappers/help.ts";
 import linksMapper from "../../presentation/discord/mappers/links.ts";
-import runAdminCommand from "../../presentation/discord/responders/runAdminCommand.ts";
-import runPublicCommand from "../../presentation/discord/responders/runPublicCommand.ts";
-import runSearchCommand from "../../presentation/discord/responders/runSearchCommand.ts";
+import adminResponder from "../../presentation/discord/responders/commands/admin.ts";
+import publicResponder from "../../presentation/discord/responders/commands/public.ts";
+import searchResponder from "../../presentation/discord/responders/commands/search.ts";
 import { COMMAND_DEFINITIONS } from "./commandDefinitions.ts";
 import compileCommandTree from "./compileCommandTree.ts";
 import defineCommandRoots, { type TCommandRootConfig } from "./defineCommandRoots.ts";
@@ -17,27 +16,27 @@ const tree = compileCommandTree(COMMAND_DEFINITIONS);
 const COMMAND_CONFIG = {
     admin: {
         accessChecks: [checkGuildAccess, checkManageGuildPermission],
-        wrapCommand: runAdminCommand<never>,
+        respond: adminResponder,
         commands: tree.admin,
     },
     lfg: {
         accessChecks: [checkGuildAccess],
-        wrapCommand: runLfgFeatureCommand<never>,
+        respond: lfgResponder,
         commands: tree.lfg,
     },
     "lfg-manage": {
         accessChecks: [checkGuildAccess],
-        wrapCommand: runLfgManageFeatureCommand<never>,
+        respond: lfgResponder,
         commands: tree["lfg-manage"],
     },
-    search: { commands: tree.search, wrapCommand: runSearchCommand },
+    search: { commands: tree.search, respond: searchResponder },
     help: {
         commands: tree.help,
-        wrapCommand: (command: typeof tree.help) => runPublicCommand({ command, mapOutcomeToMessage: helpMapper }),
+        respond: publicResponder<Awaited<ReturnType<typeof tree.help>>>(helpMapper),
     },
     links: {
         commands: tree.links,
-        wrapCommand: (command: typeof tree.links) => runPublicCommand({ command, mapOutcomeToMessage: linksMapper }),
+        respond: publicResponder<Awaited<ReturnType<typeof tree.links>>>(linksMapper),
     },
 } as const satisfies Record<TAllCommandRegistrationData["name"], TCommandRootConfig>;
 

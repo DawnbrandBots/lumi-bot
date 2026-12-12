@@ -1,15 +1,16 @@
 import { expect, test, vi } from "vitest";
-import runPublicCommand from "../../../../../src/presentation/discord/responders/runPublicCommand.ts";
+import publicResponder from "../../../../../../src/presentation/discord/responders/commands/public.ts";
 
 test("maps the tagged outcome and replies with the mapped message", async () => {
     const outcome = { kind: "HELP" };
     const message = { content: "Help" };
     const mapOutcomeToMessage = vi.fn(() => message);
-    const handler = runPublicCommand({ command: () => outcome, mapOutcomeToMessage });
+    const handler = publicResponder(mapOutcomeToMessage);
     const reply = vi.fn();
-    await handler({} as Parameters<typeof handler>[0], {
-        interaction: { reply } as unknown as Parameters<typeof handler>[1]["interaction"],
-        options: {},
+    await handler({
+        dependencies: {} as Parameters<typeof handler>[0]["dependencies"],
+        interaction: { reply } as unknown as Parameters<typeof handler>[0]["interaction"],
+        outcome,
     });
 
     expect(mapOutcomeToMessage).toHaveBeenCalledExactlyOnceWith(outcome);

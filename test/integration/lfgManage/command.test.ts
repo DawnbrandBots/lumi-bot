@@ -1,9 +1,10 @@
 import {
-    ApplicationCommandOptionType, ChannelType,
+    ApplicationCommandOptionType,
+    ChannelType,
     MessageFlags,
     userMention,
     type ChatInputCommandInteraction,
-    type InteractionResponse
+    type InteractionResponse,
 } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../src/application/admin/types.ts";
@@ -220,6 +221,7 @@ describe("lfg-manage command", () => {
                 allowedMentions: { parse: [], users: [ADMIN_ID, "other-player"] },
             }),
         );
+        expect(fixture.lfgUseCases.pingRoom).toHaveBeenCalledBefore(fixture.getGuildConfig);
         expect(fixture.lfgUseCases.pingRoom).toHaveBeenCalledWith({
             guildId: GUILD_ID,
             code: ROOM_CODE,

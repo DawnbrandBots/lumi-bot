@@ -29,6 +29,12 @@ export type TCommandArgs = {
 
 export type TCommandDependencies = TCommandArgs;
 
+export type TOutcomeResponder<Interaction, Outcome> = (arg: {
+    readonly dependencies: TCommandDependencies;
+    readonly interaction: Interaction;
+    readonly outcome: Outcome;
+}) => MaybePromise<void>;
+
 export type TParsedCommandRunHandler<Interaction, Options extends object> = (
     dependencies: TCommandDependencies,
     input: TCommandInput<Interaction, Options>,

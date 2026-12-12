@@ -1,12 +1,15 @@
+import type { MaybePromise } from "../../utils/types.ts";
+import type { TCommandInput } from "../../presentation/discord/commands/options.types.ts";
 import type { APIApplicationCommandOption } from "discord.js";
 import runCheckedCommand from "../../presentation/discord/commands/runCheckedCommand.ts";
 import type {
     TCheckedInteraction,
     TCommandAccessCheck,
     TCommandRunHandler,
-    TParsedCommandRunHandler,
+    TCommandDependencies,
+    TOutcomeResponder,
 } from "../../presentation/discord/commands/types.ts";
-import getHandlerAtRoute, { type THandler, type THandlerTree } from "../utils/getHandlerAtRoute.ts";
+import getHandlerAtRoute, { type THandlerTree } from "../utils/getHandlerAtRoute.ts";
 
 export type TCommandRoot = (route: {
     readonly subcommandRoute: readonly string[];
@@ -15,21 +18,29 @@ export type TCommandRoot = (route: {
 
 export default function defineCommandRoot<
     const Checks extends readonly TCommandAccessCheck[],
-    Command extends THandler,
     Options extends object,
+    Outcome,
 >(arg: {
     readonly accessChecks: Checks;
-    readonly commands: THandlerTree<NoInfer<Command>>;
-    readonly wrapCommand: (command: Command) => TParsedCommandRunHandler<NoInfer<TCheckedInteraction<Checks>>, Options>;
+    readonly commands: THandlerTree<
+        (
+            dependencies: TCommandDependencies,
+            input: TCommandInput<NoInfer<TCheckedInteraction<Checks>>, Options>,
+        ) => MaybePromise<NoInfer<Outcome>>
+    >;
+    readonly respond: TOutcomeResponder<NoInfer<TCheckedInteraction<Checks>>, Outcome>;
 }): TCommandRoot {
     return (route) => {
-        const command = getHandlerAtRoute<Command>(arg.commands, route.subcommandRoute);
+        const command = getHandlerAtRoute(arg.commands, route.subcommandRoute);
         return (
             command &&
             runCheckedCommand<Checks, Options>({
                 optionDefinitions: route.optionDefinitions,
                 accessChecks: arg.accessChecks,
-                run: arg.wrapCommand(command),
+                run: async (dependencies, input) => {
+                    const outcome = await command(dependencies, input);
+                    await arg.respond({ dependencies, interaction: input.interaction, outcome });
+                },
             })
         );
     };
