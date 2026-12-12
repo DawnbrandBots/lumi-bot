@@ -205,7 +205,7 @@ export type TRoutingCommand<Route extends TCommandRoute, Selected extends TSelec
     };
 };
 
-type TCommandDefinition = {
+export type TCommandDefinition = {
     readonly route: TCommandRoute;
     readonly handling:
         | TConstHandling<{ readonly kind: string }>
