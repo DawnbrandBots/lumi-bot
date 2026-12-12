@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`mapAdminResultToMessage > LFG_CHANNEL_CLEARED 1`] = `
+exports[`applicationResult > LFG_CHANNEL_CLEARED 1`] = `
 {
   "embeds": [
     {
@@ -15,7 +15,7 @@ exports[`mapAdminResultToMessage > LFG_CHANNEL_CLEARED 1`] = `
 }
 `;
 
-exports[`mapAdminResultToMessage > LFG_CHANNEL_SET 1`] = `
+exports[`applicationResult > LFG_CHANNEL_SET 1`] = `
 {
   "embeds": [
     {
@@ -30,7 +30,7 @@ exports[`mapAdminResultToMessage > LFG_CHANNEL_SET 1`] = `
 }
 `;
 
-exports[`mapAdminResultToMessage > LFG_GET_CONFIG 1`] = `
+exports[`applicationResult > LFG_GET_CONFIG 1`] = `
 {
   "embeds": [
     {
@@ -58,7 +58,7 @@ exports[`mapAdminResultToMessage > LFG_GET_CONFIG 1`] = `
 }
 `;
 
-exports[`mapAdminResultToMessage > LFG_ROLE_ADDED 1`] = `
+exports[`applicationResult > LFG_ROLE_ADDED 1`] = `
 {
   "embeds": [
     {
@@ -73,7 +73,7 @@ exports[`mapAdminResultToMessage > LFG_ROLE_ADDED 1`] = `
 }
 `;
 
-exports[`mapAdminResultToMessage > LFG_ROLE_PING_COOLDOWN_SET 1`] = `
+exports[`applicationResult > LFG_ROLE_PING_COOLDOWN_SET 1`] = `
 {
   "embeds": [
     {
@@ -88,7 +88,7 @@ exports[`mapAdminResultToMessage > LFG_ROLE_PING_COOLDOWN_SET 1`] = `
 }
 `;
 
-exports[`mapAdminResultToMessage > LFG_ROLE_REMOVED 1`] = `
+exports[`applicationResult > LFG_ROLE_REMOVED 1`] = `
 {
   "embeds": [
     {

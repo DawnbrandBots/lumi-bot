@@ -31,9 +31,9 @@ import { runLfgFeatureCommand } from "../../presentation/discord/commands/runLfg
 import { runLfgManageFeatureCommand } from "../../presentation/discord/commands/runLfgManageFeatureCommand.ts";
 import { search } from "../../presentation/discord/commands/search.ts";
 import type { TCommandRunHandlers, TCommandRunRegistry } from "../../presentation/discord/commands/types.ts";
-import withAdminPermission from "../../presentation/discord/commands/withAdminPermission.ts";
 import helpMapper from "../../presentation/discord/mappers/help.ts";
 import linksMapper from "../../presentation/discord/mappers/links.ts";
+import runAdminCommand from "../../presentation/discord/responders/runAdminCommand.ts";
 import runPublicCommand from "../../presentation/discord/responders/runPublicCommand.ts";
 import runSearchCommand from "../../presentation/discord/responders/runSearchCommand.ts";
 
@@ -43,10 +43,10 @@ import runSearchCommand from "../../presentation/discord/responders/runSearchCom
 
 export const ADMIN_COMMANDS = {
     lfg: {
-        channel: withAdminPermission(lfgChannel),
-        role: withAdminPermission(lfgRole),
-        "role-ping-cooldown": withAdminPermission(lfgRolePingCooldown),
-        show: withAdminPermission(lfgShow),
+        channel: runAdminCommand(lfgChannel),
+        role: runAdminCommand(lfgRole),
+        "role-ping-cooldown": runAdminCommand(lfgRolePingCooldown),
+        show: runAdminCommand(lfgShow),
     },
 } satisfies TCommandRunHandlers<typeof adminCommandCommandRegistrationData>;
 

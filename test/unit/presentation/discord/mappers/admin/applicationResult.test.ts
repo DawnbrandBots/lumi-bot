@@ -1,9 +1,9 @@
 import { describe, expect, test } from "vitest";
 import { EAdminResultKind } from "../../../../../../src/application/admin/types.ts";
-import mapAdminResultToMessage from "../../../../../../src/presentation/discord/mappers/admin.ts";
+import applicationResult from "../../../../../../src/presentation/discord/mappers/admin/applicationResult.ts";
 import { CHANNEL_ID, ROLE_ID } from "./fixtures.ts";
 
-describe(mapAdminResultToMessage.name, () => {
+describe(applicationResult.name, () => {
     test.each([
         [
             EAdminResultKind.LFG_CHANNEL_SET,
@@ -51,6 +51,6 @@ describe(mapAdminResultToMessage.name, () => {
             },
         ],
     ] as const)("%s", (_, result) => {
-        expect(mapAdminResultToMessage(result)).toMatchSnapshot();
+        expect(applicationResult(result)).toMatchSnapshot();
     });
 });

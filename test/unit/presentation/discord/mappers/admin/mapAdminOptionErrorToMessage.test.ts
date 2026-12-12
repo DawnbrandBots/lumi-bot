@@ -1,27 +1,26 @@
 import { describe, expect, test } from "vitest";
 import { EAdminResultKind } from "../../../../../../src/application/admin/types.ts";
-import mapAdminResultToMessage, {
-    mapAdminInvalidOptionsToMessage,
-    mapAdminMissingValueToMessage,
-} from "../../../../../../src/presentation/discord/mappers/admin.ts";
+import { EAdminCommandResultKind } from "../../../../../../src/presentation/discord/commands/admin/outcome.types.ts";
+import admin from "../../../../../../src/presentation/discord/mappers/admin.ts";
 
 describe("admin option error messages", () => {
-    test.each(["Missing channel", "Missing role"])("maps missing value: %s", (message) => {
-        expect(mapAdminMissingValueToMessage(message)).toMatchSnapshot();
+    test.each(["channel", "role"] as const)("maps missing value: Missing %s", (value) => {
+        expect(admin({ kind: EAdminCommandResultKind.MISSING_VALUE, value })).toMatchSnapshot();
     });
 
     test("maps invalid options", () => {
-        expect(mapAdminInvalidOptionsToMessage()).toMatchSnapshot();
+        expect(admin({ kind: EAdminCommandResultKind.INVALID_OPTIONS })).toMatchSnapshot();
     });
 
     test("maps invalid role options", () => {
-        expect(mapAdminInvalidOptionsToMessage()).toMatchSnapshot();
+        expect(admin({ kind: EAdminCommandResultKind.INVALID_OPTIONS })).toMatchSnapshot();
     });
 
     test("maps everyone role error", () => {
         expect(
-            mapAdminResultToMessage({
-                kind: EAdminResultKind.LFG_ROLE_CANNOT_BE_EVERYONE,
+            admin({
+                kind: EAdminCommandResultKind.APPLICATION_RESULT,
+                result: { kind: EAdminResultKind.LFG_ROLE_CANNOT_BE_EVERYONE },
             }),
         ).toMatchSnapshot();
     });
