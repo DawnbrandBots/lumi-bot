@@ -1,3 +1,4 @@
+import executeResponsePlan from "../responsePlans/executeResponsePlan.ts";
 import type { APIApplicationCommandOption, InteractionReplyOptions } from "discord.js";
 import { MessageFlags } from "discord.js";
 import { createNegativeMessage } from "../message.ts";
@@ -21,7 +22,7 @@ export default function runCheckedCommand<
         for (const check of arg.accessChecks) {
             const access = check(interaction);
             if (!access.allowed) {
-                await interaction.reply(access.reply);
+                await executeResponsePlan({ interaction, plan: { replies: [access.reply] } });
                 return;
             }
         }
@@ -31,15 +32,22 @@ export default function runCheckedCommand<
             resolver: interaction.options,
         });
         if (parsed.kind === "INVALID_COMMAND_OPTIONS") {
-            await interaction.reply(
-                createNegativeMessage<InteractionReplyOptions>({
-                    embed: {
-                        title: "Invalid command options",
-                        description: parsed.issues.map((issue) => `- \`${issue.name}\`: ${issue.reason}`).join("\n"),
-                    },
-                    flags: MessageFlags.Ephemeral,
-                }),
-            );
+            await executeResponsePlan({
+                interaction,
+                plan: {
+                    replies: [
+                        createNegativeMessage<InteractionReplyOptions>({
+                            embed: {
+                                title: "Invalid command options",
+                                description: parsed.issues
+                                    .map((issue) => `- \`${issue.name}\`: ${issue.reason}`)
+                                    .join("\n"),
+                            },
+                            flags: MessageFlags.Ephemeral,
+                        }),
+                    ],
+                },
+            });
             return;
         }
 

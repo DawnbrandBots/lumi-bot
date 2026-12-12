@@ -1,3 +1,5 @@
+import { SHOW_RESPONSE_OPTION_NAME } from "../../presentation/discord/commands/constants.ts";
+import executeResponsePlan from "../../presentation/discord/responsePlans/executeResponsePlan.ts";
 import type { MaybePromise } from "../../utils/types.ts";
 import type { TCommandInput } from "../../presentation/discord/commands/options.types.ts";
 import type { APIApplicationCommandOption } from "discord.js";
@@ -7,7 +9,7 @@ import type {
     TCommandAccessCheck,
     TCommandRunHandler,
     TCommandDependencies,
-    TOutcomeResponder,
+    TOutcomePlanner,
 } from "../../presentation/discord/commands/types.ts";
 import getHandlerAtRoute, { type THandlerTree } from "../utils/getHandlerAtRoute.ts";
 
@@ -28,7 +30,7 @@ export default function defineCommandRoot<
             input: TCommandInput<NoInfer<TCheckedInteraction<Checks>>, Options>,
         ) => MaybePromise<NoInfer<Outcome>>
     >;
-    readonly respond: TOutcomeResponder<NoInfer<TCheckedInteraction<Checks>>, Outcome>;
+    readonly plan: TOutcomePlanner<NoInfer<TCheckedInteraction<Checks>>, Outcome>;
 }): TCommandRoot {
     return (route) => {
         const command = getHandlerAtRoute(arg.commands, route.subcommandRoute);
@@ -39,7 +41,15 @@ export default function defineCommandRoot<
                 accessChecks: arg.accessChecks,
                 run: async (dependencies, input) => {
                     const outcome = await command(dependencies, input);
-                    await arg.respond({ dependencies, interaction: input.interaction, outcome });
+                    const showResponse =
+                        SHOW_RESPONSE_OPTION_NAME in input.options && input.options[SHOW_RESPONSE_OPTION_NAME] === true;
+                    const plan = await arg.plan({
+                        dependencies,
+                        interaction: input.interaction,
+                        outcome,
+                        showResponse,
+                    });
+                    await executeResponsePlan({ interaction: input.interaction, plan });
                 },
             })
         );

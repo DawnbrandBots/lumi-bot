@@ -1,3 +1,4 @@
+import type { TResponsePlan } from "../responsePlans/types.ts";
 import type { TCommandInput } from "./options.types.ts";
 /**
  * @file
@@ -29,11 +30,12 @@ export type TCommandArgs = {
 
 export type TCommandDependencies = TCommandArgs;
 
-export type TOutcomeResponder<Interaction, Outcome> = (arg: {
+export type TOutcomePlanner<Interaction, Outcome> = (arg: {
     readonly dependencies: TCommandDependencies;
     readonly interaction: Interaction;
     readonly outcome: Outcome;
-}) => MaybePromise<void>;
+    readonly showResponse: boolean;
+}) => MaybePromise<TResponsePlan>;
 
 export type TParsedCommandRunHandler<Interaction, Options extends object> = (
     dependencies: TCommandDependencies,

@@ -449,7 +449,6 @@ export const COMMAND_DEFINITIONS = {
             resultMapper: (arg) => ({
                 kind: ESearchCommandResultKind.APPLICATION_RESULT,
                 result: arg.result,
-                showResponse: arg.input.options.show_response === true,
             }),
         },
     } satisfies TUseCaseCommand<readonly ["search"], EUseCase.SEARCH_RESOLVE_SEARCH_INPUT, TSearchCommandOutcome>,

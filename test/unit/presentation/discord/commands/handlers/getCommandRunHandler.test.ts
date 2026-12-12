@@ -15,19 +15,20 @@ describe(getCommandRunHandler.name, () => {
         ["grouped subcommand", { commandName: "rooms", subcommand: "move", subcommandGroup: "admin" }, moveRun],
         ["unknown route", { commandName: "rooms", subcommand: "unknown" }, undefined],
     ] as const)("%s", async (_name, interactionOptions, expected) => {
-        const interaction = getMockChatInputInteraction(interactionOptions);
+        const reply = vi.fn();
+        const interaction = Object.assign(getMockChatInputInteraction(interactionOptions), { reply });
 
-        const respond = vi.fn();
+        const plan = vi.fn(() => ({ replies: [{ content: "ok" }] }) as const);
         const adapt =
             (command: TCommandRunHandler): TParsedCommandRunHandler<ChatInputCommandInteraction, object> =>
             (dependencies, input) =>
                 command(dependencies, input.interaction);
         const route = getCommandRunHandler({
-            help: defineCommandRoot({ accessChecks: [], commands: adapt(rootRun), respond }),
+            help: defineCommandRoot({ accessChecks: [], commands: adapt(rootRun), plan }),
             rooms: defineCommandRoot({
                 accessChecks: [],
                 commands: { find: adapt(findRun), admin: { move: adapt(moveRun) } },
-                respond,
+                plan,
             }),
         })(interaction);
         if (!expected) {
@@ -37,6 +38,12 @@ describe(getCommandRunHandler.name, () => {
         const dependencies = {} as Parameters<TCommandRunHandler>[0];
         await route?.(dependencies, interaction);
         expect(expected).toHaveBeenCalledExactlyOnceWith(dependencies, interaction);
-        expect(respond).toHaveBeenCalledExactlyOnceWith({ dependencies, interaction, outcome: undefined });
+        expect(plan).toHaveBeenCalledExactlyOnceWith({
+            dependencies,
+            interaction,
+            outcome: undefined,
+            showResponse: false,
+        });
+        expect(reply).toHaveBeenCalledExactlyOnceWith({ content: "ok" });
     });
 });

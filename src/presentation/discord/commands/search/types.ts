@@ -12,7 +12,6 @@ export enum ESearchCommandResultKind {
 export type TSearchCommandOutcome = {
     readonly kind: ESearchCommandResultKind.APPLICATION_RESULT;
     readonly result: Awaited<ReturnType<TCommandArgs["useCases"]["search"]["resolveSearchInput"]>>;
-    readonly showResponse: boolean;
 };
 
 export type TSearchCommandArgs = TCommandArgs;

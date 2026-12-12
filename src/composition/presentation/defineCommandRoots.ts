@@ -5,7 +5,7 @@ import type {
     TCheckedInteraction,
     TCommandAccessCheck,
     TCommandDependencies,
-    TOutcomeResponder,
+    TOutcomePlanner,
 } from "../../presentation/discord/commands/types.ts";
 import type { THandler, THandlerTree } from "../utils/getHandlerAtRoute.ts";
 import defineCommandRoot, { type TCommandRoot } from "./defineCommandRoot.ts";
@@ -13,13 +13,13 @@ import defineCommandRoot, { type TCommandRoot } from "./defineCommandRoot.ts";
 export type TCommandRootConfig = {
     readonly accessChecks?: readonly TCommandAccessCheck[];
     readonly commands: THandlerTree<THandler>;
-    readonly respond: TOutcomeResponder<never, never>;
+    readonly plan: TOutcomePlanner<never, never>;
 };
 
 type TRootInteraction<Config extends TCommandRootConfig> = TCheckedInteraction<
     Config extends { readonly accessChecks: infer Checks extends readonly TCommandAccessCheck[] } ? Checks : readonly []
 >;
-type TRootOutcome<Config extends TCommandRootConfig> = Parameters<Config["respond"]>[0]["outcome"];
+type TRootOutcome<Config extends TCommandRootConfig> = Parameters<Config["plan"]>[0]["outcome"];
 
 type TValidatedRoot<Config extends TCommandRootConfig> = {
     readonly commands: THandlerTree<
@@ -28,7 +28,7 @@ type TValidatedRoot<Config extends TCommandRootConfig> = {
             input: TCommandInput<TRootInteraction<Config>, never>,
         ) => MaybePromise<TRootOutcome<Config>>
     >;
-    readonly respond: TOutcomeResponder<TRootInteraction<Config>, TRootOutcome<Config>>;
+    readonly plan: TOutcomePlanner<TRootInteraction<Config>, TRootOutcome<Config>>;
 };
 
 export default function defineCommandRoots<const Config extends Readonly<Record<string, TCommandRootConfig>>>(

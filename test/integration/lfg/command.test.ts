@@ -312,6 +312,7 @@ describe("lfg command", () => {
         const command = getCommand({ result: POSITIVE_RESULT, channel: null });
         const { interaction, reply } = getInteractionFixture({
             channelId: OTHER_CHANNEL_ID,
+            subcommand: "status",
             showResponse: true,
         });
 

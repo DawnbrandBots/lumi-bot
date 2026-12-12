@@ -2,7 +2,8 @@ import type { MessageComponentInteraction } from "discord.js";
 import type { PickDeep } from "type-fest";
 import type { TApplicationUseCases } from "../../../../application/useCases.types.ts";
 import { LFG_JOIN_BUTTON_ID_PREFIX } from "../../commands/lfg/constants.ts";
-import { lfgResponder } from "../../responders/lfg.ts";
+import planLfg from "../../responsePlans/lfg.ts";
+import executeResponsePlan from "../../responsePlans/executeResponsePlan.ts";
 
 export type THandleComponentInteraction = (interaction: MessageComponentInteraction) => Promise<void>;
 
@@ -22,7 +23,8 @@ export async function handleComponentInteraction(arg: {
             roomId,
         });
         const { value: guildConfig } = await arg.useCases.admin.getGuildConfig({ guildId: arg.interaction.guildId });
-        await lfgResponder({ guildConfig, interaction: arg.interaction, result });
+        const plan = planLfg({ guildConfig, interaction: arg.interaction, result, showResponse: false });
+        await executeResponsePlan({ interaction: arg.interaction, plan });
         return;
     }
     // TODO: this should be reported in another PR

@@ -7,7 +7,7 @@ import { MessageFlags, PermissionFlagsBits } from "discord.js";
 import { expect, test, vi } from "vitest";
 import { EAdminCommandResultKind } from "../../../../../../src/presentation/discord/commands/admin/outcome.types.ts";
 import type { TAdminCommand } from "../../../../../../src/presentation/discord/commands/admin/types.ts";
-import adminResponder from "../../../../../../src/presentation/discord/responders/commands/admin.ts";
+import adminPlanner from "../../../../../../src/presentation/discord/responsePlans/commands/admin.ts";
 
 export const cases = [
     {
@@ -27,7 +27,7 @@ test.each(cases)("sends one private denial $name", async (entry) => {
     const root = defineCommandRoot({
         accessChecks: [checkGuildAccess, checkManageGuildPermission],
         commands: command,
-        respond: adminResponder,
+        plan: adminPlanner,
     });
     const reply = vi.fn();
     const has = vi.fn((permission: bigint) => permission === PermissionFlagsBits.ManageGuild && entry.input.allowed);
