@@ -6120,5 +6120,140 @@
         }
       ]
     }
+  },
+  {
+    "id": "WIND_SELF_EDGE_EX",
+    "name": "Wind Self Edge EX",
+    "disciple": "VIM",
+    "role": "EX",
+    "uses": null,
+    "cast": {
+      "kind": "NORMAL",
+      "cooldown": 5,
+      "shape": "1_TILE",
+      "effects": [
+        {
+          "kind": "DAMAGE",
+          "amount": {
+            "base": 60,
+            "unit": { "kind": "FIXED" }
+          },
+          "color": "GREEN",
+          "target": "ANY"
+        },
+        {
+          "kind": "STATUS",
+          "effect": {
+            "kind": "STAT",
+            "statChange": "INCREASE",
+            "amount": {
+              "base": 30,
+              "unit": { "kind": "PERCENT", "stat": "ATK" }
+            },
+            "stat": "ATK"
+          },
+          "target": "SELF"
+        }
+      ]
+    }
+  },
+  {
+    "id": "HEAL_SHIELD_PLUS_ARMORED",
+    "name": "Heal Shield + Armored",
+    "disciple": "VIM",
+    "role": "LIGHT",
+    "uses": null,
+    "onlyFor": ["movementType", "ARMORED"],
+    "cast": {
+      "kind": "NORMAL",
+      "cooldown": 4,
+      "shape": "1_TILE",
+      "effects": [
+        {
+          "kind": "HEAL",
+          "amount": {
+            "base": 60,
+            "unit": { "kind": "FIXED" }
+          },
+          "target": "ANY"
+        },
+        {
+          "kind": "STATUS",
+          "effect": {
+            "kind": "STAT",
+            "statChange": "DECREASE",
+            "duration": 3,
+            "amount": {
+              "base": 30,
+              "unit": { "kind": "PERCENT", "stat": "RECEIVED_WEAPON_DAMAGE" }
+            },
+            "stat": "RECEIVED_WEAPON_DAMAGE"
+          },
+          "target": "ANY"
+        }
+      ]
+    }
+  },
+  {
+    "id": "DARK_SELF_FRAGILITY_HEAL",
+    "name": "Dark Self Fragility Heal",
+    "disciple": "VIM",
+    "role": "SHADOW",
+    "uses": 1,
+    "cast": {
+      "kind": "NORMAL",
+      "cooldown": 5,
+      "shape": "1_TILE",
+      "effects": [
+        {
+          "kind": "STATUS",
+          "effect": {
+            "kind": "STAT",
+            "statChange": "DECREASE",
+            "amount": {
+              "base": 30,
+              "unit": { "kind": "PERCENT", "stat": "HP" },
+              "scalingStrategyOverride": "NONE"
+            },
+            "stat": "HP"
+          },
+          "target": "SELF"
+        },
+        {
+          "kind": "HEAL",
+          "amount": {
+            "base": 200,
+            "unit": { "kind": "FIXED" }
+          },
+          "target": "SELF"
+        }
+      ]
+    }
+  },
+  {
+    "id": "DARK_WIND_SLASH_PLUS_AXE",
+    "name": "Dark Wind Slash + Axe",
+    "disciple": "VIM",
+    "role": "SHADOW",
+    "uses": null,
+    "onlyFor": ["weaponType", "AXE"],
+    "cast": {
+      "kind": "NORMAL",
+      "cooldown": 4,
+      "countdown": 2,
+      "shape": "1_TILE",
+      "effects": [
+        {
+          "kind": "DAMAGE",
+          "amount": {
+            "base": 170,
+            "unit": { "kind": "PERCENT", "stat": "ATK" },
+            "scalingStrategyOverride": "ADDITIVE_FIXED_5"
+          },
+          "color": "GREEN",
+          "target": "ANY"
+        }
+      ]
+    }
   }
 ]

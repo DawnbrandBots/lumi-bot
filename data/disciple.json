@@ -448,5 +448,15 @@
     "weaponType": "LANCE",
     "prfWeapon": "WING_SPEAR_PLUS",
     "shadowMusic": "BETRAYAL_MYSTERY_OF_THE_EMBLEM"
+  },
+  {
+    "id": "VIM",
+    "name": "Vim",
+    "epithet": "Abyss Farer",
+    "description": "A mercenary of the high seas. While Vim is a man of few words, his love for Holtz requires no explanation.",
+    "movementType": "ARMORED",
+    "weaponType": "AXE",
+    "prfWeapon": "SECOND_S_AXE_PLUS",
+    "shadowMusic": "BETRAYAL_AN_ISLAND_APART"
   }
 ]
