@@ -31,7 +31,7 @@ describe("/lfg-manage create", () => {
         expect(reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: MessageFlags.Ephemeral,
-                embeds: [expect.objectContaining({ description: "LFG management is only available in servers." })],
+                embeds: [expect.objectContaining({ description: "`/lfg-manage` is only available in servers." })],
             }),
         );
         expect(getGuildConfig).not.toHaveBeenCalled();

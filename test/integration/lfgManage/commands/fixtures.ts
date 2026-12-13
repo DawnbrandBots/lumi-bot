@@ -50,6 +50,7 @@ export function getInteractionFixture({
     const channelFetch = vi.fn().mockResolvedValue({ type: ChannelType.GuildText, send });
     const reply = vi.fn().mockResolvedValue(REPLY);
     const interaction = {
+        commandName: "lfg-manage",
         guildId,
         inGuild: vi.fn().mockReturnValue(guildId !== null),
         channelId,

@@ -9,8 +9,3 @@ export type TLfgCommandBase<ArgPaths extends Paths<TLfgCommandArgs>, Return = Ma
     arg: PickDeep<TLfgCommandArgs, ArgPaths>,
     interaction: TGuildCommandInteraction,
 ) => Return;
-
-export type TLfgFeatureCommand<Dependencies = TLfgCommandArgs> = (
-    arg: Dependencies,
-    interaction: TGuildCommandInteraction,
-) => MaybePromise<TLfgPresentationResult>;
