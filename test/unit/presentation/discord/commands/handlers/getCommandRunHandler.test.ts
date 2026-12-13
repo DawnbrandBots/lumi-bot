@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { COMMANDS } from "../../../../../../src/composition/presentation/commands.ts";
+import getCommandRoute from "../../../../../../src/composition/presentation/getCommandRoute.ts";
 import getCommandRunHandler from "../../../../../../src/composition/presentation/getCommandRunHandler.ts";
 import type { TCommandRunHandler } from "../../../../../../src/presentation/discord/commands/types.ts";
 import { commandHandlers, findRun, getMockChatInputInteraction, moveRun, rootRun } from "./fixtures.ts";
@@ -13,7 +14,7 @@ describe(getCommandRunHandler.name, () => {
     ] as const)("%s", (_name, interactionOptions, expected) => {
         const interaction = getMockChatInputInteraction(interactionOptions);
 
-        expect(getCommandRunHandler(commandHandlers)(interaction)).toBe(expected);
+        expect(getCommandRunHandler(commandHandlers)(getCommandRoute(interaction))).toBe(expected);
     });
 });
 
@@ -56,7 +57,7 @@ describe("registered command routing", () => {
         "%s / %s / %s resolves to its registered handler",
         (commandName, subcommand, subcommandGroup, expected) => {
             const interaction = getMockChatInputInteraction({ commandName, subcommand, subcommandGroup });
-            expect(getCommandRunHandler(COMMANDS)(interaction)).toBe(expected);
+            expect(getCommandRunHandler(COMMANDS)(getCommandRoute(interaction))).toBe(expected);
         },
     );
 });
