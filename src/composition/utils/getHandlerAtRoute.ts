@@ -11,13 +11,13 @@ function isHandlerMap<Handler extends THandler>(
     return typeof value === "object" && value !== null;
 }
 
-export default function getHandlerAtRoute<Handler extends THandler>(
-    tree: THandlerTree<Handler>,
-    route: readonly string[],
-): Handler | undefined {
-    let current: THandlerTree<Handler> | undefined = tree;
+export default function getHandlerAtRoute<Handler extends THandler>(arg: {
+    readonly tree: THandlerTree<Handler>;
+    readonly route: readonly string[];
+}): Handler | undefined {
+    let current: THandlerTree<Handler> | undefined = arg.tree;
 
-    for (const part of route) {
+    for (const part of arg.route) {
         if (!isHandlerMap(current)) {
             return undefined;
         }

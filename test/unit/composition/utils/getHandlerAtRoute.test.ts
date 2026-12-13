@@ -21,7 +21,7 @@ export const cases = [
 ] as const;
 
 test.each(cases)("$name", ({ input, expected }) => {
-    expect(getHandlerAtRoute(handlers, input)).toBe(expected);
+    expect(getHandlerAtRoute({ tree: handlers, route: input })).toBe(expected);
 });
 
 describe("registered command routing", () => {
@@ -60,6 +60,6 @@ describe("registered command routing", () => {
         [["admin", "unknown", "channel"], undefined],
         [["admin", "lfg", "unknown"], undefined],
     ] as const)("%j resolves to its registered handler", (route, expected) => {
-        expect(getHandlerAtRoute(COMMANDS, route)).toBe(expected);
+        expect(getHandlerAtRoute({ tree: COMMANDS, route })).toBe(expected);
     });
 });

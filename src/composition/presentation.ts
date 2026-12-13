@@ -36,14 +36,17 @@ export function composePresentation({ useCases }: { readonly useCases: TApplicat
 
     const getCommandRunHandler: TBuiltCommandRunHandlerGetter = (interaction) => {
         const commandRoute = getCommandRoute(interaction);
-        const command = getHandlerAtRoute(COMMANDS, commandRoute);
+        const command = getHandlerAtRoute({ tree: COMMANDS, route: commandRoute });
         // TODO: not sure buildDependentFunction is even needed here?
         return command ? buildDependentFunction(presentationDependencies, command) : undefined;
     };
 
     const getAutocompleteHandler: TAutocompleteHandlerGetter<TBuiltCommandAutocompleteHandler> = (interaction) => {
         const route = getAutocompleteRoute(interaction);
-        const autocomplete = getHandlerAtRoute<TCommandAutocompleteHandler<TCommandDependencies>>(AUTOCOMPLETE, route);
+        const autocomplete = getHandlerAtRoute<TCommandAutocompleteHandler<TCommandDependencies>>({
+            tree: AUTOCOMPLETE,
+            route,
+        });
         return autocomplete ? buildDependentFunction(presentationDependencies, autocomplete) : undefined;
     };
 
