@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`mapLfgResultToMessageBase > maps 'already in a room' 1`] = `
+exports[`mapLfgResultToMessageBase > maps already in a room 1`] = `
 {
   "embeds": [
     {
@@ -12,7 +12,7 @@ exports[`mapLfgResultToMessageBase > maps 'already in a room' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'already in target room' 1`] = `
+exports[`mapLfgResultToMessageBase > maps already in target room 1`] = `
 {
   "embeds": [
     {
@@ -24,7 +24,7 @@ exports[`mapLfgResultToMessageBase > maps 'already in target room' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'cannot kick yourself' 1`] = `
+exports[`mapLfgResultToMessageBase > maps cannot kick yourself 1`] = `
 {
   "embeds": [
     {
@@ -36,7 +36,7 @@ exports[`mapLfgResultToMessageBase > maps 'cannot kick yourself' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'cannot transfer to yourself' 1`] = `
+exports[`mapLfgResultToMessageBase > maps cannot transfer to yourself 1`] = `
 {
   "embeds": [
     {
@@ -48,7 +48,7 @@ exports[`mapLfgResultToMessageBase > maps 'cannot transfer to yourself' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'empty room list' 1`] = `
+exports[`mapLfgResultToMessageBase > maps empty room list 1`] = `
 {
   "embeds": [
     {
@@ -65,7 +65,7 @@ No active rooms. :(
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'invalid room code' 1`] = `
+exports[`mapLfgResultToMessageBase > maps invalid room code 1`] = `
 {
   "embeds": [
     {
@@ -77,7 +77,7 @@ exports[`mapLfgResultToMessageBase > maps 'invalid room code' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'managed current owner selected for tr…' 1`] = `
+exports[`mapLfgResultToMessageBase > maps managed current owner selected for tran… 1`] = `
 {
   "embeds": [
     {
@@ -89,7 +89,7 @@ exports[`mapLfgResultToMessageBase > maps 'managed current owner selected for tr
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'managed ownership transfer' 1`] = `
+exports[`mapLfgResultToMessageBase > maps managed ownership transfer 1`] = `
 {
   "embeds": [
     {
@@ -101,7 +101,7 @@ exports[`mapLfgResultToMessageBase > maps 'managed ownership transfer' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'managed player already in a room' 1`] = `
+exports[`mapLfgResultToMessageBase > maps managed player already in a room 1`] = `
 {
   "embeds": [
     {
@@ -113,7 +113,7 @@ exports[`mapLfgResultToMessageBase > maps 'managed player already in a room' 1`]
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'managed player already in target room' 1`] = `
+exports[`mapLfgResultToMessageBase > maps managed player already in target room 1`] = `
 {
   "embeds": [
     {
@@ -125,31 +125,7 @@ exports[`mapLfgResultToMessageBase > maps 'managed player already in target room
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'managed player kick with ownership tr…' 1`] = `
-{
-  "embeds": [
-    {
-      "color": 5763719,
-      "description": "<@admin> kicked <@owner> from \`alpha\`. Ownership transferred to <@player-2>.",
-    },
-  ],
-  "kind": "POSITIVE",
-}
-`;
-
-exports[`mapLfgResultToMessageBase > maps 'managed player kick with room deletio…' 1`] = `
-{
-  "embeds": [
-    {
-      "color": 5763719,
-      "description": "<@admin> kicked <@owner> from \`alpha\`. Room deleted.",
-    },
-  ],
-  "kind": "POSITIVE",
-}
-`;
-
-exports[`mapLfgResultToMessageBase > maps 'managed player kick' 1`] = `
+exports[`mapLfgResultToMessageBase > maps managed player kick 1`] = `
 {
   "embeds": [
     {
@@ -161,31 +137,31 @@ exports[`mapLfgResultToMessageBase > maps 'managed player kick' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'managed player move with ownership tr…' 1`] = `
+exports[`mapLfgResultToMessageBase > maps managed player kick with ownership tran… 1`] = `
 {
   "embeds": [
     {
       "color": 5763719,
-      "description": "<@admin> moved <@owner> to room \`alpha\`. Ownership of \`beta\` transferred to <@player-2>.",
+      "description": "<@admin> kicked <@owner> from \`alpha\`. Ownership transferred to <@player-2>.",
     },
   ],
   "kind": "POSITIVE",
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'managed player move with room deletio…' 1`] = `
+exports[`mapLfgResultToMessageBase > maps managed player kick with room deletion … 1`] = `
 {
   "embeds": [
     {
       "color": 5763719,
-      "description": "<@admin> moved <@owner> to room \`alpha\`. Room \`beta\` deleted.",
+      "description": "<@admin> kicked <@owner> from \`alpha\`. Room deleted.",
     },
   ],
   "kind": "POSITIVE",
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'managed player move' 1`] = `
+exports[`mapLfgResultToMessageBase > maps managed player move 1`] = `
 {
   "embeds": [
     {
@@ -197,7 +173,31 @@ exports[`mapLfgResultToMessageBase > maps 'managed player move' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'managed player not in target room' 1`] = `
+exports[`mapLfgResultToMessageBase > maps managed player move with ownership tran… 1`] = `
+{
+  "embeds": [
+    {
+      "color": 5763719,
+      "description": "<@admin> moved <@owner> to room \`alpha\`. Ownership of \`beta\` transferred to <@player-2>.",
+    },
+  ],
+  "kind": "POSITIVE",
+}
+`;
+
+exports[`mapLfgResultToMessageBase > maps managed player move with room deletion … 1`] = `
+{
+  "embeds": [
+    {
+      "color": 5763719,
+      "description": "<@admin> moved <@owner> to room \`alpha\`. Room \`beta\` deleted.",
+    },
+  ],
+  "kind": "POSITIVE",
+}
+`;
+
+exports[`mapLfgResultToMessageBase > maps managed player not in target room 1`] = `
 {
   "embeds": [
     {
@@ -209,7 +209,7 @@ exports[`mapLfgResultToMessageBase > maps 'managed player not in target room' 1`
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'managed room code change' 1`] = `
+exports[`mapLfgResultToMessageBase > maps managed room code change 1`] = `
 {
   "embeds": [
     {
@@ -221,7 +221,7 @@ exports[`mapLfgResultToMessageBase > maps 'managed room code change' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'managed room creation' 1`] = `
+exports[`mapLfgResultToMessageBase > maps managed room creation 1`] = `
 {
   "embeds": [
     {
@@ -233,7 +233,7 @@ exports[`mapLfgResultToMessageBase > maps 'managed room creation' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'managed room disband' 1`] = `
+exports[`mapLfgResultToMessageBase > maps managed room disband 1`] = `
 {
   "embeds": [
     {
@@ -245,7 +245,7 @@ exports[`mapLfgResultToMessageBase > maps 'managed room disband' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'non-empty room list' 1`] = `
+exports[`mapLfgResultToMessageBase > maps non-empty room list 1`] = `
 {
   "embeds": [
     {
@@ -262,7 +262,7 @@ exports[`mapLfgResultToMessageBase > maps 'non-empty room list' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'not in a room' 1`] = `
+exports[`mapLfgResultToMessageBase > maps not in a room 1`] = `
 {
   "embeds": [
     {
@@ -274,7 +274,7 @@ exports[`mapLfgResultToMessageBase > maps 'not in a room' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'not room owner' 1`] = `
+exports[`mapLfgResultToMessageBase > maps not room owner 1`] = `
 {
   "embeds": [
     {
@@ -286,7 +286,7 @@ exports[`mapLfgResultToMessageBase > maps 'not room owner' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'ownership transferred' 1`] = `
+exports[`mapLfgResultToMessageBase > maps ownership transferred 1`] = `
 {
   "embeds": [
     {
@@ -298,7 +298,7 @@ exports[`mapLfgResultToMessageBase > maps 'ownership transferred' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'player kicked' 1`] = `
+exports[`mapLfgResultToMessageBase > maps player kicked 1`] = `
 {
   "embeds": [
     {
@@ -310,7 +310,7 @@ exports[`mapLfgResultToMessageBase > maps 'player kicked' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'player not in room' 1`] = `
+exports[`mapLfgResultToMessageBase > maps player not in room 1`] = `
 {
   "embeds": [
     {
@@ -322,7 +322,7 @@ exports[`mapLfgResultToMessageBase > maps 'player not in room' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'public room created' 1`] = `
+exports[`mapLfgResultToMessageBase > maps public room created 1`] = `
 {
   "components": [
     {
@@ -354,7 +354,7 @@ exports[`mapLfgResultToMessageBase > maps 'public room created' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'room already exists' 1`] = `
+exports[`mapLfgResultToMessageBase > maps room already exists 1`] = `
 {
   "embeds": [
     {
@@ -366,7 +366,7 @@ exports[`mapLfgResultToMessageBase > maps 'room already exists' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'room code changed' 1`] = `
+exports[`mapLfgResultToMessageBase > maps room code changed 1`] = `
 {
   "embeds": [
     {
@@ -378,7 +378,7 @@ exports[`mapLfgResultToMessageBase > maps 'room code changed' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'room created' 1`] = `
+exports[`mapLfgResultToMessageBase > maps room created 1`] = `
 {
   "embeds": [
     {
@@ -390,7 +390,7 @@ exports[`mapLfgResultToMessageBase > maps 'room created' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'room disbanded' 1`] = `
+exports[`mapLfgResultToMessageBase > maps room disbanded 1`] = `
 {
   "embeds": [
     {
@@ -402,7 +402,7 @@ exports[`mapLfgResultToMessageBase > maps 'room disbanded' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'room full' 1`] = `
+exports[`mapLfgResultToMessageBase > maps room full 1`] = `
 {
   "embeds": [
     {
@@ -414,7 +414,7 @@ exports[`mapLfgResultToMessageBase > maps 'room full' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'room joined with previous room context' 1`] = `
+exports[`mapLfgResultToMessageBase > maps room joined with previous room context 1`] = `
 {
   "embeds": [
     {
@@ -426,31 +426,7 @@ exports[`mapLfgResultToMessageBase > maps 'room joined with previous room contex
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'room left and deleted' 1`] = `
-{
-  "embeds": [
-    {
-      "color": 5763719,
-      "description": "<@owner> left \`alpha\`. Room deleted.",
-    },
-  ],
-  "kind": "POSITIVE",
-}
-`;
-
-exports[`mapLfgResultToMessageBase > maps 'room left and ownership transferred' 1`] = `
-{
-  "embeds": [
-    {
-      "color": 5763719,
-      "description": "<@owner> left \`alpha\`. Ownership transferred to <@player-1>",
-    },
-  ],
-  "kind": "POSITIVE",
-}
-`;
-
-exports[`mapLfgResultToMessageBase > maps 'room left' 1`] = `
+exports[`mapLfgResultToMessageBase > maps room left 1`] = `
 {
   "embeds": [
     {
@@ -462,7 +438,31 @@ exports[`mapLfgResultToMessageBase > maps 'room left' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'room not found' 1`] = `
+exports[`mapLfgResultToMessageBase > maps room left and deleted 1`] = `
+{
+  "embeds": [
+    {
+      "color": 5763719,
+      "description": "<@owner> left \`alpha\`. Room deleted.",
+    },
+  ],
+  "kind": "POSITIVE",
+}
+`;
+
+exports[`mapLfgResultToMessageBase > maps room left and ownership transferred 1`] = `
+{
+  "embeds": [
+    {
+      "color": 5763719,
+      "description": "<@owner> left \`alpha\`. Ownership transferred to <@player-1>",
+    },
+  ],
+  "kind": "POSITIVE",
+}
+`;
+
+exports[`mapLfgResultToMessageBase > maps room not found 1`] = `
 {
   "embeds": [
     {
@@ -474,7 +474,7 @@ exports[`mapLfgResultToMessageBase > maps 'room not found' 1`] = `
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'room referenced by button no longer e…' 1`] = `
+exports[`mapLfgResultToMessageBase > maps room referenced by button no longer exi… 1`] = `
 {
   "embeds": [
     {
@@ -486,7 +486,7 @@ exports[`mapLfgResultToMessageBase > maps 'room referenced by button no longer e
 }
 `;
 
-exports[`mapLfgResultToMessageBase > maps 'status with configured LFG channel' 1`] = `
+exports[`mapLfgResultToMessageBase > maps status with configured LFG channel 1`] = `
 {
   "embeds": [
     {
