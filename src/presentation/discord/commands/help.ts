@@ -1,4 +1,4 @@
-import { heading, inlineCode, unorderedList } from "discord.js";
+import { heading, inlineCode, MessageFlags, unorderedList } from "discord.js";
 import type { TCommandRunHandler } from "../commands/types.ts";
 import {
     DISCORD_BOT_DEVELOPMENT_FULL_MARKDOWN_SUPPORT,
@@ -7,6 +7,7 @@ import {
 } from "../constants.ts";
 import { createNeutralMessage } from "../message.ts";
 import allCommandRuntimeInfo from "../runtimeInfo.ts";
+import { SHOW_RESPONSE_OPTION_NAME } from "./constants.ts";
 
 const commandsStr = unorderedList(
     allCommandRuntimeInfo.map((runtimeInfo) => {
@@ -31,5 +32,9 @@ export const helpMessage = createNeutralMessage({
 });
 
 export const help: TCommandRunHandler = async function (_dependencies, interaction) {
-    await interaction.reply(helpMessage);
+    await interaction.reply(
+        interaction.options.getBoolean(SHOW_RESPONSE_OPTION_NAME)
+            ? helpMessage
+            : { ...helpMessage, flags: MessageFlags.Ephemeral },
+    );
 };
