@@ -20,7 +20,7 @@ import { handleMessageCreate } from "../presentation/discord/eventHandlers/messa
 import { createErrorMessage } from "../presentation/discord/message.ts";
 import { AUTOCOMPLETE } from "./presentation/autocomplete.ts";
 import { COMMANDS } from "./presentation/commands.ts";
-import getRawAutocompleteHandlerFromHandlers from "./presentation/getAutocompleteHandler.ts";
+import getAutocompleteRoute from "./presentation/getAutocompleteRoute.ts";
 import getCommandRoute from "./presentation/getCommandRoute.ts";
 import { buildDependentFunction } from "./utils/buildDependentFunctionsRecord.ts";
 import getHandlerAtRoute from "./utils/getHandlerAtRoute.ts";
@@ -41,10 +41,9 @@ export function composePresentation({ useCases }: { readonly useCases: TApplicat
         return command ? buildDependentFunction(presentationDependencies, command) : undefined;
     };
 
-    const getRawAutocompleteHandler =
-        getRawAutocompleteHandlerFromHandlers<TCommandAutocompleteHandler<TCommandDependencies>>(AUTOCOMPLETE);
     const getAutocompleteHandler: TAutocompleteHandlerGetter<TBuiltCommandAutocompleteHandler> = (interaction) => {
-        const autocomplete = getRawAutocompleteHandler(interaction);
+        const route = getAutocompleteRoute(interaction);
+        const autocomplete = getHandlerAtRoute<TCommandAutocompleteHandler<TCommandDependencies>>(AUTOCOMPLETE, route);
         return autocomplete ? buildDependentFunction(presentationDependencies, autocomplete) : undefined;
     };
 
