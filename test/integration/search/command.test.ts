@@ -5,8 +5,6 @@ import { composeApplication } from "../../../src/composition/application.ts";
 import { composeInfrastructure } from "../../../src/composition/infrastructure.ts";
 import { createSearchEngine } from "../../../src/composition/infrastructure/search.ts";
 import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
-import getCommandRunHandler from "../../../src/composition/presentation/getCommandRunHandler.ts";
-import { buildDependentFunctionsRecord } from "../../../src/composition/utils/buildDependentFunctionsRecord.ts";
 import type { TSearchIndexEntry } from "../../../src/domain/search/types.ts";
 import type { ISearchEngine } from "../../../src/infrastructure/search/types.ts";
 import { SEARCH_TERMS_OPTION_NAME } from "../../../src/presentation/discord/commands/search/constants.ts";
@@ -34,14 +32,7 @@ beforeAll(async () => {
         discord,
         useCaseMiddleware: withinTransaction,
     });
-    const getRawCommandRunHandler = getCommandRunHandler(COMMANDS);
-    searchCommand = (interaction) => {
-        const command = getRawCommandRunHandler(interaction);
-        if (!command) {
-            throw new Error("No run handler found for test interaction.");
-        }
-        return buildDependentFunctionsRecord({ useCases }, { command }).command(interaction);
-    };
+    searchCommand = (interaction) => COMMANDS.search({ useCases }, interaction);
 });
 
 afterAll(async () => {
@@ -74,10 +65,7 @@ describe("search command messages", () => {
         const reply = vi.fn();
         const followUp = vi.fn();
         const interaction = {
-            commandName: "search",
             options: {
-                getSubcommandGroup: () => null,
-                getSubcommand: () => null,
                 getString: (optionName: string) => (optionName === SEARCH_TERMS_OPTION_NAME ? name : null),
                 getBoolean: () => true,
             },

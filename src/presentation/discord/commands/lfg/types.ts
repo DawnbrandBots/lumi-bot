@@ -10,7 +10,7 @@ export type TLfgCommandBase<ArgPaths extends Paths<TLfgCommandArgs>, Return = Ma
     interaction: TGuildCommandInteraction,
 ) => Return;
 
-export type TLfgFeatureCommand = (
-    arg: TLfgCommandArgs,
+export type TLfgFeatureCommand<Dependencies = TLfgCommandArgs> = (
+    arg: Dependencies,
     interaction: TGuildCommandInteraction,
 ) => MaybePromise<TLfgPresentationResult>;
