@@ -29,7 +29,6 @@ export const enum EAdminResultKind {
     LFG_ROLE_LIMIT_REACHED = "LFG_ROLE_LIMIT_REACHED",
     LFG_ROLE_CANNOT_BE_EVERYONE = "LFG_ROLE_CANNOT_BE_EVERYONE",
     LFG_GET_CONFIG = "LFG_GET_CONFIG",
-    LFG_GET_ROLE_CONFIG = "LFG_GET_ROLE_CONFIG",
 }
 
 type TAdminResultValueByKind = {
@@ -40,7 +39,6 @@ type TAdminResultValueByKind = {
     [EAdminResultKind.LFG_ROLE_ALREADY_EXISTS]: { readonly role: string };
     [EAdminResultKind.LFG_ROLE_NOT_FOUND]: { readonly role: string };
     [EAdminResultKind.LFG_GET_CONFIG]: TAdminGuildConfig | null;
-    [EAdminResultKind.LFG_GET_ROLE_CONFIG]: TAdminLfgRoleConfig | null;
 } & {
     [
         _ in
@@ -72,10 +70,8 @@ export type TAdminResultTypes = {
     clearLfgChannel: TAdminResultOfKind<EAdminResultKind.LFG_CHANNEL_CLEARED>;
     clearLfgRolePingCooldown: TAdminResultOfKind<EAdminResultKind.LFG_ROLE_PING_COOLDOWN_CLEARED>;
     getGuildConfig: TAdminResultOfKind<EAdminResultKind.LFG_GET_CONFIG>;
-    getLfgRoleConfig: TAdminResultOfKind<EAdminResultKind.LFG_GET_ROLE_CONFIG>;
     removeLfgRole: TAdminResultOfKind<EAdminResultKind.LFG_ROLE_REMOVED | EAdminResultKind.LFG_ROLE_NOT_FOUND>;
     setLfgChannel: TAdminResultOfKind<EAdminResultKind.LFG_CHANNEL_SET>;
-    setLfgRoleLastPingedAt: void;
     setLfgRolePingCooldown: TAdminResultOfKind<EAdminResultKind.LFG_ROLE_PING_COOLDOWN_SET>;
 };
 

@@ -199,13 +199,6 @@ function mapAdminResultToMessage(result: TAdminResult) {
                 },
                 flags: [MessageFlags.Ephemeral],
             });
-        case EAdminResultKind.LFG_GET_ROLE_CONFIG:
-            return createNeutralMessage<InteractionReplyOptions>({
-                embed: {
-                    description: result.value ? roleMention(result.value.role) : ADMIN_LFG_ROLE_NO_VALUE,
-                },
-                flags: [MessageFlags.Ephemeral],
-            });
     }
 }
 

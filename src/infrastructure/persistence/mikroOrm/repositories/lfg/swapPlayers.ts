@@ -36,10 +36,16 @@ export const swapPlayers: TLfgRepositoryFunction<TLfgRepository["swapPlayers"]> 
           )
         : null;
 
-    if (firstPlayer && secondRoom) firstPlayer.room = secondRoom;
-    else if (firstPlayer) em.remove(firstPlayer);
-    if (secondPlayer && firstRoom) secondPlayer.room = firstRoom;
-    else if (secondPlayer) em.remove(secondPlayer);
+    if (firstPlayer && secondRoom) {
+        firstPlayer.room = secondRoom;
+    } else if (firstPlayer) {
+        em.remove(firstPlayer);
+    }
+    if (secondPlayer && firstRoom) {
+        secondPlayer.room = firstRoom;
+    } else if (secondPlayer) {
+        em.remove(secondPlayer);
+    }
     if (!firstPlayer && secondRoom) {
         em.create(LfgRoomPlayer, { id: randomUUID(), userId: firstUserId, room: secondRoom });
     }

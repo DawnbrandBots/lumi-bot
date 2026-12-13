@@ -3,6 +3,7 @@ import type { TLfgPlayerRemovalResult } from "../../domain/lfg/models/playerRemo
 import type { IRoom } from "../../domain/lfg/models/room.types.ts";
 import type { IUser } from "../../domain/lfg/models/user.types.ts";
 import type { MaybePromise } from "../../utils/types.ts";
+import type { TDiscord } from "../discord/types.ts";
 import type { TApplicationRepositories } from "../repositories.types.ts";
 import type { TLfgUseCaseArgs, TLfgUseCases } from "./useCases.types.ts";
 
@@ -42,7 +43,7 @@ export const enum ELfgResultKind {
     LFG_ROLE_NOT_CONFIGURED = "LFG_ROLE_NOT_CONFIGURED",
     LFG_ROLE_NOT_FOUND = "LFG_ROLE_NOT_FOUND",
     LFG_ROLE_ON_COOLDOWN = "LFG_ROLE_ON_COOLDOWN",
-    LFG_ROLE_PINGED = "LFG_ROLE_PINGED",
+    LFG_ROLE_PING_COOLDOWN_UPDATED = "LFG_ROLE_PING_COOLDOWN_UPDATED",
 }
 
 type TLfgResultValueByKind = {
@@ -96,7 +97,7 @@ type TLfgResultValueByKind = {
         readonly ownershipTransfers: readonly { readonly roomCode: string; readonly newOwnerId: string }[];
     };
     [ELfgResultKind.LFG_ROLE_ON_COOLDOWN]: { readonly roleId: string; readonly nextPingAt: Date };
-    [ELfgResultKind.LFG_ROLE_PINGED]: {
+    [ELfgResultKind.LFG_ROLE_PING_COOLDOWN_UPDATED]: {
         readonly channelId: string;
         readonly roleId: string;
         readonly userId: string;
@@ -130,6 +131,14 @@ export type TLfgResultOfKind<Kind extends ELfgResultKind> =
 export type TLfgResult = { [Kind in ELfgResultKind]: TLfgResultOfKind<Kind> }[ELfgResultKind];
 
 export type TLfgResultTypes = {
+    pingRole: TLfgResultOfKind<
+        | ELfgResultKind.LFG_CHANNEL_NOT_FOUND
+        | ELfgResultKind.LFG_ROLE_CANNOT_BE_EVERYONE
+        | ELfgResultKind.LFG_ROLE_NOT_CONFIGURED
+        | ELfgResultKind.LFG_ROLE_NOT_FOUND
+        | ELfgResultKind.LFG_ROLE_ON_COOLDOWN
+        | ELfgResultKind.LFG_ROLE_PING_COOLDOWN_UPDATED
+    >;
     pingCurrentRoom: TLfgResultOfKind<ELfgResultKind.ROOM_PINGED | ELfgResultKind.NOT_IN_A_ROOM>;
     pingRoom: TLfgResultOfKind<ELfgResultKind.ROOM_PINGED | ELfgResultKind.ROOM_NOT_FOUND>;
     getLfgStatus: TLfgResultOfKind<ELfgResultKind.STATUS>;
@@ -272,6 +281,7 @@ export type TLfgServices = {
 export type TLfgDependencies = {
     readonly repositories: TApplicationRepositories;
     readonly services: TLfgServices;
+    readonly discord: TDiscord;
 };
 
 export type TLfgUseCaseDependencies = TLfgDependencies;

@@ -6,6 +6,7 @@ import { composeInfrastructure } from "../../../../src/composition/infrastructur
 import type { IUser } from "../../../../src/domain/lfg/models/user.types.ts";
 import { LfgRoom } from "../../../../src/infrastructure/persistence/mikroOrm/models/lfg/room.ts";
 import { migrationMikroOrmConfig } from "../../../mikro-orm.test.config.ts";
+import { UNUSED_DISCORD_CLIENT } from "../../../utils/discord.ts";
 import getSameConfigInMemory from "../../../utils/getSameConfigInMemory.ts";
 import { EMPTY_SEARCH_ENGINE } from "../../../utils/searchEngine.ts";
 
@@ -37,11 +38,17 @@ export function useLfgUseCases() {
         orm = await MikroORM.init(config);
         await orm.schema.create();
         const em = orm.em.fork({ useContext: true });
-        const { queries, repositories, withinTransaction } = composeInfrastructure({
+        const { queries, repositories, discord, withinTransaction } = composeInfrastructure({
             em,
             searchEngine: EMPTY_SEARCH_ENGINE,
+            discordClient: UNUSED_DISCORD_CLIENT,
         });
-        useCases = composeApplication({ queries, repositories, useCaseMiddleware: withinTransaction }).useCases.lfg;
+        useCases = composeApplication({
+            queries,
+            repositories,
+            discord,
+            useCaseMiddleware: withinTransaction,
+        }).useCases.lfg;
     });
 
     afterEach(async () => {

@@ -5,6 +5,8 @@ export const pingRoom: TLfgUseCaseBase<"pingRoom", "repositories.lfg.findRoomByC
     { guildId, code },
 ) {
     const room = await dependencies.repositories.lfg.findRoomByCode({ guildId, code });
-    if (!room) return { kind: ELfgResultKind.ROOM_NOT_FOUND, value: { code } };
+    if (!room) {
+        return { kind: ELfgResultKind.ROOM_NOT_FOUND, value: { code } };
+    }
     return { kind: ELfgResultKind.ROOM_PINGED, value: { room } };
 };
