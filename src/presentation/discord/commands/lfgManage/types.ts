@@ -9,8 +9,3 @@ export type TLfgManageCommandBase<ArgPaths extends Paths<TLfgManageCommandArgs>>
     arg: PickDeep<TLfgManageCommandArgs, ArgPaths>,
     interaction: TGuildCommandInteraction,
 ) => MaybePromise<TLfgPresentationResult>;
-
-export type TLfgManageFeatureCommand<Dependencies = TLfgManageCommandArgs> = (
-    arg: Dependencies,
-    interaction: TGuildCommandInteraction,
-) => MaybePromise<TLfgPresentationResult>;

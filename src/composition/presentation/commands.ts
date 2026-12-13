@@ -27,11 +27,10 @@ import { transfer as transferManagedLfgRoom } from "../../presentation/discord/c
 import { pingRoom as pingOwnedLfgRoom } from "../../presentation/discord/commands/lfg/pingRoom.ts";
 import { pingRoom as pingManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/pingRoom.ts";
 import { links } from "../../presentation/discord/commands/links.ts";
-import { runLfgFeatureCommand } from "../../presentation/discord/commands/runLfgFeatureCommand.ts";
-import { runLfgManageFeatureCommand } from "../../presentation/discord/commands/runLfgManageFeatureCommand.ts";
 import { search } from "../../presentation/discord/commands/search.ts";
 import type { TCommandRunHandlers, TCommandRunRegistry } from "../../presentation/discord/commands/types.ts";
-import withAdminPermission from "../../presentation/discord/commands/withAdminPermission.ts";
+import withAdminResponse from "./commands/withAdminResponse.ts";
+import withLfgResponse from "./commands/withLfgResponse.ts";
 
 // TODO: good enough for now to have moved built command registries from src/presentation/ to here,
 // however the higher order functions should definitely be applied in DRYer way
@@ -39,36 +38,36 @@ import withAdminPermission from "../../presentation/discord/commands/withAdminPe
 
 export const ADMIN_COMMANDS = {
     lfg: {
-        channel: withAdminPermission(lfgChannel),
-        role: withAdminPermission(lfgRole),
-        "role-ping-cooldown": withAdminPermission(lfgRolePingCooldown),
-        show: withAdminPermission(lfgShow),
+        channel: withAdminResponse(lfgChannel),
+        role: withAdminResponse(lfgRole),
+        "role-ping-cooldown": withAdminResponse(lfgRolePingCooldown),
+        show: withAdminResponse(lfgShow),
     },
 } satisfies TCommandRunHandlers<typeof adminCommandCommandRegistrationData>;
 
 export const LFG_COMMANDS = {
-    "ping-room": runLfgFeatureCommand(pingOwnedLfgRoom),
-    create: runLfgFeatureCommand(createOwnedLfgRoom),
-    "change-code": runLfgFeatureCommand(changeOwnedRoomCode),
-    join: runLfgFeatureCommand(joinLfgRoom),
-    transfer: runLfgFeatureCommand(transferOwnedRoom),
-    kick: runLfgFeatureCommand(kickFromOwnedRoom),
-    leave: runLfgFeatureCommand(leave),
-    disband: runLfgFeatureCommand(disbandOwnedRoom),
-    status: runLfgFeatureCommand(status),
-    help: runLfgFeatureCommand(lfgHelp),
-    ping: runLfgFeatureCommand(pingLfgRole),
+    "ping-room": withLfgResponse(pingOwnedLfgRoom),
+    create: withLfgResponse(createOwnedLfgRoom),
+    "change-code": withLfgResponse(changeOwnedRoomCode),
+    join: withLfgResponse(joinLfgRoom),
+    transfer: withLfgResponse(transferOwnedRoom),
+    kick: withLfgResponse(kickFromOwnedRoom),
+    leave: withLfgResponse(leave),
+    disband: withLfgResponse(disbandOwnedRoom),
+    status: withLfgResponse(status),
+    help: withLfgResponse(lfgHelp),
+    ping: withLfgResponse(pingLfgRole),
 } satisfies TCommandRunHandlers<typeof lfgCommandCommandRegistrationData>;
 
 export const LFG_MANAGE_COMMANDS = {
-    "ping-room": runLfgManageFeatureCommand(pingManagedLfgRoom),
-    create: runLfgManageFeatureCommand(createManagedLfgRoom),
-    move: runLfgManageFeatureCommand(move),
-    swap: runLfgManageFeatureCommand(swap),
-    "change-code": runLfgManageFeatureCommand(changeRoomCode),
-    kick: runLfgManageFeatureCommand(kickFromManagedLfgRoom),
-    transfer: runLfgManageFeatureCommand(transferManagedLfgRoom),
-    disband: runLfgManageFeatureCommand(disbandManagedLfgRoom),
+    "ping-room": withLfgResponse(pingManagedLfgRoom),
+    create: withLfgResponse(createManagedLfgRoom),
+    move: withLfgResponse(move),
+    swap: withLfgResponse(swap),
+    "change-code": withLfgResponse(changeRoomCode),
+    kick: withLfgResponse(kickFromManagedLfgRoom),
+    transfer: withLfgResponse(transferManagedLfgRoom),
+    disband: withLfgResponse(disbandManagedLfgRoom),
 } satisfies TCommandRunHandlers<typeof lfgManageCommandCommandRegistrationData>;
 
 export const COMMANDS = {
