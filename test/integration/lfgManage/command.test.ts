@@ -19,12 +19,21 @@ import {
     LFG_NEW_CODE_OPTION_NAME,
     LFG_PLAYER_OPTION_NAME,
 } from "../../../src/presentation/discord/commands/lfg/constants.ts";
-
-import { LFG_MANAGE_KICK_SUBCOMMAND_NAME } from "../../../src/presentation/discord/commands/lfgManage/constants.ts";
+import {
+    LFG_MANAGE_FIRST_PLAYER_OPTION_NAME,
+    LFG_MANAGE_KICK_SUBCOMMAND_NAME,
+    LFG_MANAGE_SECOND_PLAYER_OPTION_NAME,
+} from "../../../src/presentation/discord/commands/lfgManage/constants.ts";
 
 const GUILD_ID = "guild-1";
 const ADMIN_ID = "admin";
 const PLAYER_ID = "player";
+const OTHER_PLAYER_ID = "other-player";
+const PLAYER_IDS_BY_OPTION: Readonly<Record<string, string | undefined>> = {
+    [LFG_PLAYER_OPTION_NAME]: PLAYER_ID,
+    [LFG_MANAGE_FIRST_PLAYER_OPTION_NAME]: PLAYER_ID,
+    [LFG_MANAGE_SECOND_PLAYER_OPTION_NAME]: OTHER_PLAYER_ID,
+};
 const ROOM_CODE = "room";
 const ROOM_ID = "room-id";
 const NEW_ROOM_CODE = "new-room";
@@ -58,7 +67,10 @@ function getInteractionFixture({
             getString: vi.fn((name: string) =>
                 name === LFG_CODE_OPTION_NAME ? ROOM_CODE : name === LFG_NEW_CODE_OPTION_NAME ? NEW_ROOM_CODE : null,
             ),
-            getUser: vi.fn((name: string) => (name === LFG_PLAYER_OPTION_NAME ? { id: PLAYER_ID } : null)),
+            getUser: vi.fn((name: string) => {
+                const id = PLAYER_IDS_BY_OPTION[name];
+                return id ? { id } : null;
+            }),
         },
         reply,
     } as unknown as ChatInputCommandInteraction;
@@ -311,6 +323,95 @@ describe("lfg-manage command", () => {
                         description: expect.stringContaining(userMention(ADMIN_ID)),
                     }),
                 ],
+            }),
+        );
+    });
+
+    test.each([
+        {
+            firstRoomCode: "first",
+            secondRoomCode: "second",
+            ownershipTransfers: [],
+            expected: `<@${ADMIN_ID}> swapped <@${PLAYER_ID}> and <@${OTHER_PLAYER_ID}>:\n- <@${PLAYER_ID}> was moved to \`second\`.\n- <@${OTHER_PLAYER_ID}> was moved to \`first\`.`,
+        },
+        {
+            firstRoomCode: "first",
+            secondRoomCode: "second",
+            ownershipTransfers: [
+                { roomCode: "first", newOwnerId: OTHER_PLAYER_ID },
+                { roomCode: "second", newOwnerId: PLAYER_ID },
+            ],
+            expected: `<@${ADMIN_ID}> swapped <@${PLAYER_ID}> and <@${OTHER_PLAYER_ID}>:\n- <@${PLAYER_ID}> was moved to \`second\`.\n- <@${OTHER_PLAYER_ID}> was moved to \`first\`.\n\nOwnership transfers:\n- <@${OTHER_PLAYER_ID}> now owns \`first\`.\n- <@${PLAYER_ID}> now owns \`second\`.`,
+        },
+        {
+            firstRoomCode: "first",
+            secondRoomCode: "second",
+            ownershipTransfers: [{ roomCode: "first", newOwnerId: "existing-player" }],
+            expected: `<@${ADMIN_ID}> swapped <@${PLAYER_ID}> and <@${OTHER_PLAYER_ID}>:\n- <@${PLAYER_ID}> was moved to \`second\`.\n- <@${OTHER_PLAYER_ID}> was moved to \`first\`.\n\nOwnership transfers:\n- <@existing-player> now owns \`first\`.`,
+        },
+        {
+            firstRoomCode: "first",
+            secondRoomCode: undefined,
+            ownershipTransfers: [{ roomCode: "first", newOwnerId: OTHER_PLAYER_ID }],
+            expected: `<@${ADMIN_ID}> swapped <@${PLAYER_ID}> and <@${OTHER_PLAYER_ID}>:\n- <@${PLAYER_ID}> was removed from \`first\`.\n- <@${OTHER_PLAYER_ID}> was moved to \`first\`.\n\nOwnership transfers:\n- <@${OTHER_PLAYER_ID}> now owns \`first\`.`,
+        },
+        {
+            firstRoomCode: undefined,
+            secondRoomCode: "second",
+            ownershipTransfers: [{ roomCode: "second", newOwnerId: PLAYER_ID }],
+            expected: `<@${ADMIN_ID}> swapped <@${PLAYER_ID}> and <@${OTHER_PLAYER_ID}>:\n- <@${PLAYER_ID}> was moved to \`second\`.\n- <@${OTHER_PLAYER_ID}> was removed from \`second\`.\n\nOwnership transfers:\n- <@${PLAYER_ID}> now owns \`second\`.`,
+        },
+    ])("formats the swap result", async ({ expected, ...swapResult }) => {
+        const swapPlayers = vi.fn<TLfgUseCases["swapPlayers"]>().mockResolvedValue({
+            kind: ELfgResultKind.PLAYERS_SWAPPED,
+            value: { firstUserId: PLAYER_ID, secondUserId: OTHER_PLAYER_ID, ...swapResult },
+        });
+        const { interaction, reply } = getInteractionFixture();
+
+        await COMMANDS["lfg-manage"].swap(
+            { useCases: { admin: { getGuildConfig: getGuildConfigMock() }, lfg: { swapPlayers } } },
+            interaction,
+        );
+
+        expect(swapPlayers).toHaveBeenCalledExactlyOnceWith({
+            guildId: GUILD_ID,
+            firstUser: { id: PLAYER_ID },
+            secondUser: { id: OTHER_PLAYER_ID },
+        });
+        expect(reply).toHaveBeenCalledWith(
+            expect.objectContaining({
+                flags: [MessageFlags.Ephemeral],
+                embeds: [expect.objectContaining({ description: expected })],
+            }),
+        );
+    });
+
+    test.each([
+        {
+            kind: ELfgResultKind.ATTEMPTED_TO_SWAP_THE_SAME_PLAYER,
+            expected: "Choose two different players.",
+        },
+        {
+            kind: ELfgResultKind.CANNOT_SWAP_TWO_PLAYERS_NOT_IN_A_ROOM,
+            expected: "Neither player is in a room.",
+        },
+        {
+            kind: ELfgResultKind.CANNOT_SWAP_PLAYERS_IN_SAME_ROOM,
+            expected: "Both players are already in the same room.",
+        },
+    ] as const)("returns the $kind rejection message", async ({ kind, expected }) => {
+        const swapPlayers = vi.fn<TLfgUseCases["swapPlayers"]>().mockResolvedValue({ kind });
+        const { interaction, reply } = getInteractionFixture();
+
+        await COMMANDS["lfg-manage"].swap(
+            { useCases: { admin: { getGuildConfig: getGuildConfigMock() }, lfg: { swapPlayers } } },
+            interaction,
+        );
+
+        expect(reply).toHaveBeenCalledWith(
+            expect.objectContaining({
+                flags: [MessageFlags.Ephemeral],
+                embeds: [expect.objectContaining({ description: expected })],
             }),
         );
     });

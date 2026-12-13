@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { COMMANDS } from "../../../../../../src/composition/presentation/commands.ts";
-import type { TCommandRunHandler } from "../../../../../../src/presentation/discord/commands/types.ts";
 import getCommandRunHandler from "../../../../../../src/composition/presentation/getCommandRunHandler.ts";
+import type { TCommandRunHandler } from "../../../../../../src/presentation/discord/commands/types.ts";
 import { commandHandlers, findRun, getMockChatInputInteraction, moveRun, rootRun } from "./fixtures.ts";
 
 describe(getCommandRunHandler.name, () => {
@@ -36,6 +36,7 @@ describe("registered command routing", () => {
         ["lfg-manage", "ping-room", null, COMMANDS["lfg-manage"]["ping-room"]],
         ["lfg-manage", "create", null, COMMANDS["lfg-manage"]["create"]],
         ["lfg-manage", "move", null, COMMANDS["lfg-manage"]["move"]],
+        ["lfg-manage", "swap", null, COMMANDS["lfg-manage"]["swap"]],
         ["lfg-manage", "change-code", null, COMMANDS["lfg-manage"]["change-code"]],
         ["lfg-manage", "kick", null, COMMANDS["lfg-manage"]["kick"]],
         ["lfg-manage", "transfer", null, COMMANDS["lfg-manage"]["transfer"]],
