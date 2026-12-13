@@ -1,16 +1,16 @@
 import type { EntityManager } from "@mikro-orm/sqlite";
 import type { CacheType, ChatInputCommandInteraction } from "discord.js";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
-import { composeApplication } from "../../../src/composition/application.ts";
-import { composeInfrastructure } from "../../../src/composition/infrastructure.ts";
-import { createSearchEngine } from "../../../src/composition/infrastructure/search.ts";
-import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
-import type { TSearchIndexEntry } from "../../../src/domain/search/types.ts";
-import type { ISearchEngine } from "../../../src/infrastructure/search/types.ts";
-import { SEARCH_TERMS_OPTION_NAME } from "../../../src/presentation/discord/commands/search/constants.ts";
-import type { TBuiltCommandRunHandler } from "../../../src/presentation/discord/commands/types.ts";
-import { UNUSED_DISCORD_CLIENT } from "../../utils/discord.ts";
-import { initTestGameOrm } from "../../utils/orm.ts";
+import { composeApplication } from "../../../../src/composition/application.ts";
+import { composeInfrastructure } from "../../../../src/composition/infrastructure.ts";
+import { createSearchEngine } from "../../../../src/composition/infrastructure/search.ts";
+import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
+import type { TSearchIndexEntry } from "../../../../src/domain/search/types.ts";
+import type { ISearchEngine } from "../../../../src/infrastructure/search/types.ts";
+import { SEARCH_TERMS_OPTION_NAME } from "../../../../src/presentation/discord/commands/search/constants.ts";
+import type { TBuiltCommandRunHandler } from "../../../../src/presentation/discord/commands/types.ts";
+import { UNUSED_DISCORD_CLIENT } from "../../../utils/discord.ts";
+import { initTestGameOrm } from "../../../utils/orm.ts";
 
 let orm: Awaited<ReturnType<typeof initTestGameOrm>>;
 let em: EntityManager;
