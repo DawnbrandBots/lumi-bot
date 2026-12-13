@@ -29,7 +29,7 @@ import { pingRoom as pingManagedLfgRoom } from "../../presentation/discord/comma
 import { links } from "../../presentation/discord/commands/links.ts";
 import { search } from "../../presentation/discord/commands/search.ts";
 import type { TCommandRunHandlers, TCommandRunRegistry } from "../../presentation/discord/commands/types.ts";
-import withAdminPermission from "../../presentation/discord/commands/withAdminPermission.ts";
+import withAdminResponse from "./commands/withAdminResponse.ts";
 import withLfgResponse from "./commands/withLfgResponse.ts";
 
 // TODO: good enough for now to have moved built command registries from src/presentation/ to here,
@@ -38,10 +38,10 @@ import withLfgResponse from "./commands/withLfgResponse.ts";
 
 export const ADMIN_COMMANDS = {
     lfg: {
-        channel: withAdminPermission(lfgChannel),
-        role: withAdminPermission(lfgRole),
-        "role-ping-cooldown": withAdminPermission(lfgRolePingCooldown),
-        show: withAdminPermission(lfgShow),
+        channel: withAdminResponse(lfgChannel),
+        role: withAdminResponse(lfgRole),
+        "role-ping-cooldown": withAdminResponse(lfgRolePingCooldown),
+        show: withAdminResponse(lfgShow),
     },
 } satisfies TCommandRunHandlers<typeof adminCommandCommandRegistrationData>;
 
