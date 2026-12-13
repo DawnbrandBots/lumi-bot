@@ -1,5 +1,4 @@
-import type { ChannelType } from "discord.js";
-import { PermissionFlagsBits, type ChatInputCommandInteraction } from "discord.js";
+import type { ChannelType, ChatInputCommandInteraction } from "discord.js";
 import { vi } from "vitest";
 import {
     ADMIN_ACTION_OPTION_NAME,
@@ -13,14 +12,12 @@ export const GUILD_ID = "guild-1";
 const REPLY = {};
 
 export function getInteractionFixture({
-    canManageGuild = true,
     inGuild = true,
     action = null,
     channel = null,
     minutes = null,
     role = null,
 }: {
-    readonly canManageGuild?: boolean;
     readonly inGuild?: boolean;
     readonly action?: string | null;
     readonly channel?: { id: string; type: ChannelType } | null;
@@ -29,11 +26,9 @@ export function getInteractionFixture({
 } = {}) {
     const reply = vi.fn().mockResolvedValue(REPLY);
     const interaction = {
+        commandName: "admin",
         guildId: GUILD_ID,
         inGuild: vi.fn().mockReturnValue(inGuild),
-        memberPermissions: {
-            has: vi.fn((permission) => permission === PermissionFlagsBits.ManageGuild && canManageGuild),
-        },
         options: {
             getString: vi.fn((name: string) => (name === ADMIN_ACTION_OPTION_NAME ? action : null)),
             getChannel: vi.fn((name: string) => (name === ADMIN_CHANNEL_OPTION_NAME ? channel : null)),

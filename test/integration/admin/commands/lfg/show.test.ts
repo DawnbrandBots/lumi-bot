@@ -6,11 +6,8 @@ import { COMMANDS } from "../../../../../src/composition/presentation/commands.t
 import { GUILD_ID, getInteractionFixture } from "./fixtures.ts";
 
 describe("/admin lfg show", () => {
-    test.each([
-        { inGuild: false, canManageGuild: true, title: "Admin unavailable" },
-        { inGuild: true, canManageGuild: false, title: "Missing permission" },
-    ])("rejects interactions with $title", async ({ inGuild, canManageGuild, title }) => {
-        const { interaction, reply } = getInteractionFixture({ inGuild, canManageGuild });
+    test("rejects non-guild interactions", async () => {
+        const { interaction, reply } = getInteractionFixture({ inGuild: false });
         const getGuildConfig = vi.fn<TAdminUseCases["getGuildConfig"]>();
 
         await COMMANDS.admin.lfg.show({ useCases: { admin: { getGuildConfig } } }, interaction);
@@ -18,7 +15,7 @@ describe("/admin lfg show", () => {
         expect(reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: MessageFlags.Ephemeral,
-                embeds: [expect.objectContaining({ title })],
+                embeds: [expect.objectContaining({ description: "`/admin` is only available in servers." })],
             }),
         );
         expect(getGuildConfig).not.toHaveBeenCalled();
