@@ -1,6 +1,7 @@
-import { heading, hyperlink, unorderedList } from "discord.js";
+import { heading, hyperlink, MessageFlags, unorderedList } from "discord.js";
 import type { TCommandRunHandler } from "../commands/types.ts";
 import { createNeutralMessage } from "../message.ts";
+import { SHOW_RESPONSE_OPTION_NAME } from "./constants.ts";
 
 const response = createNeutralMessage({
     embed: {
@@ -51,5 +52,9 @@ const response = createNeutralMessage({
 });
 
 export const links: TCommandRunHandler = async function (_dependencies, interaction) {
-    await interaction.reply(response);
+    await interaction.reply(
+        interaction.options.getBoolean(SHOW_RESPONSE_OPTION_NAME)
+            ? response
+            : { ...response, flags: MessageFlags.Ephemeral },
+    );
 };
