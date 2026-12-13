@@ -190,6 +190,16 @@
     "uniqueSkill": "DEMON_REPELLER"
   },
   {
+    "id": "SECOND_S_AXE_PLUS",
+    "name": "Second's Axe +",
+    "weaponType": "AXE",
+    "level": 8,
+    "hp": 6,
+    "atk": 35,
+    "freeSkillSlots": 3,
+    "uniqueSkill": "UNYIELDING_SEAWALL"
+  },
+  {
     "id": "SOLAR_CLAWS_PLUS",
     "name": "Solar Claws +",
     "weaponType": "CLAWS",
@@ -658,6 +668,16 @@
     "atk": 30,
     "freeSkillSlots": 3,
     "uniqueSkill": "DEMON_REPELLER"
+  },
+  {
+    "id": "SECOND_S_AXE",
+    "name": "Second's Axe",
+    "weaponType": "AXE",
+    "level": 7,
+    "hp": 6,
+    "atk": 30,
+    "freeSkillSlots": 3,
+    "uniqueSkill": "UNYIELDING_SEAWALL"
   },
   {
     "id": "RESOLUTE_AXE",

@@ -278,5 +278,10 @@
     "id": "WHITE_FEATHERED_MAIDEN",
     "name": "White-Feathered Maiden",
     "effect": "WEAPON_DAMAGE_VS_ARMORED_AND_CAVALRY_WHEN_HP_GE_50_40"
+  },
+  {
+    "id": "UNYIELDING_SEAWALL",
+    "name": "Unyielding Seawall",
+    "effect": "WEAPON_DAMAGE_REDUCTION_FROM_MONSTER_20"
   }
 ]

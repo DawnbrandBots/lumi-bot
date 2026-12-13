@@ -10,6 +10,7 @@
   ["ZASHA", "ROSE"],
   ["ROSE", "MAGNUS"],
   ["SAI", "SHEA"],
+  ["SAI", "LYN"],
   ["SHEA", "LYN"],
   ["SKOLL", "HATI"],
   ["SKOLL", "BARTOLOMEUS"],
@@ -41,5 +42,6 @@
   ["HANYA", "EUGENE"],
   ["HANYA", "ROY"],
   ["EUGENE", "PERENNA"],
-  ["LEDA", "MAGNUS"]
+  ["LEDA", "MAGNUS"],
+  ["MAGNUS", "VIM"]
 ]
