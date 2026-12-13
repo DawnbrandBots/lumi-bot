@@ -5,9 +5,19 @@ import { GUILD_ID, OTHER_GUILD_ID, OWNER, PLAYER_1, PLAYER_2, useLfgUseCases } f
 describe("room pings", () => {
     const lfg = useLfgUseCases();
 
+    test("rejects both room pings when the LFG channel is unset", async () => {
+        expect(await lfg.useCases.pingCurrentRoom({ guildId: GUILD_ID, user: OWNER })).toEqual({
+            kind: ELfgResultKind.LFG_CHANNEL_NOT_SET,
+        });
+        expect(await lfg.useCases.pingRoom({ guildId: GUILD_ID, code: "missing" })).toEqual({
+            kind: ELfgResultKind.LFG_CHANNEL_NOT_SET,
+        });
+    });
+
     test.each(["owner", "member", "managed"] as const)(
         "returns all players without changing the %s room",
         async (mode) => {
+            await lfg.setLfgChannel({ guildId: GUILD_ID, channelId: "lfg-channel" });
             await lfg.useCases.createRoom({ guildId: GUILD_ID, owner: OWNER, code: "room" });
             await lfg.useCases.movePlayerToRoomByCode({ guildId: GUILD_ID, user: PLAYER_1, code: "room" });
             const before = await lfg.getRooms(GUILD_ID);
@@ -37,6 +47,7 @@ describe("room pings", () => {
     );
 
     test.each([GUILD_ID, OTHER_GUILD_ID])("rejects callers without a room in %s", async (guildId) => {
+        await lfg.setLfgChannel({ guildId, channelId: "lfg-channel" });
         await lfg.useCases.createRoom({ guildId: GUILD_ID, owner: OWNER, code: "room" });
         await lfg.useCases.movePlayerToRoomByCode({ guildId: GUILD_ID, user: PLAYER_1, code: "room" });
         const user = guildId === GUILD_ID ? PLAYER_2 : PLAYER_1;
@@ -46,6 +57,7 @@ describe("room pings", () => {
     });
 
     test.each([GUILD_ID, OTHER_GUILD_ID])("does not find a missing room in %s", async (guildId) => {
+        await lfg.setLfgChannel({ guildId, channelId: "lfg-channel" });
         await lfg.useCases.createRoom({ guildId: GUILD_ID, owner: OWNER, code: "room" });
         const code = guildId === GUILD_ID ? "missing" : "room";
         expect(await lfg.useCases.pingRoom({ guildId, code })).toEqual({

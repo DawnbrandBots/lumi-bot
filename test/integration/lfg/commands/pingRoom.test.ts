@@ -21,14 +21,13 @@ describe("/lfg ping-room", () => {
             channelId: OTHER_CHANNEL_ID,
         });
         const pingCurrentRoom = vi.fn<TLfgUseCases["pingCurrentRoom"]>().mockResolvedValue({
-            kind: ELfgResultKind.ROOM_PINGED,
-            value: { room: { id: ROOM_ID, code: ROOM_CODE, ownerId: "owner", playerIds: ["owner"] } },
+            kind: ELfgResultKind.LFG_CHANNEL_NOT_SET,
         });
         await COMMANDS.lfg["ping-room"]({ useCases: { ...fixture, lfg: { pingCurrentRoom } } }, interaction);
         expect(reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
-                embeds: [expect.objectContaining({ description: "LFG channel does not exist." })],
+                embeds: [expect.objectContaining({ description: "No LFG channel configured in this server." })],
             }),
         );
         expect(send).not.toHaveBeenCalled();
