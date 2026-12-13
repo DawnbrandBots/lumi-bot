@@ -1,17 +1,16 @@
 import type { EntityManager } from "@mikro-orm/sqlite";
 import type { CacheType, ChatInputCommandInteraction } from "discord.js";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
-import { composeApplication } from "../../../src/composition/application.ts";
-import { composeInfrastructure } from "../../../src/composition/infrastructure.ts";
-import { createSearchEngine } from "../../../src/composition/infrastructure/search.ts";
-import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
-import getCommandRunHandler from "../../../src/composition/presentation/getCommandRunHandler.ts";
-import { buildDependentFunctionsRecord } from "../../../src/composition/utils/buildDependentFunctionsRecord.ts";
-import type { TSearchIndexEntry } from "../../../src/domain/search/types.ts";
-import type { ISearchEngine } from "../../../src/infrastructure/search/types.ts";
-import { SEARCH_TERMS_OPTION_NAME } from "../../../src/presentation/discord/commands/search/constants.ts";
-import type { TBuiltCommandRunHandler } from "../../../src/presentation/discord/commands/types.ts";
-import { initTestGameOrm } from "../../utils/orm.ts";
+import { composeApplication } from "../../../../src/composition/application.ts";
+import { composeInfrastructure } from "../../../../src/composition/infrastructure.ts";
+import { createSearchEngine } from "../../../../src/composition/infrastructure/search.ts";
+import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
+import type { TSearchIndexEntry } from "../../../../src/domain/search/types.ts";
+import type { ISearchEngine } from "../../../../src/infrastructure/search/types.ts";
+import { SEARCH_TERMS_OPTION_NAME } from "../../../../src/presentation/discord/commands/search/constants.ts";
+import type { TBuiltCommandRunHandler } from "../../../../src/presentation/discord/commands/types.ts";
+import { UNUSED_DISCORD_CLIENT } from "../../../utils/discord.ts";
+import { initTestGameOrm } from "../../../utils/orm.ts";
 
 let orm: Awaited<ReturnType<typeof initTestGameOrm>>;
 let em: EntityManager;
@@ -22,16 +21,18 @@ beforeAll(async () => {
     orm = await initTestGameOrm();
     em = orm.em.fork({ useContext: true });
     searchEngine = await createSearchEngine({ em });
-    const { queries, repositories, withinTransaction } = composeInfrastructure({ em, searchEngine });
-    const { useCases } = composeApplication({ queries, repositories, useCaseMiddleware: withinTransaction });
-    const getRawCommandRunHandler = getCommandRunHandler(COMMANDS);
-    searchCommand = (interaction) => {
-        const command = getRawCommandRunHandler(interaction);
-        if (!command) {
-            throw new Error("No run handler found for test interaction.");
-        }
-        return buildDependentFunctionsRecord({ useCases }, { command }).command(interaction);
-    };
+    const { queries, repositories, discord, withinTransaction } = composeInfrastructure({
+        em,
+        searchEngine,
+        discordClient: UNUSED_DISCORD_CLIENT,
+    });
+    const { useCases } = composeApplication({
+        queries,
+        repositories,
+        discord,
+        useCaseMiddleware: withinTransaction,
+    });
+    searchCommand = (interaction) => COMMANDS.search({ useCases }, interaction);
 });
 
 afterAll(async () => {
@@ -64,10 +65,7 @@ describe("search command messages", () => {
         const reply = vi.fn();
         const followUp = vi.fn();
         const interaction = {
-            commandName: "search",
             options: {
-                getSubcommandGroup: () => null,
-                getSubcommand: () => null,
                 getString: (optionName: string) => (optionName === SEARCH_TERMS_OPTION_NAME ? name : null),
                 getBoolean: () => true,
             },

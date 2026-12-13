@@ -27,15 +27,12 @@ export type TCommandArgs = {
 
 export type TCommandDependencies = TCommandArgs;
 
-export type TCommandRunHandler = (
-    dependencies: TCommandDependencies,
+export type TCommandRunHandler<Dependencies = TCommandDependencies> = (
+    dependencies: Dependencies,
     interaction: ChatInputCommandInteraction<CacheType>,
 ) => MaybePromise<void>;
 
 export type TBuiltCommandRunHandler = (interaction: ChatInputCommandInteraction<CacheType>) => MaybePromise<void>;
-export type TCommandRunHandlerGetter = (
-    interaction: ChatInputCommandInteraction<CacheType>,
-) => TCommandRunHandler | undefined;
 export type TBuiltCommandRunHandlerGetter = (
     interaction: ChatInputCommandInteraction<CacheType>,
 ) => TBuiltCommandRunHandler | undefined;

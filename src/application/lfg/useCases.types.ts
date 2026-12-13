@@ -3,6 +3,7 @@ import type { MaybePromise } from "../../utils/types.ts";
 import type { TLfgResultTypes } from "./types.ts";
 
 export type TLfgUseCaseArgs = {
+    readonly pingRole: { readonly guildId: string; readonly roleId: string; readonly userId: string };
     readonly pingCurrentRoom: { readonly guildId: string; readonly user: IUser };
     readonly pingRoom: { readonly guildId: string; readonly code: string };
     readonly changeRoomCode: {

@@ -9,7 +9,7 @@ export type TAdminCommandBase<ArgPaths extends Paths<TAdminCommandArgs>> = (
     interaction: TGuildCommandInteraction,
 ) => Promise<InteractionReplyOptions>;
 
-export type TAdminCommand = (
-    arg: TAdminCommandArgs,
+export type TAdminCommand<Dependencies = TAdminCommandArgs> = (
+    arg: Dependencies,
     interaction: TGuildCommandInteraction,
 ) => Promise<InteractionReplyOptions>;

@@ -1,3 +1,4 @@
+import type { TDiscord } from "../application/discord/types.ts";
 import type { TApplicationQueries } from "../application/queries.types.ts";
 import type { TApplicationRepositories } from "../application/repositories.types.ts";
 import type { TApplicationUseCases } from "../application/useCases.types.ts";
@@ -5,19 +6,16 @@ import { composeServices } from "./application/services.ts";
 import { composeUseCases } from "./application/useCases.ts";
 import type { TBuildableFunctionMiddleware } from "./utils/buildDependentFunctionsRecord.ts";
 
-export function composeApplication({
-    queries,
-    repositories,
-    useCaseMiddleware,
-}: {
+export function composeApplication(arg: {
     readonly queries: TApplicationQueries;
     readonly repositories: TApplicationRepositories;
+    readonly discord: TDiscord;
     readonly useCaseMiddleware: TBuildableFunctionMiddleware;
 }): {
     readonly useCases: TApplicationUseCases;
 } {
-    const services = composeServices({ repositories });
+    const services = composeServices(arg);
     return {
-        useCases: composeUseCases({ queries, repositories, services, middleware: useCaseMiddleware }),
+        useCases: composeUseCases({ ...arg, services }),
     };
 }
