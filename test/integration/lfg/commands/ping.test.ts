@@ -1,42 +1,26 @@
-import type { ChatInputCommandInteraction, InteractionResponse } from "discord.js";
-import { channelMention, ChannelType, MessageFlags, roleMention, userMention } from "discord.js";
+import { channelMention, MessageFlags, roleMention, userMention } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
-import type { TAdminRepository } from "../../../src/application/admin/repositories.types.ts";
-import type { TDiscord } from "../../../src/application/discord/types.ts";
-import pingRole from "../../../src/application/lfg/useCases/pingRole.ts";
-import composeDiscord from "../../../src/composition/infrastructure/composeDiscord.ts";
-import { EAdminResultKind } from "../../../src/application/admin/types.ts";
-import type { TAdminUseCases } from "../../../src/application/admin/useCases.types.ts";
-import type { TLfgUseCases } from "../../../src/application/lfg/useCases.types.ts";
-import { ELfgResultKind } from "../../../src/application/lfg/types.ts";
-import { COMMANDS } from "../../../src/composition/presentation/commands.ts";
+import type { TAdminRepository } from "../../../../src/application/admin/repositories.types.ts";
+import type { TDiscord } from "../../../../src/application/discord/types.ts";
+import pingRole from "../../../../src/application/lfg/useCases/pingRole.ts";
+import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
 import {
     LFG_CANNOT_PING_EVERYONE_DESCRIPTION,
-    LFG_CODE_OPTION_NAME,
     LFG_NO_CHANNEL_TO_PING_DESCRIPTION,
     LFG_ROLE_NOT_CONFIGURED_DESCRIPTION,
-    LFG_ROLE_OPTION_NAME,
     LFG_ROLE_TO_PING_DELETED_DESCRIPTION,
-} from "../../../src/presentation/discord/commands/lfg/constants.ts";
-import type { TLfgPresentationResult } from "../../../src/presentation/discord/commands/types/lfg.types.ts";
+} from "../../../../src/presentation/discord/commands/lfg/constants.ts";
+import {
+    GUILD_ID,
+    USER_ID,
+    PUBLIC_CHANNEL_ID,
+    OTHER_CHANNEL_ID,
+    ROLE_ID,
+    getInteractionFixture,
+    getGuildConfigFixture,
+} from "./fixtures.ts";
 
-const GUILD_ID = "guild-1";
-const USER_ID = "user-1";
-const ROOM_CODE = "room";
-const ROOM_ID = "room-id";
-const PUBLIC_CHANNEL_ID = "public-channel";
-const OTHER_CHANNEL_ID = "other-channel";
-const ROLE_ID = "role-1";
-const ROLE_NAME = "Raid";
-const REPLY = {} as InteractionResponse<boolean>;
 const ANY_DATE: unknown = expect.any(Date);
-const POSITIVE_RESULT = {
-    kind: ELfgResultKind.ROOM_CREATED,
-    value: {
-        userId: USER_ID,
-        room: { id: ROOM_ID, code: ROOM_CODE, ownerId: USER_ID, playerIds: [USER_ID] },
-    },
-} satisfies TLfgPresentationResult;
 
 type ReplyArg = {
     readonly allowedMentions?: unknown;
@@ -44,68 +28,11 @@ type ReplyArg = {
     readonly embeds?: readonly { readonly description?: string }[];
     readonly flags?: unknown;
 };
+
 type SetLfgRoleLastPingedAtMock = ReturnType<typeof getSetLfgRoleLastPingedAtMock>;
 
 function getSetLfgRoleLastPingedAtMock() {
     return vi.fn<TAdminRepository["setLfgRoleLastPingedAt"]>();
-}
-
-function getInteractionFixture({
-    channelId,
-    send = vi.fn().mockResolvedValue({}),
-    roleExists = true,
-    channelExists = true,
-    roleId = ROLE_ID,
-    showResponse = false,
-}: {
-    readonly channelId: string;
-    readonly send?: ReturnType<typeof vi.fn>;
-    readonly roleExists?: boolean;
-    readonly channelExists?: boolean;
-    readonly roleId?: string;
-    readonly showResponse?: boolean;
-}) {
-    const channelFetch = vi.fn(() =>
-        Promise.resolve(channelExists ? { type: ChannelType.GuildText, guildId: GUILD_ID, send } : null),
-    );
-    const roleFetch = vi.fn(() => Promise.resolve(roleExists ? { id: roleId, name: ROLE_NAME } : null));
-    const discord = composeDiscord({
-        channels: { fetch: channelFetch },
-        guilds: { fetch: () => Promise.resolve({ roles: { fetch: roleFetch } }) },
-    } as unknown as Parameters<typeof composeDiscord>[0]);
-    const reply = vi.fn().mockResolvedValue(REPLY);
-    const interaction = {
-        guildId: GUILD_ID,
-        inGuild: vi.fn().mockReturnValue(true),
-        channelId,
-        user: { id: USER_ID },
-        guild: {
-            channels: {
-                fetch: channelFetch,
-            },
-            roles: {
-                fetch: roleFetch,
-            },
-        },
-        options: {
-            getString: vi.fn((name: string) => (name === LFG_CODE_OPTION_NAME ? ROOM_CODE : null)),
-            getRole: vi.fn((name: string) => (name === LFG_ROLE_OPTION_NAME ? { id: roleId } : null)),
-            getBoolean: vi.fn().mockReturnValue(showResponse),
-        },
-        reply,
-    } as unknown as ChatInputCommandInteraction;
-    return { channelFetch, discord, interaction, reply, roleFetch, send };
-}
-
-function getGuildConfigFixture(channel: string | null, lfgRolePingCooldownMinutes: number | null = null) {
-    return {
-        admin: {
-            getGuildConfig: vi.fn<TAdminUseCases["getGuildConfig"]>().mockResolvedValue({
-                kind: EAdminResultKind.LFG_GET_CONFIG,
-                value: channel ? { lfgChannel: channel, lfgRolePingCooldownMinutes, lfgRoles: [] } : null,
-            }),
-        },
-    };
 }
 
 function getPingUseCaseFixture({
@@ -146,162 +73,7 @@ function getPingUseCaseFixture({
     };
 }
 
-describe("lfg command", () => {
-    test("does not ping when the LFG channel is not configured", async () => {
-        const fixture = getGuildConfigFixture(null);
-        const { interaction, reply, send } = getInteractionFixture({
-            channelId: OTHER_CHANNEL_ID,
-        });
-        const pingCurrentRoom = vi.fn<TLfgUseCases["pingCurrentRoom"]>().mockResolvedValue({
-            kind: ELfgResultKind.ROOM_PINGED,
-            value: { room: { id: ROOM_ID, code: ROOM_CODE, ownerId: "owner", playerIds: ["owner"] } },
-        });
-        await COMMANDS.lfg["ping-room"]({ useCases: { ...fixture, lfg: { pingCurrentRoom } } }, interaction);
-        expect(reply).toHaveBeenCalledWith(
-            expect.objectContaining({
-                flags: [MessageFlags.Ephemeral],
-                embeds: [expect.objectContaining({ description: "LFG channel does not exist." })],
-            }),
-        );
-        expect(send).not.toHaveBeenCalled();
-    });
-
-    test.each([PUBLIC_CHANNEL_ID, OTHER_CHANNEL_ID])("pings room players from %s", async (channelId) => {
-        const fixture = getGuildConfigFixture(PUBLIC_CHANNEL_ID);
-        const { interaction, reply, send } = getInteractionFixture({ channelId });
-        const pingCurrentRoom = vi.fn<TLfgUseCases["pingCurrentRoom"]>().mockResolvedValue({
-            kind: ELfgResultKind.ROOM_PINGED,
-            value: {
-                room: { id: ROOM_ID, code: ROOM_CODE, ownerId: USER_ID, playerIds: [USER_ID, "other-player"] },
-            },
-        });
-        await COMMANDS.lfg["ping-room"]({ useCases: { ...fixture, lfg: { pingCurrentRoom } } }, interaction);
-        expect(pingCurrentRoom).toHaveBeenCalledWith({
-            guildId: GUILD_ID,
-            user: { id: USER_ID },
-        });
-        const destination = channelId === PUBLIC_CHANNEL_ID ? reply : send;
-        expect(destination).toHaveBeenCalledWith(
-            expect.objectContaining({
-                // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-                content: expect.stringContaining("<@other-player>"),
-                allowedMentions: { parse: [], users: [USER_ID, "other-player"] },
-            }),
-        );
-    });
-
-    test("replies ephemerally when no channel is configured", async () => {
-        const useCases = getGuildConfigFixture(null);
-        const { channelFetch, interaction, reply } = getInteractionFixture({ channelId: OTHER_CHANNEL_ID });
-
-        const createRoom = vi.fn<TLfgUseCases["createRoom"]>().mockResolvedValue(POSITIVE_RESULT);
-        await COMMANDS.lfg.create({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
-
-        expect(reply).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.Ephemeral] }));
-        expect(channelFetch).not.toHaveBeenCalled();
-    });
-    test("replies ephemerally and sends a public copy outside configured channel", async () => {
-        const useCases = getGuildConfigFixture(PUBLIC_CHANNEL_ID);
-        const send = vi.fn().mockResolvedValue({});
-        const { channelFetch, interaction, reply } = getInteractionFixture({ channelId: OTHER_CHANNEL_ID, send });
-
-        const createRoom = vi.fn<TLfgUseCases["createRoom"]>().mockResolvedValue(POSITIVE_RESULT);
-        await COMMANDS.lfg.create({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
-
-        // TODO: we could just test the whole reply shape
-        expect(reply).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.Ephemeral] }));
-        expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
-        const publicMessage = send.mock.calls[0]?.[0] as { readonly flags?: unknown } | undefined;
-        expect(publicMessage?.flags).toEqual([MessageFlags.IsComponentsV2]);
-    });
-
-    test("replies publicly in the configured channel", async () => {
-        const useCases = getGuildConfigFixture(PUBLIC_CHANNEL_ID);
-        const { channelFetch, interaction, reply } = getInteractionFixture({ channelId: PUBLIC_CHANNEL_ID });
-
-        const createRoom = vi.fn<TLfgUseCases["createRoom"]>().mockResolvedValue(POSITIVE_RESULT);
-        await COMMANDS.lfg.create({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
-
-        // TODO: we could just test the whole reply shape
-        const publicReply = reply.mock.calls[0]?.[0] as { readonly flags?: unknown } | undefined;
-        expect(publicReply?.flags).toEqual([MessageFlags.IsComponentsV2]);
-        expect(channelFetch).not.toHaveBeenCalled();
-    });
-
-    test("replies publicly when requested", async () => {
-        const useCases = getGuildConfigFixture(null);
-        const { interaction, reply } = getInteractionFixture({
-            channelId: OTHER_CHANNEL_ID,
-            showResponse: true,
-        });
-
-        const createRoom = vi.fn<TLfgUseCases["createRoom"]>().mockResolvedValue(POSITIVE_RESULT);
-        await COMMANDS.lfg.create({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
-
-        expect(reply).toHaveBeenCalledWith(expect.not.objectContaining({ flags: [MessageFlags.Ephemeral] }));
-    });
-
-    test("replies ephemerally to a non-positive result in the configured channel", async () => {
-        const useCases = getGuildConfigFixture(PUBLIC_CHANNEL_ID);
-        const { interaction, reply } = getInteractionFixture({ channelId: PUBLIC_CHANNEL_ID });
-
-        const createRoom = vi
-            .fn<TLfgUseCases["createRoom"]>()
-            .mockResolvedValue({ kind: ELfgResultKind.INVALID_ROOM_CODE });
-        await COMMANDS.lfg.create({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
-
-        expect(reply).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.Ephemeral] }));
-    });
-
-    test("changes the owned room code", async () => {
-        const result = {
-            kind: ELfgResultKind.ROOM_CODE_CHANGED,
-            value: {
-                oldCode: "old",
-                newCode: ROOM_CODE,
-            },
-        } satisfies TLfgPresentationResult;
-        const useCases = getGuildConfigFixture(null);
-        const { interaction } = getInteractionFixture({
-            channelId: OTHER_CHANNEL_ID,
-        });
-
-        const changeOwnedRoomCode = vi.fn<TLfgUseCases["changeOwnedRoomCode"]>().mockResolvedValue(result);
-        await COMMANDS.lfg["change-code"]({ useCases: { ...useCases, lfg: { changeOwnedRoomCode } } }, interaction);
-
-        expect(changeOwnedRoomCode).toHaveBeenCalledWith({
-            guildId: GUILD_ID,
-            owner: { id: USER_ID },
-            newCode: ROOM_CODE,
-        });
-    });
-
-    test("does not mirror error responses", async () => {
-        const useCases = getGuildConfigFixture(PUBLIC_CHANNEL_ID);
-        const { channelFetch, interaction, reply } = getInteractionFixture({ channelId: OTHER_CHANNEL_ID });
-
-        const createRoom = vi
-            .fn<TLfgUseCases["createRoom"]>()
-            .mockResolvedValue({ kind: ELfgResultKind.INVALID_ROOM_CODE });
-        await COMMANDS.lfg.create({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
-
-        expect(reply).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.Ephemeral] }));
-        expect(channelFetch).not.toHaveBeenCalled();
-    });
-
-    test("does not mirror negative responses", async () => {
-        const useCases = getGuildConfigFixture(PUBLIC_CHANNEL_ID);
-        const { channelFetch, interaction, reply } = getInteractionFixture({ channelId: OTHER_CHANNEL_ID });
-
-        const createRoom = vi
-            .fn<TLfgUseCases["createRoom"]>()
-            .mockResolvedValue({ kind: ELfgResultKind.INVALID_ROOM_CODE });
-        await COMMANDS.lfg.create({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
-
-        expect(reply).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.Ephemeral] }));
-        expect(channelFetch).not.toHaveBeenCalled();
-    });
-
+describe("/lfg ping", () => {
     test("lfg ping replies ephemerally when no LFG channel is configured", async () => {
         const { discord, channelFetch, interaction, reply, roleFetch } = getInteractionFixture({
             channelId: OTHER_CHANNEL_ID,
