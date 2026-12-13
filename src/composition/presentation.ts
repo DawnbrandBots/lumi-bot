@@ -22,8 +22,8 @@ import { AUTOCOMPLETE } from "./presentation/autocomplete.ts";
 import { COMMANDS } from "./presentation/commands.ts";
 import getRawAutocompleteHandlerFromHandlers from "./presentation/getAutocompleteHandler.ts";
 import getCommandRoute from "./presentation/getCommandRoute.ts";
-import getRawCommandRunHandlerFromCommands from "./presentation/getCommandRunHandler.ts";
 import { buildDependentFunction } from "./utils/buildDependentFunctionsRecord.ts";
+import getHandlerAtRoute from "./utils/getHandlerAtRoute.ts";
 
 export type TInteractionCreateEventInteraction = ClientEvents[Events.InteractionCreate][0];
 export type THandleInteractionCreate = (interaction: TInteractionCreateEventInteraction) => Promise<void>;
@@ -34,9 +34,9 @@ export function composePresentation({ useCases }: { readonly useCases: TApplicat
     const messageCreateHandler: THandleMessageCreate = (interaction) =>
         handleMessageCreate({ interaction, resolveSearchInput: useCases.search.resolveSearchInput });
 
-    const getRawCommandRunHandler = getRawCommandRunHandlerFromCommands(COMMANDS);
     const getCommandRunHandler: TBuiltCommandRunHandlerGetter = (interaction) => {
-        const command = getRawCommandRunHandler(getCommandRoute(interaction));
+        const commandRoute = getCommandRoute(interaction);
+        const command = getHandlerAtRoute(COMMANDS, commandRoute);
         // TODO: not sure buildDependentFunction is even needed here?
         return command ? buildDependentFunction(presentationDependencies, command) : undefined;
     };
