@@ -2,7 +2,9 @@ import { MessageFlags, userMention } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import type { TLfgUseCases } from "../../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
-import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
+import { COMMAND_CONFIGS } from "../../../../src/composition/presentation/commands.ts";
+import compileTestCommand from "../../commands/compileTestCommand.ts";
+import { ECommandKind } from "../../../../src/composition/presentation/commands/kinds.ts";
 import { formatJoinButtonId } from "../../../../src/presentation/discord/commands/lfg/constants.ts";
 import {
     GUILD_ID,
@@ -15,6 +17,8 @@ import {
     getGuildConfigMock,
 } from "./fixtures.ts";
 
+const runCommand = compileTestCommand(COMMAND_CONFIGS[ECommandKind.LFG_MANAGE_CREATE]);
+
 describe("/lfg-manage create", () => {
     test("rejects non-guild interactions", async () => {
         const getGuildConfig = getGuildConfigMock(null);
@@ -23,10 +27,7 @@ describe("/lfg-manage create", () => {
             .mockResolvedValue({ kind: ELfgResultKind.INVALID_ROOM_CODE });
         const { interaction, reply } = getInteractionFixture({ guildId: null });
 
-        await COMMANDS["lfg-manage"]["create"](
-            { useCases: { admin: { getGuildConfig }, lfg: { createRoom } } },
-            interaction,
-        );
+        await runCommand({ useCases: { admin: { getGuildConfig }, lfg: { createRoom } } }, interaction);
 
         expect(reply).toHaveBeenCalledWith(
             expect.objectContaining({
@@ -49,10 +50,7 @@ describe("/lfg-manage create", () => {
                 room: { id: ROOM_ID, code: ROOM_CODE, ownerId: PLAYER_ID, playerIds: [PLAYER_ID] },
             },
         });
-        await COMMANDS["lfg-manage"]["create"](
-            { useCases: { admin: { getGuildConfig }, lfg: { createRoom } } },
-            interaction,
-        );
+        await runCommand({ useCases: { admin: { getGuildConfig }, lfg: { createRoom } } }, interaction);
         expect(createRoom).toHaveBeenCalledWith({
             guildId: GUILD_ID,
             owner: { id: PLAYER_ID },
@@ -83,10 +81,7 @@ describe("/lfg-manage create", () => {
         const send = vi.fn().mockResolvedValue({});
         const { channelFetch, interaction, reply } = getInteractionFixture({ send });
 
-        await COMMANDS["lfg-manage"]["create"](
-            { useCases: { admin: { getGuildConfig }, lfg: { createRoom } } },
-            interaction,
-        );
+        await runCommand({ useCases: { admin: { getGuildConfig }, lfg: { createRoom } } }, interaction);
 
         expect(reply).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.Ephemeral] }));
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);

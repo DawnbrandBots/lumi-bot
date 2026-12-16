@@ -2,7 +2,9 @@ import { MessageFlags } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import type { TLfgUseCases } from "../../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
-import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
+import { COMMAND_CONFIGS } from "../../../../src/composition/presentation/commands.ts";
+import compileTestCommand from "../../commands/compileTestCommand.ts";
+import { ECommandKind } from "../../../../src/composition/presentation/commands/kinds.ts";
 import type { TLfgPresentationResult } from "../../../../src/presentation/discord/commands/types/lfg.types.ts";
 import {
     USER_ID,
@@ -13,6 +15,8 @@ import {
     getInteractionFixture,
     getGuildConfigFixture,
 } from "./fixtures.ts";
+
+const runCommand = compileTestCommand(COMMAND_CONFIGS[ECommandKind.LFG_CREATE]);
 
 const POSITIVE_RESULT = {
     kind: ELfgResultKind.ROOM_CREATED,
@@ -28,7 +32,7 @@ describe("/lfg create", () => {
         const { channelFetch, interaction, reply } = getInteractionFixture({ channelId: OTHER_CHANNEL_ID });
 
         const createRoom = vi.fn<TLfgUseCases["createRoom"]>().mockResolvedValue(POSITIVE_RESULT);
-        await COMMANDS.lfg.create({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
+        await runCommand({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
 
         expect(reply).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.Ephemeral] }));
         expect(channelFetch).not.toHaveBeenCalled();
@@ -40,7 +44,7 @@ describe("/lfg create", () => {
         const { channelFetch, interaction, reply } = getInteractionFixture({ channelId: OTHER_CHANNEL_ID, send });
 
         const createRoom = vi.fn<TLfgUseCases["createRoom"]>().mockResolvedValue(POSITIVE_RESULT);
-        await COMMANDS.lfg.create({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
+        await runCommand({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
 
         // TODO: we could just test the whole reply shape
         expect(reply).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.Ephemeral] }));
@@ -54,7 +58,7 @@ describe("/lfg create", () => {
         const { channelFetch, interaction, reply } = getInteractionFixture({ channelId: PUBLIC_CHANNEL_ID });
 
         const createRoom = vi.fn<TLfgUseCases["createRoom"]>().mockResolvedValue(POSITIVE_RESULT);
-        await COMMANDS.lfg.create({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
+        await runCommand({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
 
         // TODO: we could just test the whole reply shape
         const publicReply = reply.mock.calls[0]?.[0] as { readonly flags?: unknown } | undefined;
@@ -70,7 +74,7 @@ describe("/lfg create", () => {
         });
 
         const createRoom = vi.fn<TLfgUseCases["createRoom"]>().mockResolvedValue(POSITIVE_RESULT);
-        await COMMANDS.lfg.create({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
+        await runCommand({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
 
         expect(reply).toHaveBeenCalledWith(expect.not.objectContaining({ flags: [MessageFlags.Ephemeral] }));
     });
@@ -82,7 +86,7 @@ describe("/lfg create", () => {
         const createRoom = vi
             .fn<TLfgUseCases["createRoom"]>()
             .mockResolvedValue({ kind: ELfgResultKind.INVALID_ROOM_CODE });
-        await COMMANDS.lfg.create({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
+        await runCommand({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
 
         expect(reply).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.Ephemeral] }));
     });
@@ -94,7 +98,7 @@ describe("/lfg create", () => {
         const createRoom = vi
             .fn<TLfgUseCases["createRoom"]>()
             .mockResolvedValue({ kind: ELfgResultKind.INVALID_ROOM_CODE });
-        await COMMANDS.lfg.create({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
+        await runCommand({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
 
         expect(reply).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.Ephemeral] }));
         expect(channelFetch).not.toHaveBeenCalled();
@@ -107,7 +111,7 @@ describe("/lfg create", () => {
         const createRoom = vi
             .fn<TLfgUseCases["createRoom"]>()
             .mockResolvedValue({ kind: ELfgResultKind.INVALID_ROOM_CODE });
-        await COMMANDS.lfg.create({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
+        await runCommand({ useCases: { ...useCases, lfg: { createRoom } } }, interaction);
 
         expect(reply).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.Ephemeral] }));
         expect(channelFetch).not.toHaveBeenCalled();

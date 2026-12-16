@@ -2,8 +2,12 @@ import { MessageFlags } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../../../src/application/admin/useCases.types.ts";
-import { COMMANDS } from "../../../../../src/composition/presentation/commands.ts";
+import { COMMAND_CONFIGS } from "../../../../../src/composition/presentation/commands.ts";
+import compileTestCommand from "../../../commands/compileTestCommand.ts";
+import { ECommandKind } from "../../../../../src/composition/presentation/commands/kinds.ts";
 import { GUILD_ID, getInteractionFixture } from "./fixtures.ts";
+
+const runCommand = compileTestCommand(COMMAND_CONFIGS[ECommandKind.ADMIN_ROLE]);
 
 const ROLE_ID = "role-1";
 
@@ -18,8 +22,18 @@ describe("/admin lfg role", () => {
             role: { id: ROLE_ID },
         });
 
-        await COMMANDS.admin.lfg.role(
-            { useCases: { admin: { addLfgRole, getGuildConfig: vi.fn(), removeLfgRole: vi.fn() } } },
+        await runCommand(
+            {
+                useCases: {
+                    admin: {
+                        addLfgRole,
+                        getGuildConfig: vi
+                            .fn<TAdminUseCases["getGuildConfig"]>()
+                            .mockResolvedValue({ kind: EAdminResultKind.LFG_GET_CONFIG, value: null }),
+                        removeLfgRole: vi.fn(),
+                    },
+                },
+            },
             interaction,
         );
 

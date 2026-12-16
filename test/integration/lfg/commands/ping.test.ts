@@ -3,7 +3,9 @@ import { describe, expect, test, vi } from "vitest";
 import type { TAdminRepository } from "../../../../src/application/admin/repositories.types.ts";
 import type { TDiscord } from "../../../../src/application/discord/types.ts";
 import pingRole from "../../../../src/application/lfg/useCases/pingRole.ts";
-import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
+import { COMMAND_CONFIGS } from "../../../../src/composition/presentation/commands.ts";
+import compileTestCommand from "../../commands/compileTestCommand.ts";
+import { ECommandKind } from "../../../../src/composition/presentation/commands/kinds.ts";
 import {
     LFG_CANNOT_PING_EVERYONE_DESCRIPTION,
     LFG_NO_CHANNEL_TO_PING_DESCRIPTION,
@@ -19,6 +21,8 @@ import {
     getInteractionFixture,
     getGuildConfigFixture,
 } from "./fixtures.ts";
+
+const runCommand = compileTestCommand(COMMAND_CONFIGS[ECommandKind.LFG_PING]);
 
 const ANY_DATE: unknown = expect.any(Date);
 
@@ -80,7 +84,7 @@ describe("/lfg ping", () => {
         });
         const useCases = getPingUseCaseFixture({ discord, channel: null });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await runCommand({ useCases }, interaction);
 
         expect(reply).toHaveBeenCalledWith(
             expect.objectContaining({
@@ -99,7 +103,7 @@ describe("/lfg ping", () => {
         });
         const useCases = getPingUseCaseFixture({ discord, channel: PUBLIC_CHANNEL_ID, lfgRole: ROLE_ID });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await runCommand({ useCases }, interaction);
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
         expect(reply).toHaveBeenCalledWith(
@@ -117,7 +121,7 @@ describe("/lfg ping", () => {
         });
         const useCases = getPingUseCaseFixture({ discord, channel: PUBLIC_CHANNEL_ID });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await runCommand({ useCases }, interaction);
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
         expect(reply).toHaveBeenCalledWith(
@@ -142,7 +146,7 @@ describe("/lfg ping", () => {
             setLfgRoleLastPingedAt,
         });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await runCommand({ useCases }, interaction);
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
         expect(reply).toHaveBeenCalledWith(
@@ -168,7 +172,7 @@ describe("/lfg ping", () => {
             setLfgRoleLastPingedAt,
         });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await runCommand({ useCases }, interaction);
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
         expect(roleFetch).toHaveBeenCalledWith(ROLE_ID);
@@ -195,7 +199,7 @@ describe("/lfg ping", () => {
             setLfgRoleLastPingedAt,
         });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await runCommand({ useCases }, interaction);
 
         const response = reply.mock.calls[0]?.[0] as ReplyArg | undefined;
         expect(response?.flags).toEqual([MessageFlags.Ephemeral]);
@@ -218,7 +222,7 @@ describe("/lfg ping", () => {
             setLfgRoleLastPingedAt,
         });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await runCommand({ useCases }, interaction);
 
         const response = reply.mock.calls[0]?.[0] as ReplyArg | undefined;
         expect(response?.flags).toEqual([MessageFlags.Ephemeral]);
@@ -242,7 +246,7 @@ describe("/lfg ping", () => {
             setLfgRoleLastPingedAt,
         });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await runCommand({ useCases }, interaction);
 
         expect(send).toHaveBeenCalled();
         expect(setLfgRoleLastPingedAt).toHaveBeenCalledWith({
@@ -270,7 +274,7 @@ describe("/lfg ping", () => {
             setLfgRoleLastPingedAt,
         });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await runCommand({ useCases }, interaction);
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
         expect(send).toHaveBeenCalledExactlyOnceWith(
@@ -305,7 +309,7 @@ describe("/lfg ping", () => {
             setLfgRoleLastPingedAt,
         });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        await runCommand({ useCases }, interaction);
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
         expect(send).not.toHaveBeenCalled();

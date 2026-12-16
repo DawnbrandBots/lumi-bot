@@ -2,8 +2,12 @@ import { MessageFlags } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../../../src/application/admin/useCases.types.ts";
-import { COMMANDS } from "../../../../../src/composition/presentation/commands.ts";
+import { COMMAND_CONFIGS } from "../../../../../src/composition/presentation/commands.ts";
+import compileTestCommand from "../../../commands/compileTestCommand.ts";
+import { ECommandKind } from "../../../../../src/composition/presentation/commands/kinds.ts";
 import { GUILD_ID, getInteractionFixture } from "./fixtures.ts";
+
+const runCommand = compileTestCommand(COMMAND_CONFIGS[ECommandKind.ADMIN_ROLE_PING_COOLDOWN]);
 
 describe("/admin lfg role-ping-cooldown", () => {
     test("handles lfg role ping cooldown", async () => {
@@ -16,10 +20,16 @@ describe("/admin lfg role-ping-cooldown", () => {
             minutes: 45,
         });
 
-        await COMMANDS.admin.lfg["role-ping-cooldown"](
+        await runCommand(
             {
                 useCases: {
-                    admin: { clearLfgRolePingCooldown: vi.fn(), getGuildConfig: vi.fn(), setLfgRolePingCooldown },
+                    admin: {
+                        clearLfgRolePingCooldown: vi.fn(),
+                        getGuildConfig: vi
+                            .fn<TAdminUseCases["getGuildConfig"]>()
+                            .mockResolvedValue({ kind: EAdminResultKind.LFG_GET_CONFIG, value: null }),
+                        setLfgRolePingCooldown,
+                    },
                 },
             },
             interaction,

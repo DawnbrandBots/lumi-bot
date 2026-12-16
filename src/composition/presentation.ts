@@ -19,11 +19,13 @@ import type { THandleMessageCreate } from "../presentation/discord/eventHandlers
 import { handleMessageCreate } from "../presentation/discord/eventHandlers/messageCreate.ts";
 import { createErrorMessage } from "../presentation/discord/message.ts";
 import { AUTOCOMPLETE } from "./presentation/autocomplete.ts";
-import { COMMANDS } from "./presentation/commands.ts";
+import { COMMAND_CONFIGS } from "./presentation/commands.ts";
+import compileCommand from "./presentation/commands/compileCommand.ts";
+import { COMMAND_KIND_BY_ROUTE } from "./presentation/commands/routes.ts";
 import getAutocompleteRoute from "./presentation/getAutocompleteRoute.ts";
 import getCommandRoute from "./presentation/getCommandRoute.ts";
 import { buildDependentFunction } from "./utils/buildDependentFunctionsRecord.ts";
-import getHandlerAtRoute from "./utils/getHandlerAtRoute.ts";
+import getValueAtRoute from "./utils/getValueAtRoute.ts";
 
 export type TInteractionCreateEventInteraction = ClientEvents[Events.InteractionCreate][0];
 export type THandleInteractionCreate = (interaction: TInteractionCreateEventInteraction) => Promise<void>;
@@ -36,14 +38,19 @@ export function composePresentation({ useCases }: { readonly useCases: TApplicat
 
     const getCommandRunHandler: TBuiltCommandRunHandlerGetter = (interaction) => {
         const commandRoute = getCommandRoute(interaction);
-        const command = getHandlerAtRoute({ tree: COMMANDS, route: commandRoute });
-        // TODO: not sure buildDependentFunction is even needed here?
-        return command ? buildDependentFunction(presentationDependencies, command) : undefined;
+        const kind = getValueAtRoute({ tree: COMMAND_KIND_BY_ROUTE, route: commandRoute });
+        if (!kind) {
+            return undefined;
+        }
+
+        const commandConfig = COMMAND_CONFIGS[kind];
+        const command = compileCommand(commandConfig);
+        return buildDependentFunction(presentationDependencies, command);
     };
 
     const getAutocompleteHandler: TAutocompleteHandlerGetter<TBuiltCommandAutocompleteHandler> = (interaction) => {
         const route = getAutocompleteRoute(interaction);
-        const autocomplete = getHandlerAtRoute<TCommandAutocompleteHandler<TCommandDependencies>>({
+        const autocomplete = getValueAtRoute<TCommandAutocompleteHandler<TCommandDependencies>>({
             tree: AUTOCOMPLETE,
             route,
         });

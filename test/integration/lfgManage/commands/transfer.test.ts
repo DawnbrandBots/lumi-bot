@@ -2,7 +2,9 @@ import { MessageFlags, userMention } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import type { TLfgUseCases } from "../../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
-import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
+import { COMMAND_CONFIGS } from "../../../../src/composition/presentation/commands.ts";
+import compileTestCommand from "../../commands/compileTestCommand.ts";
+import { ECommandKind } from "../../../../src/composition/presentation/commands/kinds.ts";
 import {
     GUILD_ID,
     ADMIN_ID,
@@ -12,6 +14,8 @@ import {
     getInteractionFixture,
     getGuildConfigMock,
 } from "./fixtures.ts";
+
+const runCommand = compileTestCommand(COMMAND_CONFIGS[ECommandKind.LFG_MANAGE_TRANSFER]);
 
 describe("/lfg-manage transfer", () => {
     test("handles transfer", async () => {
@@ -26,10 +30,7 @@ describe("/lfg-manage transfer", () => {
                 room: { id: ROOM_ID, code: ROOM_CODE, ownerId: PLAYER_ID, playerIds: [PLAYER_ID] },
             },
         });
-        await COMMANDS["lfg-manage"]["transfer"](
-            { useCases: { admin: { getGuildConfig }, lfg: { transferRoomToPlayer } } },
-            interaction,
-        );
+        await runCommand({ useCases: { admin: { getGuildConfig }, lfg: { transferRoomToPlayer } } }, interaction);
         expect(transferRoomToPlayer).toHaveBeenCalledWith({
             guildId: GUILD_ID,
             code: ROOM_CODE,

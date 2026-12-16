@@ -2,7 +2,9 @@ import { MessageFlags } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import type { TLfgUseCases } from "../../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
-import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
+import { COMMAND_CONFIGS } from "../../../../src/composition/presentation/commands.ts";
+import compileTestCommand from "../../commands/compileTestCommand.ts";
+import { ECommandKind } from "../../../../src/composition/presentation/commands/kinds.ts";
 import {
     GUILD_ID,
     USER_ID,
@@ -14,6 +16,8 @@ import {
     getGuildConfigFixture,
 } from "./fixtures.ts";
 
+const runCommand = compileTestCommand(COMMAND_CONFIGS[ECommandKind.LFG_PING_ROOM]);
+
 describe("/lfg ping-room", () => {
     test("does not ping when the LFG channel is not configured", async () => {
         const fixture = getGuildConfigFixture(null);
@@ -23,7 +27,7 @@ describe("/lfg ping-room", () => {
         const pingCurrentRoom = vi.fn<TLfgUseCases["pingCurrentRoom"]>().mockResolvedValue({
             kind: ELfgResultKind.LFG_CHANNEL_NOT_SET,
         });
-        await COMMANDS.lfg["ping-room"]({ useCases: { ...fixture, lfg: { pingCurrentRoom } } }, interaction);
+        await runCommand({ useCases: { ...fixture, lfg: { pingCurrentRoom } } }, interaction);
         expect(reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
@@ -42,7 +46,7 @@ describe("/lfg ping-room", () => {
                 room: { id: ROOM_ID, code: ROOM_CODE, ownerId: USER_ID, playerIds: [USER_ID, "other-player"] },
             },
         });
-        await COMMANDS.lfg["ping-room"]({ useCases: { ...fixture, lfg: { pingCurrentRoom } } }, interaction);
+        await runCommand({ useCases: { ...fixture, lfg: { pingCurrentRoom } } }, interaction);
         expect(pingCurrentRoom).toHaveBeenCalledWith({
             guildId: GUILD_ID,
             user: { id: USER_ID },
