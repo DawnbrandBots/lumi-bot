@@ -1,7 +1,9 @@
 import { describe, expect, test, vi } from "vitest";
 import type { TLfgUseCases } from "../../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
-import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
+import { COMMAND_CONFIGS } from "../../../../src/composition/presentation/commands.ts";
+import compileTestCommand from "../../commands/compileTestCommand.ts";
+import { ECommandKind } from "../../../../src/composition/presentation/commands/kinds.ts";
 import type { TLfgPresentationResult } from "../../../../src/presentation/discord/commands/types/lfg.types.ts";
 import {
     GUILD_ID,
@@ -11,6 +13,8 @@ import {
     getInteractionFixture,
     getGuildConfigFixture,
 } from "./fixtures.ts";
+
+const runCommand = compileTestCommand(COMMAND_CONFIGS[ECommandKind.LFG_CHANGE_CODE]);
 
 describe("/lfg change-code", () => {
     test("changes the owned room code", async () => {
@@ -27,7 +31,7 @@ describe("/lfg change-code", () => {
         });
 
         const changeOwnedRoomCode = vi.fn<TLfgUseCases["changeOwnedRoomCode"]>().mockResolvedValue(result);
-        await COMMANDS.lfg["change-code"]({ useCases: { ...useCases, lfg: { changeOwnedRoomCode } } }, interaction);
+        await runCommand({ useCases: { ...useCases, lfg: { changeOwnedRoomCode } } }, interaction);
 
         expect(changeOwnedRoomCode).toHaveBeenCalledWith({
             guildId: GUILD_ID,

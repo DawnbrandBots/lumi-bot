@@ -2,7 +2,9 @@ import { MessageFlags } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import type { TLfgUseCases } from "../../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
-import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
+import { COMMAND_CONFIGS } from "../../../../src/composition/presentation/commands.ts";
+import compileTestCommand from "../../commands/compileTestCommand.ts";
+import { ECommandKind } from "../../../../src/composition/presentation/commands/kinds.ts";
 import {
     GUILD_ID,
     ADMIN_ID,
@@ -14,6 +16,8 @@ import {
     getGuildConfigMock,
 } from "./fixtures.ts";
 
+const runCommand = compileTestCommand(COMMAND_CONFIGS[ECommandKind.LFG_MANAGE_PING_ROOM]);
+
 describe("/lfg-manage ping-room", () => {
     test("does not ping when the LFG channel is not configured", async () => {
         const getGuildConfig = getGuildConfigMock(null);
@@ -21,10 +25,7 @@ describe("/lfg-manage ping-room", () => {
             kind: ELfgResultKind.LFG_CHANNEL_NOT_SET,
         });
         const { interaction, reply, send } = getInteractionFixture();
-        await COMMANDS["lfg-manage"]["ping-room"](
-            { useCases: { admin: { getGuildConfig }, lfg: { pingRoom } } },
-            interaction,
-        );
+        await runCommand({ useCases: { admin: { getGuildConfig }, lfg: { pingRoom } } }, interaction);
         expect(reply).toHaveBeenCalledWith(
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
@@ -43,10 +44,7 @@ describe("/lfg-manage ping-room", () => {
             },
         });
         const { interaction, reply, send } = getInteractionFixture({ channelId });
-        await COMMANDS["lfg-manage"]["ping-room"](
-            { useCases: { admin: { getGuildConfig }, lfg: { pingRoom } } },
-            interaction,
-        );
+        await runCommand({ useCases: { admin: { getGuildConfig }, lfg: { pingRoom } } }, interaction);
         const destination = channelId === PUBLIC_CHANNEL_ID ? reply : send;
         expect(destination).toHaveBeenCalledWith(
             expect.objectContaining({

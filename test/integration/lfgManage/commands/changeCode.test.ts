@@ -2,8 +2,12 @@ import { MessageFlags, userMention } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import type { TLfgUseCases } from "../../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
-import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
+import { COMMAND_CONFIGS } from "../../../../src/composition/presentation/commands.ts";
+import compileTestCommand from "../../commands/compileTestCommand.ts";
+import { ECommandKind } from "../../../../src/composition/presentation/commands/kinds.ts";
 import { GUILD_ID, ADMIN_ID, ROOM_CODE, NEW_ROOM_CODE, getInteractionFixture, getGuildConfigMock } from "./fixtures.ts";
+
+const runCommand = compileTestCommand(COMMAND_CONFIGS[ECommandKind.LFG_MANAGE_CHANGE_CODE]);
 
 describe("/lfg-manage change-code", () => {
     test("handles change-code", async () => {
@@ -17,10 +21,7 @@ describe("/lfg-manage change-code", () => {
                 newCode: NEW_ROOM_CODE,
             },
         });
-        await COMMANDS["lfg-manage"]["change-code"](
-            { useCases: { admin: { getGuildConfig }, lfg: { changeRoomCode } } },
-            interaction,
-        );
+        await runCommand({ useCases: { admin: { getGuildConfig }, lfg: { changeRoomCode } } }, interaction);
         expect(changeRoomCode).toHaveBeenCalledWith({
             guildId: GUILD_ID,
             code: ROOM_CODE,

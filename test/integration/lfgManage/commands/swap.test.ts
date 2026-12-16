@@ -2,7 +2,9 @@ import { MessageFlags } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import type { TLfgUseCases } from "../../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
-import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
+import { COMMAND_CONFIGS } from "../../../../src/composition/presentation/commands.ts";
+import compileTestCommand from "../../commands/compileTestCommand.ts";
+import { ECommandKind } from "../../../../src/composition/presentation/commands/kinds.ts";
 import {
     GUILD_ID,
     ADMIN_ID,
@@ -11,6 +13,8 @@ import {
     getInteractionFixture,
     getGuildConfigMock,
 } from "./fixtures.ts";
+
+const runCommand = compileTestCommand(COMMAND_CONFIGS[ECommandKind.LFG_MANAGE_SWAP]);
 
 describe("/lfg-manage swap", () => {
     test.each([
@@ -54,7 +58,7 @@ describe("/lfg-manage swap", () => {
         });
         const { interaction, reply } = getInteractionFixture();
 
-        await COMMANDS["lfg-manage"].swap(
+        await runCommand(
             { useCases: { admin: { getGuildConfig: getGuildConfigMock() }, lfg: { swapPlayers } } },
             interaction,
         );
@@ -89,7 +93,7 @@ describe("/lfg-manage swap", () => {
         const swapPlayers = vi.fn<TLfgUseCases["swapPlayers"]>().mockResolvedValue({ kind });
         const { interaction, reply } = getInteractionFixture();
 
-        await COMMANDS["lfg-manage"].swap(
+        await runCommand(
             { useCases: { admin: { getGuildConfig: getGuildConfigMock() }, lfg: { swapPlayers } } },
             interaction,
         );

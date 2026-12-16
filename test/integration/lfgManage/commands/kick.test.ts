@@ -3,7 +3,9 @@ import { describe, expect, test, vi } from "vitest";
 import type { TLfgUseCases } from "../../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { lfgManageCommandCommandRegistrationData } from "../../../../src/presentation/discord/commandRegistrationData/lfgManage.ts";
-import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
+import { COMMAND_CONFIGS } from "../../../../src/composition/presentation/commands.ts";
+import compileTestCommand from "../../commands/compileTestCommand.ts";
+import { ECommandKind } from "../../../../src/composition/presentation/commands/kinds.ts";
 import { ELfgPlayerRemovalKind } from "../../../../src/domain/lfg/models/playerRemoval.types.ts";
 import {
     LFG_CODE_OPTION_NAME,
@@ -20,6 +22,8 @@ import {
     getGuildConfigMock,
 } from "./fixtures.ts";
 
+const runCommand = compileTestCommand(COMMAND_CONFIGS[ECommandKind.LFG_MANAGE_KICK]);
+
 describe("/lfg-manage kick", () => {
     test("registers kick with only a player option", () => {
         const kick = lfgManageCommandCommandRegistrationData.options.find(
@@ -35,7 +39,7 @@ describe("/lfg-manage kick", () => {
         });
         const { interaction, reply } = getInteractionFixture();
 
-        await COMMANDS["lfg-manage"].kick(
+        await runCommand(
             { useCases: { admin: { getGuildConfig: getGuildConfigMock() }, lfg: { kickPlayerFromRoom } } },
             interaction,
         );
@@ -62,10 +66,7 @@ describe("/lfg-manage kick", () => {
                 removalResult: { kind: ELfgPlayerRemovalKind.ROOM_DELETED },
             },
         });
-        await COMMANDS["lfg-manage"]["kick"](
-            { useCases: { admin: { getGuildConfig }, lfg: { kickPlayerFromRoom } } },
-            interaction,
-        );
+        await runCommand({ useCases: { admin: { getGuildConfig }, lfg: { kickPlayerFromRoom } } }, interaction);
         expect(kickPlayerFromRoom).toHaveBeenCalledWith({
             guildId: GUILD_ID,
             target: { id: PLAYER_ID },
