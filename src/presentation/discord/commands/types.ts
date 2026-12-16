@@ -13,7 +13,7 @@ import type {
     CacheType,
     ChatInputCommandInteraction,
     MessageComponentInteraction,
-    RESTPostAPIChatInputApplicationCommandsJSONBody,
+    RESTPostAPIChatInputApplicationCommandsJSONBody
 } from "discord.js";
 import type { TApplicationUseCases } from "../../../application/useCases.types.ts";
 import type { MaybePromise, ThisGuardType } from "../../../utils/types.ts";
@@ -86,16 +86,16 @@ type TAutocompletableOption<Options extends readonly APIApplicationCommandOption
 >;
 
 /** Derives either one root run handler or a nested map of handlers for every subcommand route. */
-type TRunHandlersForOptions<Options extends readonly APIApplicationCommandOption[]> = [
+type TRunHandlersForOptions<Options extends readonly APIApplicationCommandOption[], Handler> = [
     TSubcommandRoute<Options>,
 ] extends [never]
-    ? TCommandRunHandler
+    ? Handler
     : {
           readonly [Option in TSubcommandRoute<Options> as Option["name"]]: Option extends {
               readonly type: ApplicationCommandOptionType.SubcommandGroup;
           }
-              ? TRunHandlersForOptions<TOptionsOf<Option>>
-              : TCommandRunHandler;
+              ? TRunHandlersForOptions<TOptionsOf<Option>, Handler>
+              : Handler;
       };
 
 /** Maps each directly declared autocomplete option name to its handler. */
@@ -139,9 +139,10 @@ type TSubcommandAutocompleteHandlers<
  * A command without subcommands resolves to one handler. Commands with
  * subcommands resolve to an object mirroring their subcommand-group structure.
  */
-export type TCommandRunHandlers<CommandRegistrationData extends ICommandRegistrationData> = TRunHandlersForOptions<
-    TOptionsOf<CommandRegistrationData>
->;
+export type TCommandRunHandlers<
+    CommandRegistrationData extends ICommandRegistrationData,
+    Handler = TCommandRunHandler,
+> = TRunHandlersForOptions<TOptionsOf<CommandRegistrationData>, Handler>;
 
 /**
  * Turns command registration data into a command-name to raw run-handler map.
@@ -173,10 +174,13 @@ export type TCommandRunHandlers<CommandRegistrationData extends ICommandRegistra
  * } satisfies TCommandRunRegistry<typeof lfgCommandRegistrationData>;
  * ```
  */
-export type TCommandRunRegistry<CommandCommandRegistrationData extends ICommandRegistrationData> = {
+export type TCommandRunRegistry<
+    CommandCommandRegistrationData extends ICommandRegistrationData,
+    Handler = TCommandRunHandler,
+> = {
     readonly [
         CommandRegistrationData in CommandCommandRegistrationData as CommandRegistrationData["name"]
-    ]: TCommandRunHandlers<CommandRegistrationData>;
+    ]: TCommandRunHandlers<CommandRegistrationData, Handler>;
 };
 
 /** Autocomplete handlers required by the options declaring `autocomplete: true`. */
