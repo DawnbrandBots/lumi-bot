@@ -10,11 +10,9 @@ import {
 import executeUseCase from "./executeUseCase.ts";
 import type { EUseCase } from "./useCases.ts";
 
-export default async function resolveOutcome(arg: {
-    readonly handling:
-        | TCommandSelection<ChatInputCommandInteraction, unknown>
-        | TCommandRouting<ChatInputCommandInteraction, TSelectedRoute, unknown>;
-    readonly interaction: ChatInputCommandInteraction;
+export default async function resolveOutcome<Interaction extends ChatInputCommandInteraction>(arg: {
+    readonly handling: TCommandSelection<Interaction, unknown> | TCommandRouting<Interaction, TSelectedRoute, unknown>;
+    readonly interaction: Interaction;
     readonly useCases: TApplicationUseCases;
 }): Promise<unknown> {
     let input: ChatInputCommandInteraction | TSelectedRoute = arg.interaction;

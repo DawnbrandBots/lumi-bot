@@ -1,5 +1,5 @@
+import type { TAdminGuildConfig } from "../../../application/admin/types.ts";
 import type { ChatInputCommandInteraction } from "discord.js";
-import type { TCommandAccessCheck } from "../../../presentation/discord/commands/types.ts";
 import type { TResponsePlan } from "../../../presentation/discord/responsePlans/types.ts";
 import type { EUseCase, TUseCaseArguments, TUseCaseResults } from "./useCases.ts";
 
@@ -43,34 +43,25 @@ export type TCommandRouting<Input, Route extends TSelectedRoute, Outcome> = {
 export type TCommandConfig<
     Interaction extends ChatInputCommandInteraction,
     Outcome,
-    Context = undefined,
     Route extends TSelectedRoute = never,
 > = {
-    readonly accessChecks: ChatInputCommandInteraction extends Interaction
-        ? readonly TCommandAccessCheck<Interaction>[]
-        : readonly [TCommandAccessCheck<Interaction>, ...TCommandAccessCheck<Interaction>[]];
+    readonly guildOnly: ChatInputCommandInteraction extends Interaction ? false : true;
     readonly planResponse: (arg: {
         readonly interaction: Interaction;
         readonly outcome: Outcome;
-        readonly context: Context;
+        readonly context: TCommandContext<Interaction>;
     }) => TResponsePlan;
-} & (undefined extends Context
-    ? { readonly responseContext?: never }
-    : { readonly responseContext: TResponseContext<Interaction> }) &
-    (
-        | TCommandSelection<Interaction, Outcome>
-        | ([Route] extends [never] ? never : TCommandRouting<Interaction, Route, Outcome>)
-    );
+} & (
+    | TCommandSelection<Interaction, Outcome>
+    | ([Route] extends [never] ? never : TCommandRouting<Interaction, Route, Outcome>)
+);
 
-type TResponseContext<Interaction> = {
-    readonly useCase: EUseCase.ADMIN_GET_GUILD_CONFIG;
-    readonly argumentMapper: (interaction: Interaction) => TUseCaseArguments[EUseCase.ADMIN_GET_GUILD_CONFIG];
-};
+export type TCommandContext<Interaction extends ChatInputCommandInteraction> =
+    ChatInputCommandInteraction extends Interaction ? undefined : TAdminGuildConfig | null;
 
 export type TStoredCommandConfig = {
-    readonly accessChecks: readonly TCommandAccessCheck[];
+    readonly guildOnly: boolean;
     readonly planResponse: (arg: never) => TResponsePlan;
-    readonly responseContext?: TResponseContext<never>;
 } & (
     | TConstOutcome<unknown>
     | { [Kind in EUseCase]: TUseCaseCall<Kind, unknown, never> }[EUseCase]

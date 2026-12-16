@@ -1,5 +1,4 @@
 import type { ChatInputCommandInteraction } from "discord.js";
-import type { TAdminGuildConfig } from "../../../application/admin/types.ts";
 import type { TAdminCommandOutcome } from "../../../presentation/discord/commands/admin/outcome.types.ts";
 import type { TGuildCommandInteraction } from "../../../presentation/discord/commands/types.ts";
 import type { TLfgPresentationResult } from "../../../presentation/discord/commands/types/lfg.types.ts";
@@ -13,10 +12,9 @@ import type { EUseCase, TUseCaseResults } from "./useCases.ts";
 type TAdminConfig<Route extends { readonly kind: string } = never> = TCommandConfig<
     TGuildCommandInteraction,
     TAdminCommandOutcome,
-    undefined,
     Route
 >;
-type TLfgConfig = TCommandConfig<TGuildCommandInteraction, TLfgPresentationResult, TAdminGuildConfig | null>;
+type TLfgConfig = TCommandConfig<TGuildCommandInteraction, TLfgPresentationResult>;
 type TSearchConfig = TCommandConfig<ChatInputCommandInteraction, TUseCaseResults[EUseCase.SEARCH_RESOLVE_SEARCH_INPUT]>;
 type TPublicConfig<Kind extends "HELP" | "LINKS"> = TCommandConfig<
     ChatInputCommandInteraction,

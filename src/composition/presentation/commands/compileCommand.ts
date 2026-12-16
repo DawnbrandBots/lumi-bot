@@ -1,39 +1,44 @@
 import type { ChatInputCommandInteraction } from "discord.js";
-import type { TAdminGuildConfig } from "../../../application/admin/types.ts";
-import type { TCommandRunHandler } from "../../../presentation/discord/commands/types.ts";
+import checkGuildAccess from "../../../presentation/discord/commands/checkGuildAccess.ts";
+import type { TCommandRunHandler, TGuildCommandInteraction } from "../../../presentation/discord/commands/types.ts";
 import executeResponsePlan from "../../../presentation/discord/responsePlans/executeResponsePlan.ts";
-import type { TCommandConfig, TStoredCommandConfig, TSelectedRoute } from "./config.types.ts";
+import type { TCommandConfig, TSelectedRoute, TStoredCommandConfig } from "./config.types.ts";
 import executeUseCase from "./executeUseCase.ts";
-import resolveOutcome from "./resolveOutcome.ts";
+import { EUseCase } from "./useCases.ts";
+import runConfiguredCommand from "./runConfiguredCommand.ts";
+
+type TPublicConfig = TCommandConfig<ChatInputCommandInteraction, unknown, TSelectedRoute>;
+type TGuildConfig = TCommandConfig<TGuildCommandInteraction, unknown, TSelectedRoute>;
 
 export default function compileCommand(config: TStoredCommandConfig): TCommandRunHandler {
     return async (dependencies, interaction) => {
-        for (const check of config.accessChecks) {
-            const access = check(interaction);
-            if (!access.allowed) {
-                await executeResponsePlan({ interaction, plan: { replies: [access.reply] } });
-                return;
-            }
+        // The registry validates each config before storage erases its outcome and route types.
+        if (!config.guildOnly) {
+            await runConfiguredCommand({
+                config: config as TPublicConfig,
+                context: undefined,
+                dependencies,
+                interaction,
+            });
+            return;
         }
 
-        // Configs are checked when declared. After access checks, each mapper sees the
-        // interaction it requires, and the planner receives the outcome from that same config.
-        const checked = config as
-            | TCommandConfig<ChatInputCommandInteraction, unknown, undefined, TSelectedRoute>
-            | TCommandConfig<ChatInputCommandInteraction, unknown, TAdminGuildConfig | null, TSelectedRoute>;
-        const context = checked.responseContext
-            ? (
-                  await executeUseCase({
-                      useCases: dependencies.useCases,
-                      useCase: checked.responseContext.useCase,
-                      input: checked.responseContext.argumentMapper(interaction),
-                  })
-              ).value
-            : undefined;
-        const outcome = await resolveOutcome({ handling: checked, interaction, useCases: dependencies.useCases });
-        const plan = checked.responseContext
-            ? checked.planResponse({ interaction, outcome, context: context ?? null })
-            : checked.planResponse({ interaction, outcome, context: undefined });
-        await executeResponsePlan({ interaction, plan });
+        const access = checkGuildAccess(interaction);
+        if (!access.allowed) {
+            await executeResponsePlan({ interaction, plan: { replies: [access.reply] } });
+            return;
+        }
+
+        const guildConfig = await executeUseCase({
+            useCases: dependencies.useCases,
+            useCase: EUseCase.ADMIN_GET_GUILD_CONFIG,
+            input: { guildId: access.interaction.guildId },
+        });
+        await runConfiguredCommand({
+            config: config as TGuildConfig,
+            context: guildConfig.value,
+            dependencies,
+            interaction: access.interaction,
+        });
     };
 }

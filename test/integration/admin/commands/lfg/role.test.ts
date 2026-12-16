@@ -23,7 +23,17 @@ describe("/admin lfg role", () => {
         });
 
         await runCommand(
-            { useCases: { admin: { addLfgRole, getGuildConfig: vi.fn(), removeLfgRole: vi.fn() } } },
+            {
+                useCases: {
+                    admin: {
+                        addLfgRole,
+                        getGuildConfig: vi
+                            .fn<TAdminUseCases["getGuildConfig"]>()
+                            .mockResolvedValue({ kind: EAdminResultKind.LFG_GET_CONFIG, value: null }),
+                        removeLfgRole: vi.fn(),
+                    },
+                },
+            },
             interaction,
         );
 

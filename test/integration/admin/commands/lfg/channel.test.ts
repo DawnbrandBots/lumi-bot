@@ -21,10 +21,14 @@ export const cases = [
 ] as const;
 
 describe("/admin lfg channel", () => {
-    test.each(cases)("$name without calling a use case", async ({ input, expected }) => {
+    test.each(cases)("$name without calling a mutation use case", async ({ input, expected }) => {
         const { interaction, reply } = getInteractionFixture(input);
 
-        await runCommand({ useCases: {} }, interaction);
+        const getGuildConfig = vi.fn<TAdminUseCases["getGuildConfig"]>().mockResolvedValue({
+            kind: EAdminResultKind.LFG_GET_CONFIG,
+            value: null,
+        });
+        await runCommand({ useCases: { admin: { getGuildConfig } } }, interaction);
 
         expect(reply).toHaveBeenCalledExactlyOnceWith(
             expect.objectContaining({
@@ -45,7 +49,17 @@ describe("/admin lfg channel", () => {
         });
 
         await runCommand(
-            { useCases: { admin: { clearLfgChannel: vi.fn(), getGuildConfig: vi.fn(), setLfgChannel } } },
+            {
+                useCases: {
+                    admin: {
+                        clearLfgChannel: vi.fn(),
+                        getGuildConfig: vi
+                            .fn<TAdminUseCases["getGuildConfig"]>()
+                            .mockResolvedValue({ kind: EAdminResultKind.LFG_GET_CONFIG, value: null }),
+                        setLfgChannel,
+                    },
+                },
+            },
             interaction,
         );
 

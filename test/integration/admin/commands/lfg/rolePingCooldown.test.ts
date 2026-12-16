@@ -23,7 +23,13 @@ describe("/admin lfg role-ping-cooldown", () => {
         await runCommand(
             {
                 useCases: {
-                    admin: { clearLfgRolePingCooldown: vi.fn(), getGuildConfig: vi.fn(), setLfgRolePingCooldown },
+                    admin: {
+                        clearLfgRolePingCooldown: vi.fn(),
+                        getGuildConfig: vi
+                            .fn<TAdminUseCases["getGuildConfig"]>()
+                            .mockResolvedValue({ kind: EAdminResultKind.LFG_GET_CONFIG, value: null }),
+                        setLfgRolePingCooldown,
+                    },
                 },
             },
             interaction,

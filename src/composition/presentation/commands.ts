@@ -6,7 +6,6 @@ import {
 } from "../../presentation/discord/commands/admin/constants.ts";
 import { EAdminCommandResultKind } from "../../presentation/discord/commands/admin/outcome.types.ts";
 import { ELfgResultKind } from "../../application/lfg/types.ts";
-import checkGuildAccess from "../../presentation/discord/commands/checkGuildAccess.ts";
 import {
     LFG_CODE_OPTION_NAME,
     LFG_NEW_CODE_OPTION_NAME,
@@ -18,7 +17,6 @@ import {
     LFG_MANAGE_SECOND_PLAYER_OPTION_NAME,
 } from "../../presentation/discord/commands/lfgManage/constants.ts";
 import { SEARCH_TERMS_OPTION_NAME } from "../../presentation/discord/commands/search/constants.ts";
-import type { TGuildCommandInteraction } from "../../presentation/discord/commands/types.ts";
 import helpMapper from "../../presentation/discord/mappers/help.ts";
 import linksMapper from "../../presentation/discord/mappers/links.ts";
 import mapSearchResultToMessages from "../../presentation/discord/mappers/search.ts";
@@ -33,17 +31,9 @@ import routeAdminLfgRole from "./commands/routing/routeAdminLfgRole.ts";
 import routeAdminLfgRolePingCooldown from "./commands/routing/routeAdminLfgRolePingCooldown.ts";
 import { EUseCase } from "./commands/useCases.ts";
 
-const lfgResponse = {
-    planResponse: planLfgResponse,
-    responseContext: {
-        useCase: EUseCase.ADMIN_GET_GUILD_CONFIG,
-        argumentMapper: (interaction: TGuildCommandInteraction) => ({ guildId: interaction.guildId }),
-    },
-} as const;
-
 export const COMMAND_CONFIGS: TCommandConfigRegistry = {
     [ECommandKind.ADMIN_CHANNEL]: {
-        accessChecks: [checkGuildAccess],
+        guildOnly: true,
         planResponse: planAdminResponse,
         kind: ECommandHandlingKind.ROUTING,
         routeGetter: routeAdminLfgChannel,
@@ -91,7 +81,7 @@ export const COMMAND_CONFIGS: TCommandConfigRegistry = {
         },
     },
     [ECommandKind.ADMIN_ROLE]: {
-        accessChecks: [checkGuildAccess],
+        guildOnly: true,
         planResponse: planAdminResponse,
         kind: ECommandHandlingKind.ROUTING,
         routeGetter: routeAdminLfgRole,
@@ -135,7 +125,7 @@ export const COMMAND_CONFIGS: TCommandConfigRegistry = {
         },
     },
     [ECommandKind.ADMIN_ROLE_PING_COOLDOWN]: {
-        accessChecks: [checkGuildAccess],
+        guildOnly: true,
         planResponse: planAdminResponse,
         kind: ECommandHandlingKind.ROUTING,
         routeGetter: routeAdminLfgRolePingCooldown,
@@ -179,7 +169,7 @@ export const COMMAND_CONFIGS: TCommandConfigRegistry = {
         },
     },
     [ECommandKind.ADMIN_SHOW]: {
-        accessChecks: [checkGuildAccess],
+        guildOnly: true,
         planResponse: planAdminResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.ADMIN_GET_GUILD_CONFIG,
@@ -187,15 +177,15 @@ export const COMMAND_CONFIGS: TCommandConfigRegistry = {
         resultMapper: ({ result }) => ({ kind: EAdminCommandResultKind.APPLICATION_RESULT, result }),
     },
     [ECommandKind.LFG_PING_ROOM]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.LFG_PING_CURRENT_ROOM,
         argumentMapper: (interaction) => ({ guildId: interaction.guildId, user: interaction.user }),
     },
     [ECommandKind.LFG_CREATE]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.LFG_CREATE_ROOM,
         argumentMapper: (interaction) => ({
@@ -205,8 +195,8 @@ export const COMMAND_CONFIGS: TCommandConfigRegistry = {
         }),
     },
     [ECommandKind.LFG_CHANGE_CODE]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.LFG_CHANGE_OWNED_ROOM_CODE,
         argumentMapper: (interaction) => ({
@@ -216,8 +206,8 @@ export const COMMAND_CONFIGS: TCommandConfigRegistry = {
         }),
     },
     [ECommandKind.LFG_JOIN]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.LFG_MOVE_PLAYER_TO_ROOM_BY_CODE,
         argumentMapper: (interaction) => ({
@@ -227,8 +217,8 @@ export const COMMAND_CONFIGS: TCommandConfigRegistry = {
         }),
     },
     [ECommandKind.LFG_TRANSFER]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.LFG_TRANSFER_OWNED_ROOM_TO_PLAYER,
         argumentMapper: (interaction) => ({
@@ -238,8 +228,8 @@ export const COMMAND_CONFIGS: TCommandConfigRegistry = {
         }),
     },
     [ECommandKind.LFG_KICK]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.LFG_KICK_PLAYER_FROM_OWNED_ROOM,
         argumentMapper: (interaction) => ({
@@ -249,35 +239,35 @@ export const COMMAND_CONFIGS: TCommandConfigRegistry = {
         }),
     },
     [ECommandKind.LFG_LEAVE]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.LFG_LEAVE_ROOM,
         argumentMapper: (interaction) => ({ guildId: interaction.guildId, user: interaction.user }),
     },
     [ECommandKind.LFG_DISBAND]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.LFG_DISBAND_OWNED_ROOM,
         argumentMapper: (interaction) => ({ guildId: interaction.guildId, owner: interaction.user }),
     },
     [ECommandKind.LFG_STATUS]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.LFG_GET_LFG_STATUS,
         argumentMapper: (interaction) => ({ guildId: interaction.guildId }),
     },
     [ECommandKind.LFG_HELP]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.CONST,
         value: { kind: ELfgResultKind.HELP },
     },
     [ECommandKind.LFG_PING]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.LFG_PING_ROLE,
         argumentMapper: (interaction) => ({
@@ -287,8 +277,8 @@ export const COMMAND_CONFIGS: TCommandConfigRegistry = {
         }),
     },
     [ECommandKind.LFG_MANAGE_PING_ROOM]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.LFG_PING_ROOM,
         argumentMapper: (interaction) => ({
@@ -297,8 +287,8 @@ export const COMMAND_CONFIGS: TCommandConfigRegistry = {
         }),
     },
     [ECommandKind.LFG_MANAGE_CREATE]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.LFG_CREATE_ROOM,
         argumentMapper: (interaction) => ({
@@ -308,8 +298,8 @@ export const COMMAND_CONFIGS: TCommandConfigRegistry = {
         }),
     },
     [ECommandKind.LFG_MANAGE_MOVE]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.LFG_MOVE_PLAYER_TO_ROOM_BY_CODE,
         argumentMapper: (interaction) => ({
@@ -319,8 +309,8 @@ export const COMMAND_CONFIGS: TCommandConfigRegistry = {
         }),
     },
     [ECommandKind.LFG_MANAGE_SWAP]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.LFG_SWAP_PLAYERS,
         argumentMapper: (interaction) => ({
@@ -330,8 +320,8 @@ export const COMMAND_CONFIGS: TCommandConfigRegistry = {
         }),
     },
     [ECommandKind.LFG_MANAGE_CHANGE_CODE]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.LFG_CHANGE_ROOM_CODE,
         argumentMapper: (interaction) => ({
@@ -341,8 +331,8 @@ export const COMMAND_CONFIGS: TCommandConfigRegistry = {
         }),
     },
     [ECommandKind.LFG_MANAGE_KICK]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.LFG_KICK_PLAYER_FROM_ROOM,
         argumentMapper: (interaction) => ({
@@ -351,8 +341,8 @@ export const COMMAND_CONFIGS: TCommandConfigRegistry = {
         }),
     },
     [ECommandKind.LFG_MANAGE_TRANSFER]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.LFG_TRANSFER_ROOM_TO_PLAYER,
         argumentMapper: (interaction) => ({
@@ -362,8 +352,8 @@ export const COMMAND_CONFIGS: TCommandConfigRegistry = {
         }),
     },
     [ECommandKind.LFG_MANAGE_DISBAND]: {
-        accessChecks: [checkGuildAccess],
-        ...lfgResponse,
+        guildOnly: true,
+        planResponse: planLfgResponse,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.LFG_DISBAND_ROOM,
         argumentMapper: (interaction) => ({
@@ -372,20 +362,20 @@ export const COMMAND_CONFIGS: TCommandConfigRegistry = {
         }),
     },
     [ECommandKind.SEARCH]: {
-        accessChecks: [],
+        guildOnly: false,
         kind: ECommandHandlingKind.USE_CASE,
         useCase: EUseCase.SEARCH_RESOLVE_SEARCH_INPUT,
         argumentMapper: (interaction) => interaction.options.getString(SEARCH_TERMS_OPTION_NAME, true),
         planResponse: planPublicResponse(mapSearchResultToMessages),
     },
     [ECommandKind.HELP]: {
-        accessChecks: [],
+        guildOnly: false,
         kind: ECommandHandlingKind.CONST,
         value: { kind: "HELP" },
         planResponse: planPublicResponse(() => ({ reply: helpMapper() })),
     },
     [ECommandKind.LINKS]: {
-        accessChecks: [],
+        guildOnly: false,
         kind: ECommandHandlingKind.CONST,
         value: { kind: "LINKS" },
         planResponse: planPublicResponse(() => ({ reply: linksMapper() })),

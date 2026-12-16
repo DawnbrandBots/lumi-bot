@@ -34,6 +34,7 @@ describe("/admin lfg show", () => {
 
         await runCommand({ useCases: { admin: { getGuildConfig } } }, interaction);
 
+        expect(getGuildConfig).toHaveBeenCalledTimes(2);
         expect(getGuildConfig).toHaveBeenCalledWith({ guildId: GUILD_ID });
         expect(reply).toHaveBeenCalledWith(
             expect.objectContaining({
