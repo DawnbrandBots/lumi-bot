@@ -4,12 +4,16 @@ import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import { composeApplication } from "../../../../src/composition/application.ts";
 import { composeInfrastructure } from "../../../../src/composition/infrastructure.ts";
 import { createSearchEngine } from "../../../../src/composition/infrastructure/search.ts";
-import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
+import { COMMAND_CONFIGS } from "../../../../src/composition/presentation/commands.ts";
+import compileTestCommand from "../../commands/compileTestCommand.ts";
+import { ECommandKind } from "../../../../src/composition/presentation/commands/kinds.ts";
 import type { TSearchIndexEntry } from "../../../../src/domain/search/types.ts";
 import type { ISearchEngine } from "../../../../src/infrastructure/search/types.ts";
 import { SEARCH_TERMS_OPTION_NAME } from "../../../../src/presentation/discord/commands/search/constants.ts";
 import { UNUSED_DISCORD_CLIENT } from "../../../utils/discord.ts";
 import { initTestGameOrm } from "../../../utils/orm.ts";
+
+const runCommand = compileTestCommand(COMMAND_CONFIGS[ECommandKind.SEARCH]);
 
 let orm: Awaited<ReturnType<typeof initTestGameOrm>>;
 let em: EntityManager;
@@ -31,7 +35,7 @@ beforeAll(async () => {
         discord,
         useCaseMiddleware: withinTransaction,
     });
-    searchCommand = (interaction) => COMMANDS.search({ useCases }, interaction);
+    searchCommand = (interaction) => runCommand({ useCases }, interaction);
 });
 
 afterAll(async () => {
