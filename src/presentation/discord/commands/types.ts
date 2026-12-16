@@ -11,6 +11,7 @@ import type {
     ApplicationCommandOptionType,
     AutocompleteInteraction,
     CacheType,
+    InteractionReplyOptions,
     ChatInputCommandInteraction,
     MessageComponentInteraction,
     RESTPostAPIChatInputApplicationCommandsJSONBody
@@ -229,3 +230,11 @@ export type TCommandAutocompleteRegistry<
         CommandRegistrationData in CommandCommandRegistrationData as CommandRegistrationData["name"]
     ]: TCommandAutocompleteHandlers<CommandRegistrationData, Handler>;
 };
+
+export type TCommandAccess<Interaction> =
+    | { readonly allowed: true; readonly interaction: Interaction }
+    | { readonly allowed: false; readonly reply: InteractionReplyOptions };
+
+export type TCommandAccessCheck<Interaction extends ChatInputCommandInteraction = ChatInputCommandInteraction> = (
+    interaction: ChatInputCommandInteraction,
+) => TCommandAccess<Interaction>;
