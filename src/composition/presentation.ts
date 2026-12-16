@@ -23,7 +23,7 @@ import { COMMANDS } from "./presentation/commands.ts";
 import getAutocompleteRoute from "./presentation/getAutocompleteRoute.ts";
 import getCommandRoute from "./presentation/getCommandRoute.ts";
 import { buildDependentFunction } from "./utils/buildDependentFunctionsRecord.ts";
-import getHandlerAtRoute from "./utils/getHandlerAtRoute.ts";
+import getValueAtRoute from "./utils/getValueAtRoute.ts";
 
 export type TInteractionCreateEventInteraction = ClientEvents[Events.InteractionCreate][0];
 
@@ -35,14 +35,14 @@ export function composePresentation({ useCases }: { readonly useCases: TApplicat
 
     const getCommandRunHandler: TBuiltCommandRunHandlerGetter = (interaction) => {
         const commandRoute = getCommandRoute(interaction);
-        const command = getHandlerAtRoute({ tree: COMMANDS, route: commandRoute });
+        const command = getValueAtRoute({ tree: COMMANDS, route: commandRoute });
         // TODO: not sure buildDependentFunction is even needed here?
         return command ? buildDependentFunction(presentationDependencies, command) : undefined;
     };
 
     const getAutocompleteHandler: TAutocompleteHandlerGetter<TBuiltCommandAutocompleteHandler> = (interaction) => {
         const route = getAutocompleteRoute(interaction);
-        const autocomplete = getHandlerAtRoute<TCommandAutocompleteHandler<TCommandDependencies>>({
+        const autocomplete = getValueAtRoute<TCommandAutocompleteHandler<TCommandDependencies>>({
             tree: AUTOCOMPLETE,
             route,
         });
