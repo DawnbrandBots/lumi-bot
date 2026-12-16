@@ -15,7 +15,7 @@ import type {
     ChatInputCommandInteraction,
     InteractionReplyOptions,
     MessageComponentInteraction,
-    RESTPostAPIChatInputApplicationCommandsJSONBody
+    RESTPostAPIChatInputApplicationCommandsJSONBody,
 } from "discord.js";
 import type { TApplicationUseCases } from "../../../application/useCases.types.ts";
 import type { MaybePromise, ThisGuardType } from "../../../utils/types.ts";
@@ -236,7 +236,3 @@ export type TCommandAutocompleteRegistry<
 export type TCommandAccess<Interaction> =
     | { readonly allowed: true; readonly interaction: Interaction }
     | { readonly allowed: false; readonly reply: InteractionReplyOptions };
-
-export type TCommandAccessCheck<Interaction extends ChatInputCommandInteraction = ChatInputCommandInteraction> = (
-    interaction: ChatInputCommandInteraction,
-) => TCommandAccess<Interaction>;

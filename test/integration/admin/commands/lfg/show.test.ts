@@ -24,6 +24,7 @@ describe("/admin lfg show", () => {
 
         const replies = await COMMANDS.admin.lfg.show({ useCases: { admin: { getGuildConfig } } }, interaction);
 
+        expect(getGuildConfig).toHaveBeenCalledTimes(2);
         expect(getGuildConfig).toHaveBeenCalledWith({ guildId: GUILD_ID });
         expect(replies).toMatchSnapshot();
     });

@@ -18,7 +18,13 @@ describe("/admin lfg role-ping-cooldown", () => {
         const replies = await COMMANDS.admin.lfg["role-ping-cooldown"](
             {
                 useCases: {
-                    admin: { clearLfgRolePingCooldown: vi.fn(), getGuildConfig: vi.fn(), setLfgRolePingCooldown },
+                    admin: {
+                        clearLfgRolePingCooldown: vi.fn(),
+                        getGuildConfig: vi
+                            .fn<TAdminUseCases["getGuildConfig"]>()
+                            .mockResolvedValue({ kind: EAdminResultKind.LFG_GET_CONFIG, value: null }),
+                        setLfgRolePingCooldown,
+                    },
                 },
             },
             interaction,
