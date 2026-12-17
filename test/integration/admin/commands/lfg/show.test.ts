@@ -1,17 +1,27 @@
+import { MessageFlags } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../../../src/application/admin/useCases.types.ts";
-import { COMMANDS } from "../../../../../src/composition/presentation/commands.ts";
+import { COMMAND_HANDLERS } from "../../../../../src/composition/presentation/commands/handlers.ts";
+import withPartialCommandDependencies from "../../../commands/withPartialCommandDependencies.ts";
+import { ECommandKind } from "../../../../../src/composition/presentation/commands/kinds.ts";
 import { GUILD_ID, getInteractionFixture } from "./fixtures.ts";
+
+const runCommand = withPartialCommandDependencies(COMMAND_HANDLERS[ECommandKind.ADMIN_SHOW]);
 
 describe("/admin lfg show", () => {
     test("rejects non-guild interactions", async () => {
-        const { interaction } = getInteractionFixture({ inGuild: false });
+        const { interaction, reply } = getInteractionFixture({ inGuild: false });
         const getGuildConfig = vi.fn<TAdminUseCases["getGuildConfig"]>();
 
-        const replies = await COMMANDS.admin.lfg.show({ useCases: { admin: { getGuildConfig } } }, interaction);
+        await runCommand({ useCases: { admin: { getGuildConfig } } }, interaction);
 
-        expect(replies).toMatchSnapshot();
+        expect(reply).toHaveBeenCalledWith(
+            expect.objectContaining({
+                flags: MessageFlags.Ephemeral,
+                embeds: [expect.objectContaining({ description: "`/admin` is only available in servers." })],
+            }),
+        );
         expect(getGuildConfig).not.toHaveBeenCalled();
     });
 
@@ -20,12 +30,18 @@ describe("/admin lfg show", () => {
             kind: EAdminResultKind.LFG_GET_CONFIG,
             value: null,
         });
-        const { interaction } = getInteractionFixture();
+        const { interaction, reply } = getInteractionFixture();
 
-        const replies = await COMMANDS.admin.lfg.show({ useCases: { admin: { getGuildConfig } } }, interaction);
+        await runCommand({ useCases: { admin: { getGuildConfig } } }, interaction);
 
         expect(getGuildConfig).toHaveBeenCalledTimes(2);
         expect(getGuildConfig).toHaveBeenCalledWith({ guildId: GUILD_ID });
-        expect(replies).toMatchSnapshot();
+        expect(reply).toHaveBeenCalledWith(
+            expect.objectContaining({
+                flags: [MessageFlags.Ephemeral],
+                // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+                embeds: [expect.objectContaining({ fields: expect.any(Array) })],
+            }),
+        );
     });
 });

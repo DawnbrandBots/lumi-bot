@@ -48,7 +48,9 @@ export function getInteractionFixture({
         channels: { fetch: channelFetch },
         guilds: { fetch: () => Promise.resolve({ roles: { fetch: roleFetch } }) },
     } as unknown as Parameters<typeof composeDiscord>[0]);
+    const reply = vi.fn<ChatInputCommandInteraction["reply"]>();
     const interaction = {
+        reply,
         guildId: GUILD_ID,
         inGuild: vi.fn().mockReturnValue(true),
         channelId,
@@ -67,7 +69,7 @@ export function getInteractionFixture({
             getBoolean: vi.fn().mockReturnValue(showResponse),
         },
     } as unknown as ChatInputCommandInteraction;
-    return { channelFetch, discord, interaction, roleFetch, send };
+    return { channelFetch, discord, interaction, reply, roleFetch, send };
 }
 
 export function getGuildConfigFixture(channel: string | null, lfgRolePingCooldownMinutes: number | null = null) {

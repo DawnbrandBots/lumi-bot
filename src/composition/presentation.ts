@@ -19,8 +19,7 @@ import type { THandleMessageCreate } from "../presentation/discord/eventHandlers
 import { handleMessageCreate } from "../presentation/discord/eventHandlers/messageCreate.ts";
 import { createErrorMessage } from "../presentation/discord/message.ts";
 import { AUTOCOMPLETE } from "./presentation/autocomplete.ts";
-import { COMMAND_CONFIGS } from "./presentation/commands.ts";
-import compileCommand from "./presentation/commands/compileCommand.ts";
+import { COMMAND_HANDLERS } from "./presentation/commands/handlers.ts";
 import { COMMAND_KIND_BY_ROUTE } from "./presentation/commands/routes.ts";
 import getAutocompleteRoute from "./presentation/getAutocompleteRoute.ts";
 import getCommandRoute from "./presentation/getCommandRoute.ts";
@@ -42,8 +41,7 @@ export function composePresentation({ useCases }: { readonly useCases: TApplicat
             return undefined;
         }
 
-        const commandConfig = COMMAND_CONFIGS[kind];
-        const command = compileCommand(commandConfig);
+        const command = COMMAND_HANDLERS[kind];
         return buildDependentFunction(presentationDependencies, command);
     };
 

@@ -10,16 +10,22 @@ import {
 import executeUseCase from "./executeUseCase.ts";
 import type { EUseCase } from "./useCases.ts";
 
-export default async function resolveOutcome<Interaction extends ChatInputCommandInteraction>(arg: {
-    readonly handling: TCommandSelection<Interaction, unknown> | TCommandRouting<Interaction, TSelectedRoute, unknown>;
+export default async function resolveOutcome<
+    Interaction extends ChatInputCommandInteraction,
+    Outcome,
+    Route extends TSelectedRoute,
+>(arg: {
+    readonly handling:
+        | TCommandSelection<NoInfer<Interaction>, Outcome>
+        | ([Route] extends [never] ? never : TCommandRouting<NoInfer<Interaction>, Route, Outcome>);
     readonly interaction: Interaction;
     readonly useCases: TApplicationUseCases;
-}): Promise<unknown> {
+}): Promise<Outcome> {
     let input: ChatInputCommandInteraction | TSelectedRoute = arg.interaction;
     let selection;
     if (arg.handling.kind === ECommandHandlingKind.ROUTING) {
         const route = arg.handling.routeGetter(arg.interaction);
-        selection = arg.handling.handlers[route.kind];
+        selection = arg.handling.handlers[route.kind as Route["kind"]];
         if (!selection) {
             throw new Error(`Missing handler for command route ${route.kind}`);
         }
@@ -33,11 +39,12 @@ export default async function resolveOutcome<Interaction extends ChatInputComman
     }
 
     // The selection pairs one use-case kind with its argument and result mappers.
-    const call = selection as TUseCaseCall<EUseCase, unknown, typeof input>;
+    const call = selection as TUseCaseCall<EUseCase, Outcome, typeof input>;
     const result = await executeUseCase({
         useCases: arg.useCases,
         useCase: call.useCase,
         input: call.argumentMapper(input),
     });
-    return call.resultMapper ? call.resultMapper({ input, result }) : result;
+    // The config type only permits omitting the mapper when the result fits Outcome.
+    return call.resultMapper ? call.resultMapper({ input, result }) : (result as Outcome);
 }

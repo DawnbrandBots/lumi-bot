@@ -1,16 +1,28 @@
-import { ApplicationCommandOptionType } from "discord.js";
+import { ApplicationCommandOptionType, MessageFlags, userMention } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import type { TLfgUseCases } from "../../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { lfgManageCommandCommandRegistrationData } from "../../../../src/presentation/discord/commandRegistrationData/lfgManage.ts";
-import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
+import { COMMAND_HANDLERS } from "../../../../src/composition/presentation/commands/handlers.ts";
+import withPartialCommandDependencies from "../../commands/withPartialCommandDependencies.ts";
+import { ECommandKind } from "../../../../src/composition/presentation/commands/kinds.ts";
 import { ELfgPlayerRemovalKind } from "../../../../src/domain/lfg/models/playerRemoval.types.ts";
 import {
     LFG_CODE_OPTION_NAME,
     LFG_PLAYER_OPTION_NAME,
 } from "../../../../src/presentation/discord/commands/lfg/constants.ts";
 import { LFG_MANAGE_KICK_SUBCOMMAND_NAME } from "../../../../src/presentation/discord/commands/lfgManage/constants.ts";
-import { GUILD_ID, PLAYER_ID, ROOM_CODE, ROOM_ID, getInteractionFixture, getGuildConfigMock } from "./fixtures.ts";
+import {
+    GUILD_ID,
+    ADMIN_ID,
+    PLAYER_ID,
+    ROOM_CODE,
+    ROOM_ID,
+    getInteractionFixture,
+    getGuildConfigMock,
+} from "./fixtures.ts";
+
+const runCommand = withPartialCommandDependencies(COMMAND_HANDLERS[ECommandKind.LFG_MANAGE_KICK]);
 
 describe("/lfg-manage kick", () => {
     test("registers kick with only a player option", () => {
@@ -32,19 +44,24 @@ describe("/lfg-manage kick", () => {
             kind: ELfgResultKind.TARGET_USER_NOT_IN_ANY_ROOM,
             value: { targetId: PLAYER_ID },
         });
-        const { interaction } = getInteractionFixture();
+        const { interaction, reply } = getInteractionFixture();
 
-        const replies = await COMMANDS["lfg-manage"].kick(
+        await runCommand(
             { useCases: { admin: { getGuildConfig: getGuildConfigMock() }, lfg: { kickPlayerFromRoom } } },
             interaction,
         );
 
         expect(interaction.options.getString).not.toHaveBeenCalledWith(LFG_CODE_OPTION_NAME, true);
-        expect(replies).toMatchSnapshot();
+        expect(reply).toHaveBeenCalledWith(
+            expect.objectContaining({
+                flags: [MessageFlags.Ephemeral],
+                embeds: [expect.objectContaining({ description: `${userMention(PLAYER_ID)} is not in a room.` })],
+            }),
+        );
     });
 
     test("handles kick", async () => {
-        const { interaction } = getInteractionFixture();
+        const { interaction, reply } = getInteractionFixture();
         const getGuildConfig = getGuildConfigMock();
 
         const kickPlayerFromRoom = vi.fn<TLfgUseCases["kickPlayerFromRoom"]>().mockResolvedValue({
@@ -56,14 +73,21 @@ describe("/lfg-manage kick", () => {
                 removalResult: { kind: ELfgPlayerRemovalKind.ROOM_DELETED },
             },
         });
-        const replies = await COMMANDS["lfg-manage"]["kick"](
-            { useCases: { admin: { getGuildConfig }, lfg: { kickPlayerFromRoom } } },
-            interaction,
-        );
+        await runCommand({ useCases: { admin: { getGuildConfig }, lfg: { kickPlayerFromRoom } } }, interaction);
         expect(kickPlayerFromRoom).toHaveBeenCalledWith({
             guildId: GUILD_ID,
             target: { id: PLAYER_ID },
         });
-        expect(replies).toMatchSnapshot();
+        expect(reply).toHaveBeenCalledWith(
+            expect.objectContaining({
+                flags: [MessageFlags.Ephemeral],
+                embeds: [
+                    expect.objectContaining({
+                        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+                        description: expect.stringContaining(userMention(ADMIN_ID)),
+                    }),
+                ],
+            }),
+        );
     });
 });

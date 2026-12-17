@@ -1,5 +1,7 @@
-import type { CacheType, CommandInteraction } from "discord.js";
+import type { CacheType, ChatInputCommandInteraction, CommandInteraction } from "discord.js";
 import type { TBuiltCommandRunHandlerGetter } from "../../commands/types.ts";
+
+export type TCommandInteraction = ChatInputCommandInteraction<CacheType>;
 export type THandleCommandInteraction = (interaction: CommandInteraction<CacheType>) => Promise<void>;
 
 export async function handleCommandInteraction(arg: {
@@ -17,9 +19,5 @@ export async function handleCommandInteraction(arg: {
         return;
     }
 
-    const [reply, ...followUps] = await run(arg.interaction);
-    await arg.interaction.reply(reply);
-    for (const followUp of followUps) {
-        await arg.interaction.followUp(followUp);
-    }
+    await run(arg.interaction);
 }

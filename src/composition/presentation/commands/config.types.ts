@@ -46,11 +46,7 @@ export type TCommandConfig<
     Route extends TSelectedRoute = never,
 > = {
     readonly guildOnly: ChatInputCommandInteraction extends Interaction ? false : true;
-    readonly planResponse: (arg: {
-        readonly interaction: Interaction;
-        readonly outcome: Outcome;
-        readonly context: TCommandContext<Interaction>;
-    }) => TResponsePlan;
+    readonly planResponse: TCommandResponsePlanner<Interaction, Outcome>;
 } & (
     | TCommandSelection<Interaction, Outcome>
     | ([Route] extends [never] ? never : TCommandRouting<Interaction, Route, Outcome>)
@@ -59,15 +55,8 @@ export type TCommandConfig<
 export type TCommandContext<Interaction extends ChatInputCommandInteraction> =
     ChatInputCommandInteraction extends Interaction ? undefined : TAdminGuildConfig | null;
 
-export type TStoredCommandConfig = {
-    readonly guildOnly: boolean;
-    readonly planResponse: (arg: never) => TResponsePlan;
-} & (
-    | TConstOutcome<unknown>
-    | { [Kind in EUseCase]: TUseCaseCall<Kind, unknown, never> }[EUseCase]
-    | {
-          readonly kind: ECommandHandlingKind.ROUTING;
-          readonly routeGetter: (input: never) => TSelectedRoute;
-          readonly handlers: Readonly<Record<string, TCommandSelection<never, unknown>>>;
-      }
-);
+export type TCommandResponsePlanner<Interaction extends ChatInputCommandInteraction, Outcome> = (arg: {
+    readonly interaction: Interaction;
+    readonly outcome: Outcome;
+    readonly context: TCommandContext<Interaction>;
+}) => TResponsePlan;

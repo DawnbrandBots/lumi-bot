@@ -4,21 +4,22 @@ import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import { composeApplication } from "../../../../src/composition/application.ts";
 import { composeInfrastructure } from "../../../../src/composition/infrastructure.ts";
 import { createSearchEngine } from "../../../../src/composition/infrastructure/search.ts";
-import { COMMAND_CONFIGS } from "../../../../src/composition/presentation/commands.ts";
-import compileTestCommand from "../../commands/compileTestCommand.ts";
+import { COMMAND_HANDLERS } from "../../../../src/composition/presentation/commands/handlers.ts";
+import withPartialCommandDependencies from "../../commands/withPartialCommandDependencies.ts";
 import { ECommandKind } from "../../../../src/composition/presentation/commands/kinds.ts";
 import type { TSearchIndexEntry } from "../../../../src/domain/search/types.ts";
 import type { ISearchEngine } from "../../../../src/infrastructure/search/types.ts";
 import { SEARCH_TERMS_OPTION_NAME } from "../../../../src/presentation/discord/commands/search/constants.ts";
+import type { TBuiltCommandRunHandler } from "../../../../src/presentation/discord/commands/types.ts";
 import { UNUSED_DISCORD_CLIENT } from "../../../utils/discord.ts";
 import { initTestGameOrm } from "../../../utils/orm.ts";
 
-const runCommand = compileTestCommand(COMMAND_CONFIGS[ECommandKind.SEARCH]);
+const runCommand = withPartialCommandDependencies(COMMAND_HANDLERS[ECommandKind.SEARCH]);
 
 let orm: Awaited<ReturnType<typeof initTestGameOrm>>;
 let em: EntityManager;
 let searchEngine: ISearchEngine<TSearchIndexEntry>;
-let searchCommand: (interaction: ChatInputCommandInteraction<CacheType>) => ReturnType<typeof COMMANDS.search>;
+let searchCommand: TBuiltCommandRunHandler;
 
 beforeAll(async () => {
     orm = await initTestGameOrm();
@@ -51,7 +52,7 @@ describe("search command messages", () => {
             showResponse: false,
             flags: [[MessageFlags.IsComponentsV2], MessageFlags.Ephemeral],
         },
-    ])("returns the pass for $name", async ({ name, showResponse }) => {
+    ])("returns the pass for $name", async ({ name, showResponse, flags }) => {
         const reply = vi.fn();
         const interaction = {
             options: {
@@ -63,7 +64,8 @@ describe("search command messages", () => {
 
         await searchCommand(interaction);
 
-        expect(reply.mock.calls[0]).toMatchSnapshot();
+        expect(reply).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ flags }));
+        expect(reply.mock.calls).toMatchSnapshot();
     });
 
     test.each([
@@ -87,15 +89,21 @@ describe("search command messages", () => {
         ["Black Luna EX", "form dependent spell effects"],
         ["Shark Fang EX", "form dependent spell effects AND only status effects"],
     ])("returns the complete %s message (%s)", async (name) => {
+        const reply = vi.fn();
+        const followUp = vi.fn();
         const interaction = {
             options: {
                 getString: (optionName: string) => (optionName === SEARCH_TERMS_OPTION_NAME ? name : null),
                 getBoolean: () => true,
             },
+            reply,
+            followUp,
         } as unknown as ChatInputCommandInteraction<CacheType>;
 
-        const replies = await searchCommand(interaction);
+        await searchCommand(interaction);
 
-        expect(replies).toMatchSnapshot();
+        expect(reply).toHaveBeenCalledOnce();
+        expect(followUp).not.toHaveBeenCalled();
+        expect(reply.mock.calls[0]).toMatchSnapshot();
     });
 });

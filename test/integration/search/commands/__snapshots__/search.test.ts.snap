@@ -1355,6 +1355,95 @@ Grants statuses to targets:
 ]
 `;
 
-exports[`search command messages > returns the pass for Lyn season pass 1`] = `undefined`;
+exports[`search command messages > returns the pass for Lyn season pass 1`] = `
+[
+  [
+    {
+      "components": [
+        {
+          "accent_color": 5763719,
+          "components": [
+            {
+              "content": "### [Wind of the Plains Season Pass](https://shadows.nintendo.com/en-US/topics/104/index.html)",
+              "type": 10,
+            },
+            {
+              "items": [
+                {
+                  "description": "Promotional banner for the Wind of the Plains Season Pass",
+                  "media": {
+                    "url": "https://cdn.fireemblemwiki.org/d/d8/FESH_season_pass_wind_of_the_plains.jpg",
+                  },
+                },
+              ],
+              "type": 12,
+            },
+            {
+              "content": "<t:1758780000:f> to <t:1761631140:f> · 33 days
+**Featured disciple**: Lyn",
+              "type": 10,
+            },
+            {
+              "content": "-# Search aliases: Lyn Season Pass, Wind of the Plains Season Pass",
+              "type": 10,
+            },
+          ],
+          "type": 17,
+        },
+      ],
+      "flags": [
+        32768,
+      ],
+      "kind": "POSITIVE",
+    },
+  ],
+]
+`;
 
-exports[`search command messages > returns the pass for Wind of the Plains Season Pass 1`] = `undefined`;
+exports[`search command messages > returns the pass for Wind of the Plains Season Pass 1`] = `
+[
+  [
+    {
+      "components": [
+        {
+          "accent_color": 5763719,
+          "components": [
+            {
+              "content": "### [Wind of the Plains Season Pass](https://shadows.nintendo.com/en-US/topics/104/index.html)",
+              "type": 10,
+            },
+            {
+              "items": [
+                {
+                  "description": "Promotional banner for the Wind of the Plains Season Pass",
+                  "media": {
+                    "url": "https://cdn.fireemblemwiki.org/d/d8/FESH_season_pass_wind_of_the_plains.jpg",
+                  },
+                },
+              ],
+              "type": 12,
+            },
+            {
+              "content": "<t:1758780000:f> to <t:1761631140:f> · 33 days
+**Featured disciple**: Lyn",
+              "type": 10,
+            },
+            {
+              "content": "-# Search aliases: Lyn Season Pass, Wind of the Plains Season Pass",
+              "type": 10,
+            },
+          ],
+          "type": 17,
+        },
+      ],
+      "flags": [
+        [
+          32768,
+        ],
+        64,
+      ],
+      "kind": "POSITIVE",
+    },
+  ],
+]
+`;
