@@ -1,5 +1,6 @@
 import type { TAdminGuildConfig } from "../../../application/admin/types.ts";
 import type { ChatInputCommandInteraction } from "discord.js";
+import type { TCommandDependencies } from "../../../presentation/discord/commands/types.ts";
 import type { TResponsePlan } from "../../../presentation/discord/responsePlans/types.ts";
 import type { EUseCase, TUseCaseArguments, TUseCaseResults } from "./useCases.ts";
 
@@ -60,3 +61,8 @@ export type TCommandResponsePlanner<Interaction extends ChatInputCommandInteract
     readonly outcome: Outcome;
     readonly context: TCommandContext<Interaction>;
 }) => TResponsePlan;
+
+export type TCommandPlanHandler = (
+    dependencies: TCommandDependencies,
+    interaction: ChatInputCommandInteraction,
+) => Promise<TResponsePlan>;

@@ -18,6 +18,7 @@ import { handleComponentInteraction } from "../presentation/discord/eventHandler
 import type { THandleMessageCreate } from "../presentation/discord/eventHandlers/messageCreate.ts";
 import { handleMessageCreate } from "../presentation/discord/eventHandlers/messageCreate.ts";
 import { createErrorMessage } from "../presentation/discord/message.ts";
+import executeResponsePlan from "../presentation/discord/responsePlans/executeResponsePlan.ts";
 import { AUTOCOMPLETE } from "./presentation/autocomplete.ts";
 import { COMMAND_HANDLERS } from "./presentation/commands/handlers.ts";
 import { COMMAND_KIND_BY_ROUTE } from "./presentation/commands/routes.ts";
@@ -41,8 +42,11 @@ export function composePresentation({ useCases }: { readonly useCases: TApplicat
             return undefined;
         }
 
-        const command = COMMAND_HANDLERS[kind];
-        return buildDependentFunction(presentationDependencies, command);
+        const prepare = COMMAND_HANDLERS[kind];
+        return async (interaction) => {
+            const plan = await prepare(presentationDependencies, interaction);
+            await executeResponsePlan({ interaction, plan });
+        };
     };
 
     const getAutocompleteHandler: TAutocompleteHandlerGetter<TBuiltCommandAutocompleteHandler> = (interaction) => {

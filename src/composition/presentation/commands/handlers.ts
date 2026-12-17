@@ -1,10 +1,10 @@
-import type { TCommandRunHandler } from "../../../presentation/discord/commands/types.ts";
+import type { TCommandPlanHandler } from "./config.types.ts";
 import { COMMAND_CONFIGS } from "../commands.ts";
 import compileGuildCommand from "./compileGuildCommand.ts";
 import compilePublicCommand from "./compilePublicCommand.ts";
 import { ECommandKind } from "./kinds.ts";
 
-export const COMMAND_HANDLERS: Readonly<Record<ECommandKind, TCommandRunHandler>> = {
+export const COMMAND_HANDLERS: Readonly<Record<ECommandKind, TCommandPlanHandler>> = {
     [ECommandKind.ADMIN_CHANNEL]: compileGuildCommand(COMMAND_CONFIGS[ECommandKind.ADMIN_CHANNEL]),
     [ECommandKind.ADMIN_ROLE]: compileGuildCommand(COMMAND_CONFIGS[ECommandKind.ADMIN_ROLE]),
     [ECommandKind.ADMIN_ROLE_PING_COOLDOWN]: compileGuildCommand(
