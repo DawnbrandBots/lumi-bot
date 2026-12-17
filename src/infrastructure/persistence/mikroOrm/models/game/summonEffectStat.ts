@@ -1,7 +1,7 @@
 import { defineEntity, p } from "@mikro-orm/sqlite";
 import { ESpellEffectScalingStrategy } from "../../../../../domain/game/models/spellEffectValue.types.ts";
 
-export const SummonEffectStatValueSchema = defineEntity({
+const SummonEffectStatValueSchema = defineEntity({
     name: "SummonEffectStatValue",
     embeddable: true,
     properties: {

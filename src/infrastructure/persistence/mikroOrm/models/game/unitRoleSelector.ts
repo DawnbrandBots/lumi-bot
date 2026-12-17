@@ -5,7 +5,7 @@ import { UnitSelector } from "./unitSelector.ts";
 
 type TUnitRoleSelector = Extract<TUnitSelector, { property: typeof EUnitSelectorProperty.ROLE }>;
 
-export const UnitRoleSelectorSchema = defineEntity({
+const UnitRoleSelectorSchema = defineEntity({
     name: "UnitRoleSelector",
     embeddable: true,
     extends: UnitSelector,

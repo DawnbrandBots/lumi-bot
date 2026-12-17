@@ -3,7 +3,7 @@ import type { ISpellEffectValueEffectivenessItem } from "../../../../../domain/g
 import { ESpellEffectScalingStrategy } from "../../../../../domain/game/models/spellEffectValue.types.ts";
 import { UNIT_SELECTORS } from "./shared.ts";
 
-export const SpellEffectValueEffectivenessItemSchema = defineEntity({
+const SpellEffectValueEffectivenessItemSchema = defineEntity({
     name: "SpellEffectValueEffectivenessItem",
     embeddable: true,
     properties: {

@@ -1,7 +1,7 @@
 import { defineEntity, p } from "@mikro-orm/sqlite";
 import { GuildConfig } from "./config.ts";
 
-export const GuildConfigLfgRoleSchema = defineEntity({
+const GuildConfigLfgRoleSchema = defineEntity({
     name: "GuildConfigLfgRole",
     properties: {
         id: p.string().primary(),

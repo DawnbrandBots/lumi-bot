@@ -3,7 +3,7 @@ import type { MaybePromise } from "../../../../utils/types.ts";
 import type { TCommandArgs, TGuildCommandInteraction } from "../types.ts";
 import type { TLfgPresentationResult } from "../types/lfg.types.ts";
 
-export type TLfgManageCommandArgs = TCommandArgs;
+type TLfgManageCommandArgs = TCommandArgs;
 
 export type TLfgManageCommandBase<ArgPaths extends Paths<TLfgManageCommandArgs>> = (
     arg: PickDeep<TLfgManageCommandArgs, ArgPaths>,

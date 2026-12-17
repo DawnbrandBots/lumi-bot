@@ -5,7 +5,7 @@ import { Color } from "./color.ts";
 import { SpellEffect } from "./spellEffect.ts";
 import { SpellEffectValue } from "./spellEffectValue.ts";
 
-export const DamageEffectSchema = defineEntity({
+const DamageEffectSchema = defineEntity({
     name: "DamageEffect",
     embeddable: true,
     discriminatorValue: ESpellEffectKind.DAMAGE,

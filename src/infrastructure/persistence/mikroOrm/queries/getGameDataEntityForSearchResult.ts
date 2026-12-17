@@ -8,7 +8,7 @@ import { WeaponSkill } from "../models/game/weaponSkill.ts";
 import type { TSearchOrmEntity } from "./types.ts";
 
 /** Defines what ORM entity should be searched for. */
-export interface ISearchConfig<EntityType extends ISearchableEntity, PopulateHint extends string = never> {
+interface ISearchConfig<EntityType extends ISearchableEntity, PopulateHint extends string = never> {
     /** ORM entity class required to search for an entry. */
     class: EntityName<EntityType>;
     /**
@@ -23,7 +23,7 @@ export interface ISearchConfig<EntityType extends ISearchableEntity, PopulateHin
 }
 
 /** Associates a {@link ISearchConfig} to each searchable entity. */
-export type ISearchConfigs = {
+type ISearchConfigs = {
     [Kind in TSearchKind]: ISearchConfig<TSearchOrmEntity<Kind>, string>;
 };
 

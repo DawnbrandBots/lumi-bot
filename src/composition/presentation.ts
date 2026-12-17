@@ -26,7 +26,6 @@ import { buildDependentFunction } from "./utils/buildDependentFunctionsRecord.ts
 import getHandlerAtRoute from "./utils/getHandlerAtRoute.ts";
 
 export type TInteractionCreateEventInteraction = ClientEvents[Events.InteractionCreate][0];
-export type THandleInteractionCreate = (interaction: TInteractionCreateEventInteraction) => Promise<void>;
 
 export function composePresentation({ useCases }: { readonly useCases: TApplicationUseCases }) {
     const presentationDependencies = { useCases };

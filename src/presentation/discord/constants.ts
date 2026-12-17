@@ -2,14 +2,14 @@ import { Colors, formatEmoji, hyperlink, subtext, userMention } from "discord.js
 
 export const DISCORD_BOT_NAME = "Lumi";
 
-export const DISCORD_NOTABOT_ID = "1454944471358898209";
-export const DISCORD_NOTABOT_MENTION = userMention(DISCORD_NOTABOT_ID);
-export const DISCORD_KEVIN_LU_ID = "1266919844549234812";
+const DISCORD_NOTABOT_ID = "1454944471358898209";
+const DISCORD_NOTABOT_MENTION = userMention(DISCORD_NOTABOT_ID);
+const DISCORD_KEVIN_LU_ID = "1266919844549234812";
 
 export const DISCORD_BOT_INTRODUCTION = `I am Lumi! I provide commands to look up Fire Emblem Shadows data and organize Friend Battles.`;
-export const DISCORD_BOT_REPOSITORY_LINK = `https://github.com/DawnbrandBots/lumi-bot`;
-export const DISCORD_BOT_LICENCE_LINK = `https://github.com/DawnbrandBots/lumi-bot/blob/master/COPYING`;
-export const DISCORD_BOT_AUTHORS = [
+const DISCORD_BOT_REPOSITORY_LINK = `https://github.com/DawnbrandBots/lumi-bot`;
+const DISCORD_BOT_LICENCE_LINK = `https://github.com/DawnbrandBots/lumi-bot/blob/master/COPYING`;
+const DISCORD_BOT_AUTHORS = [
     {
         name: "NotABot_FES",
         githubUrl: "https://github.com/NotABot-FES",
@@ -22,7 +22,7 @@ export const DISCORD_BOT_AUTHORS = [
     },
 ] as const;
 
-export const DISCORD_BOT_ABOUT_ME_DEVELOPMENT = (() => {
+const DISCORD_BOT_ABOUT_ME_DEVELOPMENT = (() => {
     const authors = DISCORD_BOT_AUTHORS.map((author) => `- ${author.name}: ${author.githubUrl}`).join("\n");
     return [
         `Developed on ${DISCORD_BOT_REPOSITORY_LINK}.`,
@@ -61,8 +61,8 @@ export const DISCORD_MESSAGE_NEUTRAL_COLOR = Colors.DarkGold;
 export const DISCORD_MESSAGE_NEGATIVE_COLOR = Colors.Red;
 export const DISCORD_MESSAGE_ERROR_COLOR = Colors.DarkRed;
 
-export const DISCORD_SAI_LAUGH_EMOJI_ID = "1474191899781758976";
-export const DISCORD_SAI_LAUGH_EMOJI_CALL = formatEmoji(DISCORD_SAI_LAUGH_EMOJI_ID);
+const DISCORD_SAI_LAUGH_EMOJI_ID = "1474191899781758976";
+const DISCORD_SAI_LAUGH_EMOJI_CALL = formatEmoji(DISCORD_SAI_LAUGH_EMOJI_ID);
 
 export const DISCORD_COMMAND_OPTION_AUTOCOMPLETE_MAX_CHOICE_COUNT = 25;
 

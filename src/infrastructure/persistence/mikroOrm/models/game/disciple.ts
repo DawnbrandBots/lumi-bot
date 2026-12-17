@@ -8,7 +8,7 @@ import { Support } from "./support.ts";
 import { Weapon } from "./weapon.ts";
 import { WeaponType } from "./weaponType.ts";
 
-export const DiscipleSchema = defineEntity({
+const DiscipleSchema = defineEntity({
     name: "Disciple",
     properties: {
         id: p.string().primary(),

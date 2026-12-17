@@ -55,12 +55,12 @@ export type ISpellEffectValueWithToLevel = Omit<ISpellEffectValue, "effectivenes
 };
 
 /** This exists because minions' Atk stats increases differently for some levels, whereas all other kind of spell effect values grow by 5 or 10% per level. */
-export type ISpellEffectValueWithToLevelAndConsistentScale = ISpellEffectValueWithToLevel & {
+type ISpellEffectValueWithToLevelAndConsistentScale = ISpellEffectValueWithToLevel & {
     /** Amount by which an effect's base value increases per level. */
     scale: number;
 };
 
-export abstract class Value implements ISpellEffectValueWithToLevel {
+abstract class Value implements ISpellEffectValueWithToLevel {
     public readonly base: ISpellEffectValueWithToLevel["base"];
     public abstract readonly scalesWithLevel: ISpellEffectValueWithToLevel["scalesWithLevel"];
     public abstract toLevel(level: number): number;
@@ -70,7 +70,7 @@ export abstract class Value implements ISpellEffectValueWithToLevel {
     }
 }
 
-export class NonScalingValue extends Value implements ISpellEffectValueWithToLevel {
+class NonScalingValue extends Value implements ISpellEffectValueWithToLevel {
     public toLevel() {
         return this.base;
     }
@@ -80,7 +80,7 @@ export class NonScalingValue extends Value implements ISpellEffectValueWithToLev
     }
 }
 
-export abstract class ValueWithScale extends Value implements ISpellEffectValueWithToLevelAndConsistentScale {
+abstract class ValueWithScale extends Value implements ISpellEffectValueWithToLevelAndConsistentScale {
     public abstract readonly scale: ISpellEffectValueWithToLevelAndConsistentScale["scale"];
 
     public toLevel(level: number) {
@@ -93,20 +93,20 @@ export abstract class ValueWithScale extends Value implements ISpellEffectValueW
 }
 
 /** Represents how normal spell effect values grow: 10% per level for fixed values and 5% for percent values. */
-export class Percent5ScaleValue extends ValueWithScale implements ISpellEffectValueWithToLevelAndConsistentScale {
+class Percent5ScaleValue extends ValueWithScale implements ISpellEffectValueWithToLevelAndConsistentScale {
     public get scale() {
         return this.base / 20;
     }
 }
 
 /** Represents how normal spell effect values grow: 10% per level for fixed values and 5% for percent values. */
-export class Percent10ScaleValue extends ValueWithScale implements ISpellEffectValueWithToLevelAndConsistentScale {
+class Percent10ScaleValue extends ValueWithScale implements ISpellEffectValueWithToLevelAndConsistentScale {
     public get scale() {
         return this.base / 10;
     }
 }
 
-export class MinionAtkValue extends Value implements ISpellEffectValueWithToLevel {
+class MinionAtkValue extends Value implements ISpellEffectValueWithToLevel {
     public get unit() {
         return { kind: "FIXED" } as const;
     }
@@ -127,7 +127,7 @@ export class MinionAtkValue extends Value implements ISpellEffectValueWithToLeve
 }
 
 /** Dark Slash-like spells effect value increases by exactly 5 per level. */
-export class FixedScaleValue extends ValueWithScale implements ISpellEffectValueWithToLevelAndConsistentScale {
+class FixedScaleValue extends ValueWithScale implements ISpellEffectValueWithToLevelAndConsistentScale {
     public readonly scale: number;
     public constructor(arg: { base: number; scale: number }) {
         super(arg);

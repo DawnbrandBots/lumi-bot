@@ -2,9 +2,7 @@ import type { PickDeep } from "type-fest";
 import type { IWeapon } from "../models/weapon.types.ts";
 import type { IWeaponSkill } from "../models/weaponSkill.types.ts";
 
-export function weaponTypeSkill(
-    arg: PickDeep<IWeapon, "level" | "weaponType.weaponSkills">,
-): IWeaponSkill | null | undefined {
+function weaponTypeSkill(arg: PickDeep<IWeapon, "level" | "weaponType.weaponSkills">): IWeaponSkill | null | undefined {
     const skills = Array.from(arg.weaponType.weaponSkills);
     if (arg.level <= 1) {
         return null;

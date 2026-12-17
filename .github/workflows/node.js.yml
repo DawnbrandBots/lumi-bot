@@ -27,4 +27,5 @@ jobs:
       - run: yarn typecheck
       - run: yarn lint
       - run: yarn format:check
+      - run: yarn knip
       - run: cp .env.test.template .env.test && yarn test

@@ -1,7 +1,7 @@
 import { defineEntity, p } from "@mikro-orm/sqlite";
 import type { IWeaponSkillEffect } from "../../../../../domain/game/models/weaponSkillEffect.types.ts";
 
-export const WeaponSkillEffectSchema = defineEntity({
+const WeaponSkillEffectSchema = defineEntity({
     name: "WeaponSkillEffect",
     properties: {
         id: p.string().primary(),

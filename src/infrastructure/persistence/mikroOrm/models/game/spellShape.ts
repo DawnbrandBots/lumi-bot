@@ -2,7 +2,7 @@ import { defineEntity, p } from "@mikro-orm/sqlite";
 import type { ISpellShape } from "../../../../../domain/game/models/spell.types.ts";
 import SpellShapeRules from "../../../../../domain/game/rules/spellShape.ts";
 
-export const SpellShapeSchema = defineEntity({
+const SpellShapeSchema = defineEntity({
     name: "SpellShape",
     properties: {
         id: p.string().primary(),

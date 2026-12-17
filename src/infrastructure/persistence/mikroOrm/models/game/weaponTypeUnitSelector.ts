@@ -5,7 +5,7 @@ import { WeaponType } from "./weaponType.ts";
 
 type TWeaponTypeUnitSelector = Extract<TUnitSelector, { property: typeof EUnitSelectorProperty.WEAPON_TYPE }>;
 
-export const WeaponTypeUnitSelectorSchema = defineEntity({
+const WeaponTypeUnitSelectorSchema = defineEntity({
     name: "WeaponTypeUnitSelector",
     embeddable: true,
     extends: UnitSelector,

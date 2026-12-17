@@ -35,7 +35,7 @@ import {
 } from "../utils/buildDependentFunctionsRecord.ts";
 import type { TApplicationServices } from "./services.ts";
 
-export const SEARCH_USE_CASES = {
+const SEARCH_USE_CASES = {
     resolveSearchInput,
     suggestSearchResults,
 };

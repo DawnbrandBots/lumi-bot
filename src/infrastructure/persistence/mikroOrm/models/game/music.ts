@@ -2,7 +2,7 @@ import { defineEntity, p } from "@mikro-orm/sqlite";
 import type { IMusic } from "../../../../../domain/game/models/music.types.ts";
 import { Disciple } from "./disciple.ts";
 
-export const MusicSchema = defineEntity({
+const MusicSchema = defineEntity({
     name: "Music",
     properties: {
         id: p.string().primary(),

@@ -4,7 +4,7 @@ import { Weapon } from "./weapon.ts";
 import { WeaponSkillEffect } from "./weaponSkillEffect.ts";
 import { WeaponTypeWeaponSkill } from "./weaponTypeWeaponSkill.ts";
 
-export const WeaponSkillSchema = defineEntity({
+const WeaponSkillSchema = defineEntity({
     name: "WeaponSkill",
     properties: {
         id: p.string().primary(),

@@ -8,16 +8,16 @@ export const enum EMessageKind {
 }
 
 /** Pre-made formatters should already have a color which shouldn't be overidden by the caller. */
-export type IChildMessageArgCustomProps = {
+type IChildMessageArgCustomProps = {
     embed: Omit<APIEmbed, "color">;
 };
 
-export type IBaseMessageArgCustomProps = {
+type IBaseMessageArgCustomProps = {
     kind: EMessageKind;
     embed: APIEmbed;
 };
 
-export type TMessageOptionsUnusedProperties = "embeds";
+type TMessageOptionsUnusedProperties = "embeds";
 export type ISingleEmbedMessageOptions<MessageOptions extends BaseMessageOptions = BaseMessageOptions> = Omit<
     MessageOptions,
     TMessageOptionsUnusedProperties

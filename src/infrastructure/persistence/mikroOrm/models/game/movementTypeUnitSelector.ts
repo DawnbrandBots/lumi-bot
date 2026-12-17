@@ -5,7 +5,7 @@ import { UnitSelector } from "./unitSelector.ts";
 
 type TMovementTypeUnitSelector = Extract<TUnitSelector, { property: typeof EUnitSelectorProperty.MOVEMENT_TYPE }>;
 
-export const MovementTypeUnitSelectorSchema = defineEntity({
+const MovementTypeUnitSelectorSchema = defineEntity({
     name: "MovementTypeUnitSelector",
     embeddable: true,
     extends: UnitSelector,

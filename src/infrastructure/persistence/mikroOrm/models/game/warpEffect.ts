@@ -3,7 +3,7 @@ import type { IWarpEffect } from "../../../../../domain/game/models/spellEffect.
 import { ESpellEffectKind } from "../../../../../domain/game/models/spellEffect.types.ts";
 import { SpellEffect } from "./spellEffect.ts";
 
-export const WarpEffectSchema = defineEntity({
+const WarpEffectSchema = defineEntity({
     name: "WarpEffect",
     embeddable: true,
     extends: SpellEffect,

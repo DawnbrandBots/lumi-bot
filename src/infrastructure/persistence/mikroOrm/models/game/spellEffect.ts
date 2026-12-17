@@ -7,7 +7,7 @@ import { SpellShape } from "./spellShape.ts";
 // Look for a way to move kind back to the prototype while
 // keeping the discriminator working and remaining type-safe.
 
-export const SpellEffectSchema = defineEntity({
+const SpellEffectSchema = defineEntity({
     name: "SpellEffect",
     embeddable: true,
     discriminatorColumn: "kind",

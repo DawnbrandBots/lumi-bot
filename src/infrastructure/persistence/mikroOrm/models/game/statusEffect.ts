@@ -5,7 +5,7 @@ import { RepeatEffect } from "./repeatEffect.ts";
 import { SpellEffect } from "./spellEffect.ts";
 import { StatEffect } from "./statEffect.ts";
 
-export const StatusEffectSchema = defineEntity({
+const StatusEffectSchema = defineEntity({
     name: "StatusEffect",
     embeddable: true,
     extends: SpellEffect,

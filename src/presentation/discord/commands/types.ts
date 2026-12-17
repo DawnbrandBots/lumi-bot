@@ -180,7 +180,7 @@ export type TCommandRunRegistry<CommandCommandRegistrationData extends ICommandR
 };
 
 /** Autocomplete handlers required by the options declaring `autocomplete: true`. */
-export type TCommandAutocompleteHandlers<
+type TCommandAutocompleteHandlers<
     CommandRegistrationData extends ICommandRegistrationData,
     Handler extends TAutocompleteHandler = TCommandAutocompleteHandler,
 > = [TSubcommandRoute<TOptionsOf<CommandRegistrationData>>] extends [never]

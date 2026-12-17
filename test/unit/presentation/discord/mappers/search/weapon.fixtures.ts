@@ -14,7 +14,7 @@ export const WEAPON_TYPE_SKILL = {
     weaponTypeWeaponSkills: [],
 } satisfies IWeaponSkill;
 
-export const UNIQUE_WEAPON_SKILL = {
+const UNIQUE_WEAPON_SKILL = {
     kind: "weaponSkill",
     id: "ROYAL_FOCUS",
     name: "Royal Focus",

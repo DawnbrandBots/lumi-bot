@@ -5,7 +5,7 @@ import type { IWeaponTypeWeaponSkill } from "../../../../../../src/domain/game/m
 import { WEAPON_SKILL_EFFECT, WEAPON_TYPE } from "./common.fixtures.ts";
 import { WEAPON, WEAPON_TYPE_SKILL } from "./weapon.fixtures.ts";
 
-export const WEAPON_TYPE_WEAPON_SKILL = {
+const WEAPON_TYPE_WEAPON_SKILL = {
     kind: "weaponTypeWeaponSkill",
     weaponType: WEAPON_TYPE,
     weaponSkill: WEAPON_TYPE_SKILL,

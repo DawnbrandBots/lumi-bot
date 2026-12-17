@@ -6,7 +6,7 @@ import { SpellEffect } from "./spellEffect.ts";
 import { SummonEffectStatValue } from "./summonEffectStat.ts";
 import { WeaponType } from "./weaponType.ts";
 
-export const SummonEffectSchema = defineEntity({
+const SummonEffectSchema = defineEntity({
     name: "SummonEffect",
     embeddable: true,
     extends: SpellEffect,

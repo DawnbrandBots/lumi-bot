@@ -7,7 +7,7 @@ import { UNIT_SELECTORS } from "./shared.ts";
 import { SpellEffect } from "./spellEffect.ts";
 import { SpellEffectValue } from "./spellEffectValue.ts";
 
-export const StatEffectSchema = defineEntity({
+const StatEffectSchema = defineEntity({
     name: "StatEffect",
     embeddable: true,
     extends: SpellEffect,

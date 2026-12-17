@@ -2,7 +2,7 @@ import type { MaybePromise } from "../../utils/types.ts";
 import memoizeUnary from "./memoizeUnary.ts";
 import proxify from "./proxify.ts";
 
-export type TBuildableFunction = (dependencies: never, arg: never) => MaybePromise<unknown>;
+type TBuildableFunction = (dependencies: never, arg: never) => MaybePromise<unknown>;
 type TBuildableFunctions<Dependencies> = Record<
     PropertyKey,
     (dependencies: Dependencies, arg: never) => MaybePromise<unknown>

@@ -18,5 +18,3 @@ export const AUTOCOMPLETE = {
     },
     search: { terms: autocompleteSearchTerms },
 } satisfies TCommandAutocompleteRegistry<TAllCommandRegistrationData>;
-
-export default AUTOCOMPLETE;

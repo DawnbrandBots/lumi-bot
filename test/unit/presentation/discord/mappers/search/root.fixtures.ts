@@ -2,7 +2,7 @@ import { Collection } from "@mikro-orm/sqlite";
 import type { TSearchSuccessValue } from "../../../../../../src/application/search/types.ts";
 import type { Disciple } from "../../../../../../src/infrastructure/persistence/mikroOrm/models/game/disciple.ts";
 
-export const MUSIC = {
+const MUSIC = {
     kind: "music",
     id: "TEST_MUSIC",
     name: "Test Music",

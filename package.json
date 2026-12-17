@@ -20,7 +20,8 @@
     "db:game:recreate": "node --enable-source-maps --env-file-if-exists=.env scripts/recreateStaticGameDataDb.ts",
     "db:lumi:migrate": "node --enable-source-maps --env-file-if-exists=.env scripts/migrateLumiDb.ts",
     "test": "vitest",
-    "test:coverage": "vitest --coverage"
+    "test:coverage": "vitest --coverage",
+    "knip": "knip"
   },
   "engines": {
     "node": ">=24",
@@ -45,6 +46,7 @@
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",
+    "knip": "^6.56.2",
     "prettier": "3.10.2",
     "type-fest": "^5.10.0",
     "typescript": "~6.0.3",

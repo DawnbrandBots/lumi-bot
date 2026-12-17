@@ -4,7 +4,7 @@ import { ESpellEffectValueUnitKind } from "../../../../../domain/game/models/spe
 import { EStat } from "../../../../../domain/game/models/stat.types.ts";
 import { SpellEffectValueUnit } from "./spellEffectValueUnit.ts";
 
-export const SpellEffectValuePercentUnitSchema = defineEntity({
+const SpellEffectValuePercentUnitSchema = defineEntity({
     name: "SpellEffectValuePercentUnit",
     embeddable: true,
     extends: SpellEffectValueUnit,
