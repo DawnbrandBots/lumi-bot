@@ -2,10 +2,10 @@ import { MessageFlags, type ChatInputCommandInteraction, type InteractionReplyOp
 import formatCommand from "../../../presentation/discord/commands/formatCommand.ts";
 import type { TCommandRunHandler, TGuildCommandInteraction } from "../../../presentation/discord/commands/types.ts";
 import { createNegativeMessage } from "../../../presentation/discord/message.ts";
-import executeResponsePlan from "../../../presentation/discord/responsePlans/executeResponsePlan.ts";
 import type { TCommandConfig, TSelectedRoute, TStoredCommandConfig } from "./config.types.ts";
 import executeUseCase from "./executeUseCase.ts";
-import runConfiguredCommand from "./runConfiguredCommand.ts";
+import resolveOutcome from "./resolveOutcome.ts";
+import respondToCommand from "./respondToCommand.ts";
 import { EUseCase } from "./useCases.ts";
 
 type TPublicConfig = TCommandConfig<ChatInputCommandInteraction, unknown, TSelectedRoute>;
@@ -13,12 +13,15 @@ type TGuildConfig = TCommandConfig<TGuildCommandInteraction, unknown, TSelectedR
 
 export default function compileCommand(config: TStoredCommandConfig): TCommandRunHandler {
     return async (dependencies, interaction) => {
+        const { useCases } = dependencies;
         // The registry validates each config before storage erases its outcome and route types.
         if (!config.guildOnly) {
-            await runConfiguredCommand({
-                config: config as TPublicConfig,
+            const publicConfig = config as TPublicConfig;
+            const outcome = await resolveOutcome({ handling: publicConfig, interaction, useCases });
+            await respondToCommand({
+                planResponse: publicConfig.planResponse,
+                outcome,
                 context: undefined,
-                dependencies,
                 interaction,
             });
             return;
@@ -29,19 +32,21 @@ export default function compileCommand(config: TStoredCommandConfig): TCommandRu
                 embed: { description: `${formatCommand([interaction.commandName])} is only available in servers.` },
                 flags: MessageFlags.Ephemeral,
             });
-            await executeResponsePlan({ interaction, plan: { replies: [reply] } });
+            await interaction.reply(reply);
             return;
         }
 
         const guildConfig = await executeUseCase({
-            useCases: dependencies.useCases,
+            useCases,
             useCase: EUseCase.ADMIN_GET_GUILD_CONFIG,
             input: { guildId: interaction.guildId },
         });
-        await runConfiguredCommand({
-            config: config as TGuildConfig,
+        const guildCommandConfig = config as TGuildConfig;
+        const outcome = await resolveOutcome({ handling: guildCommandConfig, interaction, useCases });
+        await respondToCommand({
+            planResponse: guildCommandConfig.planResponse,
+            outcome,
             context: guildConfig.value,
-            dependencies,
             interaction,
         });
     };
