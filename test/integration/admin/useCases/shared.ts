@@ -13,7 +13,7 @@ import { EMPTY_SEARCH_ENGINE } from "../../../utils/searchEngine.ts";
 export const GUILD_ID = "guild-1";
 export const CHANNEL_ID = "channel-1";
 export const ROLE_ID = "role-1";
-export const ROLE_LAST_PINGED_AT = new Date("2026-06-16T10:00:00.000Z");
+const ROLE_LAST_PINGED_AT = new Date("2026-06-16T10:00:00.000Z");
 
 export const GUILD_ARG = { guildId: GUILD_ID };
 export const LFG_CHANNEL_ARG = { ...GUILD_ARG, channelId: CHANNEL_ID };

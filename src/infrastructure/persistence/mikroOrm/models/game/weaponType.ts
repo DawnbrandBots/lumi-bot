@@ -12,7 +12,7 @@ const weaponTypeWeaponSkillPivotTable = namingStrategy.joinTableName(
     "weaponSkill" satisfies WeaponSkill["kind"],
 );
 
-export const WeaponTypeSchema = defineEntity({
+const WeaponTypeSchema = defineEntity({
     name: "WeaponType",
     properties: {
         id: p.string().primary(),

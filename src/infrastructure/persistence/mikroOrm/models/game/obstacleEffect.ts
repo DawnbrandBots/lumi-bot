@@ -8,7 +8,7 @@ import {
 import { SpellEffect } from "./spellEffect.ts";
 import { SummonEffectStatValue } from "./summonEffectStat.ts";
 
-export const ObstacleEffectSchema = defineEntity({
+const ObstacleEffectSchema = defineEntity({
     name: "ObstacleEffect",
     embeddable: true,
     extends: SpellEffect,

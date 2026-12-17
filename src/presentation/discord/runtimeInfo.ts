@@ -14,6 +14,4 @@ const allCommandRuntimeInfo = [
     adminCommandRuntimeInfo,
 ] as const;
 
-export type TAllCommandRuntimeInfo = (typeof allCommandRuntimeInfo)[number];
-
 export default allCommandRuntimeInfo;

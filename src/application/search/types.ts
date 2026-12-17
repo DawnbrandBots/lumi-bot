@@ -29,7 +29,7 @@ export type TSearchSuccessValue<Kind extends TSearchKind> = {
     readonly searchItem: TSearchIndexEntry<Kind>;
 };
 
-export type TSearchSuccess<Kind extends TSearchKind = TSearchKind> = {
+type TSearchSuccess<Kind extends TSearchKind = TSearchKind> = {
     readonly kind: ESearchResultKind.SUCCESS;
     readonly value: TSearchSuccessValue<Kind>;
 };

@@ -1,7 +1,7 @@
 import { defineEntity, p } from "@mikro-orm/sqlite";
 import { LfgRoomPlayer } from "./roomPlayer.ts";
 
-export const LfgRoomSchema = defineEntity({
+const LfgRoomSchema = defineEntity({
     name: "LfgRoom",
     properties: {
         id: p.string().primary(),

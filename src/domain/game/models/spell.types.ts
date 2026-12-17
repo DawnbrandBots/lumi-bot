@@ -20,12 +20,6 @@ export const ESpellRole = {
     SHADOW: "SHADOW",
 } as const;
 
-/** Role by which a spell can be used. */
-export interface ISpellRole {
-    readonly kind: keyof typeof ESpellRole;
-    readonly name: string;
-}
-
 /** Tiles that will be affected by a spell when dragged on the grid. */
 export interface ISpellShape {
     readonly id: string;
@@ -48,12 +42,6 @@ export const ESpellDraggingModeKind = {
     SELF: "SELF",
 } as const;
 export type TSpellDraggingModeKind = (typeof ESpellDraggingModeKind)[keyof typeof ESpellDraggingModeKind];
-
-/** Determines which units are targeted by a spell depending on where it was dragged on the grid. */
-export interface ISpellDraggingMode {
-    readonly kind: keyof typeof ESpellDraggingModeKind;
-    readonly asString: string;
-}
 
 /** Properties which may have different values for spells which cast.kind is ESpellCastKind.FORM_BASED. */
 export interface ISpellCastProperties {

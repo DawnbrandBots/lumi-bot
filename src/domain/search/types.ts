@@ -7,7 +7,7 @@ import type { IWeaponSkill } from "../game/models/weaponSkill.types.ts";
 
 export type TSearchableEntity = IDisciple | IWeapon | IWeaponSkill | ISpell | IMusic;
 export type TSearchKind = TSearchableEntity["kind"];
-export type ISearchEntityMap = { [Entity in TSearchableEntity as Entity["kind"]]: Entity };
+type ISearchEntityMap = { [Entity in TSearchableEntity as Entity["kind"]]: Entity };
 export type TSearchEntity<Kind extends TSearchKind> = ISearchEntityMap[Kind];
 
 /** Properties required for entities to be searchable. */

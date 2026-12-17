@@ -12,9 +12,9 @@ import mapSpellToMessage from "./search/spell.ts";
 import mapWeaponToMessage from "./search/weapon.ts";
 import mapWeaponSkillToMessage from "./search/weaponSkill.ts";
 
-export type TSearchMapperReturnType = { reply: ISingleEmbedMessageOptions; followUps?: BaseMessageOptions[] };
-export type ISearchMapper<Kind extends TSearchKind> = (entity: TSearchEntity<Kind>) => TSearchMapperReturnType;
-export type ISearchMappers = { [Kind in TSearchKind]: ISearchMapper<Kind> };
+type TSearchMapperReturnType = { reply: ISingleEmbedMessageOptions; followUps?: BaseMessageOptions[] };
+type ISearchMapper<Kind extends TSearchKind> = (entity: TSearchEntity<Kind>) => TSearchMapperReturnType;
+type ISearchMappers = { [Kind in TSearchKind]: ISearchMapper<Kind> };
 
 const SEARCH_MAPPERS: ISearchMappers = {
     disciple: mapDiscipleToMessage,

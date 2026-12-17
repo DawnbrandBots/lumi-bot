@@ -16,4 +16,3 @@ export type TSearchUseCases = {
         arg: TSearchUseCaseArgs["suggestSearchResults"],
     ) => MaybePromise<readonly TSearchIndexEntry[]>;
 };
-export default TSearchUseCases;

@@ -1,7 +1,7 @@
 import type { TSearchIndexEntry } from "../../../domain/search/types.ts";
 import type { ISearchEngine } from "../types.ts";
 
-export type TSearchEngineQueryDependencies = {
+type TSearchEngineQueryDependencies = {
     readonly searchEngine: ISearchEngine<TSearchIndexEntry>;
 };
 export type TSearchEngineQueryFunction<Function extends (...args: never[]) => unknown> = (

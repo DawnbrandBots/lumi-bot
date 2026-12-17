@@ -5,7 +5,7 @@ import { SpellEffectValueEffectivenessItem } from "./spellEffectValueEffectivene
 import { SpellEffectValueFixedUnit } from "./spellEffectValueFixedUnit.ts";
 import { SpellEffectValuePercentUnit } from "./spellEffectValuePercentUnit.ts";
 
-export const SpellEffectValueSchema = defineEntity({
+const SpellEffectValueSchema = defineEntity({
     name: "SpellEffectValue",
     embeddable: true,
     properties: {

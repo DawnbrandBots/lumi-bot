@@ -2,7 +2,7 @@ import type { Paths, PickDeep } from "type-fest";
 import type { TApplicationRepositories } from "../repositories.types.ts";
 import type { TAdminUseCaseArgs, TAdminUseCases } from "./useCases.types.ts";
 
-export type TAdminUseCaseDependencies = {
+type TAdminUseCaseDependencies = {
     readonly repositories: TApplicationRepositories;
 };
 
@@ -50,7 +50,7 @@ type TAdminResultValueByKind = {
 };
 
 // TODO: implement a utility type to reuse the following logic which can also be found in lfg/types
-export type TAdminResultOfKind<Kind extends EAdminResultKind> = Kind extends EAdminResultKind
+type TAdminResultOfKind<Kind extends EAdminResultKind> = Kind extends EAdminResultKind
     ? TAdminResultValueByKind[Kind] extends never
         ? { readonly kind: Kind }
         : { readonly kind: Kind; readonly value: TAdminResultValueByKind[Kind] }

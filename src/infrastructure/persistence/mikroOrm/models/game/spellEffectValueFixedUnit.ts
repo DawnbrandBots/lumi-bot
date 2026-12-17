@@ -3,7 +3,7 @@ import type { ISpellEffectValueFixedUnit } from "../../../../../domain/game/mode
 import { ESpellEffectValueUnitKind } from "../../../../../domain/game/models/spellEffectValue.types.ts";
 import { SpellEffectValueUnit } from "./spellEffectValueUnit.ts";
 
-export const SpellEffectValueFixedUnitSchema = defineEntity({
+const SpellEffectValueFixedUnitSchema = defineEntity({
     name: "SpellEffectValueFixedUnit",
     embeddable: true,
     extends: SpellEffectValueUnit,

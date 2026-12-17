@@ -2,7 +2,7 @@ import { bold } from "discord.js";
 import type { IWeaponSkill } from "../../../../domain/game/models/weaponSkill.types.ts";
 import type { IWeaponTypeWeaponSkill } from "../../../../domain/game/models/weaponTypeWeaponSkill.types.ts";
 
-export function getWeaponTypeSkillRankString(rank: IWeaponTypeWeaponSkill["rank"], weaponTypeName: string): string {
+function getWeaponTypeSkillRankString(rank: IWeaponTypeWeaponSkill["rank"], weaponTypeName: string): string {
     switch (rank) {
         case 1:
             return `level 3 ${weaponTypeName}s`;

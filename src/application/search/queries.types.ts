@@ -6,5 +6,3 @@ export type TSearchQueries = {
     getEntityByKindAndId: (arg: { kind: TSearchKind; id: string }) => MaybePromise<TSearchableEntity | null>;
     getSearchIndexEntries: (arg: { input: string; limit?: number }) => MaybePromise<TSearchIndexEntry[]>;
 };
-
-export default TSearchQueries;

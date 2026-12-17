@@ -4,7 +4,7 @@ import { UnitSelector } from "./unitSelector.ts";
 
 type TWeaponRangeUnitSelector = Extract<TUnitSelector, { property: typeof EUnitSelectorProperty.WEAPON_RANGE }>;
 
-export const WeaponRangeUnitSelectorSchema = defineEntity({
+const WeaponRangeUnitSelectorSchema = defineEntity({
     name: "WeaponRangeUnitSelector",
     embeddable: true,
     extends: UnitSelector,

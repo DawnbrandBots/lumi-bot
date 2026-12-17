@@ -6,7 +6,7 @@ import { INFANTRY_MOVEMENT_TYPE, WEAPON_TYPE } from "./common.fixtures.ts";
 import { SPELL } from "./spell.fixtures.ts";
 import { WEAPON } from "./weapon.fixtures.ts";
 
-export const SHADOW_MUSIC = {
+const SHADOW_MUSIC = {
     kind: "music",
     id: "BETRAYAL",
     name: "Betrayal - The Exiled Prince",
@@ -15,7 +15,7 @@ export const SHADOW_MUSIC = {
     shadowResultsScreenMusicFor: null,
 } satisfies IMusic;
 
-export const SHADOW_RESULTS_SCREEN_MUSIC = {
+const SHADOW_RESULTS_SCREEN_MUSIC = {
     kind: "music",
     id: "VICTORY",
     name: "Victory - The Exiled Prince",

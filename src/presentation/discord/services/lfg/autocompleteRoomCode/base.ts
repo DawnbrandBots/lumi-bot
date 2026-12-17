@@ -3,7 +3,7 @@ import type { TServiceBase } from "../../types.ts";
 
 export type AutocompleteRoomCode = TServiceBase<"autocompleteRoomCode", "useCases.lfg.getRoomList">;
 
-export const autocompleteRoomCodeBase: (
+const autocompleteRoomCodeBase: (
     dependencies: Parameters<AutocompleteRoomCode>[0],
     input: { omitFullRooms: boolean; interaction: Parameters<AutocompleteRoomCode>[1] },
 ) => ReturnType<AutocompleteRoomCode> = async function ({ useCases }, { interaction, omitFullRooms }) {

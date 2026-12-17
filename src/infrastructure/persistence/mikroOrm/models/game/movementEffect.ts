@@ -4,7 +4,7 @@ import type { IMovementEffect } from "../../../../../domain/game/models/spellEff
 import { ESpellEffectKind, ESpellEffectTarget } from "../../../../../domain/game/models/spellEffect.types.ts";
 import { SpellEffect } from "./spellEffect.ts";
 
-export const MovementEffectSchema = defineEntity({
+const MovementEffectSchema = defineEntity({
     name: "MovementEffect",
     embeddable: true,
     extends: SpellEffect,

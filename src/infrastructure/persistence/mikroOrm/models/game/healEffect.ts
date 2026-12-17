@@ -4,7 +4,7 @@ import { ESpellEffectKind } from "../../../../../domain/game/models/spellEffect.
 import { SpellEffect } from "./spellEffect.ts";
 import { SpellEffectValue } from "./spellEffectValue.ts";
 
-export const HealEffectSchema = defineEntity({
+const HealEffectSchema = defineEntity({
     name: "HealEffect",
     embeddable: true,
     extends: SpellEffect,

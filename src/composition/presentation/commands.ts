@@ -36,7 +36,7 @@ import withLfgResponse from "./commands/withLfgResponse.ts";
 // however the higher order functions should definitely be applied in DRYer way
 // and probably in a composition function too rather than being exported as is
 
-export const ADMIN_COMMANDS = {
+const ADMIN_COMMANDS = {
     lfg: {
         channel: withAdminResponse(lfgChannel),
         role: withAdminResponse(lfgRole),
@@ -45,7 +45,7 @@ export const ADMIN_COMMANDS = {
     },
 } satisfies TCommandRunHandlers<typeof adminCommandCommandRegistrationData>;
 
-export const LFG_COMMANDS = {
+const LFG_COMMANDS = {
     "ping-room": withLfgResponse(pingOwnedLfgRoom),
     create: withLfgResponse(createOwnedLfgRoom),
     "change-code": withLfgResponse(changeOwnedRoomCode),
@@ -59,7 +59,7 @@ export const LFG_COMMANDS = {
     ping: withLfgResponse(pingLfgRole),
 } satisfies TCommandRunHandlers<typeof lfgCommandCommandRegistrationData>;
 
-export const LFG_MANAGE_COMMANDS = {
+const LFG_MANAGE_COMMANDS = {
     "ping-room": withLfgResponse(pingManagedLfgRoom),
     create: withLfgResponse(createManagedLfgRoom),
     move: withLfgResponse(move),
@@ -78,5 +78,3 @@ export const COMMANDS = {
     help,
     links,
 } satisfies TCommandRunRegistry<TAllCommandRegistrationData>;
-
-export default COMMANDS;

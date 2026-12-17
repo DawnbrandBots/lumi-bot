@@ -6,7 +6,7 @@ import {
 } from "../../../../../domain/game/models/spellEffect.types.ts";
 import { SpellEffect } from "./spellEffect.ts";
 
-export const CancelEffectSchema = defineEntity({
+const CancelEffectSchema = defineEntity({
     name: "CancelEffect",
     embeddable: true,
     extends: SpellEffect,

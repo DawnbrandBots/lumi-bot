@@ -34,18 +34,18 @@ import {
     type TUnitSelectorDescriptionInput,
 } from "./spellEffectDescriptions/unitSelectorDescriptions.ts";
 
-export const DIRECTION_DESCRIPTION_STRINGS = {
+const DIRECTION_DESCRIPTION_STRINGS = {
     UP: "up",
     DOWN: "down",
 } as const satisfies Record<keyof typeof EDirection, string>;
 
-export const SPELL_EFFECT_TARGET_DESCRIPTION_STRINGS = {
+const SPELL_EFFECT_TARGET_DESCRIPTION_STRINGS = {
     ANY: "targets",
     SELF: "user",
     DUAL: "user and targets",
 } as const satisfies Record<keyof typeof ESpellEffectTarget, string>;
 
-export const SPELL_EFFECT_TILE_TYPE_DESCRIPTION_STRINGS = {
+const SPELL_EFFECT_TILE_TYPE_DESCRIPTION_STRINGS = {
     GROUND: "flat ground",
     WATER: "water",
     WALL: "wall",
@@ -55,7 +55,7 @@ export type TSpellEffectDescriptionContext = PickDeep<ISpellCastProperties, "sha
 
 type TSpellEffectShapeInput = TSpellEffectDescriptionContext["shape"];
 
-export type TSpellEffectValue = PickDeep<ISpellEffectValue, "base"> & {
+type TSpellEffectValue = PickDeep<ISpellEffectValue, "base"> & {
     readonly effectiveness?: ReadonlyArray<
         PickDeep<ISpellEffectValueEffectivenessItem, "base"> & {
             readonly appliesTo: TUnitSelectorDescriptionInput;
@@ -115,8 +115,7 @@ type TRootSpellEffectKind = Exclude<keyof TSpellEffectDescriptionInputMap, "STAT
 export type TRootSpellEffect = TSpellEffectDescriptionInputMap[TRootSpellEffectKind];
 type TRootSpellEffectInput = TDomainRootSpellEffect | TRootSpellEffect;
 
-export type TDescribedSpellEffect =
-    TSpellEffect | TSpellEffectDescriptionInputMap[keyof TSpellEffectDescriptionInputMap];
+type TDescribedSpellEffect = TSpellEffect | TSpellEffectDescriptionInputMap[keyof TSpellEffectDescriptionInputMap];
 
 type TSpellEffectCastDescriptionInput = TSpellEffectDescriptionContext &
     Pick<ISpellCastProperties, "countdown" | "cooldown"> & {

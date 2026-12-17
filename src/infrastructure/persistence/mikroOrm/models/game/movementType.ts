@@ -2,7 +2,7 @@ import { defineEntity, p } from "@mikro-orm/sqlite";
 import type { IMovementType } from "../../../../../domain/game/models/movement.types.ts";
 import type { IWeaponType } from "../../../../../domain/game/models/weaponType.types.ts";
 
-export const MovementTypeSchema = defineEntity({
+const MovementTypeSchema = defineEntity({
     name: "MovementType",
     properties: {
         id: p.string().primary(),

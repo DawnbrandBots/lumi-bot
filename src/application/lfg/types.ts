@@ -229,7 +229,7 @@ export type TLfgStatusGuildConfig = {
 
 type TOwnedRoomFailure = TLfgResultOfKind<ELfgResultKind.NOT_IN_A_ROOM | ELfgResultKind.NOT_ROOM_OWNER>;
 
-export type TGetOwnedLfgRoomResult =
+type TGetOwnedLfgRoomResult =
     | {
           readonly success: true;
           readonly value: { readonly room: IRoom };
@@ -284,15 +284,11 @@ export type TLfgServices = {
     >;
 };
 
-export type TLfgDependencies = {
+type TLfgDependencies = {
     readonly repositories: TApplicationRepositories;
     readonly services: TLfgServices;
     readonly discord: TDiscord;
 };
-
-export type TLfgUseCaseDependencies = TLfgDependencies;
-
-export type TLfgUseCase<Arg, Return> = (dependencies: TLfgUseCaseDependencies, arg: Arg) => MaybePromise<Return>;
 
 export type TLfgUseCaseBase<Name extends keyof TLfgUseCases, DependencyPaths extends Paths<TLfgDependencies>> = (
     dependencies: PickDeep<TLfgDependencies, DependencyPaths>,

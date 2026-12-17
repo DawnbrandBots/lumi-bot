@@ -79,5 +79,3 @@ export type TLfgUseCaseArgs = {
 export type TLfgUseCases = {
     readonly [Name in keyof TLfgUseCaseArgs]: (arg: TLfgUseCaseArgs[Name]) => MaybePromise<TLfgResultTypes[Name]>;
 };
-
-export default TLfgUseCases;

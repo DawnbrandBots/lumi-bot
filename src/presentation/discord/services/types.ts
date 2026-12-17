@@ -14,7 +14,7 @@ type TService = (
     interaction: AutocompleteInteraction<CacheType>,
 ) => MaybePromise<ApplicationCommandOptionChoiceData[]>;
 
-export type TServices = {
+type TServices = {
     readonly autocompleteRoomCode: TService;
     readonly autocompleteSearchTerms: TService;
 };

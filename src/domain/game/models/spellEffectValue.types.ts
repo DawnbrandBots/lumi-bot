@@ -30,8 +30,6 @@ export interface ISpellEffectValuePercentUnit extends ISpellEffectValueUnit {
     readonly stat: keyof typeof EStat;
 }
 
-export type TSpellEffectValueUnit = ISpellEffectValueFixedUnit | ISpellEffectValuePercentUnit;
-
 /**
  * Specifies a different value for spell effects when targets belong to a certain group.
  *

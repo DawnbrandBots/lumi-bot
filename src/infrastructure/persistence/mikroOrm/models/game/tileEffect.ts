@@ -4,7 +4,7 @@ import { ESpellEffectKind } from "../../../../../domain/game/models/spellEffect.
 import { RepeatEffect } from "./repeatEffect.ts";
 import { SpellEffect } from "./spellEffect.ts";
 
-export const TileEffectSchema = defineEntity({
+const TileEffectSchema = defineEntity({
     name: "TileEffect",
     embeddable: true,
     extends: SpellEffect,

@@ -5,7 +5,7 @@ import { DamageEffect } from "./damageEffect.ts";
 import { HealEffect } from "./healEffect.ts";
 import { SpellEffect } from "./spellEffect.ts";
 
-export const RepeatEffectSchema = defineEntity({
+const RepeatEffectSchema = defineEntity({
     name: "RepeatEffect",
     embeddable: true,
     extends: SpellEffect,

@@ -5,6 +5,6 @@ import type { Spell } from "../models/game/spell.ts";
 import type { Weapon } from "../models/game/weapon.ts";
 import type { WeaponSkill } from "../models/game/weaponSkill.ts";
 
-export type TSearchableOrmEntity = Disciple | Weapon | WeaponSkill | Spell | Music;
-export type TSearchOrmEntityMap = { [Entity in TSearchableOrmEntity as Entity["kind"]]: Entity };
+type TSearchableOrmEntity = Disciple | Weapon | WeaponSkill | Spell | Music;
+type TSearchOrmEntityMap = { [Entity in TSearchableOrmEntity as Entity["kind"]]: Entity };
 export type TSearchOrmEntity<Kind extends TSearchKind> = TSearchOrmEntityMap[Kind];

@@ -12,7 +12,7 @@ export const WEAPON_VARIANTS = {
     [K in keyof typeof EWeaponVariant]: IWeaponVariant & { readonly kind: K };
 };
 
-export function stat(
+function stat(
     arg: {
         weaponData: PickDeep<IWeapon, "level" | "hp" | "atk">;
         weaponVariantData: PickDeep<IWeaponVariant, "hp" | "atk">;

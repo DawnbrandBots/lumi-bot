@@ -5,7 +5,7 @@ import { UnitSelector } from "./unitSelector.ts";
 
 type TUnitKindSelector = Extract<TUnitSelector, { property: typeof EUnitSelectorProperty.KIND }>;
 
-export const UnitKindSelectorSchema = defineEntity({
+const UnitKindSelectorSchema = defineEntity({
     name: "UnitKindSelector",
     embeddable: true,
     extends: UnitSelector,

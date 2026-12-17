@@ -3,7 +3,7 @@ import type { IWeaponTypeWeaponSkill } from "../../../../../domain/game/models/w
 import { WeaponSkill } from "./weaponSkill.ts";
 import { WeaponType } from "./weaponType.ts";
 
-export const WeaponTypeWeaponSkillSchema = defineEntity({
+const WeaponTypeWeaponSkillSchema = defineEntity({
     name: "WeaponTypeWeaponSkill",
     properties: {
         weaponType: () => p.manyToOne(WeaponType).primary(),

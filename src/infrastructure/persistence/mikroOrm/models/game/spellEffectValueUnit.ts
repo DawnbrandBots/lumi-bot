@@ -2,7 +2,7 @@ import { defineEntity, p } from "@mikro-orm/sqlite";
 import type { ISpellEffectValueUnit } from "../../../../../domain/game/models/spellEffectValue.types.ts";
 import { ESpellEffectValueUnitKind } from "../../../../../domain/game/models/spellEffectValue.types.ts";
 
-export const SpellEffectValueUnitSchema = defineEntity({
+const SpellEffectValueUnitSchema = defineEntity({
     name: "SpellEffectValueUnit",
     embeddable: true,
     abstract: true,

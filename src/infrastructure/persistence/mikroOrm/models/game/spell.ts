@@ -5,7 +5,7 @@ import { MovementType } from "./movementType.ts";
 import { FormBasedSpellCast, NormalSpellCast } from "./spellCast.ts";
 import { WeaponType } from "./weaponType.ts";
 
-export const SpellSchema = defineEntity({
+const SpellSchema = defineEntity({
     name: "Spell",
     properties: {
         id: p.string().primary(),
