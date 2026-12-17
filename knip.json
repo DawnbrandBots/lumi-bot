@@ -1,18 +1,11 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreDependencies": [
-    "@mikro-orm/cli"
-  ],
+  "ignoreDependencies": ["@mikro-orm/cli"],
   "mikro-orm": {
     "config": [],
     "entry": [
       "src/infrastructure/persistence/mikroOrm/config.ts!",
       "src/infrastructure/persistence/mikroOrm/migrations/**/*.ts!"
-    ]
-  },
-  "typescript": {
-    "entry": [
-      "test/unit/presentation/discord/commands/types.ts"
     ]
   }
 }
