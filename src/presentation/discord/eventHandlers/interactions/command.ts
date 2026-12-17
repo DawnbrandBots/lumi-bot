@@ -1,23 +1,25 @@
 import type { CacheType, ChatInputCommandInteraction, CommandInteraction } from "discord.js";
-import type { TBuiltCommandRunHandlerGetter } from "../../commands/types.ts";
+import executeResponsePlan from "../../responsePlans/executeResponsePlan.ts";
+import type { TResponsePlan } from "../../responsePlans/types.ts";
 
 export type TCommandInteraction = ChatInputCommandInteraction<CacheType>;
+export type TPlanCommand = (interaction: TCommandInteraction) => Promise<TResponsePlan | undefined>;
 export type THandleCommandInteraction = (interaction: CommandInteraction<CacheType>) => Promise<void>;
 
 export async function handleCommandInteraction(arg: {
     interaction: CommandInteraction<CacheType>;
-    getCommandRunHandler: TBuiltCommandRunHandlerGetter;
+    planCommand: TPlanCommand;
 }) {
     if (!arg.interaction.isChatInputCommand()) {
         return;
     }
 
-    const run = arg.getCommandRunHandler(arg.interaction);
+    const plan = await arg.planCommand(arg.interaction);
 
-    if (!run) {
+    if (!plan) {
         // TODO: this should be reported in another PR
         return;
     }
 
-    await run(arg.interaction);
+    await executeResponsePlan({ interaction: arg.interaction, plan });
 }

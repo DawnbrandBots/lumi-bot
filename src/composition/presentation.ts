@@ -4,21 +4,22 @@ import type { TApplicationUseCases } from "../application/useCases.types.ts";
 import type {
     TAutocompleteHandlerGetter,
     TBuiltCommandAutocompleteHandler,
-    TBuiltCommandRunHandlerGetter,
     TCommandAutocompleteHandler,
     TCommandDependencies,
 } from "../presentation/discord/commands/types.ts";
 import { handleClientReady as clientReadyHandler } from "../presentation/discord/eventHandlers/clientReady.ts";
 import type { THandleAutocompleteInteraction } from "../presentation/discord/eventHandlers/interactions/autocomplete.ts";
 import { handleAutocompleteInteraction } from "../presentation/discord/eventHandlers/interactions/autocomplete.ts";
-import type { THandleCommandInteraction } from "../presentation/discord/eventHandlers/interactions/command.ts";
+import type {
+    THandleCommandInteraction,
+    TPlanCommand,
+} from "../presentation/discord/eventHandlers/interactions/command.ts";
 import { handleCommandInteraction } from "../presentation/discord/eventHandlers/interactions/command.ts";
 import type { THandleComponentInteraction } from "../presentation/discord/eventHandlers/interactions/component.ts";
 import { handleComponentInteraction } from "../presentation/discord/eventHandlers/interactions/component.ts";
 import type { THandleMessageCreate } from "../presentation/discord/eventHandlers/messageCreate.ts";
 import { handleMessageCreate } from "../presentation/discord/eventHandlers/messageCreate.ts";
 import { createErrorMessage } from "../presentation/discord/message.ts";
-import executeResponsePlan from "../presentation/discord/responsePlans/executeResponsePlan.ts";
 import { AUTOCOMPLETE } from "./presentation/autocomplete.ts";
 import { COMMAND_HANDLERS } from "./presentation/commands/handlers.ts";
 import { COMMAND_KIND_BY_ROUTE } from "./presentation/commands/routes.ts";
@@ -35,7 +36,7 @@ export function composePresentation({ useCases }: { readonly useCases: TApplicat
     const messageCreateHandler: THandleMessageCreate = (interaction) =>
         handleMessageCreate({ interaction, resolveSearchInput: useCases.search.resolveSearchInput });
 
-    const getCommandRunHandler: TBuiltCommandRunHandlerGetter = (interaction) => {
+    const planCommand: TPlanCommand = async (interaction) => {
         const commandRoute = getCommandRoute(interaction);
         const kind = getValueAtRoute({ tree: COMMAND_KIND_BY_ROUTE, route: commandRoute });
         if (!kind) {
@@ -43,10 +44,7 @@ export function composePresentation({ useCases }: { readonly useCases: TApplicat
         }
 
         const prepare = COMMAND_HANDLERS[kind];
-        return async (interaction) => {
-            const plan = await prepare(presentationDependencies, interaction);
-            await executeResponsePlan({ interaction, plan });
-        };
+        return prepare(presentationDependencies, interaction);
     };
 
     const getAutocompleteHandler: TAutocompleteHandlerGetter<TBuiltCommandAutocompleteHandler> = (interaction) => {
@@ -59,7 +57,7 @@ export function composePresentation({ useCases }: { readonly useCases: TApplicat
     };
 
     const commandInteraction: THandleCommandInteraction = (interaction) =>
-        handleCommandInteraction({ getCommandRunHandler, interaction });
+        handleCommandInteraction({ planCommand, interaction });
     const autocompleteInteraction: THandleAutocompleteInteraction = (interaction) =>
         handleAutocompleteInteraction({ getAutocompleteHandler, interaction });
     const componentInteraction: THandleComponentInteraction = (interaction) =>
