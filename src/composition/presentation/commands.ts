@@ -6,7 +6,7 @@ import { lfgChannel } from "../../presentation/discord/commands/admin/lfg/channe
 import { lfgRole } from "../../presentation/discord/commands/admin/lfg/role.ts";
 import { lfgRolePingCooldown } from "../../presentation/discord/commands/admin/lfg/rolePingCooldown.ts";
 import { lfgShow } from "../../presentation/discord/commands/admin/lfg/show.ts";
-import { help } from "../../presentation/discord/commands/help.ts";
+import help from "../../presentation/discord/commands/help.ts";
 import { changeCode as changeOwnedRoomCode } from "../../presentation/discord/commands/lfg/changeCode.ts";
 import { create as createOwnedLfgRoom } from "../../presentation/discord/commands/lfg/create.ts";
 import { disband as disbandOwnedRoom } from "../../presentation/discord/commands/lfg/disband.ts";
@@ -26,9 +26,12 @@ import { swap } from "../../presentation/discord/commands/lfgManage/swap.ts";
 import { transfer as transferManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/transfer.ts";
 import { pingRoom as pingOwnedLfgRoom } from "../../presentation/discord/commands/lfg/pingRoom.ts";
 import { pingRoom as pingManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/pingRoom.ts";
-import { links } from "../../presentation/discord/commands/links.ts";
+import links from "../../presentation/discord/commands/links.ts";
 import { search } from "../../presentation/discord/commands/search.ts";
 import type { TCommandRunHandlers, TCommandRunRegistry } from "../../presentation/discord/commands/types.ts";
+import helpMapper from "../../presentation/discord/mappers/help.ts";
+import linksMapper from "../../presentation/discord/mappers/links.ts";
+import runPublicCommand from "../../presentation/discord/responders/runPublicCommand.ts";
 import withAdminResponse from "./commands/withAdminResponse.ts";
 import withLfgResponse from "./commands/withLfgResponse.ts";
 
@@ -75,6 +78,6 @@ export const COMMANDS = {
     lfg: LFG_COMMANDS,
     "lfg-manage": LFG_MANAGE_COMMANDS,
     search,
-    help,
-    links,
+    help: runPublicCommand({ command: help, mapOutcomeToMessage: helpMapper }),
+    links: runPublicCommand({ command: links, mapOutcomeToMessage: linksMapper }),
 } satisfies TCommandRunRegistry<TAllCommandRegistrationData>;
