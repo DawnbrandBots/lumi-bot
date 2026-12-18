@@ -1,0 +1,3 @@
+[submodule "fire-emblem-shadows-data"]
+	path = fire-emblem-shadows-data
+	url = https://github.com/NotABot-FES/fire-emblem-shadows-data
