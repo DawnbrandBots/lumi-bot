@@ -25,14 +25,14 @@ Lumi displays Fire Emblem Shadows data in chat in reponse to use of the `/search
 
 ### Submodules
 
-This repository uses [git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules). Submodules' contents must be refreshed explicitly.
+This repository uses [git submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules).
 
 - For a new clone, run `git clone --recurse-submodules https://github.com/DawnbrandBots/lumi-bot.git`.
 - Run `git submodule update --init --recursive` in an existing clone to initialize submodules or sync them to the commits pinned in `.gitmodules`.
   Submodules can also be synced with:
     - `git switch --recurse-submodules <branch>`
     - `git pull --recurse-submodules`
-- To update remote submodule's pinned commits to the latest commits in their repository, run `git submodule update --remote` and commit.
+- To update remote submodules' pinned commits to the latest commits in their repository, run `git submodule update --remote` and commit.
 
 ## Running Lumi
 
