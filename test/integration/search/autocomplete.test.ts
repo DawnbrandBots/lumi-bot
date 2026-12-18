@@ -2,7 +2,7 @@ import type { EntityManager } from "@mikro-orm/sqlite";
 import type { AutocompleteInteraction, CacheType } from "discord.js";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { generateSearchIndexEntries } from "../../../src/application/search/searchAliases.ts";
-import type { TSearchUseCases } from "../../../src/application/search/useCases.types.ts";
+import { suggestSearchResults } from "../../../src/application/search/useCases/suggestSearchResults.ts";
 import { AUTOCOMPLETE } from "../../../src/composition/presentation/autocomplete.ts";
 import { buildDependentFunctionsRecord } from "../../../src/composition/utils/buildDependentFunctionsRecord.ts";
 import type { TSearchIndexEntry } from "../../../src/domain/search/types.ts";
@@ -34,10 +34,11 @@ beforeAll(async () => {
     searchEngine = new FuseSearchEngine<TSearchIndexEntry>({
         items: generateSearchIndexEntries(await getEntitiesForGeneratingSearchAliases({ em })),
     });
-    const suggestSearchResults: TSearchUseCases["suggestSearchResults"] = (arg) =>
-        searchEngine.search(arg.input, arg.limit);
+    const suggest = suggestSearchResults.bind(undefined, {
+        queries: { search: { getSearchIndexEntries: (arg) => searchEngine.search(arg.input, arg.limit) } },
+    });
     searchAutocomplete = buildDependentFunctionsRecord(
-        { useCases: { search: { suggestSearchResults } } },
+        { useCases: { search: { suggestSearchResults: suggest } } },
         AUTOCOMPLETE.search,
     );
 });
