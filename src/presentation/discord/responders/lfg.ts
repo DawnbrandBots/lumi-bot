@@ -1,6 +1,4 @@
-import debug from "debug";
-import type { TextChannel } from "discord.js";
-import { ChannelType, MessageFlags } from "discord.js";
+import { MessageFlags } from "discord.js";
 import type { PickDeep } from "type-fest";
 import type { TAdminGuildConfig } from "../../../application/admin/types.ts";
 import { SHOW_RESPONSE_OPTION_NAME } from "../commands/constants.ts";
@@ -9,31 +7,6 @@ import type { TLfgPresentationResult } from "../commands/types/lfg.types.ts";
 import { mapLfgResultToMessageBase } from "../mappers/lfg.ts";
 import { EMessageKind } from "../message.types.ts";
 
-const log = debug("bot:lfg");
-
-async function sendPublicCopy(
-    interaction: TGuildCommandInteraction | TGuildComponentInteraction,
-    channelId: string,
-    message: Parameters<TextChannel["send"]>[0],
-): Promise<void> {
-    try {
-        const channel = await interaction.guild?.channels.fetch(channelId);
-        if (!channel || channel.type !== ChannelType.GuildText) {
-            log(`Configured LFG channel ${channelId} is unavailable or not a guild text channel.`);
-            return;
-        }
-        await channel.send(message);
-    } catch (error) {
-        log("Failed to publish LFG response", error);
-    }
-}
-
-/**
- * Replies to the interaction.
- *
- * If the interaction was sent from the LFG channel, the reply is public.
- * Else, the reply is ephemeral and a public message is sent to the LFG channel if it exists.
- */
 export async function lfgResponder({
     guildConfig,
     interaction,
@@ -61,12 +34,4 @@ export async function lfgResponder({
         : maybePublicMessageBase;
 
     await interaction.reply(maybePublicMessage);
-    if (maybePublicMessageBase.kind === EMessageKind.POSITIVE && lfgChannelExists && !interactionSentFromLfgChannel) {
-        const publicMessageBase = mapLfgResultToMessageBase({
-            result,
-            callerId: interaction.user.id,
-            isPublic: true,
-        });
-        await sendPublicCopy(interaction, guildConfig.lfgChannel, publicMessageBase);
-    }
 }

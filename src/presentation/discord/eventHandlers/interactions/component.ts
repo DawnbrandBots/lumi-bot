@@ -1,3 +1,4 @@
+import announceLfgResult from "../../utils/announceLfgResult.ts";
 import type { MessageComponentInteraction } from "discord.js";
 import type { PickDeep } from "type-fest";
 import type { TApplicationUseCases } from "../../../../application/useCases.types.ts";
@@ -22,6 +23,7 @@ export async function handleComponentInteraction(arg: {
             roomId,
         });
         const { value: guildConfig } = await arg.useCases.admin.getGuildConfig({ guildId: arg.interaction.guildId });
+        void announceLfgResult({ interaction: arg.interaction, channelId: guildConfig?.lfgChannel, result });
         await lfgResponder({ guildConfig, interaction: arg.interaction, result });
         return;
     }

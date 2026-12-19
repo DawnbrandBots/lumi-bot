@@ -36,7 +36,8 @@ describe("/lfg create", () => {
 
     test("replies ephemerally and sends a public copy outside configured channel", async () => {
         const useCases = getGuildConfigFixture(PUBLIC_CHANNEL_ID);
-        const send = vi.fn().mockResolvedValue({});
+        const delivery = Promise.withResolvers<object>();
+        const send = vi.fn().mockReturnValue(delivery.promise);
         const { channelFetch, interaction, reply } = getInteractionFixture({ channelId: OTHER_CHANNEL_ID, send });
 
         const createRoom = vi.fn<TLfgUseCases["createRoom"]>().mockResolvedValue(POSITIVE_RESULT);
@@ -47,6 +48,7 @@ describe("/lfg create", () => {
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
         const publicMessage = send.mock.calls[0]?.[0] as { readonly flags?: unknown } | undefined;
         expect(publicMessage?.flags).toEqual([MessageFlags.IsComponentsV2]);
+        delivery.resolve({});
     });
 
     test("replies publicly in the configured channel", async () => {
