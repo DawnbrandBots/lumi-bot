@@ -1,4 +1,4 @@
-export enum EHelpCommandResultKind {
+enum EHelpCommandResultKind {
     HELP = "HELP",
 }
 

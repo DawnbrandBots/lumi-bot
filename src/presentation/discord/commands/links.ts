@@ -1,4 +1,4 @@
-export enum ELinksCommandResultKind {
+enum ELinksCommandResultKind {
     LINKS = "LINKS",
 }
 
