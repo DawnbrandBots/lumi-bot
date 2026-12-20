@@ -24,7 +24,7 @@ export async function handleComponentInteraction(arg: {
         });
         const { value: guildConfig } = await arg.useCases.admin.getGuildConfig({ guildId: arg.interaction.guildId });
         void announceLfgResult({ interaction: arg.interaction, channelId: guildConfig?.lfgChannel, result });
-        await lfgResponder({ guildConfig, interaction: arg.interaction, result });
+        await arg.interaction.reply(lfgResponder({ guildConfig, interaction: arg.interaction, result }));
         return;
     }
     // TODO: this should be reported in another PR

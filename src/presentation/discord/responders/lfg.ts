@@ -7,31 +7,25 @@ import type { TLfgPresentationResult } from "../commands/types/lfg.types.ts";
 import { mapLfgResultToMessageBase } from "../mappers/lfg.ts";
 import { EMessageKind } from "../message.types.ts";
 
-export async function lfgResponder({
-    guildConfig,
-    interaction,
-    result,
-}: {
+export function lfgResponder(arg: {
     readonly guildConfig: PickDeep<TAdminGuildConfig, "lfgChannel"> | null;
     readonly interaction: TGuildCommandInteraction | TGuildComponentInteraction;
     readonly result: TLfgPresentationResult;
-}): Promise<void> {
-    const lfgChannelExists = !!guildConfig?.lfgChannel;
-    const interactionSentFromLfgChannel = lfgChannelExists && interaction.channelId === guildConfig.lfgChannel;
+}) {
+    const lfgChannelExists = !!arg.guildConfig?.lfgChannel;
+    const interactionSentFromLfgChannel = lfgChannelExists && arg.interaction.channelId === arg.guildConfig.lfgChannel;
 
     const maybePublicMessageBase = mapLfgResultToMessageBase({
-        result,
-        callerId: interaction.user.id,
+        result: arg.result,
+        callerId: arg.interaction.user.id,
         isPublic: interactionSentFromLfgChannel,
     });
 
     const displayToEveryone =
-        "options" in interaction && interaction.options.getBoolean(SHOW_RESPONSE_OPTION_NAME, false) === true;
+        "options" in arg.interaction && arg.interaction.options.getBoolean(SHOW_RESPONSE_OPTION_NAME, false) === true;
     const shouldReplyEphemerally =
         !displayToEveryone && (maybePublicMessageBase.kind !== EMessageKind.POSITIVE || !interactionSentFromLfgChannel);
-    const maybePublicMessage = shouldReplyEphemerally
+    return shouldReplyEphemerally
         ? { ...maybePublicMessageBase, flags: [MessageFlags.Ephemeral] as const }
         : maybePublicMessageBase;
-
-    await interaction.reply(maybePublicMessage);
 }

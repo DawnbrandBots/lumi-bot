@@ -9,8 +9,6 @@ export default function withAdminResponse<Dependencies>(
     return (arg, interaction) =>
         runWithGuild({
             interaction,
-            run: async (guildInteraction) => {
-                await guildInteraction.reply(admin(await command(arg, guildInteraction)));
-            },
+            run: async (guildInteraction) => [admin(await command(arg, guildInteraction))],
         });
 }
