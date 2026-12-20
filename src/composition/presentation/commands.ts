@@ -15,6 +15,7 @@ import { join as joinLfgRoom } from "../../presentation/discord/commands/lfg/joi
 import { kick as kickFromOwnedRoom } from "../../presentation/discord/commands/lfg/kick.ts";
 import { leave } from "../../presentation/discord/commands/lfg/leave.ts";
 import { ping as pingLfgRole } from "../../presentation/discord/commands/lfg/ping.ts";
+import { pingRoom as pingOwnedLfgRoom } from "../../presentation/discord/commands/lfg/pingRoom.ts";
 import { status } from "../../presentation/discord/commands/lfg/status.ts";
 import { transfer as transferOwnedRoom } from "../../presentation/discord/commands/lfg/transfer.ts";
 import { changeCode as changeRoomCode } from "../../presentation/discord/commands/lfgManage/changeCode.ts";
@@ -22,17 +23,16 @@ import { create as createManagedLfgRoom } from "../../presentation/discord/comma
 import { disband as disbandManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/disband.ts";
 import { kick as kickFromManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/kick.ts";
 import { move } from "../../presentation/discord/commands/lfgManage/move.ts";
+import { pingRoom as pingManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/pingRoom.ts";
 import { swap } from "../../presentation/discord/commands/lfgManage/swap.ts";
 import { transfer as transferManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/transfer.ts";
-import { pingRoom as pingOwnedLfgRoom } from "../../presentation/discord/commands/lfg/pingRoom.ts";
-import { pingRoom as pingManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/pingRoom.ts";
 import links from "../../presentation/discord/commands/links.ts";
 import { search } from "../../presentation/discord/commands/search.ts";
 import type { TCommandRunHandlers, TCommandRunRegistry } from "../../presentation/discord/commands/types.ts";
 import helpMapper from "../../presentation/discord/mappers/help.ts";
 import linksMapper from "../../presentation/discord/mappers/links.ts";
 import runPublicCommand from "../../presentation/discord/responders/runPublicCommand.ts";
-import runSearchCommand from "../../presentation/discord/responders/runSearchCommand.ts";
+import searchResponder from "../../presentation/discord/responders/search.ts";
 import withAdminResponse from "./commands/withAdminResponse.ts";
 import withLfgResponse from "./commands/withLfgResponse.ts";
 
@@ -78,7 +78,7 @@ export const COMMANDS = {
     admin: ADMIN_COMMANDS,
     lfg: LFG_COMMANDS,
     "lfg-manage": LFG_MANAGE_COMMANDS,
-    search: runSearchCommand(search),
+    search: searchResponder(search),
     help: runPublicCommand({ command: help, mapOutcomeToMessage: helpMapper }),
     links: runPublicCommand({ command: links, mapOutcomeToMessage: linksMapper }),
 } satisfies TCommandRunRegistry<TAllCommandRegistrationData>;
