@@ -4,16 +4,27 @@ exports[`disciple > base 1`] = `
 {
   "reply": [
     {
-      "content": "### Kurt, Exiled Prince",
-      "type": 10,
-    },
-    {
-      "content": "> Prince of the kingdom of Ast. Noble and kindhearted. Vows to take back and rebuild the kingdom.
+      "accessory": {
+        "media": {
+          "url": "https://cdn.fireemblemwiki.org/9/90/Small_portrait_kurt_exiled_prince_fesh.png",
+        },
+        "type": 11,
+      },
+      "components": [
+        {
+          "content": "### Kurt, Exiled Prince",
+          "type": 10,
+        },
+        {
+          "content": "> Prince of the kingdom of Ast. Noble and kindhearted. Vows to take back and rebuild the kingdom.
 Sword Infantry disciple
 **PRF**: Royal Sword
 **Theme**: [Betrayal - The Exiled Prince](https://example.com/betrayal) ([results screen](https://example.com/victory))
 _This disciple has no supports_",
-      "type": 10,
+          "type": 10,
+        },
+      ],
+      "type": 9,
     },
     {
       "content": "**Spells**
@@ -38,16 +49,27 @@ exports[`disciple > unlinked shadow music 1`] = `
 {
   "reply": [
     {
-      "content": "### Kurt, Exiled Prince",
-      "type": 10,
-    },
-    {
-      "content": "> Prince of the kingdom of Ast. Noble and kindhearted. Vows to take back and rebuild the kingdom.
+      "accessory": {
+        "media": {
+          "url": "https://cdn.fireemblemwiki.org/9/90/Small_portrait_kurt_exiled_prince_fesh.png",
+        },
+        "type": 11,
+      },
+      "components": [
+        {
+          "content": "### Kurt, Exiled Prince",
+          "type": 10,
+        },
+        {
+          "content": "> Prince of the kingdom of Ast. Noble and kindhearted. Vows to take back and rebuild the kingdom.
 Sword Infantry disciple
 **PRF**: Royal Sword
 **Theme**: Betrayal - The Exiled Prince ([results screen](https://example.com/victory))
 _This disciple has no supports_",
-      "type": 10,
+          "type": 10,
+        },
+      ],
+      "type": 9,
     },
     {
       "content": "**Spells**
@@ -72,16 +94,27 @@ exports[`disciple > with supports 1`] = `
 {
   "reply": [
     {
-      "content": "### Kurt, Exiled Prince",
-      "type": 10,
-    },
-    {
-      "content": "> Prince of the kingdom of Ast. Noble and kindhearted. Vows to take back and rebuild the kingdom.
+      "accessory": {
+        "media": {
+          "url": "https://cdn.fireemblemwiki.org/9/90/Small_portrait_kurt_exiled_prince_fesh.png",
+        },
+        "type": 11,
+      },
+      "components": [
+        {
+          "content": "### Kurt, Exiled Prince",
+          "type": 10,
+        },
+        {
+          "content": "> Prince of the kingdom of Ast. Noble and kindhearted. Vows to take back and rebuild the kingdom.
 Sword Infantry disciple
 **PRF**: Royal Sword
 **Theme**: [Betrayal - The Exiled Prince](https://example.com/betrayal) ([results screen](https://example.com/victory))
 **Supports**: Gotthold, Carina",
-      "type": 10,
+          "type": 10,
+        },
+      ],
+      "type": 9,
     },
     {
       "content": "**Spells**

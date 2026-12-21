@@ -2,7 +2,10 @@ import assetFileNameHash from "./assetFileNameHash.ts";
 import assetUrl from "./assetUrl.ts";
 import type AssetUrlConfig from "./assetUrlConfig.ts";
 
-export default function assetUrlConfigFormatter(arg: { config: AssetUrlConfig; entityName: string }): string {
+export default function assetUrlConfigFormatter<EntityInput>(arg: {
+    config: AssetUrlConfig<EntityInput>;
+    entityName: EntityInput;
+}): string {
     const normalizedEntityName = arg.config.entityNameNormalizer(arg.entityName);
     const fileName = arg.config.fileNameFormatter(normalizedEntityName);
     const fileNameHash = assetFileNameHash(fileName);
