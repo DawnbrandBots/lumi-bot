@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import seasonPass from "../../../../../../src/presentation/discord/mappers/search/mapSeasonPassToMessage.ts";
+import seasonPass from "../../../../../../src/presentation/discord/mappers/search/seasonPass.ts";
 
 export const cases = [
     {

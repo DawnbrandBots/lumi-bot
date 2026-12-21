@@ -7,8 +7,8 @@ import type { TSearchEntity, TSearchKind } from "../../../domain/search/types.ts
 import { createErrorMessage, createNegativeMessage, createPositiveMessage } from "../message.ts";
 import type { ISingleEmbedMessageOptions } from "../message.types.ts";
 import mapDiscipleToMessage from "./search/disciple.ts";
-import seasonPass from "./search/mapSeasonPassToMessage.ts";
 import mapMusicToMessage from "./search/music.ts";
+import seasonPass from "./search/seasonPass.ts";
 import mapSpellToMessage from "./search/spell.ts";
 import mapWeaponToMessage from "./search/weapon.ts";
 import mapWeaponSkillToMessage from "./search/weaponSkill.ts";

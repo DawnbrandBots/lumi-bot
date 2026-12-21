@@ -18,7 +18,7 @@ import { WeaponSkillEffect } from "../../../../src/infrastructure/persistence/mi
 import { WeaponType } from "../../../../src/infrastructure/persistence/mikroOrm/models/game/weaponType.ts";
 import { WeaponTypeWeaponSkill } from "../../../../src/infrastructure/persistence/mikroOrm/models/game/weaponTypeWeaponSkill.ts";
 
-import seasonPasses from "../../../../fire-emblem-shadows-data/data/battlePass.json" with { type: "json" };
+import seasonPasses from "../../../../fire-emblem-shadows-data/data/seasonPass.json" with { type: "json" };
 import colors from "../../../../fire-emblem-shadows-data/data/color.json" with { type: "json" };
 import disciples from "../../../../fire-emblem-shadows-data/data/disciple.json" with { type: "json" };
 import movementTypes from "../../../../fire-emblem-shadows-data/data/movementType.json" with { type: "json" };
