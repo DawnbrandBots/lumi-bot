@@ -1,4 +1,4 @@
-import { EAdminCommandResultKind } from "../outcome.types.ts";
+import { EAdminCommandResultKind } from "../result.types.ts";
 import type { TAdminCommandBase } from "../types.ts";
 
 export const lfgShow: TAdminCommandBase<"useCases.admin.getGuildConfig"> = async function (arg, interaction) {

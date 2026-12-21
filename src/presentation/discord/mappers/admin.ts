@@ -1,6 +1,6 @@
 import { MessageFlags, inlineCode, type InteractionReplyOptions } from "discord.js";
 import functify from "../../../utils/functify.ts";
-import { EAdminCommandResultKind, type TAdminCommandOutcome } from "../commands/admin/outcome.types.ts";
+import { EAdminCommandResultKind, type TAdminCommandResult } from "../commands/admin/result.types.ts";
 import { createErrorMessage } from "../message.ts";
 import applicationResult from "./admin/applicationResult.ts";
 import channelHelp from "./admin/channelHelp.ts";
@@ -14,11 +14,11 @@ const MISSING_VALUE_DESCRIPTIONS = {
 } as const;
 
 type THandlers = {
-    [Kind in EAdminCommandResultKind]: (outcome: TAdminCommandOutcome<Kind>) => InteractionReplyOptions;
+    [Kind in EAdminCommandResultKind]: (commandResult: TAdminCommandResult<Kind>) => InteractionReplyOptions;
 };
 
 const HANDLERS: THandlers = {
-    [EAdminCommandResultKind.APPLICATION_RESULT]: (outcome) => applicationResult(outcome.result),
+    [EAdminCommandResultKind.APPLICATION_RESULT]: (commandResult) => applicationResult(commandResult.result),
     [EAdminCommandResultKind.CHANNEL_HELP]: channelHelp,
     [EAdminCommandResultKind.ROLE_HELP]: roleHelp,
     [EAdminCommandResultKind.COOLDOWN_HELP]: cooldownHelp,
@@ -27,14 +27,14 @@ const HANDLERS: THandlers = {
             embed: { description: "Invalid options" },
             flags: [MessageFlags.Ephemeral],
         }),
-    [EAdminCommandResultKind.MISSING_VALUE]: (outcome) =>
+    [EAdminCommandResultKind.MISSING_VALUE]: (commandResult) =>
         createErrorMessage<InteractionReplyOptions>({
-            embed: { description: MISSING_VALUE_DESCRIPTIONS[outcome.value] },
+            embed: { description: MISSING_VALUE_DESCRIPTIONS[commandResult.value] },
             flags: [MessageFlags.Ephemeral],
         }),
-    [EAdminCommandResultKind.INVALID_ACTION]: (outcome) =>
+    [EAdminCommandResultKind.INVALID_ACTION]: (commandResult) =>
         createErrorMessage<InteractionReplyOptions>({
-            embed: { description: `Action must be ${outcome.actions.map(inlineCode).join(" or ")}.` },
+            embed: { description: `Action must be ${commandResult.actions.map(inlineCode).join(" or ")}.` },
             flags: [MessageFlags.Ephemeral],
         }),
     [EAdminCommandResultKind.INVALID_CHANNEL_TYPE]: () =>
@@ -46,7 +46,7 @@ const HANDLERS: THandlers = {
 const getHandler = functify<THandlers>(HANDLERS);
 
 export default function admin<Kind extends EAdminCommandResultKind>(
-    outcome: TAdminCommandOutcome<Kind>,
+    commandResult: TAdminCommandResult<Kind>,
 ): InteractionReplyOptions {
-    return getHandler<Kind>(outcome.kind)(outcome);
+    return getHandler<Kind>(commandResult.kind)(commandResult);
 }

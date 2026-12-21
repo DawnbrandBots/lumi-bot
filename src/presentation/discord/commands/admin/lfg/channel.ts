@@ -1,4 +1,4 @@
-import { EAdminCommandResultKind } from "../outcome.types.ts";
+import { EAdminCommandResultKind } from "../result.types.ts";
 import { ChannelType } from "discord.js";
 import {
     ADMIN_ACTION_CLEAR,

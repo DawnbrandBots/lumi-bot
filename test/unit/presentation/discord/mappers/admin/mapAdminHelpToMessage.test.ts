@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { EAdminCommandResultKind } from "../../../../../../src/presentation/discord/commands/admin/outcome.types.ts";
+import { EAdminCommandResultKind } from "../../../../../../src/presentation/discord/commands/admin/result.types.ts";
 import admin from "../../../../../../src/presentation/discord/mappers/admin.ts";
 
 describe("admin help messages", () => {

@@ -1,4 +1,4 @@
-import { EAdminCommandResultKind } from "../outcome.types.ts";
+import { EAdminCommandResultKind } from "../result.types.ts";
 import {
     ADMIN_ACTION_ADD,
     ADMIN_ACTION_OPTION_NAME,

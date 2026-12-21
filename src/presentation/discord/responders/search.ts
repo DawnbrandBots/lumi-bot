@@ -6,8 +6,8 @@ import mapSearchResultToMessages from "../mappers/search.ts";
 
 export default function search(command: TSearchCommandBase<"useCases.search.resolveSearchInput">): TCommandRunHandler {
     return async (dependencies, interaction) => {
-        const outcome = await command(dependencies, interaction);
-        const { reply, followUps } = mapSearchResultToMessages(outcome);
+        const commandResult = await command(dependencies, interaction);
+        const { reply, followUps } = mapSearchResultToMessages(commandResult);
         const showResponse = interaction.options.getBoolean(SHOW_RESPONSE_OPTION_NAME, false) === true;
         const applyVisibility = (message: InteractionReplyOptions): InteractionReplyOptions =>
             showResponse ? message : { ...message, flags: [message.flags ?? [], MessageFlags.Ephemeral] };

@@ -11,7 +11,7 @@ export enum EAdminCommandResultKind {
     COOLDOWN_HELP = "COOLDOWN_HELP",
 }
 
-type TAdminOutcomePayloads = {
+type TAdminCommandResultPayloads = {
     [EAdminCommandResultKind.APPLICATION_RESULT]: { readonly result: TAdminResult };
     [EAdminCommandResultKind.INVALID_ACTION]: { readonly actions: readonly string[] };
     [EAdminCommandResultKind.MISSING_VALUE]: { readonly value: "channel" | "role" | "minutes" };
@@ -22,6 +22,6 @@ type TAdminOutcomePayloads = {
     [Kind in EAdminCommandResultKind.INVALID_CHANNEL_TYPE | EAdminCommandResultKind.INVALID_OPTIONS]: unknown;
 };
 
-export type TAdminCommandOutcome<Kind extends EAdminCommandResultKind = EAdminCommandResultKind> = {
-    [Selected in Kind]: { readonly kind: Selected } & TAdminOutcomePayloads[Selected];
+export type TAdminCommandResult<Kind extends EAdminCommandResultKind = EAdminCommandResultKind> = {
+    [Selected in Kind]: { readonly kind: Selected } & TAdminCommandResultPayloads[Selected];
 }[Kind];
