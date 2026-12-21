@@ -59,7 +59,7 @@ describe("search command messages", () => {
                     expect.objectContaining({
                         title: "Plains Wind Season Pass",
                         url: "https://shadows.nintendo.com/en-US/topics/104/index.html",
-                        description: "<t:1758758400:D> to <t:1761609600:D> · 33 days\n**Featured disciple**: Lyn",
+                        description: "<t:1758780000:f> to <t:1761631140:f> · 33 days\n**Featured disciple**: Lyn",
                     }),
                 ],
             }),

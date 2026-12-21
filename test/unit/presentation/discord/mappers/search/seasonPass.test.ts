@@ -18,7 +18,7 @@ export const cases = [
                 embed: {
                     title: "Radiant Merc Season Pass",
                     url: "https://shadows.nintendo.com/en-US/topics/151/index.html",
-                    description: "<t:1766793600:D> to <t:1769472000:D> · 31 days\n**Featured disciple**: Ike",
+                    description: "<t:1766815200:f> to <t:1769493540:f> · 31 days\n**Featured disciple**: Ike",
                 },
             },
         },
