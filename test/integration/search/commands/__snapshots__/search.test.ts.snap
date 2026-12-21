@@ -7,13 +7,24 @@ exports[`search command messages > returns the complete Axe Fighter + Infantry m
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Axe Fighter + Infantry",
-          "type": 10,
-        },
-        {
-          "content": "Estel's 1st unlockable spell, Light side
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/7/7f/Is_fesh_axe_fighter_+_(infantry).png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Axe Fighter + Infantry",
+              "type": 10,
+            },
+            {
+              "content": "Estel's 1st unlockable spell, Light side
 Single use, 1s cooldown, targets single space, only for Infantry units",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
@@ -64,13 +75,24 @@ exports[`search command messages > returns the complete Black Luna EX message (f
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Black Luna EX",
-          "type": 10,
-        },
-        {
-          "content": "Black Knight's EX
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/6/6c/Is_fesh_black_luna_ex.png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Black Luna EX",
+              "type": 10,
+            },
+            {
+              "content": "Black Knight's EX
 Infinite uses, 5s cooldown, targets single space",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
@@ -130,13 +152,24 @@ exports[`search command messages > returns the complete Crossedge Boost EX messa
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Crossedge Boost EX",
-          "type": 10,
-        },
-        {
-          "content": "Estel's EX
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/9/95/Is_fesh_crossedge_boost_ex.png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Crossedge Boost EX",
+              "type": 10,
+            },
+            {
+              "content": "Estel's EX
 Infinite uses, 1s cooldown, targets 3x3 cross",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
@@ -189,13 +222,24 @@ exports[`search command messages > returns the complete Crosswind Grav EX messag
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Crosswind Grav EX",
-          "type": 10,
-        },
-        {
-          "content": "Claude's EX
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/4/40/Is_fesh_crosswind_grav_ex.png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Crosswind Grav EX",
+              "type": 10,
+            },
+            {
+              "content": "Claude's EX
 Infinite uses, 5s cooldown, targets 3x3 cross",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
@@ -247,13 +291,24 @@ exports[`search command messages > returns the complete Crosswind Lock EX messag
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Crosswind Lock EX",
-          "type": 10,
-        },
-        {
-          "content": "Yuyo's EX
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/5/5d/Is_fesh_crosswind_lock_ex.png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Crosswind Lock EX",
+              "type": 10,
+            },
+            {
+              "content": "Yuyo's EX
 Single use, 5s cooldown, targets 3x3 cross",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
@@ -305,13 +360,24 @@ exports[`search command messages > returns the complete Dark Cross Poison Patch 
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Dark Cross Poison Patch",
-          "type": 10,
-        },
-        {
-          "content": "Corrin's 3rd unlockable spell, Shadow side
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/b/b9/Is_fesh_dark_cross_poison_patch.png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Dark Cross Poison Patch",
+              "type": 10,
+            },
+            {
+              "content": "Corrin's 3rd unlockable spell, Shadow side
 Single use, 5s cooldown, targets 3x3 cross",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
@@ -360,13 +426,24 @@ exports[`search command messages > returns the complete Dark Crossfire + Tome me
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Dark Crossfire + Tome",
-          "type": 10,
-        },
-        {
-          "content": "Robin's 1st unlockable spell, Shadow side
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/1/17/Is_fesh_dark_crossfire_+_(tome).png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Dark Crossfire + Tome",
+              "type": 10,
+            },
+            {
+              "content": "Robin's 1st unlockable spell, Shadow side
 Infinite uses, 4s cooldown, targets 3x3 cross, only for Tome units",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
@@ -416,13 +493,24 @@ exports[`search command messages > returns the complete Dark Harm Sword Fighter 
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Dark Harm Sword Fighter",
-          "type": 10,
-        },
-        {
-          "content": "Celica's 3rd unlockable spell, Shadow side
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/e/e9/Is_fesh_dark_harm_sword_fighter.png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Dark Harm Sword Fighter",
+              "type": 10,
+            },
+            {
+              "content": "Celica's 3rd unlockable spell, Shadow side
 Single use, 1s cooldown, targets single space",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
@@ -476,13 +564,24 @@ exports[`search command messages > returns the complete Dark Tetrafire message (
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Dark Tetrafire",
-          "type": 10,
-        },
-        {
-          "content": "Ike's 3rd unlockable spell, Shadow side
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/4/41/Is_fesh_dark_tetrafire.png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Dark Tetrafire",
+              "type": 10,
+            },
+            {
+              "content": "Ike's 3rd unlockable spell, Shadow side
 Infinite uses, 5s cooldown, targets 2x2 square",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
@@ -532,13 +631,24 @@ exports[`search command messages > returns the complete Dual Invigorate EX messa
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Dual Invigorate EX",
-          "type": 10,
-        },
-        {
-          "content": "Ananke's EX
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/3/3c/Is_fesh_dual_invigorate_ex.png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Dual Invigorate EX",
+              "type": 10,
+            },
+            {
+              "content": "Ananke's EX
 Single use, 1s cooldown, targets single space",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
@@ -590,13 +700,24 @@ exports[`search command messages > returns the complete Elfire message (plain da
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Elfire",
-          "type": 10,
-        },
-        {
-          "content": "Kurt's 1st unlockable spell, Light side
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/9/96/Is_fesh_elfire.png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Elfire",
+              "type": 10,
+            },
+            {
+              "content": "Kurt's 1st unlockable spell, Light side
 Infinite uses, 5s cooldown, targets single space",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
@@ -645,13 +766,24 @@ exports[`search command messages > returns the complete Heal Warp EX message (wa
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Heal Warp EX",
-          "type": 10,
-        },
-        {
-          "content": "Sai's EX
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/d/de/Is_fesh_heal_warp_ex.png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Heal Warp EX",
+              "type": 10,
+            },
+            {
+              "content": "Sai's EX
 Infinite uses, 5s cooldown, targets single space",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
@@ -701,13 +833,24 @@ exports[`search command messages > returns the complete Self Cross Shield messag
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Self Cross Shield",
-          "type": 10,
-        },
-        {
-          "content": "Corrin's 2nd unlockable spell, Light side
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/b/b1/Is_fesh_self_cross_shield.png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Self Cross Shield",
+              "type": 10,
+            },
+            {
+              "content": "Corrin's 2nd unlockable spell, Light side
 Infinite uses, 1s cooldown, targets 3x3 cross, self-targeting",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
@@ -756,13 +899,24 @@ exports[`search command messages > returns the complete Self Mend message (singl
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Self Mend",
-          "type": 10,
-        },
-        {
-          "content": "Rose's 2nd unlockable spell, Light side
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/c/c2/Is_fesh_self_mend.png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Self Mend",
+              "type": 10,
+            },
+            {
+              "content": "Rose's 2nd unlockable spell, Light side
 Infinite uses, 5s cooldown, targets single space, self-targeting",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
@@ -811,13 +965,24 @@ exports[`search command messages > returns the complete Shark Fang EX message (f
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Shark Fang EX",
-          "type": 10,
-        },
-        {
-          "content": "Magnus's EX
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/5/5e/Is_fesh_shark_fang_ex.png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Shark Fang EX",
+              "type": 10,
+            },
+            {
+              "content": "Magnus's EX
 Infinite uses, 1s cooldown, targets single space",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
@@ -879,13 +1044,24 @@ exports[`search command messages > returns the complete Slow Self Shield EX mess
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Slow Self Shield EX",
-          "type": 10,
-        },
-        {
-          "content": "Tiki's EX
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/b/b7/Is_fesh_slow_self_shield_ex.png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Slow Self Shield EX",
+              "type": 10,
+            },
+            {
+              "content": "Tiki's EX
 Single use, 1s cooldown, targets single space",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
@@ -937,13 +1113,24 @@ exports[`search command messages > returns the complete Tetrathunder Wall EX mes
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Tetrathunder Wall EX",
-          "type": 10,
-        },
-        {
-          "content": "Shea's EX
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/d/d1/Is_fesh_tetrathunder_wall_ex.png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Tetrathunder Wall EX",
+              "type": 10,
+            },
+            {
+              "content": "Shea's EX
 Single use, 5s cooldown, targets 2x2 square",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
@@ -995,13 +1182,24 @@ exports[`search command messages > returns the complete Thunder Self Edge EX mes
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Thunder Self Edge EX",
-          "type": 10,
-        },
-        {
-          "content": "Ephraim's EX
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/4/44/Is_fesh_thunder_self_edge_ex.png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Thunder Self Edge EX",
+              "type": 10,
+            },
+            {
+              "content": "Ephraim's EX
 Infinite uses, 5s cooldown, targets single space",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
@@ -1053,13 +1251,24 @@ exports[`search command messages > returns the complete Trinity Shield Edge EX m
       "accent_color": 5763719,
       "components": [
         {
-          "content": "### Trinity Shield Edge EX",
-          "type": 10,
-        },
-        {
-          "content": "Robin's EX
+          "accessory": {
+            "media": {
+              "url": "https://cdn.fireemblemwiki.org/3/3b/Is_fesh_trinity_shield_edge_ex.png",
+            },
+            "type": 11,
+          },
+          "components": [
+            {
+              "content": "### Trinity Shield Edge EX",
+              "type": 10,
+            },
+            {
+              "content": "Robin's EX
 Single use, 1s cooldown, targets 3x3 cross",
-          "type": 10,
+              "type": 10,
+            },
+          ],
+          "type": 9,
         },
         {
           "content": "**Effects**
