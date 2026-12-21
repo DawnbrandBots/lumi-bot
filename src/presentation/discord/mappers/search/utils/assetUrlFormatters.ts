@@ -3,6 +3,7 @@ import ASSET_URL_CONFIGS from "../../../../../utils/fireEmblemWiki/assetUrlConfi
 import getAssetUrlFormatter from "./getAssetUrlFormatter.ts";
 
 const ASSET_URL_FORMATTERS = {
+    [AssetKind.DISCIPLE_PORTRAIT]: getAssetUrlFormatter(ASSET_URL_CONFIGS[AssetKind.DISCIPLE_PORTRAIT]),
     [AssetKind.SEASON_PASS_BANNER]: getAssetUrlFormatter(ASSET_URL_CONFIGS[AssetKind.SEASON_PASS_BANNER]),
     [AssetKind.SPELL_ICON]: getAssetUrlFormatter(ASSET_URL_CONFIGS[AssetKind.SPELL_ICON]),
     [AssetKind.WEAPON_SPRITE]: getAssetUrlFormatter(ASSET_URL_CONFIGS[AssetKind.WEAPON_SPRITE]),

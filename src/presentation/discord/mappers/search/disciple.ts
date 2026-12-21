@@ -1,9 +1,9 @@
 import {
-    heading,
-    HeadingLevel,
-    ComponentType,
     bold,
     codeBlock,
+    ComponentType,
+    heading,
+    HeadingLevel,
     hyperlink,
     italic,
     quote,
@@ -12,10 +12,12 @@ import {
 import { DISCIPLE_MAXIXUM_LEVEL, DISCIPLE_MINIMUM_RELEVANT_LEVEL } from "../../../../domain/game/constants.ts";
 import type { IDisciple } from "../../../../domain/game/models/disciple.types.ts";
 import type { IMusic } from "../../../../domain/game/models/music.types.ts";
+import AssetKind from "../../../../utils/fireEmblemWiki/assetKind.ts";
 import range from "../../../../utils/range.ts";
 import { toAsciiTable } from "../../../../utils/table.ts";
 import type { ISearchMapper } from "../search.ts";
 import { describeSpellEffects } from "./spellEffectDescriptions.ts";
+import ASSET_URL_FORMATTERS from "./utils/assetUrlFormatters.ts";
 
 export function getDiscipleBaseStatsTable(disciple: Pick<IDisciple, "getHp" | "getAtk">): (string | number)[][] {
     const relevantLevels = Array.from(
@@ -57,8 +59,17 @@ const disciple: ISearchMapper<"disciple"> = (disciple) => {
 
     return {
         reply: [
-            { type: ComponentType.TextDisplay, content: heading(title, HeadingLevel.Three) },
-            { type: ComponentType.TextDisplay, content: description },
+            {
+                type: ComponentType.Section,
+                components: [
+                    { type: ComponentType.TextDisplay, content: heading(title, HeadingLevel.Three) },
+                    { type: ComponentType.TextDisplay, content: description },
+                ],
+                accessory: {
+                    type: ComponentType.Thumbnail,
+                    media: { url: ASSET_URL_FORMATTERS[AssetKind.DISCIPLE_PORTRAIT](disciple) },
+                },
+            },
             { type: ComponentType.TextDisplay, content: `${bold("Spells")}\n${spellsStr}` },
             { type: ComponentType.TextDisplay, content: `${bold("Base stats")}\n${baseStatsStr}` },
         ],
