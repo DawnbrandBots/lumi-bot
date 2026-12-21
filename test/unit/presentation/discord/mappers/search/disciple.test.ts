@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
 import type { IDisciple } from "../../../../../../src/domain/game/models/disciple.types.ts";
-import disciple, { getDiscipleBaseStatsTable } from "../../../../../../src/presentation/discord/mappers/search/disciple.ts";
+import disciple, {
+    getDiscipleBaseStatsTable,
+} from "../../../../../../src/presentation/discord/mappers/search/disciple.ts";
 import { DISCIPLE } from "./disciple.fixtures.ts";
 
 describe(getDiscipleBaseStatsTable.name, () => {
