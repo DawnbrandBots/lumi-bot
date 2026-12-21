@@ -47,13 +47,18 @@ afterAll(async () => {
 });
 
 describe("search autocomplete", () => {
-    test.each(["Lyn season pass", "Plains Wind season pass"])("suggests the pass for %s", async (input) => {
+    test.each([
+        ["Lyn season pass", "Wind of the Plains Season Pass", "Lyn"],
+        ["Wind of the Plains season pass", "Wind of the Plains Season Pass", "Lyn"],
+        ["Corrin season pass", "Fate Dragon Season Pass", "Corrin"],
+        ["Fate Dragon Season Pass", "Fate Dragon Season Pass", "Corrin"],
+    ])("suggests the pass for %s", async (input, passName, discipleName) => {
         const choices = await searchAutocomplete[SEARCH_TERMS_OPTION_NAME](
             getMockAutocompleteInteraction(input, SEARCH_TERMS_OPTION_NAME),
         );
         expect(choices[0]).toStrictEqual({
-            name: "Plains Wind Season Pass (Lyn)",
-            value: "Plains Wind Season Pass",
+            name: `${passName} (${discipleName})`,
+            value: passName,
         });
     });
 
