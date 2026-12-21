@@ -1,0 +1,213 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`LFG_CHANNEL_CLEARED 1`] = `
+{
+  "embeds": [
+    {
+      "color": 5763719,
+      "description": "LFG messages are now only visible by command users.",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "POSITIVE",
+}
+`;
+
+exports[`LFG_CHANNEL_SET 1`] = `
+{
+  "embeds": [
+    {
+      "color": 5763719,
+      "description": "LFG messages will be posted in <#channel-1>.",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "POSITIVE",
+}
+`;
+
+exports[`LFG_GET_CONFIG 1`] = `
+{
+  "embeds": [
+    {
+      "color": 12745742,
+      "fields": [
+        {
+          "name": "Channel",
+          "value": "<#channel-1>",
+        },
+        {
+          "name": "Roles",
+          "value": "<@&role-1>",
+        },
+        {
+          "name": "Role ping cooldown",
+          "value": "45 minutes",
+        },
+      ],
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "NEUTRAL",
+}
+`;
+
+exports[`LFG_GET_CONFIG with no config 1`] = `
+{
+  "embeds": [
+    {
+      "color": 12745742,
+      "fields": [
+        {
+          "name": "Channel",
+          "value": "No channel set",
+        },
+        {
+          "name": "Roles",
+          "value": "No pingable role set",
+        },
+        {
+          "name": "Role ping cooldown",
+          "value": "Not configured",
+        },
+      ],
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "NEUTRAL",
+}
+`;
+
+exports[`LFG_ROLE_ADDED 1`] = `
+{
+  "embeds": [
+    {
+      "color": 5763719,
+      "description": "<@&role-1> can now be pinged by \`lfg ping\`.",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "POSITIVE",
+}
+`;
+
+exports[`LFG_ROLE_ALREADY_EXISTS 1`] = `
+{
+  "content": "-# Everyone point and laugh at <@1454944471358898209>! <:emoji:1474191899781758976>",
+  "embeds": [
+    {
+      "color": 10038562,
+      "description": "<@&role-1> is already a pingable role.",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "ERROR",
+}
+`;
+
+exports[`LFG_ROLE_CANNOT_BE_EVERYONE 1`] = `
+{
+  "content": "-# Everyone point and laugh at <@1454944471358898209>! <:emoji:1474191899781758976>",
+  "embeds": [
+    {
+      "color": 10038562,
+      "description": "\`@everyone\` cannot be configured as an LFG pingable role.",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "ERROR",
+}
+`;
+
+exports[`LFG_ROLE_LIMIT_REACHED 1`] = `
+{
+  "content": "-# Everyone point and laugh at <@1454944471358898209>! <:emoji:1474191899781758976>",
+  "embeds": [
+    {
+      "color": 10038562,
+      "description": "Servers can configure up to 5 LFG pingable roles.",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "ERROR",
+}
+`;
+
+exports[`LFG_ROLE_NOT_FOUND 1`] = `
+{
+  "content": "-# Everyone point and laugh at <@1454944471358898209>! <:emoji:1474191899781758976>",
+  "embeds": [
+    {
+      "color": 10038562,
+      "description": "<@&role-1> is not a pingable role.",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "ERROR",
+}
+`;
+
+exports[`LFG_ROLE_PING_COOLDOWN_CLEARED 1`] = `
+{
+  "embeds": [
+    {
+      "color": 5763719,
+      "description": "LFG role ping cooldown value was cleared.",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "POSITIVE",
+}
+`;
+
+exports[`LFG_ROLE_PING_COOLDOWN_SET 1`] = `
+{
+  "embeds": [
+    {
+      "color": 5763719,
+      "description": "LFG pingable roles can be pinged every 45 minutes.",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "POSITIVE",
+}
+`;
+
+exports[`LFG_ROLE_REMOVED 1`] = `
+{
+  "embeds": [
+    {
+      "color": 5763719,
+      "description": "<@&role-1> can no longer be pinged by \`\`\`
+lfg ping
+\`\`\`.",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "POSITIVE",
+}
+`;

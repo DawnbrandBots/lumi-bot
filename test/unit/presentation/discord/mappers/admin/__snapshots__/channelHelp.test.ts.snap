@@ -1,0 +1,47 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`maps LFG channel help 1`] = `
+{
+  "embeds": [
+    {
+      "color": 12745742,
+      "description": "Sets the channel where LFG messages are sent.
+By default, LFG messages are only visible to the command user.
+
+**Valid combinations:**
+- \`/admin lfg channel\`: Show this help and current value.
+- \`/admin lfg channel action:set channel:#channel\`: Set the public channel.
+- \`/admin lfg channel action:clear\`: Clear the public channel.
+
+**Current value:** No channel set",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "NEUTRAL",
+}
+`;
+
+exports[`shows the configured channel 1`] = `
+{
+  "embeds": [
+    {
+      "color": 12745742,
+      "description": "Sets the channel where LFG messages are sent.
+By default, LFG messages are only visible to the command user.
+
+**Valid combinations:**
+- \`/admin lfg channel\`: Show this help and current value.
+- \`/admin lfg channel action:set channel:#channel\`: Set the public channel.
+- \`/admin lfg channel action:clear\`: Clear the public channel.
+
+**Current value:** <#channel-1>",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "NEUTRAL",
+}
+`;

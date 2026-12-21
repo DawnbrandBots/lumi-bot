@@ -1,0 +1,47 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`maps LFG role help 1`] = `
+{
+  "embeds": [
+    {
+      "color": 12745742,
+      "description": "Sets roles pingable by \`/lfg ping\`.
+
+**Valid combinations:**
+- \`/admin lfg role\`: Show valid options combinations and current pingable roles.
+- \`/admin lfg role action:add role:@role\`: Add a ping role.
+- \`/admin lfg role action:remove role:@role\`: Remove a ping role.
+
+**Current options:**
+No pingable role set",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "NEUTRAL",
+}
+`;
+
+exports[`shows configured roles 1`] = `
+{
+  "embeds": [
+    {
+      "color": 12745742,
+      "description": "Sets roles pingable by \`/lfg ping\`.
+
+**Valid combinations:**
+- \`/admin lfg role\`: Show valid options combinations and current pingable roles.
+- \`/admin lfg role action:add role:@role\`: Add a ping role.
+- \`/admin lfg role action:remove role:@role\`: Remove a ping role.
+
+**Current options:**
+<@&role-1>",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "NEUTRAL",
+}
+`;

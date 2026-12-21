@@ -1,0 +1,49 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`maps missing channel 1`] = `
+{
+  "content": "-# Everyone point and laugh at <@1454944471358898209>! <:emoji:1474191899781758976>",
+  "embeds": [
+    {
+      "color": 10038562,
+      "description": "Missing channel",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "ERROR",
+}
+`;
+
+exports[`maps missing minutes 1`] = `
+{
+  "content": "-# Everyone point and laugh at <@1454944471358898209>! <:emoji:1474191899781758976>",
+  "embeds": [
+    {
+      "color": 10038562,
+      "description": "Missing minutes",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "ERROR",
+}
+`;
+
+exports[`maps missing role 1`] = `
+{
+  "content": "-# Everyone point and laugh at <@1454944471358898209>! <:emoji:1474191899781758976>",
+  "embeds": [
+    {
+      "color": 10038562,
+      "description": "Missing role",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "ERROR",
+}
+`;

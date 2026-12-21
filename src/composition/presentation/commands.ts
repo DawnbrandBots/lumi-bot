@@ -79,6 +79,6 @@ export const COMMANDS = {
     lfg: LFG_COMMANDS,
     "lfg-manage": LFG_MANAGE_COMMANDS,
     search: searchResponder(search),
-    help: runPublicCommand({ command: help, mapOutcomeToMessage: helpMapper }),
-    links: runPublicCommand({ command: links, mapOutcomeToMessage: linksMapper }),
+    help: runPublicCommand({ command: help, mapCommandResultToMessage: helpMapper }),
+    links: runPublicCommand({ command: links, mapCommandResultToMessage: linksMapper }),
 } satisfies TCommandRunRegistry<TAllCommandRegistrationData>;

@@ -1,0 +1,33 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`lists channel actions 1`] = `
+{
+  "content": "-# Everyone point and laugh at <@1454944471358898209>! <:emoji:1474191899781758976>",
+  "embeds": [
+    {
+      "color": 10038562,
+      "description": "Action must be \`set\` or \`clear\`.",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "ERROR",
+}
+`;
+
+exports[`lists role actions 1`] = `
+{
+  "content": "-# Everyone point and laugh at <@1454944471358898209>! <:emoji:1474191899781758976>",
+  "embeds": [
+    {
+      "color": 10038562,
+      "description": "Action must be \`add\` or \`remove\`.",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "ERROR",
+}
+`;

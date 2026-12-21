@@ -1,0 +1,45 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`maps LFG role ping cooldown help 1`] = `
+{
+  "embeds": [
+    {
+      "color": 12745742,
+      "description": "Sets the time between pings for each LFG pingable role.
+
+**Valid combinations:**
+- \`/admin lfg role-ping-cooldown\`: Show this help and current value.
+- \`/admin lfg role-ping-cooldown action:set minutes:30\`: Set the cooldown.
+- \`/admin lfg role-ping-cooldown action:clear\`: Clear the cooldown value.
+
+**Current value:** 45 minutes",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "NEUTRAL",
+}
+`;
+
+exports[`shows the unset cooldown 1`] = `
+{
+  "embeds": [
+    {
+      "color": 12745742,
+      "description": "Sets the time between pings for each LFG pingable role.
+
+**Valid combinations:**
+- \`/admin lfg role-ping-cooldown\`: Show this help and current value.
+- \`/admin lfg role-ping-cooldown action:set minutes:30\`: Set the cooldown.
+- \`/admin lfg role-ping-cooldown action:clear\`: Clear the cooldown value.
+
+**Current value:** Not configured",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "NEUTRAL",
+}
+`;
