@@ -1,11 +1,11 @@
-import type { IBattlePass } from "../game/models/battlePass.types.ts";
+import type { ISeasonPass } from "../game/models/seasonPass.types.ts";
 import SearchIndexEntry from "./SearchIndexEntry.ts";
 
-export default class BattlePassSearchIndexEntry extends SearchIndexEntry<"battlePass"> {
+export default class SeasonPassSearchIndexEntry extends SearchIndexEntry<"seasonPass"> {
     private readonly discipleName: string;
 
     public constructor(
-        arg: ConstructorParameters<typeof SearchIndexEntry<"battlePass">>[0] & Pick<IBattlePass, "disciple">,
+        arg: ConstructorParameters<typeof SearchIndexEntry<"seasonPass">>[0] & Pick<ISeasonPass, "disciple">,
     ) {
         super(arg);
         this.discipleName = arg.disciple.name;

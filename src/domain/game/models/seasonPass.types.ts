@@ -1,8 +1,8 @@
 import type { TId } from "./base.types.ts";
 import type { IDisciple } from "./disciple.types.ts";
 
-export interface IBattlePass {
-    readonly kind: "battlePass";
+export interface ISeasonPass {
+    readonly kind: "seasonPass";
     readonly id: TId;
     readonly name: string;
     readonly disciple: Pick<IDisciple, "id" | "name" | "epithet">;

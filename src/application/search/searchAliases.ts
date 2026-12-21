@@ -1,13 +1,13 @@
 import type { PickDeep } from "type-fest";
 import { SPELL_NAME_SUFFIXES } from "../../domain/game/constants.ts";
-import type { IBattlePass } from "../../domain/game/models/battlePass.types.ts";
+import type { ISeasonPass } from "../../domain/game/models/seasonPass.types.ts";
 import type { IDisciple } from "../../domain/game/models/disciple.types.ts";
 import type { IMusic } from "../../domain/game/models/music.types.ts";
 import type { ISpell } from "../../domain/game/models/spell.types.ts";
 import { ESpellRole } from "../../domain/game/models/spell.types.ts";
 import type { IWeapon } from "../../domain/game/models/weapon.types.ts";
 import type { IWeaponSkill } from "../../domain/game/models/weaponSkill.types.ts";
-import BattlePassSearchIndexEntry from "../../domain/search/BattlePassSearchIndexEntry.ts";
+import SeasonPassSearchIndexEntry from "../../domain/search/SeasonPassSearchIndexEntry.ts";
 import SearchIndexEntry from "../../domain/search/SearchIndexEntry.ts";
 import type { TSearchIndexEntry } from "../../domain/search/types.ts";
 
@@ -22,9 +22,9 @@ function* yieldName(arg: { name: string }) {
 }
 
 export const SEARCH_ALIAS_GENERATORS = {
-    battlePass: {
+    seasonPass: {
         standalone: yieldName,
-        *relative(pass: Pick<IBattlePass, "disciple">) {
+        *relative(pass: Pick<ISeasonPass, "disciple">) {
             yield `${pass.disciple.name} Season Pass`;
         },
     },
@@ -130,7 +130,7 @@ export const SEARCH_ALIAS_GENERATORS = {
 } as const;
 
 export type TSearchAliasEntities = {
-    readonly battlePass: readonly Pick<IBattlePass, "id" | "kind" | "name" | "disciple">[];
+    readonly seasonPass: readonly Pick<ISeasonPass, "id" | "kind" | "name" | "disciple">[];
     readonly disciple: readonly (Parameters<(typeof SEARCH_ALIAS_GENERATORS)["disciple"]["relative"]>[0] &
         Pick<IDisciple, "id" | "kind">)[];
     readonly music: readonly (Parameters<(typeof SEARCH_ALIAS_GENERATORS)["music"]["relative"]>[0] &
@@ -152,16 +152,16 @@ function toSearchIndexEntry<Kind extends string>(
 
 export function generateSearchIndexEntries(entities: TSearchAliasEntities): TSearchIndexEntry[] {
     return [
-        ...entities.battlePass.map(
+        ...entities.seasonPass.map(
             (pass) =>
-                new BattlePassSearchIndexEntry({
+                new SeasonPassSearchIndexEntry({
                     id: pass.id,
                     kind: pass.kind,
                     value: pass.name,
                     disciple: pass.disciple,
                     aliases: [
-                        ...SEARCH_ALIAS_GENERATORS.battlePass.relative(pass),
-                        ...SEARCH_ALIAS_GENERATORS.battlePass.standalone(pass),
+                        ...SEARCH_ALIAS_GENERATORS.seasonPass.relative(pass),
+                        ...SEARCH_ALIAS_GENERATORS.seasonPass.standalone(pass),
                     ],
                 }),
         ),

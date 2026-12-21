@@ -1,11 +1,11 @@
 import { expect, test } from "vitest";
-import battlePass from "../../../../../../src/presentation/discord/mappers/search/mapBattlePassToMessage.ts";
+import seasonPass from "../../../../../../src/presentation/discord/mappers/search/mapSeasonPassToMessage.ts";
 
 export const cases = [
     {
         name: "formats a season spanning two years",
         input: {
-            kind: "battlePass",
+            kind: "seasonPass",
             id: "IKE",
             name: "Radiant Merc Season Pass",
             disciple: { id: "IKE", name: "Ike", epithet: "Radiant Merc" },
@@ -26,5 +26,5 @@ export const cases = [
 ] as const;
 
 test.each(cases)("$name", ({ input, expected }) => {
-    expect(battlePass(input)).toStrictEqual(expected);
+    expect(seasonPass(input)).toStrictEqual(expected);
 });

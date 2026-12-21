@@ -1,12 +1,12 @@
 import type { TId } from "../game/models/base.types.ts";
-import type { IBattlePass } from "../game/models/battlePass.types.ts";
+import type { ISeasonPass } from "../game/models/seasonPass.types.ts";
 import type { IDisciple } from "../game/models/disciple.types.ts";
 import type { IMusic } from "../game/models/music.types.ts";
 import type { ISpell } from "../game/models/spell.types.ts";
 import type { IWeapon } from "../game/models/weapon.types.ts";
 import type { IWeaponSkill } from "../game/models/weaponSkill.types.ts";
 
-export type TSearchableEntity = IBattlePass | IDisciple | IWeapon | IWeaponSkill | ISpell | IMusic;
+export type TSearchableEntity = ISeasonPass | IDisciple | IWeapon | IWeaponSkill | ISpell | IMusic;
 export type TSearchKind = TSearchableEntity["kind"];
 type ISearchEntityMap = { [Entity in TSearchableEntity as Entity["kind"]]: Entity };
 export type TSearchEntity<Kind extends TSearchKind> = ISearchEntityMap[Kind];

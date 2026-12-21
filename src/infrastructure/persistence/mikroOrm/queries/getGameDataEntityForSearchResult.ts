@@ -1,6 +1,6 @@
 import type { EntityManager, EntityName, FilterQuery, Populate } from "@mikro-orm/sqlite";
 import type { ISearchableEntity, TSearchKind } from "../../../../domain/search/types.ts";
-import { BattlePass } from "../models/game/battlePass.ts";
+import { SeasonPass } from "../models/game/seasonPass.ts";
 import { Disciple } from "../models/game/disciple.ts";
 import { Music } from "../models/game/music.ts";
 import { Spell } from "../models/game/spell.ts";
@@ -33,7 +33,7 @@ const spellPopulate = ["*"] as const;
 const weaponPopulate = ["weaponType", "weaponType.weaponSkills.effect", "uniqueSkill.effect", "prfDisciple"] as const;
 
 const SEARCH_CONFIGS = {
-    battlePass: { class: BattlePass, populate: ["disciple"] } as const satisfies ISearchConfig<BattlePass, "disciple">,
+    seasonPass: { class: SeasonPass, populate: ["disciple"] } as const satisfies ISearchConfig<SeasonPass, "disciple">,
     disciple: { class: Disciple, populate: disciplePopulate } as const satisfies ISearchConfig<
         Disciple,
         (typeof disciplePopulate)[number]

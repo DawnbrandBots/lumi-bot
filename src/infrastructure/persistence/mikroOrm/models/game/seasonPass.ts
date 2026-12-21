@@ -1,9 +1,9 @@
 import { defineEntity, p, raw } from "@mikro-orm/sqlite";
-import type { IBattlePass } from "../../../../../domain/game/models/battlePass.types.ts";
+import type { ISeasonPass } from "../../../../../domain/game/models/seasonPass.types.ts";
 import { Disciple } from "./disciple.ts";
 
-const BattlePassSchema = defineEntity({
-    name: "BattlePass",
+const SeasonPassSchema = defineEntity({
+    name: "SeasonPass",
     properties: {
         // The source id is the primary key and the foreign key to Disciple.
         id: () => p.oneToOne(Disciple).owner().primary().fieldName("id").mapToPk(),
@@ -14,13 +14,13 @@ const BattlePassSchema = defineEntity({
     },
 });
 
-export class BattlePass extends BattlePassSchema.class implements IBattlePass {
+export class SeasonPass extends SeasonPassSchema.class implements ISeasonPass {
     public get kind() {
-        return "battlePass" as const;
+        return "seasonPass" as const;
     }
 
     public get name() {
         return `${this.disciple.epithet} Season Pass`;
     }
 }
-BattlePassSchema.setClass(BattlePass);
+SeasonPassSchema.setClass(SeasonPass);
