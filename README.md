@@ -107,3 +107,7 @@ The server connects to the main database and attaches the game data database in 
 Searchable game data is loaded into a [fuse.js](https://www.fusejs.io/) instance at startup, which is then used as source for the `/search` feature.
 
 The server interacts with Discord using [discord.js](https://discord.js.org/).
+
+## Credits
+
+Lumi displays images hosted by fireemblemwiki.org in some of its messages.
