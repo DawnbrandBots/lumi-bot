@@ -1,14 +1,8 @@
 import { bold, ComponentType, heading, HeadingLevel, italic, unorderedList } from "discord.js";
-import assetUrlConfigFormatter from "../../../../utils/fireEmblemWiki/assetUrlConfigFormatter.ts";
-import ASSET_URL_CONFIGS from "../../../../utils/fireEmblemWiki/assetUrlConfigs.ts";
+import AssetKind from "../../../../utils/fireEmblemWiki/assetKind.ts";
 import { toAsciiTable } from "../../../../utils/table.ts";
 import type { ISearchMapper } from "../search.ts";
-
-const weaponSpriteAssetUrlFormatter = (name: string) =>
-    assetUrlConfigFormatter({
-        config: ASSET_URL_CONFIGS.WEAPON_SPRITE,
-        entityName: name,
-    });
+import ASSET_URL_FORMATTERS from "./utils/assetUrlFormatters.ts";
 
 const weapon: ISearchMapper<"weapon"> = (weapon) => {
     const introStr = `Level ${weapon.level} ${weapon.weaponType.name}${weapon.prfDisciple ? `, exclusive to ${weapon.prfDisciple.name}` : ""}`;
@@ -51,7 +45,7 @@ const weapon: ISearchMapper<"weapon"> = (weapon) => {
                 ],
                 accessory: {
                     type: ComponentType.Thumbnail,
-                    media: { url: weaponSpriteAssetUrlFormatter(weapon.name) },
+                    media: { url: ASSET_URL_FORMATTERS[AssetKind.WEAPON_SPRITE](weapon.name) },
                 },
             },
             { type: ComponentType.TextDisplay, content: `${bold("Skills")}\n${skillsStr}` },
