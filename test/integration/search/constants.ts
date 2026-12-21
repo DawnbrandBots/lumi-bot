@@ -1,7 +1,3 @@
-import seasonPasses from "../../../fire-emblem-shadows-data/data/seasonPass.json" with { type: "json" };
-
-export const LYN_SEASON_PASS_NAME = `${seasonPasses.find((pass) => pass.id === "LYN")!.nonEpithetName} Season Pass`;
-
 export const NO_SEARCH_RESULT_INPUT = "qzxv qzxv qzxv";
 
 /** Used for testing search results at different layers of the search feature */
