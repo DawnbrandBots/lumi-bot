@@ -1,83 +1,95 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`mapWeaponToMessage > with an exclusive disciple 1`] = `
+exports[`weapon > with an exclusive disciple 1`] = `
 {
-  "reply": {
-    "embed": {
-      "description": "Level 6 Sword, exclusive to Kurt",
-      "fields": [
-        {
-          "name": "Skills",
-          "value": "- **Armor Bane 1**: Deals more damage to Armored units.
+  "reply": [
+    {
+      "content": "### Royal Sword",
+      "type": 10,
+    },
+    {
+      "content": "Level 6 Sword, exclusive to Kurt",
+      "type": 10,
+    },
+    {
+      "content": "**Skills**
+- **Armor Bane 1**: Deals more damage to Armored units.
 - **Royal Focus**: Increases damage dealt by this weapon.
 - 2 free skill slots",
-        },
-        {
-          "name": "Stats",
-          "value": "\`\`\`
+      "type": 10,
+    },
+    {
+      "content": "**Stats**
+\`\`\`
 Variant | Atk (-)  HP
 ────────┼────────────
 HP      |  12  17  22
 Atk     |  54  44  34
 \`\`\`",
-        },
-      ],
-      "title": "Royal Sword",
+      "type": 10,
     },
-  },
+  ],
 }
 `;
 
-exports[`mapWeaponToMessage > with skills 1`] = `
+exports[`weapon > with skills 1`] = `
 {
-  "reply": {
-    "embed": {
-      "description": "Level 6 Sword",
-      "fields": [
-        {
-          "name": "Skills",
-          "value": "- **Armor Bane 1**: Deals more damage to Armored units.
+  "reply": [
+    {
+      "content": "### Royal Sword",
+      "type": 10,
+    },
+    {
+      "content": "Level 6 Sword",
+      "type": 10,
+    },
+    {
+      "content": "**Skills**
+- **Armor Bane 1**: Deals more damage to Armored units.
 - **Royal Focus**: Increases damage dealt by this weapon.
 - 2 free skill slots",
-        },
-        {
-          "name": "Stats",
-          "value": "\`\`\`
+      "type": 10,
+    },
+    {
+      "content": "**Stats**
+\`\`\`
 Variant | Atk (-)  HP
 ────────┼────────────
 HP      |  12  17  22
 Atk     |  54  44  34
 \`\`\`",
-        },
-      ],
-      "title": "Royal Sword",
+      "type": 10,
     },
-  },
+  ],
 }
 `;
 
-exports[`mapWeaponToMessage > without optional skills 1`] = `
+exports[`weapon > without optional skills 1`] = `
 {
-  "reply": {
-    "embed": {
-      "description": "Level 6 Sword",
-      "fields": [
-        {
-          "name": "Skills",
-          "value": "- 2 free skill slots",
-        },
-        {
-          "name": "Stats",
-          "value": "\`\`\`
+  "reply": [
+    {
+      "content": "### Royal Sword",
+      "type": 10,
+    },
+    {
+      "content": "Level 6 Sword",
+      "type": 10,
+    },
+    {
+      "content": "**Skills**
+- 2 free skill slots",
+      "type": 10,
+    },
+    {
+      "content": "**Stats**
+\`\`\`
 Variant | Atk (-)  HP
 ────────┼────────────
 HP      |  12  17  22
 Atk     |  54  44  34
 \`\`\`",
-        },
-      ],
-      "title": "Royal Sword",
+      "type": 10,
     },
-  },
+  ],
 }
 `;

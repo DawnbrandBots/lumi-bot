@@ -18,7 +18,7 @@ type IBaseMessageArgCustomProps = {
 };
 
 type TMessageOptionsUnusedProperties = "embeds";
-export type ISingleEmbedMessageOptions<MessageOptions extends BaseMessageOptions = BaseMessageOptions> = Omit<
+type ISingleEmbedMessageOptions<MessageOptions extends BaseMessageOptions = BaseMessageOptions> = Omit<
     MessageOptions,
     TMessageOptionsUnusedProperties
 > & {

@@ -1,25 +1,33 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`mapWeaponSkillToMessage > with weapon type and unique usages 1`] = `
+exports[`weaponSkill > with weapon type and unique usages 1`] = `
 {
-  "reply": {
-    "embed": {
-      "description": "**Effect**: Deals more damage to Armored units.
-**Weapons**: Royal Sword, level 5 Swords.",
-      "title": "Armor Bane 2",
+  "reply": [
+    {
+      "content": "### Armor Bane 2",
+      "type": 10,
     },
-  },
+    {
+      "content": "**Effect**: Deals more damage to Armored units.
+**Weapons**: Royal Sword, level 5 Swords.",
+      "type": 10,
+    },
+  ],
 }
 `;
 
-exports[`mapWeaponSkillToMessage > without usages 1`] = `
+exports[`weaponSkill > without usages 1`] = `
 {
-  "reply": {
-    "embed": {
-      "description": "**Effect**: Deals more damage to Armored units.
-**Weapons**: .",
-      "title": "Armor Bane 2",
+  "reply": [
+    {
+      "content": "### Armor Bane 2",
+      "type": 10,
     },
-  },
+    {
+      "content": "**Effect**: Deals more damage to Armored units.
+**Weapons**: .",
+      "type": 10,
+    },
+  ],
 }
 `;

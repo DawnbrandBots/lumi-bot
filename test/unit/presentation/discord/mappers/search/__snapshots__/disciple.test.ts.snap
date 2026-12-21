@@ -1,97 +1,103 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`mapDiscipleToMessage > base 1`] = `
+exports[`disciple > base 1`] = `
 {
-  "reply": {
-    "embed": {
-      "description": "> Prince of the kingdom of Ast. Noble and kindhearted. Vows to take back and rebuild the kingdom.
+  "reply": [
+    {
+      "content": "### Kurt, Exiled Prince",
+      "type": 10,
+    },
+    {
+      "content": "> Prince of the kingdom of Ast. Noble and kindhearted. Vows to take back and rebuild the kingdom.
 Sword Infantry disciple
 **PRF**: Royal Sword
 **Theme**: [Betrayal - The Exiled Prince](https://example.com/betrayal) ([results screen](https://example.com/victory))
 _This disciple has no supports_",
-      "fields": [
-        {
-          "inline": false,
-          "name": "Spells",
-          "value": "- **Elfire**: Deals 60 Red damage to targets on a single space.",
-        },
-        {
-          "inline": false,
-          "name": "Base stats",
-          "value": "\`\`\`
+      "type": 10,
+    },
+    {
+      "content": "**Spells**
+- **Elfire**: Deals 60 Red damage to targets on a single space.",
+      "type": 10,
+    },
+    {
+      "content": "**Base stats**
+\`\`\`
 Level |   1   8   9  10  11
 ──────┼────────────────────
 HP    |  80 136 144 152 160
 Atk   |  42  71  75  79  84
 \`\`\`",
-        },
-      ],
-      "title": "Kurt, Exiled Prince",
+      "type": 10,
     },
-  },
+  ],
 }
 `;
 
-exports[`mapDiscipleToMessage > unlinked shadow music 1`] = `
+exports[`disciple > unlinked shadow music 1`] = `
 {
-  "reply": {
-    "embed": {
-      "description": "> Prince of the kingdom of Ast. Noble and kindhearted. Vows to take back and rebuild the kingdom.
+  "reply": [
+    {
+      "content": "### Kurt, Exiled Prince",
+      "type": 10,
+    },
+    {
+      "content": "> Prince of the kingdom of Ast. Noble and kindhearted. Vows to take back and rebuild the kingdom.
 Sword Infantry disciple
 **PRF**: Royal Sword
 **Theme**: Betrayal - The Exiled Prince ([results screen](https://example.com/victory))
 _This disciple has no supports_",
-      "fields": [
-        {
-          "inline": false,
-          "name": "Spells",
-          "value": "- **Elfire**: Deals 60 Red damage to targets on a single space.",
-        },
-        {
-          "inline": false,
-          "name": "Base stats",
-          "value": "\`\`\`
+      "type": 10,
+    },
+    {
+      "content": "**Spells**
+- **Elfire**: Deals 60 Red damage to targets on a single space.",
+      "type": 10,
+    },
+    {
+      "content": "**Base stats**
+\`\`\`
 Level |   1   8   9  10  11
 ──────┼────────────────────
 HP    |  80 136 144 152 160
 Atk   |  42  71  75  79  84
 \`\`\`",
-        },
-      ],
-      "title": "Kurt, Exiled Prince",
+      "type": 10,
     },
-  },
+  ],
 }
 `;
 
-exports[`mapDiscipleToMessage > with supports 1`] = `
+exports[`disciple > with supports 1`] = `
 {
-  "reply": {
-    "embed": {
-      "description": "> Prince of the kingdom of Ast. Noble and kindhearted. Vows to take back and rebuild the kingdom.
+  "reply": [
+    {
+      "content": "### Kurt, Exiled Prince",
+      "type": 10,
+    },
+    {
+      "content": "> Prince of the kingdom of Ast. Noble and kindhearted. Vows to take back and rebuild the kingdom.
 Sword Infantry disciple
 **PRF**: Royal Sword
 **Theme**: [Betrayal - The Exiled Prince](https://example.com/betrayal) ([results screen](https://example.com/victory))
 **Supports**: Gotthold, Carina",
-      "fields": [
-        {
-          "inline": false,
-          "name": "Spells",
-          "value": "- **Elfire**: Deals 60 Red damage to targets on a single space.",
-        },
-        {
-          "inline": false,
-          "name": "Base stats",
-          "value": "\`\`\`
+      "type": 10,
+    },
+    {
+      "content": "**Spells**
+- **Elfire**: Deals 60 Red damage to targets on a single space.",
+      "type": 10,
+    },
+    {
+      "content": "**Base stats**
+\`\`\`
 Level |   1   8   9  10  11
 ──────┼────────────────────
 HP    |  80 136 144 152 160
 Atk   |  42  71  75  79  84
 \`\`\`",
-        },
-      ],
-      "title": "Kurt, Exiled Prince",
+      "type": 10,
     },
-  },
+  ],
 }
 `;

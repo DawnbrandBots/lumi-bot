@@ -1,6 +1,6 @@
-import { bold } from "discord.js";
-import type { IWeaponSkill } from "../../../../domain/game/models/weaponSkill.types.ts";
+import { heading, HeadingLevel, ComponentType, bold } from "discord.js";
 import type { IWeaponTypeWeaponSkill } from "../../../../domain/game/models/weaponTypeWeaponSkill.types.ts";
+import type { ISearchMapper } from "../search.ts";
 
 function getWeaponTypeSkillRankString(rank: IWeaponTypeWeaponSkill["rank"], weaponTypeName: string): string {
     switch (rank) {
@@ -13,7 +13,7 @@ function getWeaponTypeSkillRankString(rank: IWeaponTypeWeaponSkill["rank"], weap
     }
 }
 
-export default function mapWeaponSkillToMessage(weaponSkill: IWeaponSkill) {
+const weaponSkill: ISearchMapper<"weaponSkill"> = (weaponSkill) => {
     const description = [
         `${bold("Effect")}: ${weaponSkill.description}`,
         `${bold("Weapons")}: ${[
@@ -25,11 +25,11 @@ export default function mapWeaponSkillToMessage(weaponSkill: IWeaponSkill) {
     ].join("\n");
 
     return {
-        reply: {
-            embed: {
-                title: weaponSkill.name,
-                description: description,
-            },
-        },
+        reply: [
+            { type: ComponentType.TextDisplay, content: heading(weaponSkill.name, HeadingLevel.Three) },
+            { type: ComponentType.TextDisplay, content: description },
+        ],
     };
-}
+};
+
+export default weaponSkill;

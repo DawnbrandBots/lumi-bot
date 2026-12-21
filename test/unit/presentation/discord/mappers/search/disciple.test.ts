@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import type { IDisciple } from "../../../../../../src/domain/game/models/disciple.types.ts";
-import mapDiscipleToMessage, {
+import disciple, {
     getDiscipleBaseStatsTable,
 } from "../../../../../../src/presentation/discord/mappers/search/disciple.ts";
 import { DISCIPLE } from "./disciple.fixtures.ts";
@@ -20,7 +20,7 @@ describe(getDiscipleBaseStatsTable.name, () => {
     });
 });
 
-describe(mapDiscipleToMessage.name, () => {
+describe(disciple.name, () => {
     test.each([
         ["base", DISCIPLE],
         [
@@ -40,11 +40,11 @@ describe(mapDiscipleToMessage.name, () => {
                 supports: [
                     { name: "Gotthold" },
                     { name: "Carina" },
-                    // TODO: narrow mapDiscipleToMessage's input type once IDisciple does not use Iterable for lists anymore
+                    // TODO: narrow disciple's input type once IDisciple does not use Iterable for lists anymore
                 ] as IDisciple["supports"],
             },
         ],
-    ])("%s", (_, disciple) => {
-        expect(mapDiscipleToMessage(disciple)).toMatchSnapshot();
+    ])("%s", (_, input) => {
+        expect(disciple(input)).toMatchSnapshot();
     });
 });

@@ -1,5 +1,5 @@
 import type { EntityManager } from "@mikro-orm/sqlite";
-import type { CacheType, ChatInputCommandInteraction } from "discord.js";
+import { ComponentType, MessageFlags, type CacheType, type ChatInputCommandInteraction } from "discord.js";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import { composeApplication } from "../../../../src/composition/application.ts";
 import { composeInfrastructure } from "../../../../src/composition/infrastructure.ts";
@@ -41,12 +41,19 @@ afterAll(async () => {
 
 // TODO: all that setup just to test some spells' descriptions feels wrong now
 describe("search command messages", () => {
-    test.each(["Lyn season pass", "Plains Wind Season Pass"])("returns the pass for %s", async (name) => {
+    test.each([
+        { name: "Lyn season pass", showResponse: true, flags: [MessageFlags.IsComponentsV2] },
+        {
+            name: "Plains Wind Season Pass",
+            showResponse: false,
+            flags: [[MessageFlags.IsComponentsV2], MessageFlags.Ephemeral],
+        },
+    ])("returns the pass for $name", async ({ name, showResponse, flags }) => {
         const reply = vi.fn();
         const interaction = {
             options: {
                 getString: (optionName: string) => (optionName === SEARCH_TERMS_OPTION_NAME ? name : null),
-                getBoolean: () => true,
+                getBoolean: () => showResponse,
             },
             reply,
         } as unknown as ChatInputCommandInteraction<CacheType>;
@@ -55,11 +62,25 @@ describe("search command messages", () => {
 
         expect(reply).toHaveBeenCalledExactlyOnceWith(
             expect.objectContaining({
-                embeds: [
+                flags,
+                components: [
                     expect.objectContaining({
-                        title: "Plains Wind Season Pass",
-                        url: "https://shadows.nintendo.com/en-US/topics/104/index.html",
-                        description: "<t:1758780000:f> to <t:1761631140:f> · 33 days\n**Featured disciple**: Lyn",
+                        type: ComponentType.Container,
+                        components: [
+                            {
+                                type: ComponentType.TextDisplay,
+                                content:
+                                    "### [Plains Wind Season Pass](https://shadows.nintendo.com/en-US/topics/104/index.html)",
+                            },
+                            {
+                                type: ComponentType.TextDisplay,
+                                content: "<t:1758780000:f> to <t:1761631140:f> · 33 days\n**Featured disciple**: Lyn",
+                            },
+                            {
+                                type: ComponentType.TextDisplay,
+                                content: "-# Search aliases: Lyn Season Pass, Plains Wind Season Pass",
+                            },
+                        ],
                     }),
                 ],
             }),

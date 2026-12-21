@@ -1,6 +1,6 @@
-import { subtext } from "discord.js";
+import { heading, HeadingLevel, ComponentType, subtext } from "discord.js";
 import type { IDisciple } from "../../../../domain/game/models/disciple.types.ts";
-import type { IMusic } from "../../../../domain/game/models/music.types.ts";
+import type { ISearchMapper } from "../search.ts";
 
 function formatShadowMusicFor(shadowMusicFor: Iterable<IDisciple> | null | undefined, intro: string) {
     const shadowMusicForArray = shadowMusicFor && Array.from(shadowMusicFor);
@@ -12,7 +12,7 @@ function formatShadowMusicFor(shadowMusicFor: Iterable<IDisciple> | null | undef
         : null;
 }
 
-export default function mapMusicToMessage(music: IMusic) {
+const music: ISearchMapper<"music"> = (music) => {
     const shadowMusicFor = formatShadowMusicFor(music.shadowMusicFor, "Music that plays in Moon Room for Shadow");
     const shadowResultsScreenMusicFor = formatShadowMusicFor(
         music.shadowResultsScreenMusicFor,
@@ -28,12 +28,12 @@ export default function mapMusicToMessage(music: IMusic) {
         .join("\n");
 
     return {
-        reply: {
-            embed: {
-                title: music.name,
-                description: description,
-            },
-        },
+        reply: [
+            { type: ComponentType.TextDisplay, content: heading(music.name, HeadingLevel.Three) },
+            ...(description ? [{ type: ComponentType.TextDisplay, content: description } as const] : []),
+        ],
         followUps: music.url ? [{ content: subtext(music.url) }] : [],
     };
-}
+};
+
+export default music;
