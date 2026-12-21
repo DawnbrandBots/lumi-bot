@@ -21,6 +21,15 @@ export const cases = [
                     content: "### [Radiant Merc Season Pass](https://shadows.nintendo.com/en-US/topics/151/index.html)",
                 },
                 {
+                    type: ComponentType.MediaGallery,
+                    items: [
+                        {
+                            media: { url: "https://cdn.fireemblemwiki.org/4/4a/FESH_season_pass_radiant_merc.jpg" },
+                            description: "Promotional banner for Radiant Merc Season Pass",
+                        },
+                    ],
+                },
+                {
                     type: ComponentType.TextDisplay,
                     content: "<t:1766815200:f> to <t:1769493540:f> · 31 days\n**Featured disciple**: Ike",
                 },

@@ -73,6 +73,17 @@ describe("search command messages", () => {
                                     "### [Wind of the Plains Season Pass](https://shadows.nintendo.com/en-US/topics/104/index.html)",
                             },
                             {
+                                type: ComponentType.MediaGallery,
+                                items: [
+                                    {
+                                        media: {
+                                            url: "https://cdn.fireemblemwiki.org/a/a7/FESH_season_pass_plains_wind.jpg",
+                                        },
+                                        description: "Promotional banner for Plains Wind Season Pass",
+                                    },
+                                ],
+                            },
+                            {
                                 type: ComponentType.TextDisplay,
                                 content: "<t:1758780000:f> to <t:1761631140:f> · 33 days\n**Featured disciple**: Lyn",
                             },
