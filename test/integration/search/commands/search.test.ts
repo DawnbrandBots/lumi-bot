@@ -41,6 +41,31 @@ afterAll(async () => {
 
 // TODO: all that setup just to test some spells' descriptions feels wrong now
 describe("search command messages", () => {
+    test.each(["Lyn season pass", "Plains Wind Season Pass"])("returns the pass for %s", async (name) => {
+        const reply = vi.fn();
+        const interaction = {
+            options: {
+                getString: (optionName: string) => (optionName === SEARCH_TERMS_OPTION_NAME ? name : null),
+                getBoolean: () => true,
+            },
+            reply,
+        } as unknown as ChatInputCommandInteraction<CacheType>;
+
+        await searchCommand(interaction);
+
+        expect(reply).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({
+                embeds: [
+                    expect.objectContaining({
+                        title: "Plains Wind Season Pass",
+                        url: "https://shadows.nintendo.com/en-US/topics/104/index.html",
+                        description: "<t:1758780000:f> to <t:1761631140:f> · 33 days\n**Featured disciple**: Lyn",
+                    }),
+                ],
+            }),
+        );
+    });
+
     test.each([
         ["Elfire", "plain damage"],
         ["Dark Tetrafire", "countdown before damage"],

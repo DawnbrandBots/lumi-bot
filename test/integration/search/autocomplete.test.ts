@@ -47,6 +47,16 @@ afterAll(async () => {
 });
 
 describe("search autocomplete", () => {
+    test.each(["Lyn season pass", "Plains Wind season pass"])("suggests the pass for %s", async (input) => {
+        const choices = await searchAutocomplete[SEARCH_TERMS_OPTION_NAME](
+            getMockAutocompleteInteraction(input, SEARCH_TERMS_OPTION_NAME),
+        );
+        expect(choices[0]).toStrictEqual({
+            name: "Plains Wind Season Pass (Lyn)",
+            value: "Plains Wind Season Pass",
+        });
+    });
+
     for (const { expectedName, inputs } of SEARCH_RANKING_CASES) {
         test.each(inputs)(`%s returns ${expectedName} as first choice`, async (input) => {
             expect(
