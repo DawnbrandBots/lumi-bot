@@ -12,7 +12,12 @@ import type { ISearchEngine } from "../../../src/infrastructure/search/types.ts"
 import { SEARCH_TERMS_OPTION_NAME } from "../../../src/presentation/discord/commands/search/constants.ts";
 import type { TBuiltCommandAutocompleteHandler } from "../../../src/presentation/discord/commands/types.ts";
 import { initTestGameOrm } from "../../utils/orm.ts";
-import { NO_SEARCH_RESULT_INPUT, SEARCH_RANKING_CASES, SEARCH_RANKING_KNOWN_FAILURE_CASES } from "./constants.ts";
+import {
+    LYN_SEASON_PASS_NAME,
+    NO_SEARCH_RESULT_INPUT,
+    SEARCH_RANKING_CASES,
+    SEARCH_RANKING_KNOWN_FAILURE_CASES,
+} from "./constants.ts";
 
 let orm: Awaited<ReturnType<typeof initTestGameOrm>>;
 let em: EntityManager;
@@ -47,13 +52,18 @@ afterAll(async () => {
 });
 
 describe("search autocomplete", () => {
-    test.each(["Lyn season pass", "Plains Wind season pass"])("suggests the pass for %s", async (input) => {
+    test.each([
+        ["Lyn season pass", LYN_SEASON_PASS_NAME, "Lyn"],
+        [LYN_SEASON_PASS_NAME, LYN_SEASON_PASS_NAME, "Lyn"],
+        ["Corrin season pass", "Fate Dragon Season Pass", "Corrin"],
+        ["Fate Dragon Season Pass", "Fate Dragon Season Pass", "Corrin"],
+    ])("suggests the pass for %s", async (input, passName, discipleName) => {
         const choices = await searchAutocomplete[SEARCH_TERMS_OPTION_NAME](
             getMockAutocompleteInteraction(input, SEARCH_TERMS_OPTION_NAME),
         );
         expect(choices[0]).toStrictEqual({
-            name: "Plains Wind Season Pass (Lyn)",
-            value: "Plains Wind Season Pass",
+            name: `${passName} (${discipleName})`,
+            value: passName,
         });
     });
 

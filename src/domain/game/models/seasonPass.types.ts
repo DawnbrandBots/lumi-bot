@@ -6,6 +6,7 @@ export interface ISeasonPass {
     readonly id: TId;
     readonly name: string;
     readonly disciple: Pick<IDisciple, "id" | "name" | "epithet">;
+    readonly nonEpithetName?: string | null;
     readonly startDate: string;
     readonly durationDays: number;
     /**

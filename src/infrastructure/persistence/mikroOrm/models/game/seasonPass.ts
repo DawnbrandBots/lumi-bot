@@ -8,6 +8,7 @@ const SeasonPassSchema = defineEntity({
         // The source id is the primary key and the foreign key to Disciple.
         id: () => p.oneToOne(Disciple).owner().primary().fieldName("id").mapToPk(),
         disciple: () => p.manyToOne(Disciple).formula((columns) => raw("??", [columns.id])),
+        nonEpithetName: p.string().nullable(),
         startDate: p.date(),
         durationDays: p.integer(),
         shadowsWebsiteTopicId: p.integer(),
@@ -20,7 +21,7 @@ export class SeasonPass extends SeasonPassSchema.class implements ISeasonPass {
     }
 
     public get name() {
-        return `${this.disciple.epithet} Season Pass`;
+        return `${this.nonEpithetName ?? this.disciple.epithet} Season Pass`;
     }
 }
 SeasonPassSchema.setClass(SeasonPass);

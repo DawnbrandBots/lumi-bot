@@ -44,7 +44,7 @@ describe("search command messages", () => {
     test.each([
         { name: "Lyn season pass", showResponse: true, flags: [MessageFlags.IsComponentsV2] },
         {
-            name: "Plains Wind Season Pass",
+            name: "Wind of the Plains Season Pass",
             showResponse: false,
             flags: [[MessageFlags.IsComponentsV2], MessageFlags.Ephemeral],
         },
@@ -70,7 +70,7 @@ describe("search command messages", () => {
                             {
                                 type: ComponentType.TextDisplay,
                                 content:
-                                    "### [Plains Wind Season Pass](https://shadows.nintendo.com/en-US/topics/104/index.html)",
+                                    "### [Wind of the Plains Season Pass](https://shadows.nintendo.com/en-US/topics/104/index.html)",
                             },
                             {
                                 type: ComponentType.TextDisplay,
@@ -78,7 +78,7 @@ describe("search command messages", () => {
                             },
                             {
                                 type: ComponentType.TextDisplay,
-                                content: "-# Search aliases: Lyn Season Pass, Plains Wind Season Pass",
+                                content: "-# Search aliases: Lyn Season Pass, Wind of the Plains Season Pass",
                             },
                         ],
                     }),
