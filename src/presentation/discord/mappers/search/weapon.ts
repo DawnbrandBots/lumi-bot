@@ -1,6 +1,8 @@
-import { heading, HeadingLevel, ComponentType, bold, italic, unorderedList } from "discord.js";
+import { bold, ComponentType, heading, HeadingLevel, italic, unorderedList } from "discord.js";
+import AssetKind from "../../../../utils/fireEmblemWiki/assetKind.ts";
 import { toAsciiTable } from "../../../../utils/table.ts";
 import type { ISearchMapper } from "../search.ts";
+import ASSET_URL_FORMATTERS from "./utils/assetUrlFormatters.ts";
 
 const weapon: ISearchMapper<"weapon"> = (weapon) => {
     const introStr = `Level ${weapon.level} ${weapon.weaponType.name}${weapon.prfDisciple ? `, exclusive to ${weapon.prfDisciple.name}` : ""}`;
@@ -35,8 +37,17 @@ const weapon: ISearchMapper<"weapon"> = (weapon) => {
 
     return {
         reply: [
-            { type: ComponentType.TextDisplay, content: heading(weapon.name, HeadingLevel.Three) },
-            { type: ComponentType.TextDisplay, content: introStr },
+            {
+                type: ComponentType.Section,
+                components: [
+                    { type: ComponentType.TextDisplay, content: heading(weapon.name, HeadingLevel.Three) },
+                    { type: ComponentType.TextDisplay, content: introStr },
+                ],
+                accessory: {
+                    type: ComponentType.Thumbnail,
+                    media: { url: ASSET_URL_FORMATTERS[AssetKind.WEAPON_SPRITE](weapon.name) },
+                },
+            },
             { type: ComponentType.TextDisplay, content: `${bold("Skills")}\n${skillsStr}` },
             { type: ComponentType.TextDisplay, content: `${bold("Stats")}\n${statsTableStr}` },
         ],

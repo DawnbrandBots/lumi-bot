@@ -15,6 +15,16 @@ const ASSET_URL_CONFIGS: Record<AssetKind, AssetUrlConfig> = {
         entityNameNormalizer: (name) => name.toLowerCase().replaceAll(" ", "_"),
         fileNameFormatter: (normalizedName) => `FESH_season_pass_${normalizedName}.jpg`,
     },
+    [AssetKind.WEAPON_SPRITE]: {
+        entityNameNormalizer: (name) =>
+            name
+                .toLowerCase()
+                .replaceAll(" ", "_")
+                // fire-emblem-shadows data adds a space before "+" in weapon names
+                // maybe something to fix?
+                .replace("_+", "+"),
+        fileNameFormatter: (normalizedName) => `Is_fesh_${normalizedName}.png`,
+    },
 };
 
 export default ASSET_URL_CONFIGS;

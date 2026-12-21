@@ -4,12 +4,23 @@ exports[`weapon > with an exclusive disciple 1`] = `
 {
   "reply": [
     {
-      "content": "### Royal Sword",
-      "type": 10,
-    },
-    {
-      "content": "Level 6 Sword, exclusive to Kurt",
-      "type": 10,
+      "accessory": {
+        "media": {
+          "url": "https://cdn.fireemblemwiki.org/5/5c/Is_fesh_royal_sword.png",
+        },
+        "type": 11,
+      },
+      "components": [
+        {
+          "content": "### Royal Sword",
+          "type": 10,
+        },
+        {
+          "content": "Level 6 Sword, exclusive to Kurt",
+          "type": 10,
+        },
+      ],
+      "type": 9,
     },
     {
       "content": "**Skills**
@@ -36,12 +47,23 @@ exports[`weapon > with skills 1`] = `
 {
   "reply": [
     {
-      "content": "### Royal Sword",
-      "type": 10,
-    },
-    {
-      "content": "Level 6 Sword",
-      "type": 10,
+      "accessory": {
+        "media": {
+          "url": "https://cdn.fireemblemwiki.org/5/5c/Is_fesh_royal_sword.png",
+        },
+        "type": 11,
+      },
+      "components": [
+        {
+          "content": "### Royal Sword",
+          "type": 10,
+        },
+        {
+          "content": "Level 6 Sword",
+          "type": 10,
+        },
+      ],
+      "type": 9,
     },
     {
       "content": "**Skills**
@@ -68,12 +90,23 @@ exports[`weapon > without optional skills 1`] = `
 {
   "reply": [
     {
-      "content": "### Royal Sword",
-      "type": 10,
-    },
-    {
-      "content": "Level 6 Sword",
-      "type": 10,
+      "accessory": {
+        "media": {
+          "url": "https://cdn.fireemblemwiki.org/5/5c/Is_fesh_royal_sword.png",
+        },
+        "type": 11,
+      },
+      "components": [
+        {
+          "content": "### Royal Sword",
+          "type": 10,
+        },
+        {
+          "content": "Level 6 Sword",
+          "type": 10,
+        },
+      ],
+      "type": 9,
     },
     {
       "content": "**Skills**

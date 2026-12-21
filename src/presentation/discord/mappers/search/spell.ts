@@ -14,13 +14,13 @@ import {
     type ISpell,
     type TSpellCast,
 } from "../../../../domain/game/models/spell.types.ts";
-import assetUrlConfigFormatter from "../../../../utils/fireEmblemWiki/assetUrlConfigFormatter.ts";
-import ASSET_URL_CONFIGS from "../../../../utils/fireEmblemWiki/assetUrlConfigs.ts";
+import AssetKind from "../../../../utils/fireEmblemWiki/assetKind.ts";
 import range from "../../../../utils/range.ts";
 import { toAsciiTable } from "../../../../utils/table.ts";
 import type { ISearchMapper } from "../search.ts";
 import { describeSpellEffects, formatSpellCooldown } from "./spellEffectDescriptions.ts";
 import spellEffectValues, { type ISpellEffectValueWithToLevel } from "./spellEffectValues.ts";
+import ASSET_URL_FORMATTERS from "./utils/assetUrlFormatters.ts";
 
 function formatSpellTargeting(cast: TSpellCast) {
     if (cast.kind === ESpellCastKind.NORMAL) {
@@ -120,12 +120,6 @@ function formatDiscipleSpellUnlock(spell: Pick<ISpell, "id" | "disciple" | "role
     return `${spell.disciple.name}'s ${roleStr}`;
 }
 
-const spellIconAssetUrlFormatter = (name: string) =>
-    assetUrlConfigFormatter({
-        config: ASSET_URL_CONFIGS.SPELL_ICON,
-        entityName: name,
-    });
-
 const spell: ISearchMapper<"spell"> = (spell) => {
     const targeting = formatSpellTargeting(spell.cast);
     const propertiesStr = [
@@ -158,7 +152,7 @@ const spell: ISearchMapper<"spell"> = (spell) => {
                 ],
                 accessory: {
                     type: ComponentType.Thumbnail,
-                    media: { url: spellIconAssetUrlFormatter(spell.name) },
+                    media: { url: ASSET_URL_FORMATTERS[AssetKind.SPELL_ICON](spell.name) },
                 },
             },
             { type: ComponentType.TextDisplay, content: `${bold("Effects")}\n${effectsStr}` },
