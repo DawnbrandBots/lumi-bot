@@ -14,8 +14,8 @@ import {
     type ISpell,
     type TSpellCast,
 } from "../../../../domain/game/models/spell.types.ts";
-import fireEmblemWikiAssetUrlConfigFormatter from "../../../../utils/fireEmblemWiki/fireEmblemWikiAssetUrlConfigFormatter.ts";
-import FIRE_EMBLEM_WIKI_ASSET_URL_CONFIGS from "../../../../utils/fireEmblemWiki/fireEmblemWikiAssetUrlConfigs.ts";
+import assetUrlConfigFormatter from "../../../../utils/fireEmblemWiki/assetUrlConfigFormatter.ts";
+import ASSET_URL_CONFIGS from "../../../../utils/fireEmblemWiki/assetUrlConfigs.ts";
 import range from "../../../../utils/range.ts";
 import { toAsciiTable } from "../../../../utils/table.ts";
 import type { ISearchMapper } from "../search.ts";
@@ -121,8 +121,8 @@ function formatDiscipleSpellUnlock(spell: Pick<ISpell, "id" | "disciple" | "role
 }
 
 const spellIconAssetUrlFormatter = (name: string) =>
-    fireEmblemWikiAssetUrlConfigFormatter({
-        config: FIRE_EMBLEM_WIKI_ASSET_URL_CONFIGS.SPELL_ICON,
+    assetUrlConfigFormatter({
+        config: ASSET_URL_CONFIGS.SPELL_ICON,
         entityName: name,
     });
 

@@ -1,8 +1,8 @@
-import FireEmblemWikiAssetKind from "./fireEmblemWikiAssetKind.ts";
-import type FireEmblemWikiAssetUrlConfig from "./fireEmblemWikiAssetUrlConfig.ts";
+import AssetKind from "./assetKind.ts";
+import type AssetUrlConfig from "./assetUrlConfig.ts";
 
-const FIRE_EMBLEM_WIKI_ASSET_URL_CONFIGS: Record<FireEmblemWikiAssetKind, FireEmblemWikiAssetUrlConfig> = {
-    [FireEmblemWikiAssetKind.SPELL_ICON]: {
+const ASSET_URL_CONFIGS: Record<AssetKind, AssetUrlConfig> = {
+    [AssetKind.SPELL_ICON]: {
         entityNameNormalizer: (name) =>
             name
                 .toLowerCase()
@@ -11,10 +11,10 @@ const FIRE_EMBLEM_WIKI_ASSET_URL_CONFIGS: Record<FireEmblemWikiAssetKind, FireEm
                 .replace(/(?<=_\+_)(\w+)(?=$)/, "($1)"),
         fileNameFormatter: (normalizedName) => `Is_fesh_${normalizedName}.png`,
     },
-    [FireEmblemWikiAssetKind.SEASON_PASS_BANNER]: {
+    [AssetKind.SEASON_PASS_BANNER]: {
         entityNameNormalizer: (name) => name.toLowerCase().replaceAll(" ", "_"),
         fileNameFormatter: (normalizedName) => `FESH_season_pass_${normalizedName}.jpg`,
     },
 };
 
-export default FIRE_EMBLEM_WIKI_ASSET_URL_CONFIGS;
+export default ASSET_URL_CONFIGS;
