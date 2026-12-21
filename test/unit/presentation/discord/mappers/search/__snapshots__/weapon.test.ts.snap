@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`mapWeaponToMessage > with an exclusive disciple 1`] = `
+exports[`weapon > with an exclusive disciple 1`] = `
 {
   "reply": [
     {
@@ -32,7 +32,7 @@ Atk     |  54  44  34
 }
 `;
 
-exports[`mapWeaponToMessage > with skills 1`] = `
+exports[`weapon > with skills 1`] = `
 {
   "reply": [
     {
@@ -64,7 +64,7 @@ Atk     |  54  44  34
 }
 `;
 
-exports[`mapWeaponToMessage > without optional skills 1`] = `
+exports[`weapon > without optional skills 1`] = `
 {
   "reply": [
     {

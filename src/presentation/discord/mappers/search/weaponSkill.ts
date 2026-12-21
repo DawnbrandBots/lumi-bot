@@ -13,7 +13,7 @@ function getWeaponTypeSkillRankString(rank: IWeaponTypeWeaponSkill["rank"], weap
     }
 }
 
-const mapWeaponSkillToMessage: ISearchMapper<"weaponSkill"> = (weaponSkill) => {
+const weaponSkill: ISearchMapper<"weaponSkill"> = (weaponSkill) => {
     const description = [
         `${bold("Effect")}: ${weaponSkill.description}`,
         `${bold("Weapons")}: ${[
@@ -32,4 +32,4 @@ const mapWeaponSkillToMessage: ISearchMapper<"weaponSkill"> = (weaponSkill) => {
     };
 };
 
-export default mapWeaponSkillToMessage;
+export default weaponSkill;

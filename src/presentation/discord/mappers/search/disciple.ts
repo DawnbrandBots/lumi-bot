@@ -32,7 +32,7 @@ function formatShadowMusicStrValue(music: Pick<IMusic, "name" | "url">) {
     return music.url ? hyperlink(music.name, music.url) : music.name;
 }
 
-const mapDiscipleToMessage: ISearchMapper<"disciple"> = (disciple) => {
+const disciple: ISearchMapper<"disciple"> = (disciple) => {
     const typesStr = `${disciple.weaponType.name} ${disciple.movementType.name} disciple`;
 
     const shadowMusicStr = `${bold("Theme")}: ${formatShadowMusicStrValue(disciple.shadowMusic)}${disciple.shadowResultsScreenMusic.url ? ` (${formatShadowMusicStrValue({ name: "results screen", url: disciple.shadowResultsScreenMusic.url })})` : ""}`;
@@ -65,4 +65,4 @@ const mapDiscipleToMessage: ISearchMapper<"disciple"> = (disciple) => {
     };
 };
 
-export default mapDiscipleToMessage;
+export default disciple;

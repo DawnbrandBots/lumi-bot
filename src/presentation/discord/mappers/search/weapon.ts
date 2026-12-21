@@ -2,7 +2,7 @@ import { heading, HeadingLevel, ComponentType, bold, italic, unorderedList } fro
 import { toAsciiTable } from "../../../../utils/table.ts";
 import type { ISearchMapper } from "../search.ts";
 
-const mapWeaponToMessage: ISearchMapper<"weapon"> = (weapon) => {
+const weapon: ISearchMapper<"weapon"> = (weapon) => {
     const introStr = `Level ${weapon.level} ${weapon.weaponType.name}${weapon.prfDisciple ? `, exclusive to ${weapon.prfDisciple.name}` : ""}`;
 
     const statsTable = [
@@ -43,4 +43,4 @@ const mapWeaponToMessage: ISearchMapper<"weapon"> = (weapon) => {
     };
 };
 
-export default mapWeaponToMessage;
+export default weapon;

@@ -64,7 +64,7 @@ exports[`formatSpellShape > single space 1`] = `
 :black_large_square::black_large_square::black_large_square::black_large_square::black_large_square:"
 `;
 
-exports[`mapSpellToMessage > with a disciple and usage restrictions 1`] = `
+exports[`spell > with a disciple and usage restrictions 1`] = `
 {
   "reply": {
     "embed": {
@@ -136,7 +136,7 @@ Lv |   7   8   9  10  11  12
 }
 `;
 
-exports[`mapSpellToMessage > without a disciple 1`] = `
+exports[`spell > without a disciple 1`] = `
 {
   "reply": {
     "embed": {

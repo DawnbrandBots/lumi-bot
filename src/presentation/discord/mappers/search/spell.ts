@@ -118,7 +118,7 @@ function formatDiscipleSpellUnlock(spell: Pick<ISpell, "id" | "disciple" | "role
     return `${spell.disciple.name}'s ${roleStr}`;
 }
 
-const mapSpellToMessage: ISearchMapper<"spell"> = (spell) => {
+const spell: ISearchMapper<"spell"> = (spell) => {
     const targeting = formatSpellTargeting(spell.cast);
     const propertiesStr = [
         `${spell.uses ? (spell.uses === 1 ? "Single use" : `${spell.uses} uses`) : "Infinite uses"}`,
@@ -161,4 +161,4 @@ const mapSpellToMessage: ISearchMapper<"spell"> = (spell) => {
     };
 };
 
-export default mapSpellToMessage;
+export default spell;

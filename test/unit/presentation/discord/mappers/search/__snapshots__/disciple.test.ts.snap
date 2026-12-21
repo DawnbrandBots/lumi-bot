@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`mapDiscipleToMessage > base 1`] = `
+exports[`disciple > base 1`] = `
 {
   "reply": [
     {
@@ -34,7 +34,7 @@ Atk   |  42  71  75  79  84
 }
 `;
 
-exports[`mapDiscipleToMessage > unlinked shadow music 1`] = `
+exports[`disciple > unlinked shadow music 1`] = `
 {
   "reply": [
     {
@@ -68,7 +68,7 @@ Atk   |  42  71  75  79  84
 }
 `;
 
-exports[`mapDiscipleToMessage > with supports 1`] = `
+exports[`disciple > with supports 1`] = `
 {
   "reply": [
     {

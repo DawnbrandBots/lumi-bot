@@ -12,7 +12,7 @@ function formatShadowMusicFor(shadowMusicFor: Iterable<IDisciple> | null | undef
         : null;
 }
 
-const mapMusicToMessage: ISearchMapper<"music"> = (music) => {
+const music: ISearchMapper<"music"> = (music) => {
     const shadowMusicFor = formatShadowMusicFor(music.shadowMusicFor, "Music that plays in Moon Room for Shadow");
     const shadowResultsScreenMusicFor = formatShadowMusicFor(
         music.shadowResultsScreenMusicFor,
@@ -36,4 +36,4 @@ const mapMusicToMessage: ISearchMapper<"music"> = (music) => {
     };
 };
 
-export default mapMusicToMessage;
+export default music;

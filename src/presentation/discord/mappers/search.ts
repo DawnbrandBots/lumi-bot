@@ -7,24 +7,24 @@ import type { TSearchEntity, TSearchKind } from "../../../domain/search/types.ts
 import { DISCORD_MESSAGE_POSITIVE_COLOR } from "../constants.ts";
 import { createErrorMessage, createNegativeMessage } from "../message.ts";
 import { EMessageKind } from "../message.types.ts";
-import mapDiscipleToMessage from "./search/disciple.ts";
-import mapMusicToMessage from "./search/music.ts";
+import disciple from "./search/disciple.ts";
+import music from "./search/music.ts";
 import seasonPass from "./search/seasonPass.ts";
-import mapSpellToMessage from "./search/spell.ts";
-import mapWeaponToMessage from "./search/weapon.ts";
-import mapWeaponSkillToMessage from "./search/weaponSkill.ts";
+import spell from "./search/spell.ts";
+import weapon from "./search/weapon.ts";
+import weaponSkill from "./search/weaponSkill.ts";
 
 type TSearchMapperReturnType = { reply: APIContainerComponent["components"]; followUps?: BaseMessageOptions[] };
 export type ISearchMapper<Kind extends TSearchKind> = (entity: TSearchEntity<Kind>) => TSearchMapperReturnType;
 type ISearchMappers = { [Kind in TSearchKind]: ISearchMapper<Kind> };
 
 const SEARCH_MAPPERS: ISearchMappers = {
-    seasonPass: seasonPass,
-    disciple: mapDiscipleToMessage,
-    weapon: mapWeaponToMessage,
-    weaponSkill: mapWeaponSkillToMessage,
-    spell: mapSpellToMessage,
-    music: mapMusicToMessage,
+    seasonPass,
+    disciple,
+    weapon,
+    weaponSkill,
+    spell,
+    music,
 };
 
 export function mapSearchSuccessValueToMessages<Kind extends TSearchKind>(value: TSearchSuccessValue<Kind>) {
