@@ -8,7 +8,7 @@ export const cases = [
         input: {
             kind: "seasonPass",
             id: "IKE",
-            name: "Radiant Merc Season Pass",
+            name: "Radiant Merc",
             disciple: { id: "IKE", name: "Ike", epithet: "Radiant Merc" },
             startDate: "2025-12-27",
             durationDays: 31,
@@ -25,7 +25,7 @@ export const cases = [
                     items: [
                         {
                             media: { url: "https://cdn.fireemblemwiki.org/4/4a/FESH_season_pass_radiant_merc.jpg" },
-                            description: "Promotional banner for Radiant Merc Season Pass",
+                            description: "Promotional banner for the Radiant Merc Season Pass",
                         },
                     ],
                 },

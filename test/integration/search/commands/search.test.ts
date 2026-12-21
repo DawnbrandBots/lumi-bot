@@ -77,9 +77,9 @@ describe("search command messages", () => {
                                 items: [
                                     {
                                         media: {
-                                            url: "https://cdn.fireemblemwiki.org/a/a7/FESH_season_pass_plains_wind.jpg",
+                                            url: "https://cdn.fireemblemwiki.org/d/d8/FESH_season_pass_wind_of_the_plains.jpg",
                                         },
-                                        description: "Promotional banner for Plains Wind Season Pass",
+                                        description: "Promotional banner for the Wind of the Plains Season Pass",
                                     },
                                 ],
                             },

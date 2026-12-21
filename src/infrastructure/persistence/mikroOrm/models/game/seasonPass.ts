@@ -21,7 +21,7 @@ export class SeasonPass extends SeasonPassSchema.class implements ISeasonPass {
     }
 
     public get name() {
-        return `${this.nonEpithetName ?? this.disciple.epithet} Season Pass`;
+        return `${this.nonEpithetName ?? this.disciple.epithet}`;
     }
 }
 SeasonPassSchema.setClass(SeasonPass);

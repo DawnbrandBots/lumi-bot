@@ -1,14 +1,14 @@
 import type { PickDeep } from "type-fest";
 import { SPELL_NAME_SUFFIXES } from "../../domain/game/constants.ts";
-import type { ISeasonPass } from "../../domain/game/models/seasonPass.types.ts";
 import type { IDisciple } from "../../domain/game/models/disciple.types.ts";
 import type { IMusic } from "../../domain/game/models/music.types.ts";
+import type { ISeasonPass } from "../../domain/game/models/seasonPass.types.ts";
 import type { ISpell } from "../../domain/game/models/spell.types.ts";
 import { ESpellRole } from "../../domain/game/models/spell.types.ts";
 import type { IWeapon } from "../../domain/game/models/weapon.types.ts";
 import type { IWeaponSkill } from "../../domain/game/models/weaponSkill.types.ts";
-import SeasonPassSearchIndexEntry from "../../domain/search/SeasonPassSearchIndexEntry.ts";
 import SearchIndexEntry from "../../domain/search/SearchIndexEntry.ts";
+import SeasonPassSearchIndexEntry from "../../domain/search/SeasonPassSearchIndexEntry.ts";
 import type { TSearchIndexEntry } from "../../domain/search/types.ts";
 
 // Standalone aliases are aliases created from an entity's own properties. eg. `Ennea Fire EX` and `EFEX` are based on the spell's name only.
@@ -23,7 +23,9 @@ function* yieldName(arg: { name: string }) {
 
 export const SEARCH_ALIAS_GENERATORS = {
     seasonPass: {
-        standalone: yieldName,
+        *standalone(pass: Pick<ISeasonPass, "name">) {
+            yield `${pass.name} Season Pass`;
+        },
         *relative(pass: Pick<ISeasonPass, "disciple">) {
             yield `${pass.disciple.name} Season Pass`;
         },
@@ -157,7 +159,7 @@ export function generateSearchIndexEntries(entities: TSearchAliasEntities): TSea
                 new SeasonPassSearchIndexEntry({
                     id: pass.id,
                     kind: pass.kind,
-                    value: pass.name,
+                    value: `${pass.name} Season Pass`,
                     disciple: pass.disciple,
                     aliases: [
                         ...SEARCH_ALIAS_GENERATORS.seasonPass.relative(pass),
