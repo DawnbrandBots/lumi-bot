@@ -1,11 +1,11 @@
-import { bold, time, TimestampStyles } from "discord.js";
+import { bold, heading, HeadingLevel, ComponentType, hyperlink, time, TimestampStyles } from "discord.js";
 import { DAILY_RESET_HOUR_UTC } from "../../../../domain/game/constants.ts";
-import type { ISeasonPass } from "../../../../domain/game/models/seasonPass.types.ts";
 import shadowsTopicUrl from "../../../../utils/shadowsTopicUrl.ts";
+import type { ISearchMapper } from "../search.ts";
 
 const DAY_DURATION_FORMAT = new Intl.NumberFormat("en-US", { style: "unit", unit: "day", unitDisplay: "long" });
 
-export default function seasonPass(pass: ISeasonPass) {
+const seasonPass: ISearchMapper<"seasonPass"> = (pass) => {
     const start = new Date(pass.startDate);
     start.setUTCHours(DAILY_RESET_HOUR_UTC, 0, 0, 0);
     const end = new Date(start);
@@ -16,13 +16,13 @@ export default function seasonPass(pass: ISeasonPass) {
         `${range} · ${DAY_DURATION_FORMAT.format(pass.durationDays)}`,
         `${bold("Featured disciple")}: ${pass.disciple.name}`,
     ].join("\n");
+    const url = shadowsTopicUrl({ locale: "en-US", topicId: pass.shadowsWebsiteTopicId });
     return {
-        reply: {
-            embed: {
-                title: pass.name,
-                url: shadowsTopicUrl({ locale: "en-US", topicId: pass.shadowsWebsiteTopicId }),
-                description,
-            },
-        },
+        reply: [
+            { type: ComponentType.TextDisplay, content: heading(hyperlink(pass.name, url), HeadingLevel.Three) },
+            { type: ComponentType.TextDisplay, content: description },
+        ],
     };
-}
+};
+
+export default seasonPass;

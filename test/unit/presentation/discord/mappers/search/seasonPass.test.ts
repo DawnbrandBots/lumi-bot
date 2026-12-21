@@ -1,3 +1,4 @@
+import { ComponentType } from "discord.js";
 import { expect, test } from "vitest";
 import seasonPass from "../../../../../../src/presentation/discord/mappers/search/seasonPass.ts";
 
@@ -14,13 +15,16 @@ export const cases = [
             shadowsWebsiteTopicId: 151,
         },
         expected: {
-            reply: {
-                embed: {
-                    title: "Radiant Merc Season Pass",
-                    url: "https://shadows.nintendo.com/en-US/topics/151/index.html",
-                    description: "<t:1766815200:f> to <t:1769493540:f> · 31 days\n**Featured disciple**: Ike",
+            reply: [
+                {
+                    type: ComponentType.TextDisplay,
+                    content: "### [Radiant Merc Season Pass](https://shadows.nintendo.com/en-US/topics/151/index.html)",
                 },
-            },
+                {
+                    type: ComponentType.TextDisplay,
+                    content: "<t:1766815200:f> to <t:1769493540:f> · 31 days\n**Featured disciple**: Ike",
+                },
+            ],
         },
     },
 ] as const;

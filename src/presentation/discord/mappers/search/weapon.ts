@@ -1,8 +1,8 @@
-import { bold, italic, unorderedList, type APIEmbed } from "discord.js";
-import type { IWeapon } from "../../../../domain/game/models/weapon.types.ts";
+import { heading, HeadingLevel, ComponentType, bold, italic, unorderedList } from "discord.js";
 import { toAsciiTable } from "../../../../utils/table.ts";
+import type { ISearchMapper } from "../search.ts";
 
-export default function mapWeaponToMessage(weapon: IWeapon) {
+const mapWeaponToMessage: ISearchMapper<"weapon"> = (weapon) => {
     const introStr = `Level ${weapon.level} ${weapon.weaponType.name}${weapon.prfDisciple ? `, exclusive to ${weapon.prfDisciple.name}` : ""}`;
 
     const statsTable = [
@@ -33,23 +33,14 @@ export default function mapWeaponToMessage(weapon: IWeapon) {
         ].filter((s) => s != null),
     );
 
-    const fields: APIEmbed["fields"] = [
-        {
-            name: "Skills",
-            value: skillsStr,
-        },
-        {
-            name: "Stats",
-            value: statsTableStr,
-        },
-    ];
     return {
-        reply: {
-            embed: {
-                title: weapon.name,
-                description: introStr,
-                fields: fields,
-            },
-        },
+        reply: [
+            { type: ComponentType.TextDisplay, content: heading(weapon.name, HeadingLevel.Three) },
+            { type: ComponentType.TextDisplay, content: introStr },
+            { type: ComponentType.TextDisplay, content: `${bold("Skills")}\n${skillsStr}` },
+            { type: ComponentType.TextDisplay, content: `${bold("Stats")}\n${statsTableStr}` },
+        ],
     };
-}
+};
+
+export default mapWeaponToMessage;

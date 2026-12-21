@@ -59,13 +59,24 @@ exports[`mapSearchResultToMessages > SUCCESS 1`] = `
 {
   "followUps": [],
   "reply": {
-    "embeds": [
+    "components": [
       {
-        "color": 5763719,
-        "description": "-# No known source media for this song :(",
-        "footer": undefined,
-        "title": "Test Music",
+        "accent_color": 5763719,
+        "components": [
+          {
+            "content": "### Test Music",
+            "type": 10,
+          },
+          {
+            "content": "-# No known source media for this song :(",
+            "type": 10,
+          },
+        ],
+        "type": 17,
       },
+    ],
+    "flags": [
+      32768,
     ],
     "kind": "POSITIVE",
   },

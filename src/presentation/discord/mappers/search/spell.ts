@@ -1,5 +1,12 @@
-import type { APIEmbedField } from "discord.js";
-import { codeBlock, italic, type APIEmbed } from "discord.js";
+import {
+    heading,
+    HeadingLevel,
+    ComponentType,
+    type APITextDisplayComponent,
+    bold,
+    codeBlock,
+    italic,
+} from "discord.js";
 import {
     ESpellDraggingModeKind,
     ESpellCastKind,
@@ -11,6 +18,7 @@ import range from "../../../../utils/range.ts";
 import { toAsciiTable } from "../../../../utils/table.ts";
 import { describeSpellEffects, formatSpellCooldown } from "./spellEffectDescriptions.ts";
 import spellEffectValues, { type ISpellEffectValueWithToLevel } from "./spellEffectValues.ts";
+import type { ISearchMapper } from "../search.ts";
 
 function formatSpellTargeting(cast: TSpellCast) {
     if (cast.kind === ESpellCastKind.NORMAL) {
@@ -59,13 +67,7 @@ function getSpellEffectValues(cast: TSpellCast) {
           };
 }
 
-function formatSpellValues({
-    spell,
-    values,
-}: {
-    spell: ISpell;
-    values: ReturnType<typeof getSpellEffectValues>;
-}): [APIEmbedField, APIEmbedField] | [APIEmbedField] {
+function formatSpellValues({ spell, values }: { spell: ISpell; values: ReturnType<typeof getSpellEffectValues> }) {
     const innerTable = (rangeArg: { start: number; end: number }) => {
         const levelsRow = Array.from(range(rangeArg));
         const rows =
@@ -91,29 +93,9 @@ function formatSpellValues({
         return toAsciiTable({ data, cellPadding: 3, omitVerticalSeparator: true });
     };
 
-    if (spell.disciple) {
-        const innerTable1 = innerTable({
-            start: 1,
-            end: 7,
-        });
-        const innerTable2 = innerTable({
-            start: 7,
-            end: 13,
-        });
-
-        // Values are split between two tables, each in an embed field of their own, so that the two tables can be displayed side by side on PC,
-        // but stacked vertically on mobile.
-        // It appears the two tables, side by side, as they are currently formatted, take just the right amount of horizontal space to fit in an embed on PC.
-        return [
-            { name: "Effects' values by level", value: codeBlock(innerTable1), inline: true },
-            // Empty or blank characters-only name would cause the title HTML element in embed field to disappear, not just exist and have an empty string as content.
-            // On PC, this results in the field's value being lifted up, thus not aligning horizontally with the previous field's value.
-            // On mobile, an empty name does NOT result in the value being lifted up, so no vertical space can be saved.
-            { name: "-", value: codeBlock(innerTable2), inline: true },
-        ];
-    } else {
-        return [{ name: "Effects' values by level", value: codeBlock(innerTable({ start: 1, end: 2 })) }];
-    }
+    return spell.disciple
+        ? [codeBlock(innerTable({ start: 1, end: 7 })), codeBlock(innerTable({ start: 7, end: 13 }))]
+        : [codeBlock(innerTable({ start: 1, end: 2 }))];
 }
 
 const SPELL_UNLOCK_INDEX_STRS = ["1st", "2nd", "3rd"];
@@ -136,7 +118,7 @@ function formatDiscipleSpellUnlock(spell: Pick<ISpell, "id" | "disciple" | "role
     return `${spell.disciple.name}'s ${roleStr}`;
 }
 
-export default function mapSpellToMessage(spell: ISpell) {
+const mapSpellToMessage: ISearchMapper<"spell"> = (spell) => {
     const targeting = formatSpellTargeting(spell.cast);
     const propertiesStr = [
         `${spell.uses ? (spell.uses === 1 ? "Single use" : `${spell.uses} uses`) : "Infinite uses"}`,
@@ -151,28 +133,32 @@ export default function mapSpellToMessage(spell: ISpell) {
     const description = [formatDiscipleSpellUnlock(spell), propertiesStr].filter(Boolean).join("\n");
 
     const values = getSpellEffectValues(spell.cast);
-    const valuesFields =
+    const valuesTables =
         (values.kind === ESpellCastKind.FORM_BASED
             ? values.light.some((valuesSubArray) => valuesSubArray.length) ||
               values.shadow.some((valuesSubArray) => valuesSubArray.length)
             : values.effects.some((valuesSubArray) => valuesSubArray.length)) && formatSpellValues({ spell, values });
     const effectsStr = describeSpellEffects(spell);
 
-    const fields: APIEmbed["fields"] = [
-        {
-            name: "Effects",
-            value: effectsStr,
-        },
-        ...(valuesFields ? valuesFields : []),
-    ];
-
     return {
-        reply: {
-            embed: {
-                title: spell.name,
-                description,
-                fields,
-            },
-        },
+        reply: [
+            { type: ComponentType.TextDisplay, content: heading(spell.name, HeadingLevel.Three) },
+            { type: ComponentType.TextDisplay, content: description },
+            { type: ComponentType.TextDisplay, content: `${bold("Effects")}\n${effectsStr}` },
+            ...(valuesTables
+                ? [
+                      {
+                          type: ComponentType.TextDisplay,
+                          content: bold("Effects' values by level"),
+                      } satisfies APITextDisplayComponent,
+                      ...valuesTables.map((content): APITextDisplayComponent => ({
+                          type: ComponentType.TextDisplay,
+                          content,
+                      })),
+                  ]
+                : []),
+        ],
     };
-}
+};
+
+export default mapSpellToMessage;
