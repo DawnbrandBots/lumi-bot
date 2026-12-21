@@ -1,10 +1,17 @@
 import { bold, ComponentType, heading, HeadingLevel, hyperlink, time, TimestampStyles } from "discord.js";
 import { DAILY_RESET_HOUR_UTC } from "../../../../domain/game/constants.ts";
-import fireEmblemWikiSeasonPassBannerUrl from "../../../../utils/fireEmblemWikiSeasonPassBannerUrl.ts";
+import fireEmblemWikiAssetUrlConfigFormatter from "../../../../utils/fireEmblemWiki/fireEmblemWikiAssetUrlConfigFormatter.ts";
+import FIRE_EMBLEM_WIKI_ASSET_URL_CONFIGS from "../../../../utils/fireEmblemWiki/fireEmblemWikiAssetUrlConfigs.ts";
 import shadowsTopicUrl from "../../../../utils/shadowsTopicUrl.ts";
 import type { ISearchMapper } from "../search.ts";
 
 const DAY_DURATION_FORMAT = new Intl.NumberFormat("en-US", { style: "unit", unit: "day", unitDisplay: "long" });
+
+const seasonPassBannerAssetUrlFormatter = (name: string) =>
+    fireEmblemWikiAssetUrlConfigFormatter({
+        config: FIRE_EMBLEM_WIKI_ASSET_URL_CONFIGS.SEASON_PASS_BANNER,
+        entityName: name,
+    });
 
 const seasonPass: ISearchMapper<"seasonPass"> = (pass) => {
     const start = new Date(pass.startDate);
@@ -27,7 +34,7 @@ const seasonPass: ISearchMapper<"seasonPass"> = (pass) => {
                 items: [
                     {
                         media: {
-                            url: fireEmblemWikiSeasonPassBannerUrl(pass.name),
+                            url: seasonPassBannerAssetUrlFormatter(pass.name),
                         },
                         description: `Promotional banner for the ${title}`,
                     },
