@@ -8,7 +8,7 @@ import { SHOW_RESPONSE_OPTION } from "./shared.ts";
 export const searchCommandCommandRegistrationData = {
     ...DISCORD_COMMAND_DEFAULTS,
     name: "search",
-    description: "Displays info about weapon, unique weapon skill, disciple or spell matching search terms the most.",
+    description: "Displays information about the game data entry that best matches the search terms.",
     options: [
         {
             type: ApplicationCommandOptionType.String,

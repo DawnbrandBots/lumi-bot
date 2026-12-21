@@ -1,5 +1,6 @@
 import type { SqlEntityManager } from "@mikro-orm/sqlite";
 import type { TSearchAliasEntities } from "../../../../application/search/searchAliases.ts";
+import { BattlePass } from "../models/game/battlePass.ts";
 import { Disciple } from "../models/game/disciple.ts";
 import { Music } from "../models/game/music.ts";
 import { Spell } from "../models/game/spell.ts";
@@ -14,6 +15,7 @@ export async function getEntitiesForGeneratingSearchAliases({
     // Fork EM to not preserve (even partially) loaded entities in memory.
     const localEm = em.fork();
 
+    const battlePasses = await localEm.findAll(BattlePass, { populate: ["disciple"] });
     const weapons = await localEm.findAll(Weapon, { populate: ["prfDisciple"] });
     const disciples = await localEm.findAll(Disciple, { populate: ["prfWeapon", "spells"] });
     const weaponSkills = await localEm.findAll(WeaponSkill, { populate: ["uniqueSkillWeapons"] });
@@ -24,6 +26,7 @@ export async function getEntitiesForGeneratingSearchAliases({
 
     // TODO: can't we think of something simpler?
     return {
+        battlePass: battlePasses,
         disciple: disciples.map((disciple) => ({
             id: disciple.id,
             kind: disciple.kind,

@@ -1,12 +1,15 @@
 import type { PickDeep } from "type-fest";
 import { SPELL_NAME_SUFFIXES } from "../../domain/game/constants.ts";
+import type { IBattlePass } from "../../domain/game/models/battlePass.types.ts";
 import type { IDisciple } from "../../domain/game/models/disciple.types.ts";
 import type { IMusic } from "../../domain/game/models/music.types.ts";
 import type { ISpell } from "../../domain/game/models/spell.types.ts";
 import { ESpellRole } from "../../domain/game/models/spell.types.ts";
 import type { IWeapon } from "../../domain/game/models/weapon.types.ts";
 import type { IWeaponSkill } from "../../domain/game/models/weaponSkill.types.ts";
-import type { ISearchIndexEntry, TSearchIndexEntry } from "../../domain/search/types.ts";
+import BattlePassSearchIndexEntry from "../../domain/search/BattlePassSearchIndexEntry.ts";
+import SearchIndexEntry from "../../domain/search/SearchIndexEntry.ts";
+import type { TSearchIndexEntry } from "../../domain/search/types.ts";
 
 // Standalone aliases are aliases created from an entity's own properties. eg. `Ennea Fire EX` and `EFEX` are based on the spell's name only.
 // Relative aliases are aliases created from an entity relationship's properties. eg. `Ennea Fire EX disciple` points to `Kurt`,
@@ -19,6 +22,12 @@ function* yieldName(arg: { name: string }) {
 }
 
 export const SEARCH_ALIAS_GENERATORS = {
+    battlePass: {
+        standalone: yieldName,
+        *relative(pass: Pick<IBattlePass, "disciple">) {
+            yield `${pass.disciple.name} Season Pass`;
+        },
+    },
     disciple: {
         standalone: yieldName,
         *relative(
@@ -121,6 +130,7 @@ export const SEARCH_ALIAS_GENERATORS = {
 } as const;
 
 export type TSearchAliasEntities = {
+    readonly battlePass: readonly Pick<IBattlePass, "id" | "kind" | "name" | "disciple">[];
     readonly disciple: readonly (Parameters<(typeof SEARCH_ALIAS_GENERATORS)["disciple"]["relative"]>[0] &
         Pick<IDisciple, "id" | "kind">)[];
     readonly music: readonly (Parameters<(typeof SEARCH_ALIAS_GENERATORS)["music"]["relative"]>[0] &
@@ -136,17 +146,25 @@ export type TSearchAliasEntities = {
 function toSearchIndexEntry<Kind extends string>(
     entity: { readonly id: string; readonly kind: Kind; readonly name: string },
     aliases: Iterable<string>,
-): ISearchIndexEntry & { kind: Kind } {
-    return {
-        id: entity.id,
-        name: entity.name,
-        kind: entity.kind,
-        aliases: [...aliases],
-    };
+) {
+    return new SearchIndexEntry({ id: entity.id, kind: entity.kind, value: entity.name, aliases });
 }
 
 export function generateSearchIndexEntries(entities: TSearchAliasEntities): TSearchIndexEntry[] {
     return [
+        ...entities.battlePass.map(
+            (pass) =>
+                new BattlePassSearchIndexEntry({
+                    id: pass.id,
+                    kind: pass.kind,
+                    value: pass.name,
+                    disciple: pass.disciple,
+                    aliases: [
+                        ...SEARCH_ALIAS_GENERATORS.battlePass.relative(pass),
+                        ...SEARCH_ALIAS_GENERATORS.battlePass.standalone(pass),
+                    ],
+                }),
+        ),
         ...entities.weapon.map((weapon) =>
             toSearchIndexEntry(weapon, [
                 ...SEARCH_ALIAS_GENERATORS.weapon.standalone(weapon),

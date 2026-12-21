@@ -4,6 +4,7 @@ import { afterEach, beforeEach, expect, test } from "vitest";
 import recreateStaticGameDataDb from "../../../../scripts/utils/recreateStaticGameDataDb.ts";
 import { staticGameDataMikroOrmConfig } from "../../../mikro-orm.test.config.ts";
 
+import { BattlePass } from "../../../../src/infrastructure/persistence/mikroOrm/models/game/battlePass.ts";
 import { Color } from "../../../../src/infrastructure/persistence/mikroOrm/models/game/color.ts";
 import { Disciple } from "../../../../src/infrastructure/persistence/mikroOrm/models/game/disciple.ts";
 import { MovementType } from "../../../../src/infrastructure/persistence/mikroOrm/models/game/movementType.ts";
@@ -17,6 +18,7 @@ import { WeaponSkillEffect } from "../../../../src/infrastructure/persistence/mi
 import { WeaponType } from "../../../../src/infrastructure/persistence/mikroOrm/models/game/weaponType.ts";
 import { WeaponTypeWeaponSkill } from "../../../../src/infrastructure/persistence/mikroOrm/models/game/weaponTypeWeaponSkill.ts";
 
+import battlePasses from "../../../../fire-emblem-shadows-data/data/battlePass.json" with { type: "json" };
 import colors from "../../../../fire-emblem-shadows-data/data/color.json" with { type: "json" };
 import disciples from "../../../../fire-emblem-shadows-data/data/disciple.json" with { type: "json" };
 import movementTypes from "../../../../fire-emblem-shadows-data/data/movementType.json" with { type: "json" };
@@ -46,6 +48,7 @@ afterEach(async () => {
 test(`${recreateStaticGameDataDb.name} creates a database with expected count of entities in each table`, async () => {
     const em = orm.em.fork();
     const expectedCounts = {
+        BattlePass: battlePasses.length,
         Color: colors.length,
         Disciple: disciples.length,
         MovementType: movementTypes.length,
@@ -65,6 +68,7 @@ test(`${recreateStaticGameDataDb.name} creates a database with expected count of
     expect(expectedCountsKeys.symmetricDifference(tableEntitiesNames).size).toBe(0);
 
     const counts = {
+        BattlePass: await em.count(BattlePass),
         Color: await em.count(Color),
         Disciple: await em.count(Disciple),
         MovementType: await em.count(MovementType),
