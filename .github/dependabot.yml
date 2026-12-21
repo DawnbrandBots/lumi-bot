@@ -17,7 +17,34 @@ updates:
     cooldown:
       default-days: 3
     allow:
+      - dependency-type: direct
       - dependency-type: all
+        update-types:
+          # Do not consider major version changes for transitive dependencies for creating individual PRs due to some unexpected dependabot behavior.
+          # Dependabot should still update transitive dependencies to new major versions if dependent packages require it, but not in their own PRs.
+          - version-update:semver-minor
+          - version-update:semver-patch
+          # Dependabot used to create minor/patch version update PRs outside of the minor-and-patch group PRs for babel packages.
+          # Dependabot appears to consider the latest eligible registry version a package can be updated to when grouping packages,
+          # but ignoring dependencies' own version requirements.
+          # e.g. In babel's case, babel could theoretically be updated to version 8, but magicast requires 7.x.x.
+          # Dependabot used version 8's existence to determine that it should group babel packages outside of minor-and-patch,
+          # but the created PRs only update to higher minor and patch versions of 7.x.x due to magicast's constraints.
+          # IMO the expect behavior should be that dependabot takes dependencies version requirements into account
+          # when determining which version updates belong in which groups.
+          # The following snippets were pointed to me by Codex:
+          # - https://github.com/dependabot/dependabot-core/blob/f34ccb45913947c899d7bc478b9359c60b2955d8/npm_and_yarn/lib/dependabot/npm_and_yarn/update_checker/latest_version_finder.rb#L103-L120
+          #   in dependabot's repository: Finding the latest registry version of a package.
+          # - https://github.com/dependabot/dependabot-core/blob/main/updater/lib/dependabot/updater/semver_grouping_rules.rb#L42-L67
+          #   in dependabot's repository: Packages are grouped by the latest version they could be updated to.
+          # - https://github.com/dependabot/dependabot-core/blob/main/npm_and_yarn/helpers/lib/yarn/subdependency-updater.ts#L64-L95
+          #   in dependabot's repository: Dependabot determines the actual version to update a package to by looking at a fresh yarn.lock copy after install.
+          # - https://github.com/DawnbrandBots/lumi-bot/actions/runs/50622372258/job/156202674934
+          #   in lumi-bot's repository: an example of dependabot's logs when it's about to create PRs.
+          #   Look for "Checking if @babel/parser 7.29.19 needs updating" in the raw logs.
+          #   A few lines after, it determines "Latest version is 8.1.8".
+          #   Yet it ultimately determines "Updating @babel/parser from 7.29.19 to 7.29.21".
+
     groups:
       # Minor and patch updates are grouped together,
       # each major update gets its own PR.
