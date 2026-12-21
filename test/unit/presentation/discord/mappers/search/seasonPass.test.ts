@@ -8,7 +8,7 @@ export const cases = [
         input: {
             kind: "seasonPass",
             id: "IKE",
-            name: "Radiant Merc Season Pass",
+            name: "Radiant Merc",
             disciple: { id: "IKE", name: "Ike", epithet: "Radiant Merc" },
             startDate: "2025-12-27",
             durationDays: 31,
@@ -19,6 +19,15 @@ export const cases = [
                 {
                     type: ComponentType.TextDisplay,
                     content: "### [Radiant Merc Season Pass](https://shadows.nintendo.com/en-US/topics/151/index.html)",
+                },
+                {
+                    type: ComponentType.MediaGallery,
+                    items: [
+                        {
+                            media: { url: "https://cdn.fireemblemwiki.org/4/4a/FESH_season_pass_radiant_merc.jpg" },
+                            description: "Promotional banner for the Radiant Merc Season Pass",
+                        },
+                    ],
                 },
                 {
                     type: ComponentType.TextDisplay,

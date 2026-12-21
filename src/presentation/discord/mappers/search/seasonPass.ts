@@ -1,5 +1,6 @@
-import { bold, heading, HeadingLevel, ComponentType, hyperlink, time, TimestampStyles } from "discord.js";
+import { bold, ComponentType, heading, HeadingLevel, hyperlink, time, TimestampStyles } from "discord.js";
 import { DAILY_RESET_HOUR_UTC } from "../../../../domain/game/constants.ts";
+import fireEmblemWikiSeasonPassBannerUrl from "../../../../utils/fireEmblemWikiSeasonPassBannerUrl.ts";
 import shadowsTopicUrl from "../../../../utils/shadowsTopicUrl.ts";
 import type { ISearchMapper } from "../search.ts";
 
@@ -17,9 +18,21 @@ const seasonPass: ISearchMapper<"seasonPass"> = (pass) => {
         `${bold("Featured disciple")}: ${pass.disciple.name}`,
     ].join("\n");
     const url = shadowsTopicUrl({ locale: "en-US", topicId: pass.shadowsWebsiteTopicId });
+    const title = `${pass.name} Season Pass`;
     return {
         reply: [
-            { type: ComponentType.TextDisplay, content: heading(hyperlink(pass.name, url), HeadingLevel.Three) },
+            { type: ComponentType.TextDisplay, content: heading(hyperlink(title, url), HeadingLevel.Three) },
+            {
+                type: ComponentType.MediaGallery,
+                items: [
+                    {
+                        media: {
+                            url: fireEmblemWikiSeasonPassBannerUrl(pass.name),
+                        },
+                        description: `Promotional banner for the ${title}`,
+                    },
+                ],
+            },
             { type: ComponentType.TextDisplay, content: description },
         ],
     };
