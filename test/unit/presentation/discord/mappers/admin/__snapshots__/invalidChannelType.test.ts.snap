@@ -1,0 +1,17 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`maps an invalid channel type 1`] = `
+{
+  "content": "-# Everyone point and laugh at <@1454944471358898209>! <:emoji:1474191899781758976>",
+  "embeds": [
+    {
+      "color": 10038562,
+      "description": "Only guild text channels can be used as the LFG public channel.",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "ERROR",
+}
+`;

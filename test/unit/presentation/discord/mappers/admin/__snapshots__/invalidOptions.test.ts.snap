@@ -1,0 +1,17 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`maps invalid options 1`] = `
+{
+  "content": "-# Everyone point and laugh at <@1454944471358898209>! <:emoji:1474191899781758976>",
+  "embeds": [
+    {
+      "color": 10038562,
+      "description": "Invalid options",
+    },
+  ],
+  "flags": [
+    64,
+  ],
+  "kind": "ERROR",
+}
+`;

@@ -17,7 +17,7 @@ type THandlers = {
     [Kind in EAdminCommandResultKind]: (commandResult: TAdminCommandResult<Kind>) => InteractionReplyOptions;
 };
 
-const HANDLERS: THandlers = {
+export const HANDLERS: THandlers = {
     [EAdminCommandResultKind.APPLICATION_RESULT]: (commandResult) => applicationResult(commandResult.result),
     [EAdminCommandResultKind.CHANNEL_HELP]: channelHelp,
     [EAdminCommandResultKind.ROLE_HELP]: roleHelp,
