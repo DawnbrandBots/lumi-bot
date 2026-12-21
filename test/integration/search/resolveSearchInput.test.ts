@@ -56,7 +56,8 @@ describe(resolveSearchInput.name, () => {
         const missingSearchItem: TSearchIndexEntry = {
             id: "MISSING_ID",
             kind: "weapon",
-            name: "Missing Weapon",
+            displayName: "Missing Weapon",
+            value: "Missing Weapon",
             aliases: ["Missing Weapon"],
         };
         const mockedSearchEngine: ISearchEngine<TSearchIndexEntry> = {

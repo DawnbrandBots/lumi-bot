@@ -18,7 +18,8 @@ export const MUSIC_SEARCH_SUCCESS_VALUE = {
     searchItem: {
         id: MUSIC.id,
         kind: "music",
-        name: MUSIC.name,
+        displayName: MUSIC.name,
+        value: MUSIC.name,
         aliases: [MUSIC.name],
     },
 } satisfies TSearchSuccessValue<"music">;

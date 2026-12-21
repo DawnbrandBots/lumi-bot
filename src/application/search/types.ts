@@ -29,13 +29,11 @@ export type TSearchSuccessValue<Kind extends TSearchKind> = {
     readonly searchItem: TSearchIndexEntry<Kind>;
 };
 
-type TSearchSuccess<Kind extends TSearchKind = TSearchKind> = {
-    readonly kind: ESearchResultKind.SUCCESS;
-    readonly value: TSearchSuccessValue<Kind>;
-};
-
 export type TSearchResult<Kind extends TSearchKind = TSearchKind> =
-    | TSearchSuccess<Kind>
+    | {
+          readonly kind: ESearchResultKind.SUCCESS;
+          readonly value: TSearchSuccessValue<Kind>;
+      }
     | { readonly kind: ESearchResultKind.INPUT_TOO_LONG }
     | { readonly kind: ESearchResultKind.NO_RESULT }
     | {

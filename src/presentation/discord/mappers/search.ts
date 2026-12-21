@@ -8,6 +8,7 @@ import { createErrorMessage, createNegativeMessage, createPositiveMessage } from
 import type { ISingleEmbedMessageOptions } from "../message.types.ts";
 import mapDiscipleToMessage from "./search/disciple.ts";
 import mapMusicToMessage from "./search/music.ts";
+import seasonPass from "./search/seasonPass.ts";
 import mapSpellToMessage from "./search/spell.ts";
 import mapWeaponToMessage from "./search/weapon.ts";
 import mapWeaponSkillToMessage from "./search/weaponSkill.ts";
@@ -17,6 +18,7 @@ type ISearchMapper<Kind extends TSearchKind> = (entity: TSearchEntity<Kind>) => 
 type ISearchMappers = { [Kind in TSearchKind]: ISearchMapper<Kind> };
 
 const SEARCH_MAPPERS: ISearchMappers = {
+    seasonPass: seasonPass,
     disciple: mapDiscipleToMessage,
     weapon: mapWeaponToMessage,
     weaponSkill: mapWeaponSkillToMessage,

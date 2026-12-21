@@ -3,9 +3,11 @@ import type { Paths, PickDeep } from "type-fest";
 import type { MaybePromise } from "../../../../utils/types.ts";
 import type { TCommandArgs } from "../types.ts";
 
+type TSearchCommandOutcome = Awaited<ReturnType<TCommandArgs["useCases"]["search"]["resolveSearchInput"]>>;
+
 type TSearchCommandArgs = TCommandArgs;
 
 export type TSearchCommandBase<ArgPaths extends Paths<TSearchCommandArgs>> = (
     arg: PickDeep<TSearchCommandArgs, ArgPaths>,
     interaction: ChatInputCommandInteraction<CacheType>,
-) => MaybePromise<void>;
+) => MaybePromise<TSearchCommandOutcome>;

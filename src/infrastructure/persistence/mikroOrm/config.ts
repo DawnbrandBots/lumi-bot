@@ -3,6 +3,7 @@ import { defineConfig } from "@mikro-orm/sqlite";
 import path from "node:path";
 import { GuildConfig } from "./models/admin/config.ts";
 import { GuildConfigLfgRole } from "./models/admin/configLfgRole.ts";
+import { SeasonPass } from "./models/game/seasonPass.ts";
 import { CancelEffect } from "./models/game/cancelEffect.ts";
 import { Color } from "./models/game/color.ts";
 import { DamageEffect } from "./models/game/damageEffect.ts";
@@ -58,6 +59,7 @@ if (!LUMI_STATE_DB_DIR || !LUMI_STATIC_DB_DIR || !LUMI_STATE_DB_NAME || !LUMI_GA
 
 /** Game data entities. Not managed by migrations. Rather, their dedicated DB is recreated during deployment. */
 export const GAME_DATA_ENTITIES = [
+    SeasonPass,
     SpellEffect,
     WeaponSkill,
     WeaponSkillEffect,
