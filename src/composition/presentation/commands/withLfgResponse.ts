@@ -29,11 +29,7 @@ export default function withLfgResponse<Dependencies>(
                     channelId: configResult.value?.lfgChannel,
                     result,
                 });
-                await lfgResponder({
-                    guildConfig: configResult.value,
-                    interaction: guildInteraction,
-                    result,
-                });
+                return [lfgResponder({ guildConfig: configResult.value, interaction: guildInteraction, result })];
             },
         });
 }

@@ -1,4 +1,3 @@
-import { MessageFlags } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import type { TLfgUseCases } from "../../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
@@ -20,17 +19,12 @@ describe("/lfg-manage ping-room", () => {
         const pingRoom = vi.fn<TLfgUseCases["pingRoom"]>().mockResolvedValue({
             kind: ELfgResultKind.LFG_CHANNEL_NOT_SET,
         });
-        const { interaction, reply, send } = getInteractionFixture();
-        await COMMANDS["lfg-manage"]["ping-room"](
+        const { interaction, send } = getInteractionFixture();
+        const replies = await COMMANDS["lfg-manage"]["ping-room"](
             { useCases: { admin: { getGuildConfig }, lfg: { pingRoom } } },
             interaction,
         );
-        expect(reply).toHaveBeenCalledWith(
-            expect.objectContaining({
-                flags: [MessageFlags.Ephemeral],
-                embeds: [expect.objectContaining({ description: "No LFG channel configured in this server." })],
-            }),
-        );
+        expect(replies).toMatchSnapshot();
         expect(send).not.toHaveBeenCalled();
     });
 
@@ -42,19 +36,12 @@ describe("/lfg-manage ping-room", () => {
                 room: { id: ROOM_ID, code: ROOM_CODE, ownerId: ADMIN_ID, playerIds: [ADMIN_ID, "other-player"] },
             },
         });
-        const { interaction, reply, send } = getInteractionFixture({ channelId });
-        await COMMANDS["lfg-manage"]["ping-room"](
+        const { interaction, send } = getInteractionFixture({ channelId });
+        const replies = await COMMANDS["lfg-manage"]["ping-room"](
             { useCases: { admin: { getGuildConfig }, lfg: { pingRoom } } },
             interaction,
         );
-        const destination = channelId === PUBLIC_CHANNEL_ID ? reply : send;
-        expect(destination).toHaveBeenCalledWith(
-            expect.objectContaining({
-                // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-                content: expect.stringContaining("<@other-player>"),
-                allowedMentions: { parse: [], users: [ADMIN_ID, "other-player"] },
-            }),
-        );
+        expect({ replies, announcements: send.mock.calls }).toMatchSnapshot();
         expect(pingRoom).toHaveBeenCalledWith({
             guildId: GUILD_ID,
             code: ROOM_CODE,

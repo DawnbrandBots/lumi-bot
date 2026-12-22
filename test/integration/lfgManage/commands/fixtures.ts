@@ -1,4 +1,4 @@
-import { ChannelType, type ChatInputCommandInteraction, type InteractionResponse } from "discord.js";
+import { ChannelType, type ChatInputCommandInteraction } from "discord.js";
 import { vi } from "vitest";
 import { EAdminResultKind } from "../../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../../src/application/admin/useCases.types.ts";
@@ -36,8 +36,6 @@ export const PUBLIC_CHANNEL_ID = "public-channel";
 
 export const OTHER_CHANNEL_ID = "other-channel";
 
-const REPLY = {} as InteractionResponse<boolean>;
-
 export function getInteractionFixture({
     channelId = OTHER_CHANNEL_ID,
     guildId = GUILD_ID,
@@ -48,7 +46,6 @@ export function getInteractionFixture({
     readonly send?: ReturnType<typeof vi.fn>;
 } = {}) {
     const channelFetch = vi.fn().mockResolvedValue({ type: ChannelType.GuildText, send });
-    const reply = vi.fn().mockResolvedValue(REPLY);
     const interaction = {
         commandName: "lfg-manage",
         guildId,
@@ -70,10 +67,9 @@ export function getInteractionFixture({
                 return id ? { id } : null;
             }),
         },
-        reply,
     } as unknown as ChatInputCommandInteraction;
 
-    return { channelFetch, interaction, reply, send };
+    return { channelFetch, interaction, send };
 }
 
 export function getGuildConfigMock(channel: string | null = null) {

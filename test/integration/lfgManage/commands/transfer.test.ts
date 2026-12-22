@@ -1,21 +1,12 @@
-import { MessageFlags, userMention } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import type { TLfgUseCases } from "../../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
-import {
-    GUILD_ID,
-    ADMIN_ID,
-    PLAYER_ID,
-    ROOM_CODE,
-    ROOM_ID,
-    getInteractionFixture,
-    getGuildConfigMock,
-} from "./fixtures.ts";
+import { GUILD_ID, PLAYER_ID, ROOM_CODE, ROOM_ID, getInteractionFixture, getGuildConfigMock } from "./fixtures.ts";
 
 describe("/lfg-manage transfer", () => {
     test("handles transfer", async () => {
-        const { interaction, reply } = getInteractionFixture();
+        const { interaction } = getInteractionFixture();
         const getGuildConfig = getGuildConfigMock();
 
         const transferRoomToPlayer = vi.fn<TLfgUseCases["transferRoomToPlayer"]>().mockResolvedValue({
@@ -26,7 +17,7 @@ describe("/lfg-manage transfer", () => {
                 room: { id: ROOM_ID, code: ROOM_CODE, ownerId: PLAYER_ID, playerIds: [PLAYER_ID] },
             },
         });
-        await COMMANDS["lfg-manage"]["transfer"](
+        const replies = await COMMANDS["lfg-manage"]["transfer"](
             { useCases: { admin: { getGuildConfig }, lfg: { transferRoomToPlayer } } },
             interaction,
         );
@@ -35,16 +26,6 @@ describe("/lfg-manage transfer", () => {
             code: ROOM_CODE,
             target: { id: PLAYER_ID },
         });
-        expect(reply).toHaveBeenCalledWith(
-            expect.objectContaining({
-                flags: [MessageFlags.Ephemeral],
-                embeds: [
-                    expect.objectContaining({
-                        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-                        description: expect.stringContaining(userMention(ADMIN_ID)),
-                    }),
-                ],
-            }),
-        );
+        expect(replies).toMatchSnapshot();
     });
 });

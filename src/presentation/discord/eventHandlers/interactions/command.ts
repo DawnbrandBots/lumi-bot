@@ -17,5 +17,9 @@ export async function handleCommandInteraction(arg: {
         return;
     }
 
-    await run(arg.interaction);
+    const [reply, ...followUps] = await run(arg.interaction);
+    await arg.interaction.reply(reply);
+    for (const followUp of followUps) {
+        await arg.interaction.followUp(followUp);
+    }
 }

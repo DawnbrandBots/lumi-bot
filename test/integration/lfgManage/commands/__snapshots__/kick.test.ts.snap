@@ -1,0 +1,35 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`/lfg-manage kick > handles kick 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 5763719,
+        "description": "<@admin> kicked <@player> from \`room\`. Room deleted.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;
+
+exports[`/lfg-manage kick > reports when the player selected for kick has no room 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 15548997,
+        "description": "<@player> is not in a room.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "NEGATIVE",
+  },
+]
+`;

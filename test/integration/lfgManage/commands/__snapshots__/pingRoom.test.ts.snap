@@ -1,0 +1,71 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`/lfg-manage ping-room > does not ping when the LFG channel is not configured 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 15548997,
+        "description": "No LFG channel configured in this server.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "NEGATIVE",
+  },
+]
+`;
+
+exports[`/lfg-manage ping-room > pings room players from other-channel 1`] = `
+{
+  "announcements": [
+    [
+      {
+        "allowedMentions": {
+          "parse": [],
+          "users": [
+            "admin",
+            "other-player",
+          ],
+        },
+        "content": "<@admin> pinged room \`room\`: <@admin> <@other-player>.",
+        "kind": "POSITIVE",
+      },
+    ],
+  ],
+  "replies": [
+    {
+      "embeds": [
+        {
+          "color": 5763719,
+          "description": "Pinged \`room\` players.",
+        },
+      ],
+      "flags": [
+        64,
+      ],
+      "kind": "POSITIVE",
+    },
+  ],
+}
+`;
+
+exports[`/lfg-manage ping-room > pings room players from public-channel 1`] = `
+{
+  "announcements": [],
+  "replies": [
+    {
+      "allowedMentions": {
+        "parse": [],
+        "users": [
+          "admin",
+          "other-player",
+        ],
+      },
+      "content": "<@admin> pinged room \`room\`: <@admin> <@other-player>.",
+      "kind": "POSITIVE",
+    },
+  ],
+}
+`;

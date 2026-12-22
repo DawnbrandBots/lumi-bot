@@ -1,0 +1,244 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`/lfg ping > lfg ping replies ephemerally and records the timestamp when sending fails > announcements 1`] = `
+[
+  [
+    {
+      "allowedMentions": {
+        "roles": [
+          "role-1",
+        ],
+        "users": [
+          "user-1",
+        ],
+      },
+      "content": "<@&role-1> people, <@user-1> is looking for a room!",
+      "kind": "POSITIVE",
+    },
+  ],
+]
+`;
+
+exports[`/lfg ping > lfg ping replies ephemerally and records the timestamp when sending fails 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 5763719,
+        "description": "<@&role-1> pinged in <#public-channel>.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;
+
+exports[`/lfg ping > lfg ping replies ephemerally and records the timestamp when sending succeeds > announcements 1`] = `
+[
+  [
+    {
+      "allowedMentions": {
+        "roles": [
+          "role-1",
+        ],
+        "users": [
+          "user-1",
+        ],
+      },
+      "content": "<@&role-1> people, <@user-1> is looking for a room!",
+      "kind": "POSITIVE",
+    },
+  ],
+]
+`;
+
+exports[`/lfg ping > lfg ping replies ephemerally and records the timestamp when sending succeeds 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 5763719,
+        "description": "<@&role-1> pinged in <#public-channel>.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;
+
+exports[`/lfg ping > lfg ping replies ephemerally when no LFG channel is configured 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 15548997,
+        "description": "LFG channel does not exist.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "NEGATIVE",
+  },
+]
+`;
+
+exports[`/lfg ping > lfg ping replies ephemerally when the configured LFG channel no longer exists 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 15548997,
+        "description": "LFG channel does not exist.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "NEGATIVE",
+  },
+]
+`;
+
+exports[`/lfg ping > lfg ping replies ephemerally when the configured role no longer exists 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 15548997,
+        "description": "Role to ping appears to no longer exist.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "NEGATIVE",
+  },
+]
+`;
+
+exports[`/lfg ping > lfg ping replies ephemerally when the requested role is everyone 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 15548997,
+        "description": "\`@everyone\` cannot be pinged by LFG.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "NEGATIVE",
+  },
+]
+`;
+
+exports[`/lfg ping > lfg ping replies ephemerally when the requested role is not configured 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 15548997,
+        "description": "This role is not configured for LFG pings.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "NEGATIVE",
+  },
+]
+`;
+
+exports[`/lfg ping > lfg ping replies publicly in the LFG channel and records the timestamp 1`] = `
+[
+  {
+    "allowedMentions": {
+      "roles": [
+        "role-1",
+      ],
+      "users": [
+        "user-1",
+      ],
+    },
+    "content": "<@&role-1> people, <@user-1> is looking for a room!",
+    "kind": "POSITIVE",
+  },
+]
+`;
+
+exports[`/lfg ping > lfg ping respects the per-guild cooldown 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 15548997,
+        "description": "<@&role-1> can be pinged again on <t:1781613000>.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "NEGATIVE",
+  },
+]
+`;
+
+exports[`/lfg ping > lfg ping treats zero cooldown minutes as no cooldown 1`] = `
+{
+  "announcements": [
+    [
+      {
+        "allowedMentions": {
+          "roles": [
+            "role-1",
+          ],
+          "users": [
+            "user-1",
+          ],
+        },
+        "content": "<@&role-1> people, <@user-1> is looking for a room!",
+        "kind": "POSITIVE",
+      },
+    ],
+  ],
+  "replies": [
+    {
+      "embeds": [
+        {
+          "color": 5763719,
+          "description": "<@&role-1> pinged in <#public-channel>.",
+        },
+      ],
+      "flags": [
+        64,
+      ],
+      "kind": "POSITIVE",
+    },
+  ],
+}
+`;
+
+exports[`/lfg ping > lfg ping uses configured cooldown minutes 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 15548997,
+        "description": "<@&role-1> can be pinged again on <t:1781612040>.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "NEGATIVE",
+  },
+]
+`;

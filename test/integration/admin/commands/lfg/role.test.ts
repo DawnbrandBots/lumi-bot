@@ -1,4 +1,3 @@
-import { MessageFlags } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../../../src/application/admin/useCases.types.ts";
@@ -13,27 +12,17 @@ describe("/admin lfg role", () => {
             kind: EAdminResultKind.LFG_ROLE_ADDED,
             value: { role: ROLE_ID },
         });
-        const { interaction, reply } = getInteractionFixture({
+        const { interaction } = getInteractionFixture({
             action: "add",
             role: { id: ROLE_ID },
         });
 
-        await COMMANDS.admin.lfg.role(
+        const replies = await COMMANDS.admin.lfg.role(
             { useCases: { admin: { addLfgRole, getGuildConfig: vi.fn(), removeLfgRole: vi.fn() } } },
             interaction,
         );
 
         expect(addLfgRole).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
-        expect(reply).toHaveBeenCalledWith(
-            expect.objectContaining({
-                flags: [MessageFlags.Ephemeral],
-                embeds: [
-                    expect.objectContaining({
-                        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-                        description: expect.stringContaining(ROLE_ID),
-                    }),
-                ],
-            }),
-        );
+        expect(replies).toMatchSnapshot();
     });
 });

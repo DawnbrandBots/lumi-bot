@@ -1,0 +1,170 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`/lfg create > does not mirror error responses 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 15548997,
+        "description": "Room codes must be between 1 and 8 characters.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "NEGATIVE",
+  },
+]
+`;
+
+exports[`/lfg create > does not mirror negative responses 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 15548997,
+        "description": "Room codes must be between 1 and 8 characters.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "NEGATIVE",
+  },
+]
+`;
+
+exports[`/lfg create > replies ephemerally and sends a public copy outside configured channel > announcements 1`] = `
+[
+  [
+    {
+      "components": [
+        {
+          "accent_color": 5763719,
+          "components": [
+            {
+              "accessory": {
+                "custom_id": "lfg:join:room-id",
+                "label": "Join",
+                "style": 1,
+                "type": 2,
+              },
+              "components": [
+                {
+                  "content": "<@user-1> created room \`room\`.",
+                  "type": 10,
+                },
+              ],
+              "type": 9,
+            },
+          ],
+          "type": 17,
+        },
+      ],
+      "flags": [
+        32768,
+      ],
+      "kind": "POSITIVE",
+    },
+  ],
+]
+`;
+
+exports[`/lfg create > replies ephemerally and sends a public copy outside configured channel 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 5763719,
+        "description": "<@user-1> created room \`room\`.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;
+
+exports[`/lfg create > replies ephemerally to a non-positive result in the configured channel 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 15548997,
+        "description": "Room codes must be between 1 and 8 characters.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "NEGATIVE",
+  },
+]
+`;
+
+exports[`/lfg create > replies ephemerally when no channel is configured 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 5763719,
+        "description": "<@user-1> created room \`room\`.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;
+
+exports[`/lfg create > replies publicly in the configured channel 1`] = `
+[
+  {
+    "components": [
+      {
+        "accent_color": 5763719,
+        "components": [
+          {
+            "accessory": {
+              "custom_id": "lfg:join:room-id",
+              "label": "Join",
+              "style": 1,
+              "type": 2,
+            },
+            "components": [
+              {
+                "content": "<@user-1> created room \`room\`.",
+                "type": 10,
+              },
+            ],
+            "type": 9,
+          },
+        ],
+        "type": 17,
+      },
+    ],
+    "flags": [
+      32768,
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;
+
+exports[`/lfg create > replies publicly when requested 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 5763719,
+        "description": "<@user-1> created room \`room\`.",
+      },
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;

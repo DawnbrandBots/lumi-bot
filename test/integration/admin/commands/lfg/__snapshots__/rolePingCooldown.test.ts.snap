@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`/admin lfg role-ping-cooldown > handles lfg role ping cooldown 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 5763719,
+        "description": "LFG pingable roles can be pinged every 45 minutes.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;

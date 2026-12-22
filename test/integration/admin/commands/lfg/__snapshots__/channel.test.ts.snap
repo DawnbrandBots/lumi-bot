@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`/admin lfg channel > handles lfg channel 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 5763719,
+        "description": "LFG messages will be posted in <#channel-1>.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;

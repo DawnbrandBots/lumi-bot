@@ -1,0 +1,35 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`/lfg-manage disband > does not publish negative results 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 15548997,
+        "description": "Room \`room\` does not exist.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "NEGATIVE",
+  },
+]
+`;
+
+exports[`/lfg-manage disband > handles disband 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 5763719,
+        "description": "<@admin> disbanded \`room\`.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;
