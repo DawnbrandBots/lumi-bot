@@ -1,11 +1,9 @@
-import { MessageFlags, userMention } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import type { TLfgUseCases } from "../../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
 import {
     GUILD_ID,
-    ADMIN_ID,
     PLAYER_ID,
     ROOM_CODE,
     PUBLIC_CHANNEL_ID,
@@ -27,17 +25,7 @@ describe("/lfg-manage disband", () => {
             interaction,
         );
         expect(disbandRoom).toHaveBeenCalledWith({ guildId: GUILD_ID, code: ROOM_CODE });
-        expect(replies).toEqual([
-            expect.objectContaining({
-                flags: [MessageFlags.Ephemeral],
-                embeds: [
-                    expect.objectContaining({
-                        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-                        description: expect.stringContaining(userMention(ADMIN_ID)),
-                    }),
-                ],
-            }),
-        ]);
+        expect(replies).toMatchSnapshot();
     });
 
     test("does not publish negative results", async () => {
@@ -52,7 +40,7 @@ describe("/lfg-manage disband", () => {
             interaction,
         );
 
-        expect(replies).toEqual([expect.objectContaining({ flags: [MessageFlags.Ephemeral] })]);
+        expect(replies).toMatchSnapshot();
         expect(channelFetch).not.toHaveBeenCalled();
     });
 });

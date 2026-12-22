@@ -1,0 +1,46 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`/admin lfg show > handles lfg show 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 12745742,
+        "fields": [
+          {
+            "name": "Channel",
+            "value": "No channel set",
+          },
+          {
+            "name": "Roles",
+            "value": "No pingable role set",
+          },
+          {
+            "name": "Role ping cooldown",
+            "value": "Not configured",
+          },
+        ],
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "NEUTRAL",
+  },
+]
+`;
+
+exports[`/admin lfg show > rejects non-guild interactions 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 15548997,
+        "description": "\`/admin\` is only available in servers.",
+      },
+    ],
+    "flags": 64,
+    "kind": "NEGATIVE",
+  },
+]
+`;

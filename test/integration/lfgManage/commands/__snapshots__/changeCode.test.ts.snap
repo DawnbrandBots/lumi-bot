@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`/lfg-manage change-code > handles change-code 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 5763719,
+        "description": "<@admin> changed room \`room\`'s code to \`new-room\`.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;

@@ -1,4 +1,4 @@
-import { ChannelType, MessageFlags } from "discord.js";
+import { ChannelType } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../../../src/application/admin/useCases.types.ts";
@@ -24,16 +24,6 @@ describe("/admin lfg channel", () => {
         );
 
         expect(setLfgChannel).toHaveBeenCalledWith({ guildId: GUILD_ID, channelId: CHANNEL_ID });
-        expect(replies).toEqual([
-            expect.objectContaining({
-                flags: [MessageFlags.Ephemeral],
-                embeds: [
-                    expect.objectContaining({
-                        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-                        description: expect.stringContaining(CHANNEL_ID),
-                    }),
-                ],
-            }),
-        ]);
+        expect(replies).toMatchSnapshot();
     });
 });

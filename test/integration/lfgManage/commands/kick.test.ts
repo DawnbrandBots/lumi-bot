@@ -1,4 +1,4 @@
-import { MessageFlags, userMention } from "discord.js";
+import { ApplicationCommandOptionType } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import type { TLfgUseCases } from "../../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
@@ -10,22 +10,21 @@ import {
     LFG_PLAYER_OPTION_NAME,
 } from "../../../../src/presentation/discord/commands/lfg/constants.ts";
 import { LFG_MANAGE_KICK_SUBCOMMAND_NAME } from "../../../../src/presentation/discord/commands/lfgManage/constants.ts";
-import {
-    GUILD_ID,
-    ADMIN_ID,
-    PLAYER_ID,
-    ROOM_CODE,
-    ROOM_ID,
-    getInteractionFixture,
-    getGuildConfigMock,
-} from "./fixtures.ts";
+import { GUILD_ID, PLAYER_ID, ROOM_CODE, ROOM_ID, getInteractionFixture, getGuildConfigMock } from "./fixtures.ts";
 
 describe("/lfg-manage kick", () => {
     test("registers kick with only a player option", () => {
         const kick = lfgManageCommandCommandRegistrationData.options.find(
             (option) => option.name === LFG_MANAGE_KICK_SUBCOMMAND_NAME,
         );
-        expect(kick?.options.map((option) => option.name)).toEqual([LFG_PLAYER_OPTION_NAME]);
+        expect(kick?.options).toStrictEqual([
+            {
+                type: ApplicationCommandOptionType.User,
+                name: LFG_PLAYER_OPTION_NAME,
+                description: "Player to kick.",
+                required: true,
+            },
+        ]);
     });
 
     test("reports when the player selected for kick has no room", async () => {
@@ -41,12 +40,7 @@ describe("/lfg-manage kick", () => {
         );
 
         expect(interaction.options.getString).not.toHaveBeenCalledWith(LFG_CODE_OPTION_NAME, true);
-        expect(replies).toEqual([
-            expect.objectContaining({
-                flags: [MessageFlags.Ephemeral],
-                embeds: [expect.objectContaining({ description: `${userMention(PLAYER_ID)} is not in a room.` })],
-            }),
-        ]);
+        expect(replies).toMatchSnapshot();
     });
 
     test("handles kick", async () => {
@@ -70,16 +64,6 @@ describe("/lfg-manage kick", () => {
             guildId: GUILD_ID,
             target: { id: PLAYER_ID },
         });
-        expect(replies).toEqual([
-            expect.objectContaining({
-                flags: [MessageFlags.Ephemeral],
-                embeds: [
-                    expect.objectContaining({
-                        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-                        description: expect.stringContaining(userMention(ADMIN_ID)),
-                    }),
-                ],
-            }),
-        ]);
+        expect(replies).toMatchSnapshot();
     });
 });

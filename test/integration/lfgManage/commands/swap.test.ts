@@ -1,16 +1,8 @@
-import { MessageFlags } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import type { TLfgUseCases } from "../../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
-import {
-    GUILD_ID,
-    ADMIN_ID,
-    PLAYER_ID,
-    OTHER_PLAYER_ID,
-    getInteractionFixture,
-    getGuildConfigMock,
-} from "./fixtures.ts";
+import { GUILD_ID, PLAYER_ID, OTHER_PLAYER_ID, getInteractionFixture, getGuildConfigMock } from "./fixtures.ts";
 
 describe("/lfg-manage swap", () => {
     test.each([
@@ -18,7 +10,6 @@ describe("/lfg-manage swap", () => {
             firstRoomCode: "first",
             secondRoomCode: "second",
             ownershipTransfers: [],
-            expected: `<@${ADMIN_ID}> swapped <@${PLAYER_ID}> and <@${OTHER_PLAYER_ID}>:\n- <@${PLAYER_ID}> was moved to \`second\`.\n- <@${OTHER_PLAYER_ID}> was moved to \`first\`.`,
         },
         {
             firstRoomCode: "first",
@@ -27,27 +18,23 @@ describe("/lfg-manage swap", () => {
                 { roomCode: "first", newOwnerId: OTHER_PLAYER_ID },
                 { roomCode: "second", newOwnerId: PLAYER_ID },
             ],
-            expected: `<@${ADMIN_ID}> swapped <@${PLAYER_ID}> and <@${OTHER_PLAYER_ID}>:\n- <@${PLAYER_ID}> was moved to \`second\`.\n- <@${OTHER_PLAYER_ID}> was moved to \`first\`.\n\nOwnership transfers:\n- <@${OTHER_PLAYER_ID}> now owns \`first\`.\n- <@${PLAYER_ID}> now owns \`second\`.`,
         },
         {
             firstRoomCode: "first",
             secondRoomCode: "second",
             ownershipTransfers: [{ roomCode: "first", newOwnerId: "existing-player" }],
-            expected: `<@${ADMIN_ID}> swapped <@${PLAYER_ID}> and <@${OTHER_PLAYER_ID}>:\n- <@${PLAYER_ID}> was moved to \`second\`.\n- <@${OTHER_PLAYER_ID}> was moved to \`first\`.\n\nOwnership transfers:\n- <@existing-player> now owns \`first\`.`,
         },
         {
             firstRoomCode: "first",
             secondRoomCode: undefined,
             ownershipTransfers: [{ roomCode: "first", newOwnerId: OTHER_PLAYER_ID }],
-            expected: `<@${ADMIN_ID}> swapped <@${PLAYER_ID}> and <@${OTHER_PLAYER_ID}>:\n- <@${PLAYER_ID}> was removed from \`first\`.\n- <@${OTHER_PLAYER_ID}> was moved to \`first\`.\n\nOwnership transfers:\n- <@${OTHER_PLAYER_ID}> now owns \`first\`.`,
         },
         {
             firstRoomCode: undefined,
             secondRoomCode: "second",
             ownershipTransfers: [{ roomCode: "second", newOwnerId: PLAYER_ID }],
-            expected: `<@${ADMIN_ID}> swapped <@${PLAYER_ID}> and <@${OTHER_PLAYER_ID}>:\n- <@${PLAYER_ID}> was moved to \`second\`.\n- <@${OTHER_PLAYER_ID}> was removed from \`second\`.\n\nOwnership transfers:\n- <@${PLAYER_ID}> now owns \`second\`.`,
         },
-    ])("formats the swap result", async ({ expected, ...swapResult }) => {
+    ])("formats the swap result", async (swapResult) => {
         const swapPlayers = vi.fn<TLfgUseCases["swapPlayers"]>().mockResolvedValue({
             kind: ELfgResultKind.PLAYERS_SWAPPED,
             value: { firstUserId: PLAYER_ID, secondUserId: OTHER_PLAYER_ID, ...swapResult },
@@ -64,28 +51,20 @@ describe("/lfg-manage swap", () => {
             firstUser: { id: PLAYER_ID },
             secondUser: { id: OTHER_PLAYER_ID },
         });
-        expect(replies).toEqual([
-            expect.objectContaining({
-                flags: [MessageFlags.Ephemeral],
-                embeds: [expect.objectContaining({ description: expected })],
-            }),
-        ]);
+        expect(replies).toMatchSnapshot();
     });
 
     test.each([
         {
             kind: ELfgResultKind.ATTEMPTED_TO_SWAP_THE_SAME_PLAYER,
-            expected: "Choose two different players.",
         },
         {
             kind: ELfgResultKind.CANNOT_SWAP_TWO_PLAYERS_NOT_IN_A_ROOM,
-            expected: "Neither player is in a room.",
         },
         {
             kind: ELfgResultKind.CANNOT_SWAP_PLAYERS_IN_SAME_ROOM,
-            expected: "Both players are already in the same room.",
         },
-    ] as const)("returns the $kind rejection message", async ({ kind, expected }) => {
+    ] as const)("returns the $kind rejection message", async ({ kind }) => {
         const swapPlayers = vi.fn<TLfgUseCases["swapPlayers"]>().mockResolvedValue({ kind });
         const { interaction } = getInteractionFixture();
 
@@ -94,11 +73,6 @@ describe("/lfg-manage swap", () => {
             interaction,
         );
 
-        expect(replies).toEqual([
-            expect.objectContaining({
-                flags: [MessageFlags.Ephemeral],
-                embeds: [expect.objectContaining({ description: expected })],
-            }),
-        ]);
+        expect(replies).toMatchSnapshot();
     });
 });

@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`/admin lfg role > handles lfg role 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 5763719,
+        "description": "<@&role-1> can now be pinged by \`lfg ping\`.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;

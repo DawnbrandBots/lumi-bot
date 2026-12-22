@@ -1,4 +1,3 @@
-import { MessageFlags } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../../../src/application/admin/useCases.types.ts";
@@ -24,16 +23,6 @@ describe("/admin lfg role", () => {
         );
 
         expect(addLfgRole).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
-        expect(replies).toEqual([
-            expect.objectContaining({
-                flags: [MessageFlags.Ephemeral],
-                embeds: [
-                    expect.objectContaining({
-                        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-                        description: expect.stringContaining(ROLE_ID),
-                    }),
-                ],
-            }),
-        ]);
+        expect(replies).toMatchSnapshot();
     });
 });

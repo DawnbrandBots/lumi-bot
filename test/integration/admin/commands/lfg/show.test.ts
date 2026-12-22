@@ -1,4 +1,3 @@
-import { MessageFlags } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import { EAdminResultKind } from "../../../../../src/application/admin/types.ts";
 import type { TAdminUseCases } from "../../../../../src/application/admin/useCases.types.ts";
@@ -12,12 +11,7 @@ describe("/admin lfg show", () => {
 
         const replies = await COMMANDS.admin.lfg.show({ useCases: { admin: { getGuildConfig } } }, interaction);
 
-        expect(replies).toEqual([
-            expect.objectContaining({
-                flags: MessageFlags.Ephemeral,
-                embeds: [expect.objectContaining({ description: "`/admin` is only available in servers." })],
-            }),
-        ]);
+        expect(replies).toMatchSnapshot();
         expect(getGuildConfig).not.toHaveBeenCalled();
     });
 
@@ -31,12 +25,6 @@ describe("/admin lfg show", () => {
         const replies = await COMMANDS.admin.lfg.show({ useCases: { admin: { getGuildConfig } } }, interaction);
 
         expect(getGuildConfig).toHaveBeenCalledWith({ guildId: GUILD_ID });
-        expect(replies).toEqual([
-            expect.objectContaining({
-                flags: [MessageFlags.Ephemeral],
-                // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-                embeds: [expect.objectContaining({ fields: expect.any(Array) })],
-            }),
-        ]);
+        expect(replies).toMatchSnapshot();
     });
 });

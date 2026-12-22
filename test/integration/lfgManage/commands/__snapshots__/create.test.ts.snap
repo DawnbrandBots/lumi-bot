@@ -1,0 +1,86 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`/lfg-manage create > handles create 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 5763719,
+        "description": "<@admin> created room \`room\` with <@player> as owner.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;
+
+exports[`/lfg-manage create > rejects non-guild interactions 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 15548997,
+        "description": "\`/lfg-manage\` is only available in servers.",
+      },
+    ],
+    "flags": 64,
+    "kind": "NEGATIVE",
+  },
+]
+`;
+
+exports[`/lfg-manage create > sends a public copy to the configured LFG channel > announcements 1`] = `
+[
+  [
+    {
+      "components": [
+        {
+          "accent_color": 5763719,
+          "components": [
+            {
+              "accessory": {
+                "custom_id": "lfg:join:room-id",
+                "label": "Join",
+                "style": 1,
+                "type": 2,
+              },
+              "components": [
+                {
+                  "content": "<@admin> created room \`room\` with <@player> as owner.",
+                  "type": 10,
+                },
+              ],
+              "type": 9,
+            },
+          ],
+          "type": 17,
+        },
+      ],
+      "flags": [
+        32768,
+      ],
+      "kind": "POSITIVE",
+    },
+  ],
+]
+`;
+
+exports[`/lfg-manage create > sends a public copy to the configured LFG channel 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 5763719,
+        "description": "<@admin> created room \`room\` with <@player> as owner.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;

@@ -1,12 +1,9 @@
-import { MessageFlags, userMention } from "discord.js";
 import { describe, expect, test, vi } from "vitest";
 import type { TLfgUseCases } from "../../../../src/application/lfg/useCases.types.ts";
 import { ELfgResultKind } from "../../../../src/application/lfg/types.ts";
 import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
-import { formatJoinButtonId } from "../../../../src/presentation/discord/commands/lfg/constants.ts";
 import {
     GUILD_ID,
-    ADMIN_ID,
     PLAYER_ID,
     ROOM_CODE,
     ROOM_ID,
@@ -28,12 +25,7 @@ describe("/lfg-manage create", () => {
             interaction,
         );
 
-        expect(replies).toEqual([
-            expect.objectContaining({
-                flags: MessageFlags.Ephemeral,
-                embeds: [expect.objectContaining({ description: "`/lfg-manage` is only available in servers." })],
-            }),
-        ]);
+        expect(replies).toMatchSnapshot();
         expect(getGuildConfig).not.toHaveBeenCalled();
         expect(createRoom).not.toHaveBeenCalled();
     });
@@ -58,17 +50,7 @@ describe("/lfg-manage create", () => {
             owner: { id: PLAYER_ID },
             code: ROOM_CODE,
         });
-        expect(replies).toEqual([
-            expect.objectContaining({
-                flags: [MessageFlags.Ephemeral],
-                embeds: [
-                    expect.objectContaining({
-                        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-                        description: expect.stringContaining(userMention(ADMIN_ID)),
-                    }),
-                ],
-            }),
-        ]);
+        expect(replies).toMatchSnapshot();
     });
 
     test("sends a public copy to the configured LFG channel", async () => {
@@ -88,15 +70,8 @@ describe("/lfg-manage create", () => {
             interaction,
         );
 
-        expect(replies).toEqual([expect.objectContaining({ flags: [MessageFlags.Ephemeral] })]);
+        expect(replies).toMatchSnapshot();
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
-        expect(send.mock.calls[0]?.[0]).toMatchObject({
-            flags: [MessageFlags.IsComponentsV2],
-            components: [
-                {
-                    components: [{ accessory: { custom_id: formatJoinButtonId(ROOM_ID) } }],
-                },
-            ],
-        });
+        expect(send.mock.calls).toMatchSnapshot("announcements");
     });
 });

@@ -1,0 +1,160 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`/lfg-manage swap > formats the swap result 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 5763719,
+        "description": "<@admin> swapped <@player> and <@other-player>:
+- <@player> was moved to \`second\`.
+- <@other-player> was moved to \`first\`.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;
+
+exports[`/lfg-manage swap > formats the swap result 2`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 5763719,
+        "description": "<@admin> swapped <@player> and <@other-player>:
+- <@player> was moved to \`second\`.
+- <@other-player> was moved to \`first\`.
+
+Ownership transfers:
+- <@other-player> now owns \`first\`.
+- <@player> now owns \`second\`.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;
+
+exports[`/lfg-manage swap > formats the swap result 3`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 5763719,
+        "description": "<@admin> swapped <@player> and <@other-player>:
+- <@player> was moved to \`second\`.
+- <@other-player> was moved to \`first\`.
+
+Ownership transfers:
+- <@existing-player> now owns \`first\`.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;
+
+exports[`/lfg-manage swap > formats the swap result 4`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 5763719,
+        "description": "<@admin> swapped <@player> and <@other-player>:
+- <@player> was removed from \`first\`.
+- <@other-player> was moved to \`first\`.
+
+Ownership transfers:
+- <@other-player> now owns \`first\`.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;
+
+exports[`/lfg-manage swap > formats the swap result 5`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 5763719,
+        "description": "<@admin> swapped <@player> and <@other-player>:
+- <@player> was moved to \`second\`.
+- <@other-player> was removed from \`second\`.
+
+Ownership transfers:
+- <@player> now owns \`second\`.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "POSITIVE",
+  },
+]
+`;
+
+exports[`/lfg-manage swap > returns the ATTEMPTED_TO_SWAP_THE_SAME_PLAYER rejection message 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 15548997,
+        "description": "Choose two different players.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "NEGATIVE",
+  },
+]
+`;
+
+exports[`/lfg-manage swap > returns the CANNOT_SWAP_PLAYERS_IN_SAME_ROOM rejection message 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 15548997,
+        "description": "Both players are already in the same room.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "NEGATIVE",
+  },
+]
+`;
+
+exports[`/lfg-manage swap > returns the CANNOT_SWAP_TWO_PLAYERS_NOT_IN_A_ROOM rejection message 1`] = `
+[
+  {
+    "embeds": [
+      {
+        "color": 15548997,
+        "description": "Neither player is in a room.",
+      },
+    ],
+    "flags": [
+      64,
+    ],
+    "kind": "NEGATIVE",
+  },
+]
+`;

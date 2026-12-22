@@ -1,18 +1,10 @@
-import { channelMention, MessageFlags, roleMention, userMention } from "discord.js";
-import { describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import type { TAdminRepository } from "../../../../src/application/admin/repositories.types.ts";
 import type { TDiscord } from "../../../../src/application/discord/types.ts";
 import pingRole from "../../../../src/application/lfg/useCases/pingRole.ts";
 import { COMMANDS } from "../../../../src/composition/presentation/commands.ts";
 import {
-    LFG_CANNOT_PING_EVERYONE_DESCRIPTION,
-    LFG_NO_CHANNEL_TO_PING_DESCRIPTION,
-    LFG_ROLE_NOT_CONFIGURED_DESCRIPTION,
-    LFG_ROLE_TO_PING_DELETED_DESCRIPTION,
-} from "../../../../src/presentation/discord/commands/lfg/constants.ts";
-import {
     GUILD_ID,
-    USER_ID,
     PUBLIC_CHANNEL_ID,
     OTHER_CHANNEL_ID,
     ROLE_ID,
@@ -20,7 +12,7 @@ import {
     getGuildConfigFixture,
 } from "./fixtures.ts";
 
-const ANY_DATE: unknown = expect.any(Date);
+const NOW = new Date("2026-06-16T12:00:00.000Z");
 
 type SetLfgRoleLastPingedAtMock = ReturnType<typeof getSetLfgRoleLastPingedAtMock>;
 
@@ -67,6 +59,15 @@ function getPingUseCaseFixture({
 }
 
 describe("/lfg ping", () => {
+    beforeEach(() => {
+        vi.useFakeTimers({ toFake: ["Date"] });
+        vi.setSystemTime(NOW);
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
     test("lfg ping replies ephemerally when no LFG channel is configured", async () => {
         const { discord, channelFetch, interaction, roleFetch } = getInteractionFixture({
             channelId: OTHER_CHANNEL_ID,
@@ -75,12 +76,7 @@ describe("/lfg ping", () => {
 
         const replies = await COMMANDS.lfg.ping({ useCases }, interaction);
 
-        expect(replies).toEqual([
-            expect.objectContaining({
-                flags: [MessageFlags.Ephemeral],
-                embeds: [expect.objectContaining({ description: LFG_NO_CHANNEL_TO_PING_DESCRIPTION })],
-            }),
-        ]);
+        expect(replies).toMatchSnapshot();
         expect(channelFetch).not.toHaveBeenCalled();
         expect(roleFetch).not.toHaveBeenCalled();
     });
@@ -95,12 +91,7 @@ describe("/lfg ping", () => {
         const replies = await COMMANDS.lfg.ping({ useCases }, interaction);
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
-        expect(replies).toEqual([
-            expect.objectContaining({
-                flags: [MessageFlags.Ephemeral],
-                embeds: [expect.objectContaining({ description: LFG_NO_CHANNEL_TO_PING_DESCRIPTION })],
-            }),
-        ]);
+        expect(replies).toMatchSnapshot();
         expect(roleFetch).not.toHaveBeenCalled();
     });
 
@@ -113,12 +104,7 @@ describe("/lfg ping", () => {
         const replies = await COMMANDS.lfg.ping({ useCases }, interaction);
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
-        expect(replies).toEqual([
-            expect.objectContaining({
-                flags: [MessageFlags.Ephemeral],
-                embeds: [expect.objectContaining({ description: LFG_ROLE_NOT_CONFIGURED_DESCRIPTION })],
-            }),
-        ]);
+        expect(replies).toMatchSnapshot();
         expect(roleFetch).not.toHaveBeenCalled();
     });
 
@@ -138,12 +124,7 @@ describe("/lfg ping", () => {
         const replies = await COMMANDS.lfg.ping({ useCases }, interaction);
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
-        expect(replies).toEqual([
-            expect.objectContaining({
-                flags: [MessageFlags.Ephemeral],
-                embeds: [expect.objectContaining({ description: LFG_CANNOT_PING_EVERYONE_DESCRIPTION })],
-            }),
-        ]);
+        expect(replies).toMatchSnapshot();
         expect(roleFetch).not.toHaveBeenCalled();
         expect(setLfgRoleLastPingedAt).not.toHaveBeenCalled();
     });
@@ -165,12 +146,7 @@ describe("/lfg ping", () => {
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
         expect(roleFetch).toHaveBeenCalledWith(ROLE_ID);
-        expect(replies).toEqual([
-            expect.objectContaining({
-                flags: [MessageFlags.Ephemeral],
-                embeds: [expect.objectContaining({ description: LFG_ROLE_TO_PING_DELETED_DESCRIPTION })],
-            }),
-        ]);
+        expect(replies).toMatchSnapshot();
         expect(setLfgRoleLastPingedAt).not.toHaveBeenCalled();
     });
 
@@ -190,11 +166,7 @@ describe("/lfg ping", () => {
 
         const replies = await COMMANDS.lfg.ping({ useCases }, interaction);
 
-        expect(replies).toHaveLength(1);
-        const response = replies[0];
-        expect(response?.flags).toEqual([MessageFlags.Ephemeral]);
-        expect(response.embeds?.[0]).toHaveProperty("description", expect.stringContaining(roleMention(ROLE_ID)));
-        expect(response.embeds?.[0]).toHaveProperty("description", expect.stringContaining("again on"));
+        expect(replies).toMatchSnapshot();
         expect(setLfgRoleLastPingedAt).not.toHaveBeenCalled();
     });
 
@@ -214,10 +186,7 @@ describe("/lfg ping", () => {
 
         const replies = await COMMANDS.lfg.ping({ useCases }, interaction);
 
-        expect(replies).toHaveLength(1);
-        const response = replies[0];
-        expect(response?.flags).toEqual([MessageFlags.Ephemeral]);
-        expect(response.embeds?.[0]).toHaveProperty("description", expect.stringContaining("again on"));
+        expect(replies).toMatchSnapshot();
         expect(setLfgRoleLastPingedAt).not.toHaveBeenCalled();
     });
 
@@ -237,13 +206,13 @@ describe("/lfg ping", () => {
             setLfgRoleLastPingedAt,
         });
 
-        await COMMANDS.lfg.ping({ useCases }, interaction);
+        const replies = await COMMANDS.lfg.ping({ useCases }, interaction);
 
-        expect(send).toHaveBeenCalled();
+        expect({ replies, announcements: send.mock.calls }).toMatchSnapshot();
         expect(setLfgRoleLastPingedAt).toHaveBeenCalledWith({
             guildId: GUILD_ID,
             roleId: ROLE_ID,
-            date: ANY_DATE,
+            date: NOW,
         });
     });
 
@@ -268,23 +237,12 @@ describe("/lfg ping", () => {
         const replies = await COMMANDS.lfg.ping({ useCases }, interaction);
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
-        expect(send).toHaveBeenCalledExactlyOnceWith(
-            expect.objectContaining({
-                content: `${roleMention(ROLE_ID)} people, ${userMention(USER_ID)} is looking for a room!`,
-                allowedMentions: { roles: [ROLE_ID], users: [USER_ID] },
-            }),
-        );
-        expect(replies).toHaveLength(1);
-        const response = replies[0];
-        expect(response?.flags).toEqual([MessageFlags.Ephemeral]);
-        expect(response.embeds?.[0]).toHaveProperty(
-            "description",
-            `${roleMention(ROLE_ID)} pinged in ${channelMention(PUBLIC_CHANNEL_ID)}.`,
-        );
+        expect(send.mock.calls).toMatchSnapshot("announcements");
+        expect(replies).toMatchSnapshot();
         expect(setLfgRoleLastPingedAt).toHaveBeenCalledWith({
             guildId: GUILD_ID,
             roleId: ROLE_ID,
-            date: ANY_DATE,
+            date: NOW,
         });
         expect(setLfgRoleLastPingedAt).toHaveBeenCalledBefore(send);
     });
@@ -306,17 +264,11 @@ describe("/lfg ping", () => {
 
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
         expect(send).not.toHaveBeenCalled();
-        expect(replies).toHaveLength(1);
-        const response = replies[0];
-        expect(response?.content).toBe(
-            `${roleMention(ROLE_ID)} people, ${userMention(USER_ID)} is looking for a room!`,
-        );
-        expect(response?.allowedMentions).toEqual({ roles: [ROLE_ID], users: [USER_ID] });
-        expect(response).not.toHaveProperty("flags");
+        expect(replies).toMatchSnapshot();
         expect(setLfgRoleLastPingedAt).toHaveBeenCalledWith({
             guildId: GUILD_ID,
             roleId: ROLE_ID,
-            date: ANY_DATE,
+            date: NOW,
         });
     });
 });
