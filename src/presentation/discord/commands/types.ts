@@ -11,8 +11,8 @@ import type {
     ApplicationCommandOptionType,
     AutocompleteInteraction,
     CacheType,
-    InteractionReplyOptions,
     ChatInputCommandInteraction,
+    InteractionReplyOptions,
     MessageComponentInteraction,
     RESTPostAPIChatInputApplicationCommandsJSONBody,
 } from "discord.js";
@@ -35,9 +35,7 @@ export type TCommandRunHandler<Dependencies = TCommandDependencies> = (
     interaction: ChatInputCommandInteraction<CacheType>,
 ) => MaybePromise<TReplies>;
 
-export type TBuiltCommandRunHandler = (
-    interaction: ChatInputCommandInteraction<CacheType>,
-) => MaybePromise<TReplies>;
+type TBuiltCommandRunHandler = (interaction: ChatInputCommandInteraction<CacheType>) => MaybePromise<TReplies>;
 export type TBuiltCommandRunHandlerGetter = (
     interaction: ChatInputCommandInteraction<CacheType>,
 ) => TBuiltCommandRunHandler | undefined;
