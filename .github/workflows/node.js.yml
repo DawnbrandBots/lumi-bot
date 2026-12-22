@@ -24,32 +24,9 @@ jobs:
           node-version-file: .node-version
           cache: yarn
       - run: yarn
-
-  check:
-    name: ${{ matrix.check.name }}
-    needs: build
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        check:
-          - name: typecheck
-            command: yarn typecheck
-          - name: lint
-            command: yarn lint
-          - name: format
-            command: yarn format:check
-          - name: knip
-            command: yarn knip
-          - name: test
-            command: cp .env.test.template .env.test && yarn test
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          submodules: true
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .node-version
-          cache: yarn
-      - run: yarn
-      - run: ${{ matrix.check.command }}
+      - parallel:
+          - run: yarn typecheck
+          - run: yarn lint
+          - run: yarn format:check
+          - run: yarn knip
+          - run: cp .env.test.template .env.test && yarn test
