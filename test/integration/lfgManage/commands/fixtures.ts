@@ -46,7 +46,9 @@ export function getInteractionFixture({
     readonly send?: ReturnType<typeof vi.fn>;
 } = {}) {
     const channelFetch = vi.fn().mockResolvedValue({ type: ChannelType.GuildText, send });
+    const reply = vi.fn<ChatInputCommandInteraction["reply"]>();
     const interaction = {
+        reply,
         commandName: "lfg-manage",
         guildId,
         inGuild: vi.fn().mockReturnValue(guildId !== null),
@@ -69,7 +71,7 @@ export function getInteractionFixture({
         },
     } as unknown as ChatInputCommandInteraction;
 
-    return { channelFetch, interaction, send };
+    return { channelFetch, interaction, reply, send };
 }
 
 export function getGuildConfigMock(channel: string | null = null) {

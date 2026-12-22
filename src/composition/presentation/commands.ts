@@ -1,84 +1,390 @@
-import type { TAllCommandRegistrationData } from "../../presentation/discord/commandRegistrationData.ts";
-import type { adminCommandCommandRegistrationData } from "../../presentation/discord/commandRegistrationData/admin.ts";
-import type { lfgCommandCommandRegistrationData } from "../../presentation/discord/commandRegistrationData/lfg.ts";
-import type { lfgManageCommandCommandRegistrationData } from "../../presentation/discord/commandRegistrationData/lfgManage.ts";
-import { lfgChannel } from "../../presentation/discord/commands/admin/lfg/channel.ts";
-import { lfgRole } from "../../presentation/discord/commands/admin/lfg/role.ts";
-import { lfgRolePingCooldown } from "../../presentation/discord/commands/admin/lfg/rolePingCooldown.ts";
-import { lfgShow } from "../../presentation/discord/commands/admin/lfg/show.ts";
-import help from "../../presentation/discord/commands/help.ts";
-import { changeCode as changeOwnedRoomCode } from "../../presentation/discord/commands/lfg/changeCode.ts";
-import { create as createOwnedLfgRoom } from "../../presentation/discord/commands/lfg/create.ts";
-import { disband as disbandOwnedRoom } from "../../presentation/discord/commands/lfg/disband.ts";
-import { help as lfgHelp } from "../../presentation/discord/commands/lfg/help.ts";
-import { join as joinLfgRoom } from "../../presentation/discord/commands/lfg/join.ts";
-import { kick as kickFromOwnedRoom } from "../../presentation/discord/commands/lfg/kick.ts";
-import { leave } from "../../presentation/discord/commands/lfg/leave.ts";
-import { ping as pingLfgRole } from "../../presentation/discord/commands/lfg/ping.ts";
-import { pingRoom as pingOwnedLfgRoom } from "../../presentation/discord/commands/lfg/pingRoom.ts";
-import { status } from "../../presentation/discord/commands/lfg/status.ts";
-import { transfer as transferOwnedRoom } from "../../presentation/discord/commands/lfg/transfer.ts";
-import { changeCode as changeRoomCode } from "../../presentation/discord/commands/lfgManage/changeCode.ts";
-import { create as createManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/create.ts";
-import { disband as disbandManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/disband.ts";
-import { kick as kickFromManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/kick.ts";
-import { move } from "../../presentation/discord/commands/lfgManage/move.ts";
-import { pingRoom as pingManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/pingRoom.ts";
-import { swap } from "../../presentation/discord/commands/lfgManage/swap.ts";
-import { transfer as transferManagedLfgRoom } from "../../presentation/discord/commands/lfgManage/transfer.ts";
-import links from "../../presentation/discord/commands/links.ts";
-import { search } from "../../presentation/discord/commands/search.ts";
-import type { TCommandRunHandlers, TCommandRunRegistry } from "../../presentation/discord/commands/types.ts";
-import helpMapper from "../../presentation/discord/mappers/help.ts";
-import linksMapper from "../../presentation/discord/mappers/links.ts";
-import runPublicCommand from "../../presentation/discord/responders/runPublicCommand.ts";
-import searchResponder from "../../presentation/discord/responders/search.ts";
-import withAdminResponse from "./commands/withAdminResponse.ts";
-import withLfgResponse from "./commands/withLfgResponse.ts";
+import { ELfgResultKind } from "../../application/lfg/types.ts";
+import {
+    ADMIN_ACTION_ADD,
+    ADMIN_ACTION_CLEAR,
+    ADMIN_ACTION_REMOVE,
+    ADMIN_ACTION_SET,
+} from "../../presentation/discord/commands/admin/constants.ts";
+import { EAdminCommandResultKind } from "../../presentation/discord/commands/admin/outcome.types.ts";
+import {
+    LFG_CODE_OPTION_NAME,
+    LFG_NEW_CODE_OPTION_NAME,
+    LFG_PLAYER_OPTION_NAME,
+    LFG_ROLE_OPTION_NAME,
+} from "../../presentation/discord/commands/lfg/constants.ts";
+import {
+    LFG_MANAGE_FIRST_PLAYER_OPTION_NAME,
+    LFG_MANAGE_SECOND_PLAYER_OPTION_NAME,
+} from "../../presentation/discord/commands/lfgManage/constants.ts";
+import { SEARCH_TERMS_OPTION_NAME } from "../../presentation/discord/commands/search/constants.ts";
+import { default as helpMapper } from "../../presentation/discord/mappers/help.ts";
+import { default as linksMapper } from "../../presentation/discord/mappers/links.ts";
+import { default as mapSearchResultToMessages } from "../../presentation/discord/mappers/search.ts";
+import planAdminResponse from "../../presentation/discord/responsePlans/commands/planAdminResponse.ts";
+import planLfgResponse from "../../presentation/discord/responsePlans/commands/planLfgResponse.ts";
+import planPublicResponse from "../../presentation/discord/responsePlans/commands/planPublicResponse.ts";
+import { ECommandHandlingKind } from "./commands/config.types.ts";
+import { ECommandKind } from "./commands/kinds.ts";
+import type { TCommandConfigRegistry } from "./commands/registry.types.ts";
+import routeAdminLfgChannel from "./commands/routing/routeAdminLfgChannel.ts";
+import routeAdminLfgRole from "./commands/routing/routeAdminLfgRole.ts";
+import routeAdminLfgRolePingCooldown from "./commands/routing/routeAdminLfgRolePingCooldown.ts";
+import { EUseCase } from "./commands/useCases.ts";
 
-// TODO: good enough for now to have moved built command registries from src/presentation/ to here,
-// however the higher order functions should definitely be applied in DRYer way
-// and probably in a composition function too rather than being exported as is
-
-const ADMIN_COMMANDS = {
-    lfg: {
-        channel: withAdminResponse(lfgChannel),
-        role: withAdminResponse(lfgRole),
-        "role-ping-cooldown": withAdminResponse(lfgRolePingCooldown),
-        show: withAdminResponse(lfgShow),
+export const COMMAND_CONFIGS: TCommandConfigRegistry = {
+    [ECommandKind.ADMIN_CHANNEL]: {
+        guildOnly: true,
+        planResponse: planAdminResponse,
+        kind: ECommandHandlingKind.ROUTING,
+        routeGetter: routeAdminLfgChannel,
+        handlers: {
+            CHANNEL_HELP: {
+                kind: ECommandHandlingKind.USE_CASE,
+                useCase: EUseCase.ADMIN_GET_GUILD_CONFIG,
+                argumentMapper: (input) => ({ guildId: input.guildId }),
+                resultMapper: ({ result }) => ({
+                    kind: EAdminCommandResultKind.CHANNEL_HELP,
+                    channel: result.value?.lfgChannel,
+                }),
+            },
+            SET_CHANNEL: {
+                kind: ECommandHandlingKind.USE_CASE,
+                useCase: EUseCase.ADMIN_SET_LFG_CHANNEL,
+                argumentMapper: (input) => ({ guildId: input.guildId, channelId: input.channelId }),
+                resultMapper: ({ result }) => ({ kind: EAdminCommandResultKind.APPLICATION_RESULT, result }),
+            },
+            CLEAR_CHANNEL: {
+                kind: ECommandHandlingKind.USE_CASE,
+                useCase: EUseCase.ADMIN_CLEAR_LFG_CHANNEL,
+                argumentMapper: (input) => ({ guildId: input.guildId }),
+                resultMapper: ({ result }) => ({ kind: EAdminCommandResultKind.APPLICATION_RESULT, result }),
+            },
+            INVALID_ACTION: {
+                kind: ECommandHandlingKind.CONST,
+                value: {
+                    kind: EAdminCommandResultKind.INVALID_ACTION,
+                    actions: [ADMIN_ACTION_SET, ADMIN_ACTION_CLEAR],
+                },
+            },
+            MISSING_VALUE: {
+                kind: ECommandHandlingKind.CONST,
+                value: { kind: EAdminCommandResultKind.MISSING_VALUE, value: "channel" },
+            },
+            INVALID_OPTIONS: {
+                kind: ECommandHandlingKind.CONST,
+                value: { kind: EAdminCommandResultKind.INVALID_OPTIONS },
+            },
+            INVALID_CHANNEL_TYPE: {
+                kind: ECommandHandlingKind.CONST,
+                value: { kind: EAdminCommandResultKind.INVALID_CHANNEL_TYPE },
+            },
+        },
     },
-} satisfies TCommandRunHandlers<typeof adminCommandCommandRegistrationData>;
+    [ECommandKind.ADMIN_ROLE]: {
+        guildOnly: true,
+        planResponse: planAdminResponse,
+        kind: ECommandHandlingKind.ROUTING,
+        routeGetter: routeAdminLfgRole,
+        handlers: {
+            ROLE_HELP: {
+                kind: ECommandHandlingKind.USE_CASE,
+                useCase: EUseCase.ADMIN_GET_GUILD_CONFIG,
+                argumentMapper: (input) => ({ guildId: input.guildId }),
+                resultMapper: ({ result }) => ({
+                    kind: EAdminCommandResultKind.ROLE_HELP,
+                    roles: result.value?.lfgRoles.map((entry) => entry.role) ?? [],
+                }),
+            },
+            ADD_ROLE: {
+                kind: ECommandHandlingKind.USE_CASE,
+                useCase: EUseCase.ADMIN_ADD_LFG_ROLE,
+                argumentMapper: (input) => ({ guildId: input.guildId, roleId: input.roleId }),
+                resultMapper: ({ result }) => ({ kind: EAdminCommandResultKind.APPLICATION_RESULT, result }),
+            },
+            REMOVE_ROLE: {
+                kind: ECommandHandlingKind.USE_CASE,
+                useCase: EUseCase.ADMIN_REMOVE_LFG_ROLE,
+                argumentMapper: (input) => ({ guildId: input.guildId, roleId: input.roleId }),
+                resultMapper: ({ result }) => ({ kind: EAdminCommandResultKind.APPLICATION_RESULT, result }),
+            },
+            INVALID_ACTION: {
+                kind: ECommandHandlingKind.CONST,
+                value: {
+                    kind: EAdminCommandResultKind.INVALID_ACTION,
+                    actions: [ADMIN_ACTION_ADD, ADMIN_ACTION_REMOVE],
+                },
+            },
+            MISSING_VALUE: {
+                kind: ECommandHandlingKind.CONST,
+                value: { kind: EAdminCommandResultKind.MISSING_VALUE, value: "role" },
+            },
+            INVALID_OPTIONS: {
+                kind: ECommandHandlingKind.CONST,
+                value: { kind: EAdminCommandResultKind.INVALID_OPTIONS },
+            },
+        },
+    },
+    [ECommandKind.ADMIN_ROLE_PING_COOLDOWN]: {
+        guildOnly: true,
+        planResponse: planAdminResponse,
+        kind: ECommandHandlingKind.ROUTING,
+        routeGetter: routeAdminLfgRolePingCooldown,
+        handlers: {
+            COOLDOWN_HELP: {
+                kind: ECommandHandlingKind.USE_CASE,
+                useCase: EUseCase.ADMIN_GET_GUILD_CONFIG,
+                argumentMapper: (input) => ({ guildId: input.guildId }),
+                resultMapper: ({ result }) => ({
+                    kind: EAdminCommandResultKind.COOLDOWN_HELP,
+                    minutes: result.value?.lfgRolePingCooldownMinutes,
+                }),
+            },
+            SET_COOLDOWN: {
+                kind: ECommandHandlingKind.USE_CASE,
+                useCase: EUseCase.ADMIN_SET_LFG_ROLE_PING_COOLDOWN,
+                argumentMapper: (input) => ({ guildId: input.guildId, minutes: input.minutes }),
+                resultMapper: ({ result }) => ({ kind: EAdminCommandResultKind.APPLICATION_RESULT, result }),
+            },
+            CLEAR_COOLDOWN: {
+                kind: ECommandHandlingKind.USE_CASE,
+                useCase: EUseCase.ADMIN_CLEAR_LFG_ROLE_PING_COOLDOWN,
+                argumentMapper: (input) => ({ guildId: input.guildId }),
+                resultMapper: ({ result }) => ({ kind: EAdminCommandResultKind.APPLICATION_RESULT, result }),
+            },
+            INVALID_ACTION: {
+                kind: ECommandHandlingKind.CONST,
+                value: {
+                    kind: EAdminCommandResultKind.INVALID_ACTION,
+                    actions: [ADMIN_ACTION_SET, ADMIN_ACTION_CLEAR],
+                },
+            },
+            MISSING_VALUE: {
+                kind: ECommandHandlingKind.CONST,
+                value: { kind: EAdminCommandResultKind.MISSING_VALUE, value: "minutes" },
+            },
+            INVALID_OPTIONS: {
+                kind: ECommandHandlingKind.CONST,
+                value: { kind: EAdminCommandResultKind.INVALID_OPTIONS },
+            },
+        },
+    },
+    [ECommandKind.ADMIN_SHOW]: {
+        guildOnly: true,
+        planResponse: planAdminResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.ADMIN_GET_GUILD_CONFIG,
+        argumentMapper: (interaction) => ({ guildId: interaction.guildId }),
+        resultMapper: ({ result }) => ({ kind: EAdminCommandResultKind.APPLICATION_RESULT, result }),
+    },
+    [ECommandKind.LFG_PING_ROOM]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.LFG_PING_CURRENT_ROOM,
+        argumentMapper: (interaction) => ({ guildId: interaction.guildId, user: interaction.user }),
+    },
+    [ECommandKind.LFG_CREATE]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.LFG_CREATE_ROOM,
+        argumentMapper: (interaction) => ({
+            guildId: interaction.guildId,
+            owner: interaction.user,
+            code: interaction.options.getString(LFG_CODE_OPTION_NAME, true),
+        }),
+    },
+    [ECommandKind.LFG_CHANGE_CODE]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.LFG_CHANGE_OWNED_ROOM_CODE,
+        argumentMapper: (interaction) => ({
+            guildId: interaction.guildId,
+            owner: interaction.user,
+            newCode: interaction.options.getString(LFG_CODE_OPTION_NAME, true),
+        }),
+    },
+    [ECommandKind.LFG_JOIN]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.LFG_MOVE_PLAYER_TO_ROOM_BY_CODE,
+        argumentMapper: (interaction) => ({
+            guildId: interaction.guildId,
+            user: interaction.user,
+            code: interaction.options.getString(LFG_CODE_OPTION_NAME, true),
+        }),
+    },
+    [ECommandKind.LFG_TRANSFER]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.LFG_TRANSFER_OWNED_ROOM_TO_PLAYER,
+        argumentMapper: (interaction) => ({
+            guildId: interaction.guildId,
+            owner: interaction.user,
+            target: interaction.options.getUser(LFG_PLAYER_OPTION_NAME, true),
+        }),
+    },
+    [ECommandKind.LFG_KICK]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.LFG_KICK_PLAYER_FROM_OWNED_ROOM,
+        argumentMapper: (interaction) => ({
+            guildId: interaction.guildId,
+            owner: interaction.user,
+            target: interaction.options.getUser(LFG_PLAYER_OPTION_NAME, true),
+        }),
+    },
+    [ECommandKind.LFG_LEAVE]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.LFG_LEAVE_ROOM,
+        argumentMapper: (interaction) => ({ guildId: interaction.guildId, user: interaction.user }),
+    },
+    [ECommandKind.LFG_DISBAND]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.LFG_DISBAND_OWNED_ROOM,
+        argumentMapper: (interaction) => ({ guildId: interaction.guildId, owner: interaction.user }),
+    },
+    [ECommandKind.LFG_STATUS]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.LFG_GET_LFG_STATUS,
+        argumentMapper: (interaction) => ({ guildId: interaction.guildId }),
+    },
+    [ECommandKind.LFG_HELP]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.CONST,
+        value: { kind: ELfgResultKind.HELP },
+    },
+    [ECommandKind.LFG_PING]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.LFG_PING_ROLE,
+        argumentMapper: (interaction) => ({
+            guildId: interaction.guildId,
+            roleId: interaction.options.getRole(LFG_ROLE_OPTION_NAME, true).id,
+            userId: interaction.user.id,
+        }),
+    },
+    [ECommandKind.LFG_MANAGE_PING_ROOM]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.LFG_PING_ROOM,
+        argumentMapper: (interaction) => ({
+            guildId: interaction.guildId,
+            code: interaction.options.getString(LFG_CODE_OPTION_NAME, true),
+        }),
+    },
+    [ECommandKind.LFG_MANAGE_CREATE]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.LFG_CREATE_ROOM,
+        argumentMapper: (interaction) => ({
+            guildId: interaction.guildId,
+            owner: interaction.options.getUser(LFG_PLAYER_OPTION_NAME, true),
+            code: interaction.options.getString(LFG_CODE_OPTION_NAME, true),
+        }),
+    },
+    [ECommandKind.LFG_MANAGE_MOVE]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.LFG_MOVE_PLAYER_TO_ROOM_BY_CODE,
+        argumentMapper: (interaction) => ({
+            guildId: interaction.guildId,
+            user: interaction.options.getUser(LFG_PLAYER_OPTION_NAME, true),
+            code: interaction.options.getString(LFG_CODE_OPTION_NAME, true),
+        }),
+    },
+    [ECommandKind.LFG_MANAGE_SWAP]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.LFG_SWAP_PLAYERS,
+        argumentMapper: (interaction) => ({
+            guildId: interaction.guildId,
+            firstUser: interaction.options.getUser(LFG_MANAGE_FIRST_PLAYER_OPTION_NAME, true),
+            secondUser: interaction.options.getUser(LFG_MANAGE_SECOND_PLAYER_OPTION_NAME, true),
+        }),
+    },
+    [ECommandKind.LFG_MANAGE_CHANGE_CODE]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.LFG_CHANGE_ROOM_CODE,
+        argumentMapper: (interaction) => ({
+            guildId: interaction.guildId,
+            code: interaction.options.getString(LFG_CODE_OPTION_NAME, true),
+            newCode: interaction.options.getString(LFG_NEW_CODE_OPTION_NAME, true),
+        }),
+    },
+    [ECommandKind.LFG_MANAGE_KICK]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.LFG_KICK_PLAYER_FROM_ROOM,
+        argumentMapper: (interaction) => ({
+            guildId: interaction.guildId,
+            target: interaction.options.getUser(LFG_PLAYER_OPTION_NAME, true),
+        }),
+    },
+    [ECommandKind.LFG_MANAGE_TRANSFER]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.LFG_TRANSFER_ROOM_TO_PLAYER,
+        argumentMapper: (interaction) => ({
+            guildId: interaction.guildId,
+            code: interaction.options.getString(LFG_CODE_OPTION_NAME, true),
+            target: interaction.options.getUser(LFG_PLAYER_OPTION_NAME, true),
+        }),
+    },
+    [ECommandKind.LFG_MANAGE_DISBAND]: {
+        guildOnly: true,
+        planResponse: planLfgResponse,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.LFG_DISBAND_ROOM,
+        argumentMapper: (interaction) => ({
+            guildId: interaction.guildId,
+            code: interaction.options.getString(LFG_CODE_OPTION_NAME, true),
+        }),
+    },
+    [ECommandKind.SEARCH]: {
+        guildOnly: false,
+        kind: ECommandHandlingKind.USE_CASE,
+        useCase: EUseCase.SEARCH_RESOLVE_SEARCH_INPUT,
+        argumentMapper: (interaction) => interaction.options.getString(SEARCH_TERMS_OPTION_NAME, true),
+        planResponse: planPublicResponse(mapSearchResultToMessages),
+    },
+    [ECommandKind.HELP]: {
+        guildOnly: false,
+        kind: ECommandHandlingKind.CONST,
+        value: { kind: "HELP" },
+        planResponse: planPublicResponse(() => ({ reply: helpMapper() })),
+    },
+    [ECommandKind.LINKS]: {
+        guildOnly: false,
+        kind: ECommandHandlingKind.CONST,
+        value: { kind: "LINKS" },
+        planResponse: planPublicResponse(() => ({ reply: linksMapper() })),
+    },
+};
 
-const LFG_COMMANDS = {
-    "ping-room": withLfgResponse(pingOwnedLfgRoom),
-    create: withLfgResponse(createOwnedLfgRoom),
-    "change-code": withLfgResponse(changeOwnedRoomCode),
-    join: withLfgResponse(joinLfgRoom),
-    transfer: withLfgResponse(transferOwnedRoom),
-    kick: withLfgResponse(kickFromOwnedRoom),
-    leave: withLfgResponse(leave),
-    disband: withLfgResponse(disbandOwnedRoom),
-    status: withLfgResponse(status),
-    help: withLfgResponse(lfgHelp),
-    ping: withLfgResponse(pingLfgRole),
-} satisfies TCommandRunHandlers<typeof lfgCommandCommandRegistrationData>;
-
-const LFG_MANAGE_COMMANDS = {
-    "ping-room": withLfgResponse(pingManagedLfgRoom),
-    create: withLfgResponse(createManagedLfgRoom),
-    move: withLfgResponse(move),
-    swap: withLfgResponse(swap),
-    "change-code": withLfgResponse(changeRoomCode),
-    kick: withLfgResponse(kickFromManagedLfgRoom),
-    transfer: withLfgResponse(transferManagedLfgRoom),
-    disband: withLfgResponse(disbandManagedLfgRoom),
-} satisfies TCommandRunHandlers<typeof lfgManageCommandCommandRegistrationData>;
-
-export const COMMANDS = {
-    admin: ADMIN_COMMANDS,
-    lfg: LFG_COMMANDS,
-    "lfg-manage": LFG_MANAGE_COMMANDS,
-    search: searchResponder(search),
-    help: runPublicCommand({ command: help, mapCommandResultToMessage: helpMapper }),
-    links: runPublicCommand({ command: links, mapCommandResultToMessage: linksMapper }),
-} satisfies TCommandRunRegistry<TAllCommandRegistrationData>;
+// not reused after rebasing:
+// withLfgResponse?
+// withAdminResponse?
+// searchResponder(search);
+// runPublicCommand({ command: help, mapCommandResultToMessage: helpMapper });
+// runPublicCommand({ command: links, mapCommandResultToMessage: linksMapper });

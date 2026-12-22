@@ -22,7 +22,9 @@ export function getInteractionFixture({
     readonly minutes?: number | null;
     readonly role?: { id: string } | null;
 } = {}) {
+    const reply = vi.fn<ChatInputCommandInteraction["reply"]>();
     const interaction = {
+        reply,
         commandName: "admin",
         guildId: GUILD_ID,
         inGuild: vi.fn().mockReturnValue(inGuild),
@@ -33,5 +35,5 @@ export function getInteractionFixture({
             getRole: vi.fn((name: string) => (name === ADMIN_ROLE_OPTION_NAME ? role : null)),
         },
     } as unknown as ChatInputCommandInteraction;
-    return { interaction };
+    return { interaction, reply };
 }

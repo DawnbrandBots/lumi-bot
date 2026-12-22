@@ -4,14 +4,16 @@ import type { TApplicationUseCases } from "../application/useCases.types.ts";
 import type {
     TAutocompleteHandlerGetter,
     TBuiltCommandAutocompleteHandler,
-    TBuiltCommandRunHandlerGetter,
     TCommandAutocompleteHandler,
     TCommandDependencies,
 } from "../presentation/discord/commands/types.ts";
 import { handleClientReady as clientReadyHandler } from "../presentation/discord/eventHandlers/clientReady.ts";
 import type { THandleAutocompleteInteraction } from "../presentation/discord/eventHandlers/interactions/autocomplete.ts";
 import { handleAutocompleteInteraction } from "../presentation/discord/eventHandlers/interactions/autocomplete.ts";
-import type { THandleCommandInteraction } from "../presentation/discord/eventHandlers/interactions/command.ts";
+import type {
+    THandleCommandInteraction,
+    TPlanCommand,
+} from "../presentation/discord/eventHandlers/interactions/command.ts";
 import { handleCommandInteraction } from "../presentation/discord/eventHandlers/interactions/command.ts";
 import type { THandleComponentInteraction } from "../presentation/discord/eventHandlers/interactions/component.ts";
 import { handleComponentInteraction } from "../presentation/discord/eventHandlers/interactions/component.ts";
@@ -19,11 +21,12 @@ import type { THandleMessageCreate } from "../presentation/discord/eventHandlers
 import { handleMessageCreate } from "../presentation/discord/eventHandlers/messageCreate.ts";
 import { createErrorMessage } from "../presentation/discord/message.ts";
 import { AUTOCOMPLETE } from "./presentation/autocomplete.ts";
-import { COMMANDS } from "./presentation/commands.ts";
+import { COMMAND_HANDLERS } from "./presentation/commands/handlers.ts";
+import { COMMAND_KIND_BY_ROUTE } from "./presentation/commands/routes.ts";
 import getAutocompleteRoute from "./presentation/getAutocompleteRoute.ts";
 import getCommandRoute from "./presentation/getCommandRoute.ts";
 import { buildDependentFunction } from "./utils/buildDependentFunctionsRecord.ts";
-import getHandlerAtRoute from "./utils/getHandlerAtRoute.ts";
+import getValueAtRoute from "./utils/getValueAtRoute.ts";
 
 export type TInteractionCreateEventInteraction = ClientEvents[Events.InteractionCreate][0];
 
@@ -33,16 +36,20 @@ export function composePresentation({ useCases }: { readonly useCases: TApplicat
     const messageCreateHandler: THandleMessageCreate = (interaction) =>
         handleMessageCreate({ interaction, resolveSearchInput: useCases.search.resolveSearchInput });
 
-    const getCommandRunHandler: TBuiltCommandRunHandlerGetter = (interaction) => {
+    const planCommand: TPlanCommand = async (interaction) => {
         const commandRoute = getCommandRoute(interaction);
-        const command = getHandlerAtRoute({ tree: COMMANDS, route: commandRoute });
-        // TODO: not sure buildDependentFunction is even needed here?
-        return command ? buildDependentFunction(presentationDependencies, command) : undefined;
+        const kind = getValueAtRoute({ tree: COMMAND_KIND_BY_ROUTE, route: commandRoute });
+        if (!kind) {
+            return undefined;
+        }
+
+        const prepare = COMMAND_HANDLERS[kind];
+        return prepare(presentationDependencies, interaction);
     };
 
     const getAutocompleteHandler: TAutocompleteHandlerGetter<TBuiltCommandAutocompleteHandler> = (interaction) => {
         const route = getAutocompleteRoute(interaction);
-        const autocomplete = getHandlerAtRoute<TCommandAutocompleteHandler<TCommandDependencies>>({
+        const autocomplete = getValueAtRoute<TCommandAutocompleteHandler<TCommandDependencies>>({
             tree: AUTOCOMPLETE,
             route,
         });
@@ -50,7 +57,7 @@ export function composePresentation({ useCases }: { readonly useCases: TApplicat
     };
 
     const commandInteraction: THandleCommandInteraction = (interaction) =>
-        handleCommandInteraction({ getCommandRunHandler, interaction });
+        handleCommandInteraction({ planCommand, interaction });
     const autocompleteInteraction: THandleAutocompleteInteraction = (interaction) =>
         handleAutocompleteInteraction({ getAutocompleteHandler, interaction });
     const componentInteraction: THandleComponentInteraction = (interaction) =>
