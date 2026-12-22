@@ -13,18 +13,18 @@ describe("/admin lfg channel", () => {
             kind: EAdminResultKind.LFG_CHANNEL_SET,
             value: { channel: CHANNEL_ID },
         });
-        const { interaction, reply } = getInteractionFixture({
+        const { interaction } = getInteractionFixture({
             action: "set",
             channel: { id: CHANNEL_ID, type: ChannelType.GuildText },
         });
 
-        await COMMANDS.admin.lfg.channel(
+        const replies = await COMMANDS.admin.lfg.channel(
             { useCases: { admin: { clearLfgChannel: vi.fn(), getGuildConfig: vi.fn(), setLfgChannel } } },
             interaction,
         );
 
         expect(setLfgChannel).toHaveBeenCalledWith({ guildId: GUILD_ID, channelId: CHANNEL_ID });
-        expect(reply).toHaveBeenCalledWith(
+        expect(replies).toEqual([
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 embeds: [
@@ -34,6 +34,6 @@ describe("/admin lfg channel", () => {
                     }),
                 ],
             }),
-        );
+        ]);
     });
 });

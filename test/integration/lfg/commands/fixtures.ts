@@ -1,4 +1,4 @@
-import type { ChatInputCommandInteraction, InteractionResponse } from "discord.js";
+import type { ChatInputCommandInteraction } from "discord.js";
 import { ChannelType } from "discord.js";
 import { vi } from "vitest";
 import composeDiscord from "../../../../src/composition/infrastructure/composeDiscord.ts";
@@ -25,8 +25,6 @@ export const ROLE_ID = "role-1";
 
 const ROLE_NAME = "Raid";
 
-const REPLY = {} as InteractionResponse<boolean>;
-
 export function getInteractionFixture({
     channelId,
     send = vi.fn().mockResolvedValue({}),
@@ -50,7 +48,6 @@ export function getInteractionFixture({
         channels: { fetch: channelFetch },
         guilds: { fetch: () => Promise.resolve({ roles: { fetch: roleFetch } }) },
     } as unknown as Parameters<typeof composeDiscord>[0]);
-    const reply = vi.fn().mockResolvedValue(REPLY);
     const interaction = {
         guildId: GUILD_ID,
         inGuild: vi.fn().mockReturnValue(true),
@@ -69,9 +66,8 @@ export function getInteractionFixture({
             getRole: vi.fn((name: string) => (name === LFG_ROLE_OPTION_NAME ? { id: roleId } : null)),
             getBoolean: vi.fn().mockReturnValue(showResponse),
         },
-        reply,
     } as unknown as ChatInputCommandInteraction;
-    return { channelFetch, discord, interaction, reply, roleFetch, send };
+    return { channelFetch, discord, interaction, roleFetch, send };
 }
 
 export function getGuildConfigFixture(channel: string | null, lfgRolePingCooldownMinutes: number | null = null) {

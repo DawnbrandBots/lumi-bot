@@ -9,8 +9,6 @@ import {
 
 export const GUILD_ID = "guild-1";
 
-const REPLY = {};
-
 export function getInteractionFixture({
     inGuild = true,
     action = null,
@@ -24,7 +22,6 @@ export function getInteractionFixture({
     readonly minutes?: number | null;
     readonly role?: { id: string } | null;
 } = {}) {
-    const reply = vi.fn().mockResolvedValue(REPLY);
     const interaction = {
         commandName: "admin",
         guildId: GUILD_ID,
@@ -35,7 +32,6 @@ export function getInteractionFixture({
             getInteger: vi.fn((name: string) => (name === ADMIN_MINUTES_OPTION_NAME ? minutes : null)),
             getRole: vi.fn((name: string) => (name === ADMIN_ROLE_OPTION_NAME ? role : null)),
         },
-        reply,
     } as unknown as ChatInputCommandInteraction;
-    return { interaction, reply };
+    return { interaction };
 }

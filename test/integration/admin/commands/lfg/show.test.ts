@@ -7,17 +7,17 @@ import { GUILD_ID, getInteractionFixture } from "./fixtures.ts";
 
 describe("/admin lfg show", () => {
     test("rejects non-guild interactions", async () => {
-        const { interaction, reply } = getInteractionFixture({ inGuild: false });
+        const { interaction } = getInteractionFixture({ inGuild: false });
         const getGuildConfig = vi.fn<TAdminUseCases["getGuildConfig"]>();
 
-        await COMMANDS.admin.lfg.show({ useCases: { admin: { getGuildConfig } } }, interaction);
+        const replies = await COMMANDS.admin.lfg.show({ useCases: { admin: { getGuildConfig } } }, interaction);
 
-        expect(reply).toHaveBeenCalledWith(
+        expect(replies).toEqual([
             expect.objectContaining({
                 flags: MessageFlags.Ephemeral,
                 embeds: [expect.objectContaining({ description: "`/admin` is only available in servers." })],
             }),
-        );
+        ]);
         expect(getGuildConfig).not.toHaveBeenCalled();
     });
 
@@ -26,17 +26,17 @@ describe("/admin lfg show", () => {
             kind: EAdminResultKind.LFG_GET_CONFIG,
             value: null,
         });
-        const { interaction, reply } = getInteractionFixture();
+        const { interaction } = getInteractionFixture();
 
-        await COMMANDS.admin.lfg.show({ useCases: { admin: { getGuildConfig } } }, interaction);
+        const replies = await COMMANDS.admin.lfg.show({ useCases: { admin: { getGuildConfig } } }, interaction);
 
         expect(getGuildConfig).toHaveBeenCalledWith({ guildId: GUILD_ID });
-        expect(reply).toHaveBeenCalledWith(
+        expect(replies).toEqual([
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
                 embeds: [expect.objectContaining({ fields: expect.any(Array) })],
             }),
-        );
+        ]);
     });
 });

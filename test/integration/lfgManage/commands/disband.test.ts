@@ -15,19 +15,19 @@ import {
 
 describe("/lfg-manage disband", () => {
     test("handles disband", async () => {
-        const { interaction, reply } = getInteractionFixture();
+        const { interaction } = getInteractionFixture();
         const getGuildConfig = getGuildConfigMock();
 
         const disbandRoom = vi.fn<TLfgUseCases["disbandRoom"]>().mockResolvedValue({
             kind: ELfgResultKind.ROOM_DISBANDED,
             value: { userId: PLAYER_ID, code: ROOM_CODE },
         });
-        await COMMANDS["lfg-manage"]["disband"](
+        const replies = await COMMANDS["lfg-manage"]["disband"](
             { useCases: { admin: { getGuildConfig }, lfg: { disbandRoom } } },
             interaction,
         );
         expect(disbandRoom).toHaveBeenCalledWith({ guildId: GUILD_ID, code: ROOM_CODE });
-        expect(reply).toHaveBeenCalledWith(
+        expect(replies).toEqual([
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 embeds: [
@@ -37,7 +37,7 @@ describe("/lfg-manage disband", () => {
                     }),
                 ],
             }),
-        );
+        ]);
     });
 
     test("does not publish negative results", async () => {
@@ -45,14 +45,14 @@ describe("/lfg-manage disband", () => {
         const disbandRoom = vi
             .fn<TLfgUseCases["disbandRoom"]>()
             .mockResolvedValue({ kind: ELfgResultKind.ROOM_NOT_FOUND, value: { code: ROOM_CODE } });
-        const { channelFetch, interaction, reply } = getInteractionFixture();
+        const { channelFetch, interaction } = getInteractionFixture();
 
-        await COMMANDS["lfg-manage"]["disband"](
+        const replies = await COMMANDS["lfg-manage"]["disband"](
             { useCases: { admin: { getGuildConfig }, lfg: { disbandRoom } } },
             interaction,
         );
 
-        expect(reply).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.Ephemeral] }));
+        expect(replies).toEqual([expect.objectContaining({ flags: [MessageFlags.Ephemeral] })]);
         expect(channelFetch).not.toHaveBeenCalled();
     });
 });

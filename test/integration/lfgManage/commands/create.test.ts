@@ -21,25 +21,25 @@ describe("/lfg-manage create", () => {
         const createRoom = vi
             .fn<TLfgUseCases["createRoom"]>()
             .mockResolvedValue({ kind: ELfgResultKind.INVALID_ROOM_CODE });
-        const { interaction, reply } = getInteractionFixture({ guildId: null });
+        const { interaction } = getInteractionFixture({ guildId: null });
 
-        await COMMANDS["lfg-manage"]["create"](
+        const replies = await COMMANDS["lfg-manage"]["create"](
             { useCases: { admin: { getGuildConfig }, lfg: { createRoom } } },
             interaction,
         );
 
-        expect(reply).toHaveBeenCalledWith(
+        expect(replies).toEqual([
             expect.objectContaining({
                 flags: MessageFlags.Ephemeral,
                 embeds: [expect.objectContaining({ description: "`/lfg-manage` is only available in servers." })],
             }),
-        );
+        ]);
         expect(getGuildConfig).not.toHaveBeenCalled();
         expect(createRoom).not.toHaveBeenCalled();
     });
 
     test("handles create", async () => {
-        const { interaction, reply } = getInteractionFixture();
+        const { interaction } = getInteractionFixture();
         const getGuildConfig = getGuildConfigMock();
 
         const createRoom = vi.fn<TLfgUseCases["createRoom"]>().mockResolvedValue({
@@ -49,7 +49,7 @@ describe("/lfg-manage create", () => {
                 room: { id: ROOM_ID, code: ROOM_CODE, ownerId: PLAYER_ID, playerIds: [PLAYER_ID] },
             },
         });
-        await COMMANDS["lfg-manage"]["create"](
+        const replies = await COMMANDS["lfg-manage"]["create"](
             { useCases: { admin: { getGuildConfig }, lfg: { createRoom } } },
             interaction,
         );
@@ -58,7 +58,7 @@ describe("/lfg-manage create", () => {
             owner: { id: PLAYER_ID },
             code: ROOM_CODE,
         });
-        expect(reply).toHaveBeenCalledWith(
+        expect(replies).toEqual([
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 embeds: [
@@ -68,7 +68,7 @@ describe("/lfg-manage create", () => {
                     }),
                 ],
             }),
-        );
+        ]);
     });
 
     test("sends a public copy to the configured LFG channel", async () => {
@@ -81,14 +81,14 @@ describe("/lfg-manage create", () => {
             },
         });
         const send = vi.fn().mockResolvedValue({});
-        const { channelFetch, interaction, reply } = getInteractionFixture({ send });
+        const { channelFetch, interaction } = getInteractionFixture({ send });
 
-        await COMMANDS["lfg-manage"]["create"](
+        const replies = await COMMANDS["lfg-manage"]["create"](
             { useCases: { admin: { getGuildConfig }, lfg: { createRoom } } },
             interaction,
         );
 
-        expect(reply).toHaveBeenCalledWith(expect.objectContaining({ flags: [MessageFlags.Ephemeral] }));
+        expect(replies).toEqual([expect.objectContaining({ flags: [MessageFlags.Ephemeral] })]);
         expect(channelFetch).toHaveBeenCalledWith(PUBLIC_CHANNEL_ID);
         expect(send.mock.calls[0]?.[0]).toMatchObject({
             flags: [MessageFlags.IsComponentsV2],

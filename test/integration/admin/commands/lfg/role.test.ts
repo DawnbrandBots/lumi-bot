@@ -13,18 +13,18 @@ describe("/admin lfg role", () => {
             kind: EAdminResultKind.LFG_ROLE_ADDED,
             value: { role: ROLE_ID },
         });
-        const { interaction, reply } = getInteractionFixture({
+        const { interaction } = getInteractionFixture({
             action: "add",
             role: { id: ROLE_ID },
         });
 
-        await COMMANDS.admin.lfg.role(
+        const replies = await COMMANDS.admin.lfg.role(
             { useCases: { admin: { addLfgRole, getGuildConfig: vi.fn(), removeLfgRole: vi.fn() } } },
             interaction,
         );
 
         expect(addLfgRole).toHaveBeenCalledWith({ guildId: GUILD_ID, roleId: ROLE_ID });
-        expect(reply).toHaveBeenCalledWith(
+        expect(replies).toEqual([
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 embeds: [
@@ -34,6 +34,6 @@ describe("/admin lfg role", () => {
                     }),
                 ],
             }),
-        );
+        ]);
     });
 });

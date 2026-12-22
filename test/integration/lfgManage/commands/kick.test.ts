@@ -33,24 +33,24 @@ describe("/lfg-manage kick", () => {
             kind: ELfgResultKind.TARGET_USER_NOT_IN_ANY_ROOM,
             value: { targetId: PLAYER_ID },
         });
-        const { interaction, reply } = getInteractionFixture();
+        const { interaction } = getInteractionFixture();
 
-        await COMMANDS["lfg-manage"].kick(
+        const replies = await COMMANDS["lfg-manage"].kick(
             { useCases: { admin: { getGuildConfig: getGuildConfigMock() }, lfg: { kickPlayerFromRoom } } },
             interaction,
         );
 
         expect(interaction.options.getString).not.toHaveBeenCalledWith(LFG_CODE_OPTION_NAME, true);
-        expect(reply).toHaveBeenCalledWith(
+        expect(replies).toEqual([
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 embeds: [expect.objectContaining({ description: `${userMention(PLAYER_ID)} is not in a room.` })],
             }),
-        );
+        ]);
     });
 
     test("handles kick", async () => {
-        const { interaction, reply } = getInteractionFixture();
+        const { interaction } = getInteractionFixture();
         const getGuildConfig = getGuildConfigMock();
 
         const kickPlayerFromRoom = vi.fn<TLfgUseCases["kickPlayerFromRoom"]>().mockResolvedValue({
@@ -62,7 +62,7 @@ describe("/lfg-manage kick", () => {
                 removalResult: { kind: ELfgPlayerRemovalKind.ROOM_DELETED },
             },
         });
-        await COMMANDS["lfg-manage"]["kick"](
+        const replies = await COMMANDS["lfg-manage"]["kick"](
             { useCases: { admin: { getGuildConfig }, lfg: { kickPlayerFromRoom } } },
             interaction,
         );
@@ -70,7 +70,7 @@ describe("/lfg-manage kick", () => {
             guildId: GUILD_ID,
             target: { id: PLAYER_ID },
         });
-        expect(reply).toHaveBeenCalledWith(
+        expect(replies).toEqual([
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 embeds: [
@@ -80,6 +80,6 @@ describe("/lfg-manage kick", () => {
                     }),
                 ],
             }),
-        );
+        ]);
     });
 });

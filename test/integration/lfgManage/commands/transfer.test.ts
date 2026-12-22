@@ -15,7 +15,7 @@ import {
 
 describe("/lfg-manage transfer", () => {
     test("handles transfer", async () => {
-        const { interaction, reply } = getInteractionFixture();
+        const { interaction } = getInteractionFixture();
         const getGuildConfig = getGuildConfigMock();
 
         const transferRoomToPlayer = vi.fn<TLfgUseCases["transferRoomToPlayer"]>().mockResolvedValue({
@@ -26,7 +26,7 @@ describe("/lfg-manage transfer", () => {
                 room: { id: ROOM_ID, code: ROOM_CODE, ownerId: PLAYER_ID, playerIds: [PLAYER_ID] },
             },
         });
-        await COMMANDS["lfg-manage"]["transfer"](
+        const replies = await COMMANDS["lfg-manage"]["transfer"](
             { useCases: { admin: { getGuildConfig }, lfg: { transferRoomToPlayer } } },
             interaction,
         );
@@ -35,7 +35,7 @@ describe("/lfg-manage transfer", () => {
             code: ROOM_CODE,
             target: { id: PLAYER_ID },
         });
-        expect(reply).toHaveBeenCalledWith(
+        expect(replies).toEqual([
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 embeds: [
@@ -45,6 +45,6 @@ describe("/lfg-manage transfer", () => {
                     }),
                 ],
             }),
-        );
+        ]);
     });
 });

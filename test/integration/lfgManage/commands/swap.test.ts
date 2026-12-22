@@ -52,9 +52,9 @@ describe("/lfg-manage swap", () => {
             kind: ELfgResultKind.PLAYERS_SWAPPED,
             value: { firstUserId: PLAYER_ID, secondUserId: OTHER_PLAYER_ID, ...swapResult },
         });
-        const { interaction, reply } = getInteractionFixture();
+        const { interaction } = getInteractionFixture();
 
-        await COMMANDS["lfg-manage"].swap(
+        const replies = await COMMANDS["lfg-manage"].swap(
             { useCases: { admin: { getGuildConfig: getGuildConfigMock() }, lfg: { swapPlayers } } },
             interaction,
         );
@@ -64,12 +64,12 @@ describe("/lfg-manage swap", () => {
             firstUser: { id: PLAYER_ID },
             secondUser: { id: OTHER_PLAYER_ID },
         });
-        expect(reply).toHaveBeenCalledWith(
+        expect(replies).toEqual([
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 embeds: [expect.objectContaining({ description: expected })],
             }),
-        );
+        ]);
     });
 
     test.each([
@@ -87,18 +87,18 @@ describe("/lfg-manage swap", () => {
         },
     ] as const)("returns the $kind rejection message", async ({ kind, expected }) => {
         const swapPlayers = vi.fn<TLfgUseCases["swapPlayers"]>().mockResolvedValue({ kind });
-        const { interaction, reply } = getInteractionFixture();
+        const { interaction } = getInteractionFixture();
 
-        await COMMANDS["lfg-manage"].swap(
+        const replies = await COMMANDS["lfg-manage"].swap(
             { useCases: { admin: { getGuildConfig: getGuildConfigMock() }, lfg: { swapPlayers } } },
             interaction,
         );
 
-        expect(reply).toHaveBeenCalledWith(
+        expect(replies).toEqual([
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 embeds: [expect.objectContaining({ description: expected })],
             }),
-        );
+        ]);
     });
 });

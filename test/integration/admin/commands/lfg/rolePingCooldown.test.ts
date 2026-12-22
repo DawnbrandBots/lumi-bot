@@ -11,12 +11,12 @@ describe("/admin lfg role-ping-cooldown", () => {
             kind: EAdminResultKind.LFG_ROLE_PING_COOLDOWN_SET,
             value: { minutes: 45 },
         });
-        const { interaction, reply } = getInteractionFixture({
+        const { interaction } = getInteractionFixture({
             action: "set",
             minutes: 45,
         });
 
-        await COMMANDS.admin.lfg["role-ping-cooldown"](
+        const replies = await COMMANDS.admin.lfg["role-ping-cooldown"](
             {
                 useCases: {
                     admin: { clearLfgRolePingCooldown: vi.fn(), getGuildConfig: vi.fn(), setLfgRolePingCooldown },
@@ -26,7 +26,7 @@ describe("/admin lfg role-ping-cooldown", () => {
         );
 
         expect(setLfgRolePingCooldown).toHaveBeenCalledWith({ guildId: GUILD_ID, minutes: 45 });
-        expect(reply).toHaveBeenCalledWith(
+        expect(replies).toEqual([
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 embeds: [
@@ -36,6 +36,6 @@ describe("/admin lfg role-ping-cooldown", () => {
                     }),
                 ],
             }),
-        );
+        ]);
     });
 });

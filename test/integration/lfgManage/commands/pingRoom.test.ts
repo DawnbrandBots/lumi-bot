@@ -20,17 +20,17 @@ describe("/lfg-manage ping-room", () => {
         const pingRoom = vi.fn<TLfgUseCases["pingRoom"]>().mockResolvedValue({
             kind: ELfgResultKind.LFG_CHANNEL_NOT_SET,
         });
-        const { interaction, reply, send } = getInteractionFixture();
-        await COMMANDS["lfg-manage"]["ping-room"](
+        const { interaction, send } = getInteractionFixture();
+        const replies = await COMMANDS["lfg-manage"]["ping-room"](
             { useCases: { admin: { getGuildConfig }, lfg: { pingRoom } } },
             interaction,
         );
-        expect(reply).toHaveBeenCalledWith(
+        expect(replies).toEqual([
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 embeds: [expect.objectContaining({ description: "No LFG channel configured in this server." })],
             }),
-        );
+        ]);
         expect(send).not.toHaveBeenCalled();
     });
 
@@ -42,13 +42,15 @@ describe("/lfg-manage ping-room", () => {
                 room: { id: ROOM_ID, code: ROOM_CODE, ownerId: ADMIN_ID, playerIds: [ADMIN_ID, "other-player"] },
             },
         });
-        const { interaction, reply, send } = getInteractionFixture({ channelId });
-        await COMMANDS["lfg-manage"]["ping-room"](
+        const { interaction, send } = getInteractionFixture({ channelId });
+        const replies = await COMMANDS["lfg-manage"]["ping-room"](
             { useCases: { admin: { getGuildConfig }, lfg: { pingRoom } } },
             interaction,
         );
-        const destination = channelId === PUBLIC_CHANNEL_ID ? reply : send;
-        expect(destination).toHaveBeenCalledWith(
+        const publicMessage: unknown = channelId === PUBLIC_CHANNEL_ID ? replies[0] : send.mock.calls[0]?.[0];
+        expect(replies).toHaveLength(1);
+        expect(send).toHaveBeenCalledTimes(channelId === PUBLIC_CHANNEL_ID ? 0 : 1);
+        expect(publicMessage).toEqual(
             expect.objectContaining({
                 // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
                 content: expect.stringContaining("<@other-player>"),

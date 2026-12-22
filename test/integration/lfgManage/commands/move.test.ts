@@ -15,7 +15,7 @@ import {
 
 describe("/lfg-manage move", () => {
     test("handles move", async () => {
-        const { interaction, reply } = getInteractionFixture();
+        const { interaction } = getInteractionFixture();
         const getGuildConfig = getGuildConfigMock();
 
         const movePlayerToRoomByCode = vi.fn<TLfgUseCases["movePlayerToRoomByCode"]>().mockResolvedValue({
@@ -25,7 +25,7 @@ describe("/lfg-manage move", () => {
                 room: { id: ROOM_ID, code: ROOM_CODE, ownerId: PLAYER_ID, playerIds: [PLAYER_ID] },
             },
         });
-        await COMMANDS["lfg-manage"]["move"](
+        const replies = await COMMANDS["lfg-manage"]["move"](
             { useCases: { admin: { getGuildConfig }, lfg: { movePlayerToRoomByCode } } },
             interaction,
         );
@@ -34,7 +34,7 @@ describe("/lfg-manage move", () => {
             user: { id: PLAYER_ID },
             code: ROOM_CODE,
         });
-        expect(reply).toHaveBeenCalledWith(
+        expect(replies).toEqual([
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 embeds: [
@@ -44,6 +44,6 @@ describe("/lfg-manage move", () => {
                     }),
                 ],
             }),
-        );
+        ]);
     });
 });

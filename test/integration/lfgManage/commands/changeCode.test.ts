@@ -7,7 +7,7 @@ import { GUILD_ID, ADMIN_ID, ROOM_CODE, NEW_ROOM_CODE, getInteractionFixture, ge
 
 describe("/lfg-manage change-code", () => {
     test("handles change-code", async () => {
-        const { interaction, reply } = getInteractionFixture();
+        const { interaction } = getInteractionFixture();
         const getGuildConfig = getGuildConfigMock();
 
         const changeRoomCode = vi.fn<TLfgUseCases["changeRoomCode"]>().mockResolvedValue({
@@ -17,7 +17,7 @@ describe("/lfg-manage change-code", () => {
                 newCode: NEW_ROOM_CODE,
             },
         });
-        await COMMANDS["lfg-manage"]["change-code"](
+        const replies = await COMMANDS["lfg-manage"]["change-code"](
             { useCases: { admin: { getGuildConfig }, lfg: { changeRoomCode } } },
             interaction,
         );
@@ -26,7 +26,7 @@ describe("/lfg-manage change-code", () => {
             code: ROOM_CODE,
             newCode: NEW_ROOM_CODE,
         });
-        expect(reply).toHaveBeenCalledWith(
+        expect(replies).toEqual([
             expect.objectContaining({
                 flags: [MessageFlags.Ephemeral],
                 embeds: [
@@ -36,6 +36,6 @@ describe("/lfg-manage change-code", () => {
                     }),
                 ],
             }),
-        );
+        ]);
     });
 });
