@@ -15,18 +15,53 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      node-version: ${{ steps.node.outputs.node-version }}
+      dependencies-artifact-id: ${{ steps.dependencies.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: actions/setup-node@v7
+        id: node
+        with:
+          node-version-file: .node-version
+          cache: yarn
+      - run: yarn
+      - name: Archive installed dependencies
+        run: tar -czf "$RUNNER_TEMP/node-modules.tar.gz" node_modules
+      - uses: actions/upload-artifact@v7
+        id: dependencies
+        with:
+          name: node-modules-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/node-modules.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+
+  check:
+    name: ${{ matrix.script }}
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        script: [typecheck, lint, format:check, knip, test]
     steps:
       - uses: actions/checkout@v7
         with:
           submodules: true
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .node-version
-          cache: yarn
-      - run: yarn
-      - parallel:
-          - run: yarn typecheck
-          - run: yarn lint
-          - run: yarn format:check
-          - run: yarn knip
-          - run: cp .env.test.template .env.test && yarn test
+          node-version: ${{ needs.build.outputs.node-version }}
+      - uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ needs.build.outputs.dependencies-artifact-id }}
+          path: ${{ runner.temp }}
+      - name: Extract installed dependencies
+        run: tar -xzf "$RUNNER_TEMP/node-modules.tar.gz"
+      - name: Prepare test environment
+        if: matrix.script == 'test'
+        run: cp .env.test.template .env.test
+      - run: yarn "$SCRIPT"
+        env:
+          SCRIPT: ${{ matrix.script }}
