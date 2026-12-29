@@ -6,6 +6,7 @@ const STAT_CHANGE_DESCRIPTION_STRINGS = {
     INCREASE: { verb: "Increases", preposition: "by" },
     DECREASE: { verb: "Decreases", preposition: "by" },
     LIMIT: { verb: "Limits", preposition: "to" },
+    SET: { verb: "Sets", preposition: "to" },
 } as const satisfies Record<keyof typeof EStatChange, { readonly verb: string; readonly preposition: string }>;
 
 export default function describeStatChange(arg: {

@@ -1,6 +1,7 @@
 import type { TId } from "./base.types.ts";
 import type { IDisciple } from "./disciple.types.ts";
 import type { IMovementType } from "./movement.types.ts";
+import type { ERoomKind } from "./room.types.ts";
 import type { TRootSpellEffect } from "./spellEffect.types.ts";
 import type { IWeaponType } from "./weaponType.types.ts";
 
@@ -86,4 +87,6 @@ export interface ISpell {
     readonly cast: TSpellCast;
     /** Kind of units that this spell can only be used by. */
     readonly onlyFor?: IMovementType | IWeaponType | null;
+    /** Room in which this spell can be equipped. */
+    readonly onlyInRoom?: keyof typeof ERoomKind | null;
 }

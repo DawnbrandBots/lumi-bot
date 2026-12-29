@@ -105,6 +105,8 @@ describe("search command messages", () => {
         ["Self Cross Shield", "area self-targeted status"],
         ["Crossedge Boost EX", "stat effect only for"],
         ["Trinity Shield Edge EX", "shared status intro"],
+        ["Trilemma Thunder + Stone", "sets color affinity without scaling"],
+        ["Cross Minion Guard + Stone", "Moon Room restriction"],
         ["Dark Crossfire + Tome", "countdown with shared status intro"],
         ["Thunder Self Edge EX", "mixed damage and status"],
         ["Crosswind Grav EX", "limits stat status effect"],
