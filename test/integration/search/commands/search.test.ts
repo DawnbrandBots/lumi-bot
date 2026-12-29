@@ -88,8 +88,21 @@ describe("search command messages", () => {
                                 content: "<t:1758780000:f> to <t:1761631140:f> · 33 days\n**Featured disciple**: Lyn",
                             },
                             {
-                                type: ComponentType.TextDisplay,
-                                content: "-# Search aliases: Lyn Season Pass, Wind of the Plains Season Pass",
+                                type: ComponentType.Separator,
+                            },
+                            {
+                                type: ComponentType.Collapsible,
+                                items: [
+                                    {
+                                        label: "Search aliases",
+                                        components: [
+                                            {
+                                                type: ComponentType.TextDisplay,
+                                                content: "-# Lyn Season Pass, Wind of the Plains Season Pass",
+                                            },
+                                        ],
+                                    },
+                                ],
                             },
                         ],
                     }),

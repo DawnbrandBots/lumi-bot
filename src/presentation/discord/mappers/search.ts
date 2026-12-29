@@ -43,8 +43,21 @@ export function mapSearchSuccessValueToMessages<Kind extends TSearchKind>(value:
                         ...(aliases.length > 1
                             ? [
                                   {
-                                      type: ComponentType.TextDisplay as const,
-                                      content: subtext(`Search aliases: ${aliases.join(", ")}`),
+                                      type: ComponentType.Separator,
+                                  },
+                                  {
+                                      type: ComponentType.Collapsible,
+                                      items: [
+                                          {
+                                              label: "Search aliases",
+                                              components: [
+                                                  {
+                                                      type: ComponentType.TextDisplay,
+                                                      content: subtext(aliases.join(", ")),
+                                                  },
+                                              ],
+                                          },
+                                      ],
                                   },
                               ]
                             : []),
