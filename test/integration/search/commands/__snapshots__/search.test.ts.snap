@@ -54,8 +54,21 @@ Single use, 1s cooldown, targets single space, only for Infantry units",
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Axe Fighter + Infantry, Axe Fighter Plus Infantry, AF+I, AFPI",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Axe Fighter + Infantry, Axe Fighter Plus Infantry, AF+I, AFPI",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -131,8 +144,21 @@ S2  72  76  81  85  90  99
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Black Luna EX, BLEX, Black Knight EX",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Black Luna EX, BLEX, Black Knight EX",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -201,8 +227,21 @@ Grants statuses to targets:
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Cross Minion Guard + Stone, Cross Minion Guard Plus Stone, CMG+S, CMGPS",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Cross Minion Guard + Stone, Cross Minion Guard Plus Stone, CMG+S, CMGPS",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -271,8 +310,21 @@ Grants statuses to targets:
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Crossedge Boost EX, CEBEX, Estel EX",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Crossedge Boost EX, CEBEX, Estel EX",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -340,8 +392,21 @@ Infinite uses, 5s cooldown, targets 3x3 cross",
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Crosswind Grav EX, CWGEX, Claude EX",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Crosswind Grav EX, CWGEX, Claude EX",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -409,8 +474,21 @@ Single use, 5s cooldown, targets 3x3 cross",
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Crosswind Lock EX, CWLEX, Yuyo EX",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Crosswind Lock EX, CWLEX, Yuyo EX",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -475,8 +553,21 @@ Single use, 5s cooldown, targets 3x3 cross",
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Dark Cross Poison Patch, DCPP",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Dark Cross Poison Patch, DCPP",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -542,8 +633,21 @@ After 2 seconds:
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Dark Crossfire + Tome, Dark Crossfire Plus Tome, DCF+T, DCFPT",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Dark Crossfire + Tome, Dark Crossfire Plus Tome, DCF+T, DCFPT",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -613,8 +717,21 @@ Single use, 1s cooldown, targets single space",
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Dark Harm Sword Fighter, DHSF",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Dark Harm Sword Fighter, DHSF",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -680,8 +797,21 @@ After 2 seconds:
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Dark Tetrafire, DTF",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Dark Tetrafire, DTF",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -749,8 +879,21 @@ Single use, 1s cooldown, targets single space",
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Dual Invigorate EX, DIEX, Ananke EX",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Dual Invigorate EX, DIEX, Ananke EX",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -815,8 +958,21 @@ Infinite uses, 5s cooldown, targets single space",
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Elfire, EF",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Elfire, EF",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -882,8 +1038,21 @@ Infinite uses, 5s cooldown, targets single space",
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Heal Warp EX, HWEX, Sai EX",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Heal Warp EX, HWEX, Sai EX",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -948,8 +1117,21 @@ Infinite uses, 1s cooldown, targets 3x3 cross, self-targeting",
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Self Cross Shield, SCS",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Self Cross Shield, SCS",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -1014,8 +1196,21 @@ Infinite uses, 5s cooldown, targets single space, self-targeting",
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Self Mend, SM",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Self Mend, SM",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -1093,8 +1288,21 @@ S2 104 108 112 116 120 128
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Shark Fang EX, SFEX, Magnus EX",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Shark Fang EX, SFEX, Magnus EX",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -1162,8 +1370,21 @@ Single use, 1s cooldown, targets single space",
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Slow Self Shield EX, SSSEX, Tiki EX",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Slow Self Shield EX, SSSEX, Tiki EX",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -1231,8 +1452,21 @@ Single use, 5s cooldown, targets 2x2 square",
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Tetrathunder Wall EX, TTWEX, Shea EX",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Tetrathunder Wall EX, TTWEX, Shea EX",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -1300,8 +1534,21 @@ Infinite uses, 5s cooldown, targets single space",
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Thunder Self Edge EX, TSEEX, Ephraim EX",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Thunder Self Edge EX, TSEEX, Ephraim EX",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -1369,8 +1616,21 @@ Infinite uses, 4s cooldown, targets single space, only for Stone units",
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Trilemma Thunder + Stone, Trilemma Thunder Plus Stone, TT+S, TTPS",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Trilemma Thunder + Stone, Trilemma Thunder Plus Stone, TT+S, TTPS",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
@@ -1442,8 +1702,21 @@ Grants statuses to targets:
           "type": 10,
         },
         {
-          "content": "-# Search aliases: Trinity Shield Edge EX, TSEEX, Robin EX",
-          "type": 10,
+          "type": 14,
+        },
+        {
+          "items": [
+            {
+              "components": [
+                {
+                  "content": "-# Trinity Shield Edge EX, TSEEX, Robin EX",
+                  "type": 10,
+                },
+              ],
+              "label": "Search aliases",
+            },
+          ],
+          "type": 24,
         },
       ],
       "type": 17,
