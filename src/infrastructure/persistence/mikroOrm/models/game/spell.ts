@@ -1,4 +1,5 @@
 import { defineEntity, p } from "@mikro-orm/sqlite";
+import { ERoomKind } from "../../../../../domain/game/models/room.types.ts";
 import { ESpellRole, type ISpell } from "../../../../../domain/game/models/spell.types.ts";
 import { Disciple } from "./disciple.ts";
 import { MovementType } from "./movementType.ts";
@@ -22,6 +23,7 @@ const SpellSchema = defineEntity({
                     weaponType: WeaponType.name,
                 })
                 .nullable(),
+        onlyInRoom: p.enum(() => ERoomKind).nullable(),
     },
 });
 

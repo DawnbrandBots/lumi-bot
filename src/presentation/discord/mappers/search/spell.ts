@@ -7,6 +7,7 @@ import {
     italic,
     type APITextDisplayComponent,
 } from "discord.js";
+import type { ERoomKind } from "../../../../domain/game/models/room.types.ts";
 import {
     ESpellCastKind,
     ESpellDraggingModeKind,
@@ -105,6 +106,10 @@ const SPELL_ROLE_STR = {
     LIGHT: "Light",
     SHADOW: "Shadow",
 };
+const ROOM_NAMES = {
+    SUN: "Sun Room",
+    MOON: "Moon Room",
+} as const satisfies Record<keyof typeof ERoomKind, string>;
 
 function formatDiscipleSpellUnlock(spell: Pick<ISpell, "id" | "disciple" | "role">): string {
     if (!spell.disciple) {
@@ -127,6 +132,7 @@ const spell: ISearchMapper<"spell"> = (spell) => {
         formatSpellCooldown({ cast: spell.cast, inline: false }),
         targeting.shape,
         spell.onlyFor ? `only for ${spell.onlyFor.name} units` : undefined,
+        spell.onlyInRoom ? `only in ${ROOM_NAMES[spell.onlyInRoom]}` : undefined,
         targeting.draggingMode,
     ]
         .filter(Boolean)
