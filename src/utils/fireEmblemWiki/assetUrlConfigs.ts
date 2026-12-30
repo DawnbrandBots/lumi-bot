@@ -2,6 +2,8 @@ import AssetKind from "./assetKind.ts";
 import type AssetUrlConfig from "./assetUrlConfig.ts";
 
 type AssetUrlConfigs = {
+    [AssetKind.DISCIPLE_SHADOW_ARTWORK]: AssetUrlConfig<{ name: string; epithet: string }>;
+    [AssetKind.DISCIPLE_LIGHT_ARTWORK]: AssetUrlConfig<{ name: string; epithet: string }>;
     [AssetKind.DISCIPLE_SHADOW_PORTRAIT]: AssetUrlConfig<{ name: string; epithet: string }>;
     [AssetKind.DISCIPLE_LIGHT_PORTRAIT]: AssetUrlConfig<{ name: string; epithet: string }>;
     [AssetKind.SPELL_ICON]: AssetUrlConfig;
@@ -10,6 +12,14 @@ type AssetUrlConfigs = {
 };
 
 const ASSET_URL_CONFIGS: AssetUrlConfigs = {
+    [AssetKind.DISCIPLE_LIGHT_ARTWORK]: {
+        entityNameNormalizer: (disciple) => `${disciple.name} ${disciple.epithet} light`.replaceAll(" ", "_"),
+        fileNameFormatter: (normalizedName) => `FESH_${normalizedName}_fesh.png`,
+    },
+    [AssetKind.DISCIPLE_SHADOW_ARTWORK]: {
+        entityNameNormalizer: (disciple) => `${disciple.name} ${disciple.epithet} shadow`.replaceAll(" ", "_"),
+        fileNameFormatter: (normalizedName) => `FESH_${normalizedName}_fesh.png`,
+    },
     [AssetKind.DISCIPLE_LIGHT_PORTRAIT]: {
         entityNameNormalizer: (disciple) => `${disciple.name} ${disciple.epithet}`.toLowerCase().replaceAll(" ", "_"),
         fileNameFormatter: (normalizedName) => `Small_portrait_${normalizedName}_fesh.png`,
