@@ -14,11 +14,11 @@ type AssetUrlConfigs = {
 const ASSET_URL_CONFIGS: AssetUrlConfigs = {
     [AssetKind.DISCIPLE_LIGHT_ARTWORK]: {
         entityNameNormalizer: (disciple) => `${disciple.name} ${disciple.epithet} light`.replaceAll(" ", "_"),
-        fileNameFormatter: (normalizedName) => `FESH_${normalizedName}_fesh.png`,
+        fileNameFormatter: (normalizedName) => `FESH_${normalizedName}.jpg`,
     },
     [AssetKind.DISCIPLE_SHADOW_ARTWORK]: {
         entityNameNormalizer: (disciple) => `${disciple.name} ${disciple.epithet} shadow`.replaceAll(" ", "_"),
-        fileNameFormatter: (normalizedName) => `FESH_${normalizedName}_fesh.png`,
+        fileNameFormatter: (normalizedName) => `FESH_${normalizedName}.jpg`,
     },
     [AssetKind.DISCIPLE_LIGHT_PORTRAIT]: {
         entityNameNormalizer: (disciple) => `${disciple.name} ${disciple.epithet}`.toLowerCase().replaceAll(" ", "_"),
