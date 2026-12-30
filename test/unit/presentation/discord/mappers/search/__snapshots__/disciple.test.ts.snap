@@ -41,6 +41,48 @@ Atk   |  42  71  75  79  84
 \`\`\`",
       "type": 10,
     },
+    {
+      "type": 14,
+    },
+    {
+      "items": [
+        {
+          "components": [
+            {
+              "items": [
+                {
+                  "description": "Kurt's Light form artwork",
+                  "media": {
+                    "url": "https://cdn.fireemblemwiki.org/1/11/FESH_Kurt_Exiled_Prince_light.jpg",
+                  },
+                },
+                {
+                  "description": "Kurt's Shadow form artwork",
+                  "media": {
+                    "url": "https://cdn.fireemblemwiki.org/a/a8/FESH_Kurt_Exiled_Prince_shadow.jpg",
+                  },
+                },
+                {
+                  "description": "Kurt's Light form model",
+                  "media": {
+                    "url": "https://cdn.fireemblemwiki.org/9/90/Small_portrait_kurt_exiled_prince_fesh.png",
+                  },
+                },
+                {
+                  "description": "Kurt's Shadow form model",
+                  "media": {
+                    "url": "https://cdn.fireemblemwiki.org/6/6a/Small_portrait_kurt_exiled_prince_shadow_fesh.png",
+                  },
+                },
+              ],
+              "type": 12,
+            },
+          ],
+          "label": "Gallery",
+        },
+      ],
+      "type": 24,
+    },
   ],
 }
 `;
@@ -86,6 +128,48 @@ Atk   |  42  71  75  79  84
 \`\`\`",
       "type": 10,
     },
+    {
+      "type": 14,
+    },
+    {
+      "items": [
+        {
+          "components": [
+            {
+              "items": [
+                {
+                  "description": "Kurt's Light form artwork",
+                  "media": {
+                    "url": "https://cdn.fireemblemwiki.org/1/11/FESH_Kurt_Exiled_Prince_light.jpg",
+                  },
+                },
+                {
+                  "description": "Kurt's Shadow form artwork",
+                  "media": {
+                    "url": "https://cdn.fireemblemwiki.org/a/a8/FESH_Kurt_Exiled_Prince_shadow.jpg",
+                  },
+                },
+                {
+                  "description": "Kurt's Light form model",
+                  "media": {
+                    "url": "https://cdn.fireemblemwiki.org/9/90/Small_portrait_kurt_exiled_prince_fesh.png",
+                  },
+                },
+                {
+                  "description": "Kurt's Shadow form model",
+                  "media": {
+                    "url": "https://cdn.fireemblemwiki.org/6/6a/Small_portrait_kurt_exiled_prince_shadow_fesh.png",
+                  },
+                },
+              ],
+              "type": 12,
+            },
+          ],
+          "label": "Gallery",
+        },
+      ],
+      "type": 24,
+    },
   ],
 }
 `;
@@ -130,6 +214,48 @@ HP    |  80 136 144 152 160
 Atk   |  42  71  75  79  84
 \`\`\`",
       "type": 10,
+    },
+    {
+      "type": 14,
+    },
+    {
+      "items": [
+        {
+          "components": [
+            {
+              "items": [
+                {
+                  "description": "Kurt's Light form artwork",
+                  "media": {
+                    "url": "https://cdn.fireemblemwiki.org/1/11/FESH_Kurt_Exiled_Prince_light.jpg",
+                  },
+                },
+                {
+                  "description": "Kurt's Shadow form artwork",
+                  "media": {
+                    "url": "https://cdn.fireemblemwiki.org/a/a8/FESH_Kurt_Exiled_Prince_shadow.jpg",
+                  },
+                },
+                {
+                  "description": "Kurt's Light form model",
+                  "media": {
+                    "url": "https://cdn.fireemblemwiki.org/9/90/Small_portrait_kurt_exiled_prince_fesh.png",
+                  },
+                },
+                {
+                  "description": "Kurt's Shadow form model",
+                  "media": {
+                    "url": "https://cdn.fireemblemwiki.org/6/6a/Small_portrait_kurt_exiled_prince_shadow_fesh.png",
+                  },
+                },
+              ],
+              "type": 12,
+            },
+          ],
+          "label": "Gallery",
+        },
+      ],
+      "type": 24,
     },
   ],
 }
