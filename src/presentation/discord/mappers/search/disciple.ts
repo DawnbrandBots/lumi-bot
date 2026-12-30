@@ -35,6 +35,8 @@ function formatShadowMusicStrValue(music: Pick<IMusic, "name" | "url">) {
 }
 
 const disciple: ISearchMapper<"disciple"> = (disciple) => {
+    // TODO: voice actors
+
     const typesStr = `${disciple.weaponType.name} ${disciple.movementType.name} disciple`;
 
     const shadowMusicStr = `${bold("Theme")}: ${formatShadowMusicStrValue(disciple.shadowMusic)}${disciple.shadowResultsScreenMusic.url ? ` (${formatShadowMusicStrValue({ name: "results screen", url: disciple.shadowResultsScreenMusic.url })})` : ""}`;
@@ -72,6 +74,50 @@ const disciple: ISearchMapper<"disciple"> = (disciple) => {
             },
             { type: ComponentType.TextDisplay, content: `${bold("Spells")}\n${spellsStr}` },
             { type: ComponentType.TextDisplay, content: `${bold("Base stats")}\n${baseStatsStr}` },
+            {
+                type: ComponentType.Separator,
+            },
+            {
+                type: ComponentType.Collapsible,
+                items: [
+                    // TODO: (another PR) add artists
+                    {
+                        label: "Gallery",
+                        components: [
+                            {
+                                // TODO: eventually, we should test creating components with builders
+                                // so we can ensure that we don't hit some kind of limit,
+                                // like the 40 components per message limit or the
+                                // 10 media gallery item per MESSAGE (not media gallery component!) limit
+                                type: ComponentType.MediaGallery,
+                                items: (
+                                    [
+                                        {
+                                            name: `${disciple.name}'s Light form artwork`,
+                                            assetKind: AssetKind.DISCIPLE_LIGHT_ARTWORK,
+                                        },
+                                        {
+                                            name: `${disciple.name}'s Shadow form artwork`,
+                                            assetKind: AssetKind.DISCIPLE_SHADOW_ARTWORK,
+                                        },
+                                        {
+                                            name: `${disciple.name}'s Light form model`,
+                                            assetKind: AssetKind.DISCIPLE_LIGHT_PORTRAIT,
+                                        },
+                                        {
+                                            name: `${disciple.name}'s Shadow form model`,
+                                            assetKind: AssetKind.DISCIPLE_SHADOW_PORTRAIT,
+                                        },
+                                    ] as const
+                                ).map((item) => ({
+                                    description: item.name,
+                                    media: { url: ASSET_URL_FORMATTERS[item.assetKind](disciple) },
+                                })),
+                            },
+                        ],
+                    },
+                ],
+            },
         ],
     };
 };
