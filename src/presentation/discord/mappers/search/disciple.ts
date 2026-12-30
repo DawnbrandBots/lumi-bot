@@ -67,7 +67,7 @@ const disciple: ISearchMapper<"disciple"> = (disciple) => {
                 ],
                 accessory: {
                     type: ComponentType.Thumbnail,
-                    media: { url: ASSET_URL_FORMATTERS[AssetKind.DISCIPLE_PORTRAIT](disciple) },
+                    media: { url: ASSET_URL_FORMATTERS[AssetKind.DISCIPLE_LIGHT_PORTRAIT](disciple) },
                 },
             },
             { type: ComponentType.TextDisplay, content: `${bold("Spells")}\n${spellsStr}` },

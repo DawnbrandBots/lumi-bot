@@ -2,14 +2,14 @@ import AssetKind from "./assetKind.ts";
 import type AssetUrlConfig from "./assetUrlConfig.ts";
 
 type AssetUrlConfigs = {
-    [AssetKind.DISCIPLE_PORTRAIT]: AssetUrlConfig<{ name: string; epithet: string }>;
+    [AssetKind.DISCIPLE_LIGHT_PORTRAIT]: AssetUrlConfig<{ name: string; epithet: string }>;
     [AssetKind.SPELL_ICON]: AssetUrlConfig;
     [AssetKind.SEASON_PASS_BANNER]: AssetUrlConfig;
     [AssetKind.WEAPON_SPRITE]: AssetUrlConfig;
 };
 
 const ASSET_URL_CONFIGS: AssetUrlConfigs = {
-    [AssetKind.DISCIPLE_PORTRAIT]: {
+    [AssetKind.DISCIPLE_LIGHT_PORTRAIT]: {
         entityNameNormalizer: (disciple) => `${disciple.name} ${disciple.epithet}`.toLowerCase().replaceAll(" ", "_"),
         fileNameFormatter: (normalizedName) => `Small_portrait_${normalizedName}_fesh.png`,
     },
